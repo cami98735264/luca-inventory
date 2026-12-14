@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Luca icon</title>
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <rect x="308" y="308" width="408" height="408" rx="88" fill="#2E8657"/>
+  <g id="luca-mark">
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect x="0" y="0" width="1024" height="1024" fill="#fff"/>
+      <circle cx="505" cy="414" r="42" fill="#000"/>
+    </mask>
+    <path d="M453.5 405.5 V617.5 H569.5" fill="none" stroke="#FFFFFF" stroke-width="43" stroke-linecap="round" stroke-linejoin="round" mask="url(#cut)"/>
+    <circle cx="505" cy="414" r="29" fill="#F66F5E"/>
+  </g>
+</svg>
