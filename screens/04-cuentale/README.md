@@ -25,7 +25,7 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Listo | [Revisión de lo que entendió](revision/) | ⤵ child |  |
+| Terminar | [Revisión de lo que entendió](revision/) | ⤵ child | The coral stop button: ends listening and opens the review. One way to finish. |
 | Escribir | Changes state on this same screen | ↻ state | Switches to escribiendo. |
 | Etiqueta de IA (chip) | [Inteligencia artificial](../06-perfil/inteligencia-artificial/) | ↪ link | Change engine; also opened automatically the first time if no AI is configured. |
 | Abrir ajustes | `system:android-settings` | ⚙ system | From sin-permiso-microfono. |

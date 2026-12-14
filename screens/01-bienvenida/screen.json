@@ -15,11 +15,17 @@
     {
       "label": "Ya tengo cuenta",
       "to": "01-bienvenida/elegir-cuenta",
-      "note": "Same screen; the account path signs in and restores the backup."
+      "note": "Opens Elegir cuenta in its entrar state (sign-in only, restores the backup)."
     }
   ],
   "render": {
     "height": 844,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "match": "Ya tengo cuenta",
+      "go": "01-bienvenida/elegir-cuenta#entrar"
+    }
+  ]
 }

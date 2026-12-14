@@ -22,7 +22,7 @@
         {
           "label": "Ya tengo cuenta",
           "to": "01-bienvenida/elegir-cuenta",
-          "note": "Same screen; the account path signs in and restores the backup.",
+          "note": "Opens Elegir cuenta in its entrar state (sign-in only, restores the backup).",
           "type": "child"
         }
       ],
@@ -40,6 +40,11 @@
           "id": "default",
           "label": "Elegir",
           "png": "01-bienvenida/elegir-cuenta/states/default.png"
+        },
+        {
+          "id": "entrar",
+          "label": "Ya tengo cuenta",
+          "png": "01-bienvenida/elegir-cuenta/states/entrar.png"
         },
         {
           "id": "texto-grande",
@@ -86,6 +91,12 @@
           "to": "system:web",
           "note": "Opens the legal pages.",
           "type": "system"
+        },
+        {
+          "label": "Empezar de cero",
+          "to": "self",
+          "note": "From entrar: back to the default choice (account or offline).",
+          "type": "self"
         }
       ],
       "children": [
@@ -233,6 +244,11 @@
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/states/default.png"
         },
         {
+          "id": "antes-de-google",
+          "label": "Antes del permiso de Google",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/states/antes-de-google.png"
+        },
+        {
           "id": "conectado",
           "label": "Gmail conectado",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/states/conectado.png"
@@ -246,8 +262,14 @@
       "ctas": [
         {
           "label": "Gmail",
+          "to": "self",
+          "note": "Shows antes-de-google: explains Google's consent wording before the system dialog.",
+          "type": "self"
+        },
+        {
+          "label": "Continuar a Google",
           "to": "system:oauth-google",
-          "note": "Read-only Gmail scope; returns to the conectado or error state.",
+          "note": "Read-only Gmail scope (gmail.readonly); returns to the conectado or error state.",
           "type": "system"
         },
         {
@@ -901,8 +923,9 @@
       ],
       "ctas": [
         {
-          "label": "Listo",
+          "label": "Terminar",
           "to": "04-cuentale/revision",
+          "note": "The coral stop button: ends listening and opens the review. One way to finish.",
           "type": "child"
         },
         {

@@ -145,6 +145,8 @@ Example message:
 
 Constraints to resolve early in the product roadmap:
 
+- **Loans to people** — "le presté 50 lucas a mi hermano" shouldn't count as spending. Proposed: a Préstamo type excluded from spending and budgets, tracked as "Te debe" until repaid. Owner decision pending ([expert review](../research/expert-review-round-1.md#decisions-for-the-owner)).
+- **Default category list** — budgets, insights and charts depend on it (e.g. whether Domicilios is its own category). Define before building.
 - **iOS limits** — iPhones don't let apps read SMS or other apps' notifications. On iOS, Luca works through email first, then statement import, then bank SMS via an Apple Shortcuts automation (needs a spike). Researched and designed: [alert-access.md](alert-access.md#5-iphone-email-first-then-shortcuts-and-import).
 - **Google Play policy** — SMS access is restricted; "SMS-based money management" is a listed exception, subject to review. The app works without SMS if it's refused. See [alert-access.md](alert-access.md#3-android-sms-plan-for-play-review).
 - **Gmail access** — reading mail needs Google's restricted-scope verification; the annual security assessment (CASA) applies to apps that access the data through a server, so Luca reads Gmail only on the phone. Other providers use IMAP from the phone or forwarding (account only). See [alert-access.md](alert-access.md#1-gmail-keep-mail-on-the-phone).

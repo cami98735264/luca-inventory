@@ -29,7 +29,7 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 | [`logos/`](logos/) | Official SVGs: `luca.svg` (main logo), `luca-reversed.svg`, `luca-icon.svg`; retired v1 in `archive/` |
 | [`tokens/`](tokens/) | Generated tokens: DTCG JSON, CSS variables, Tailwind v3/v4 |
 | [`themes.yaml`](themes.yaml) | User-selectable colour schemes (source) |
-| [`docs/research/`](docs/research/) | Usability test plan (script, tasks, pass criteria) and results template for the clickable prototype |
+| [`docs/research/`](docs/research/) | Expert review round 1 (done), usability test plan (postponed) and results template for the clickable prototype |
 | [`docs/design/`](docs/design/) | Colour schemes, dark mode, motion, large text, data visualization rules, voice/AI-setup flows, component-library recommendation |
 | [`screens/`](screens/) | **Every screen as a folder tree**: a folder per screen, sub-folders = screens its CTAs open, `states/` = its variants. Start at [`screens/README.md`](screens/README.md) |
 

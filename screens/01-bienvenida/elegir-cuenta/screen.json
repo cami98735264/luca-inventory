@@ -7,6 +7,10 @@
       "label": "Elegir"
     },
     {
+      "id": "entrar",
+      "label": "Ya tengo cuenta"
+    },
+    {
       "id": "texto-grande",
       "label": "Texto grande (200 %)"
     },
@@ -43,6 +47,11 @@
       "label": "Términos / Política de privacidad",
       "to": "system:web",
       "note": "Opens the legal pages."
+    },
+    {
+      "label": "Empezar de cero",
+      "to": "self",
+      "note": "From entrar: back to the default choice (account or offline)."
     }
   ],
   "render": {
@@ -54,6 +63,16 @@
       "state": "default",
       "selector": "[aria-label=\"Continuar con Apple\"]",
       "go": "01-bienvenida/elegir-cuenta/conectar-fuentes"
+    },
+    {
+      "state": "entrar",
+      "match": "Empezar de cero",
+      "go": "state:default"
+    },
+    {
+      "state": "entrar",
+      "selector": ".provider, .btn-img",
+      "go": "02-inicio#default"
     }
   ]
 }

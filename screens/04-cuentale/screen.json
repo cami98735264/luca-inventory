@@ -25,8 +25,9 @@
   ],
   "ctas": [
     {
-      "label": "Listo",
-      "to": "04-cuentale/revision"
+      "label": "Terminar",
+      "to": "04-cuentale/revision",
+      "note": "The coral stop button: ends listening and opens the review. One way to finish."
     },
     {
       "label": "Escribir",
@@ -60,12 +61,7 @@
   "prototype": [
     {
       "state": "escuchando",
-      "selector": "[aria-label=\"Listo\"]",
-      "go": "04-cuentale/revision#con-pregunta"
-    },
-    {
-      "state": "escuchando",
-      "selector": "[aria-label=\"Detener\"]",
+      "selector": "[aria-label=\"Terminar\"]",
       "go": "04-cuentale/revision#con-pregunta"
     },
     {

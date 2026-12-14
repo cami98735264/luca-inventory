@@ -1,5 +1,7 @@
 # Usability test plan: clickable prototype (round 1)
 
+> **Status: postponed by the owner.** An expert review was done instead: [`expert-review-round-1.md`](expert-review-round-1.md). Run this plan when participants are available; Tasks 1–2 matter most.
+
 > A small, cheap test of the riskiest parts of the design **before** any app code exists: first-run trust, choosing offline mode, connecting a source, and telling Luca a movement by voice. **Five people** are enough to find most serious problems ([Nielsen Norman Group](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)). The prototype and this plan are ready. **Running the sessions needs real participants and a facilitator; that part is not done yet.** Results go in [`usability-results-template.md`](usability-results-template.md) (copy it per round).
 
 ## What we want to learn

@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Elegir correo | <img src="states/default.png" width="160" alt="Conectar correo: Elegir correo"> |
+| `antes-de-google` | Antes del permiso de Google | <img src="states/antes-de-google.png" width="160" alt="Conectar correo: Antes del permiso de Google"> |
 | `conectado` | Gmail conectado | <img src="states/conectado.png" width="160" alt="Conectar correo: Gmail conectado"> |
 | `error` | Permiso negado | <img src="states/error.png" width="160" alt="Conectar correo: Permiso negado"> |
 
@@ -23,7 +24,8 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Gmail | `system:oauth-google` | ⚙ system | Read-only Gmail scope; returns to the conectado or error state. |
+| Gmail | Changes state on this same screen | ↻ state | Shows antes-de-google: explains Google's consent wording before the system dialog. |
+| Continuar a Google | `system:oauth-google` | ⚙ system | Read-only Gmail scope (gmail.readonly); returns to the conectado or error state. |
 | Outlook o Hotmail | `system:oauth-microsoft` | ⚙ system | Read-only Mail scope. |
 | Otro correo | [Otro correo](otro-correo/) | ⤵ child | IMAP from the phone, or forwarding (account only). |
 | Listo | Back to the previous screen | ← back |  |

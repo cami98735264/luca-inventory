@@ -7,6 +7,10 @@
       "label": "Elegir correo"
     },
     {
+      "id": "antes-de-google",
+      "label": "Antes del permiso de Google"
+    },
+    {
       "id": "conectado",
       "label": "Gmail conectado"
     },
@@ -18,8 +22,13 @@
   "ctas": [
     {
       "label": "Gmail",
+      "to": "self",
+      "note": "Shows antes-de-google: explains Google's consent wording before the system dialog."
+    },
+    {
+      "label": "Continuar a Google",
       "to": "system:oauth-google",
-      "note": "Read-only Gmail scope; returns to the conectado or error state."
+      "note": "Read-only Gmail scope (gmail.readonly); returns to the conectado or error state."
     },
     {
       "label": "Outlook o Hotmail",
@@ -44,12 +53,22 @@
     {
       "state": "default",
       "match": "Gmail",
-      "go": "state:conectado"
+      "go": "state:antes-de-google"
     },
     {
       "state": "default",
       "match": "Outlook o Hotmail",
       "go": "state:conectado"
+    },
+    {
+      "state": "antes-de-google",
+      "match": "Continuar a Google",
+      "go": "state:conectado"
+    },
+    {
+      "state": "antes-de-google",
+      "match": "Cancelar",
+      "go": "state:default"
     },
     {
       "match": "Listo",

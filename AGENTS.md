@@ -41,7 +41,7 @@ docs/brand/logo.md
 docs/brand/voice-and-tone.md
 logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg, luca-icon.svg
 logos/archive/             ← retired v1 logos (never use)
-docs/research/              ← usability test plan + results template (prototype testing)
+docs/research/              ← expert review (findings, open decisions), usability test plan (postponed) + results template
 assets/third-party/        ← official third-party logos used in mockups + README with the source of each file
 tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),
                              tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3),

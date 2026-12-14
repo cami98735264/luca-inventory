@@ -22,7 +22,7 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Empezar | [Elegir cuenta](elegir-cuenta/) | ⤵ child |  |
-| Ya tengo cuenta | [Elegir cuenta](elegir-cuenta/) | ⤵ child | Same screen; the account path signs in and restores the backup. |
+| Ya tengo cuenta | [Elegir cuenta](elegir-cuenta/) | ⤵ child | Opens Elegir cuenta in its entrar state (sign-in only, restores the backup). |
 
 ## Child screens
 

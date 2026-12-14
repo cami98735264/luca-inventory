@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Elegir | <img src="states/default.png" width="160" alt="Elegir cuenta: Elegir"> |
+| `entrar` | Ya tengo cuenta | <img src="states/entrar.png" width="160" alt="Elegir cuenta: Ya tengo cuenta"> |
 | `texto-grande` | Texto grande (200 %) | <img src="states/texto-grande.png" width="160" alt="Elegir cuenta: Texto grande (200 %)"> |
 | `conectando` | Conectando con Google | <img src="states/conectando.png" width="160" alt="Elegir cuenta: Conectando con Google"> |
 | `error` | Error de conexión | <img src="states/error.png" width="160" alt="Elegir cuenta: Error de conexión"> |
@@ -29,6 +30,7 @@
 | Continuar con Microsoft | [Conectar fuentes](conectar-fuentes/) | ⤵ child | System OAuth (Microsoft account). |
 | Usar sin cuenta | [Modo sin cuenta](sin-cuenta/) | ⤵ child |  |
 | Términos / Política de privacidad | `system:web` | ⚙ system | Opens the legal pages. |
+| Empezar de cero | Changes state on this same screen | ↻ state | From entrar: back to the default choice (account or offline). |
 
 ## Child screens
 
