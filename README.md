@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logos/luca-wordmark-transparent.svg" alt="Luca" width="320">
+  <img src="logos/luca.svg" alt="luca." width="300">
 </p>
 
 <p align="center"><strong>Every peso, accounted for.</strong></p>
@@ -24,9 +24,9 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 | [`llms.txt`](llms.txt) | Machine-readable index of every document |
 | [`DESIGN.md`](DESIGN.md) | **Design system**: tokens (YAML) + rationale ([Google DESIGN.md spec](https://github.com/google-labs-code/design.md)) |
 | [`docs/product/`](docs/product/) | Product purpose, description, audience and positioning |
-| [`docs/brand/logo.md`](docs/brand/logo.md) | Logo files, anatomy, clear space, misuse |
+| [`docs/brand/logo.md`](docs/brand/logo.md) | The two-logo system (wordmark "luca." + icon), anatomy, clear space, misuse |
 | [`docs/brand/voice-and-tone.md`](docs/brand/voice-and-tone.md) | How Luca writes: es-CO copy rules, formats, microcopy |
-| [`logos/`](logos/) | Official icon and wordmark SVGs |
+| [`logos/`](logos/) | Official SVGs: `luca.svg` (main logo), `luca-reversed.svg`, `luca-icon.svg`; retired v1 in `archive/` |
 | [`tokens/`](tokens/) | Generated tokens: DTCG JSON, CSS variables, Tailwind v3/v4 |
 | [`examples/`](examples/) | Living UI preview built from the tokens |
 
@@ -56,6 +56,8 @@ CI (`.github/workflows/design-tokens.yml`) fails if `tokens/` is out of sync wit
 
 ## Brand assets
 
-| Icon | Wordmark |
+Two logos with separate jobs, **never joined into one lockup**: the wordmark wherever a word fits, the icon wherever only a small square fits. The coral dot ties them together. See [`docs/brand/logo.md`](docs/brand/logo.md).
+
+| Wordmark "luca." (main logo) | Icon |
 | --- | --- |
-| <img src="logos/luca-icon-transparent.svg" alt="Luca icon" width="120"> | <img src="logos/luca-wordmark-transparent.svg" alt="Luca wordmark" width="300"> |
+| <img src="logos/luca.svg" alt="luca. wordmark" width="260"> | <img src="logos/luca-icon.svg" alt="Luca icon" width="110"> |

@@ -12,7 +12,7 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 ## Design system
 
 - [DESIGN.md](DESIGN.md): design tokens (YAML front matter, Google DESIGN.md spec) plus rationale for colours, typography, layout, elevation, shapes, components, do's and don'ts
-- [Logo usage](docs/brand/logo.md): logo files, anatomy, clear space, minimum sizes, backgrounds, misuse
+- [Logo usage](docs/brand/logo.md): two-logo system (wordmark "luca." + icon, never joined), anatomy, clear space, minimum sizes, backgrounds, misuse
 - [Voice and tone](docs/brand/voice-and-tone.md): personality, es-CO copy rules, money/date formatting, microcopy library
 
 ## Machine-readable tokens (generated, do not edit)
@@ -24,10 +24,11 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 
 ## Assets
 
-- [logos/luca-icon.svg](logos/luca-icon.svg): app icon on a 1024×1024 white canvas
-- [logos/luca-icon-transparent.svg](logos/luca-icon-transparent.svg): app icon, tight crop, transparent
-- [logos/luca-wordmark.svg](logos/luca-wordmark.svg): wordmark on a 1344×756 white canvas
-- [logos/luca-wordmark-transparent.svg](logos/luca-wordmark-transparent.svg): wordmark, tight crop, transparent (default)
+- [logos/luca.svg](logos/luca.svg): MAIN LOGO, wordmark "luca." (Ink text + coral full stop), transparent, tight crop
+- [logos/luca-reversed.svg](logos/luca-reversed.svg): wordmark for dark or green backgrounds (white text + coral full stop)
+- [logos/luca-icon.svg](logos/luca-icon.svg): app icon, 1024×1024 green squircle with white L and coral coin
+- logos/archive/: retired v1 logos (history only; never use)
+- Rule: the icon and the wordmark are never placed side by side as one lockup (see docs/brand/logo.md)
 
 ## Examples
 

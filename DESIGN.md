@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Luca
-description: Calm, trustworthy and friendly Colombian personal-finance identity. Luca Green carries the brand and every primary action; Luca Coral marks the single point of attention, just like the dot in the logo.
+description: Calm, trustworthy and friendly Colombian personal-finance identity. Luca Green carries the brand and every primary action; Luca Coral marks the single point of attention, just like the coral dot in both logos.
 colors:
   primary: "#2E8657"
   primary-strong: "#27724A"
@@ -259,7 +259,7 @@ components:
 
 Luca is a Colombian mobile app that automatically tracks money moving across banks, neobanks and digital wallets (see [`docs/product/description.md`](docs/product/description.md)). The interface has to feel **calm, trustworthy and friendly**: like a smart friend who's good with money, never like a bank statement and never like a scolding.
 
-The identity comes straight from the logo: a white **L** on a **Luca Green** rounded square, with a **Luca Coral** dot sitting in the L's corner, separated by a thin ring. Read it as "your money, tracked; one point of attention." Three principles follow from it:
+The identity comes straight from the two logos (see [`docs/brand/logo.md`](docs/brand/logo.md)): the **"luca." wordmark**, which ends in a **Luca Coral** full stop, and the **icon**, a white **L** on a **Luca Green** squircle holding a coral coin. The coral dot is the shared signature: "every peso, accounted for" and "every peso in its place". Three principles follow from it:
 
 1. **Green leads.** Brand surfaces, primary actions and positive money (income) use Luca Green.
 2. **Coral is the dot.** Coral marks the single thing that deserves attention on a screen: an insight, a new transaction or a highlighted data point. Use it sparingly, ideally once per screen.
@@ -275,12 +275,12 @@ All text/background pairs defined in `components` meet **WCAG AA (≥ 4.5:1)**; 
 - **Primary / Luca Green (#2E8657):** the brand colour. Use it for primary buttons, the balance card, the app icon and selected states. White text on it is 4.50:1, so keep text on green at ≥ 16 px and semibold.
 - **Primary-strong (#27724A):** pressed state of primary, and green *text* on white or tinted backgrounds (5.8:1 on white).
 - **Primary-soft (#DDF3E7):** tinted backgrounds such as secondary buttons and success areas.
-- **Accent / Luca Coral (#F66F5E):** the logo's dot. Use it for fills only (badges, chart highlights, notification dots). Never use it for text on white (2.9:1). Text *on* coral must be Ink.
+- **Accent / Luca Coral (#F66F5E):** the logos' dot (the icon's coin and the wordmark's full stop). Use it for fills only (badges, chart highlights, notification dots). Never use it for text on white (2.9:1). Text *on* coral must be Ink.
 - **Accent-strong (#B83A2B):** coral-family text, e.g. inside the insight banner.
 - **Accent-soft (#FEF0EE):** background of insight banners.
 
 **Neutrals**
-- **Ink (#1B2022):** primary text, expense amounts and the "uca" in the wordmark.
+- **Ink (#1B2022):** primary text, expense amounts and the "luca" in the wordmark.
 - **Ink-muted (#4F5859):** secondary text such as transaction meta, dates and account names.
 - **Ink-subtle (#677071):** tertiary text, placeholders and inactive tabs. This is the lightest text colour allowed.
 - **Surface (#FFFFFF):** cards, sheets and rows.
@@ -300,7 +300,7 @@ Dark theme: **not defined yet** (planned). Don't invent dark values ad hoc. Add 
 
 Two families, both free on Google Fonts (SIL OFL):
 
-- **Plus Jakarta Sans** (display, headlines and titles): geometric and friendly, echoing the rounded wordmark.
+- **Plus Jakarta Sans** (display, headlines and titles): geometric and friendly. The "luca." wordmark is set in its ExtraBold weight.
 - **Inter** (body, labels and **all money amounts**): highly legible at small sizes on Android and iOS.
 
 Rules:
@@ -331,7 +331,7 @@ Luca is **mostly flat**. Depth comes from surface contrast (white cards on the `
 
 ## Shapes
 
-Shapes are rounded and soft, matching the app icon (corner radius ≈ 21.6 % of the icon size) and the rounded caps of the L.
+Shapes are rounded and soft, matching the app icon's superellipse (squircle) container and the rounded caps of its L.
 
 - `full` (pill): buttons, chips and badges.
 - `xl` (24 px): balance card and bottom-sheet top corners.

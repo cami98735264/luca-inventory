@@ -37,7 +37,8 @@ DESIGN.md                  ← design system, Google DESIGN.md spec (version: al
 docs/product/description.md
 docs/brand/logo.md
 docs/brand/voice-and-tone.md
-logos/                     ← official SVGs (do not modify artwork)
+logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg, luca-icon.svg
+logos/archive/             ← retired v1 logos (never use)
 tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),
                              tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3)
 examples/ui-preview.html   ← living component preview (+ ui-preview.png screenshot)
@@ -72,7 +73,8 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 - **Expenses are Ink with `−`, never red or coral.** Income is green with `+`. `error` is only for real failures.
 - Money is `es-CO`: `$2.845.300`, tabular figures.
 - Fonts: Plus Jakarta Sans (headings) and Inter (body and all amounts).
-- Dark theme, reversed wordmark and monochrome logos are **not defined yet**. Don't improvise them.
+- Logos: "luca." wordmark (`logos/luca.svg`) wherever a word fits and the icon (`logos/luca-icon.svg`) for small squares. **Never put them side by side as one lockup.** In running text the name is "Luca" (no dot).
+- Dark theme and monochrome logos are **not defined yet**. Don't improvise them.
 
 ## Known tooling limitations
 
