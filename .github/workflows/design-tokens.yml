@@ -14,3 +14,5 @@ jobs:
           node-version: 22
       # Fails if DESIGN.md has lint errors or tokens/ is out of sync with DESIGN.md.
       - run: npm run check:tokens
+      # Fails if a CTA points to a missing screen, a state has no render, or generated screen docs are stale.
+      - run: npm run check:screens

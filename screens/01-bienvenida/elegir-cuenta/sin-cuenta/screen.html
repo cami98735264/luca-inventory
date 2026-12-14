@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Modo sin cuenta</title>
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../../tokens/themes.css">
+<link rel="stylesheet" href="../../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+<body>
+<section class="screen " data-state="default" aria-label="Sin confirmar"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:170px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><span class="grow"></span><span style=width:34px></span></div>
+  <div class="bigicon"><i data-lucide="smartphone"></i></div>
+  <h1 class="t-headline-lg mt24">Usar Luca sin cuenta</h1>
+  <p class="t-body-md muted mt8">Tus datos se guardan solo en este celular. Antes de seguir, ten en cuenta:</p>
+  <div class="points mt24">
+    <div class="pt"><i data-lucide="check"></i><span class="t-body-md">Funciona igual: correo, SMS, voz y estadísticas.</span></div>
+    <div class="pt"><i data-lucide="check"></i><span class="t-body-md">Nada sale de tu celular hacia Luca.</span></div>
+    <div class="pt no"><i data-lucide="x"></i><span class="t-body-md">No hay copia en la nube.</span></div>
+    <div class="pt no"><i data-lucide="x"></i><span class="t-body-md">No puedes pasar tus datos a otro celular ni entrar desde otro dispositivo.</span></div>
+  </div>
+  <div class="mt24"><div class="alert alert-warning"><i data-lucide="triangle-alert"></i><span class="grow"><strong>Si borras la app o pierdes el celular, pierdes tus datos.</strong> Puedes crear una cuenta después y respaldar todo.</span></div></div>
+  <div class="row mt16" style="min-height:44px"><span class="check" role="checkbox" aria-checked="false"></span><span class="t-body-md">Entiendo que mis datos solo estarán en este celular.</span></div></div><div class="bottom-bar"><button class="btn btn-primary" disabled>Continuar sin cuenta</button><button class="btn btn-text">Mejor crear una cuenta</button></div></section><section class="screen " data-state="confirmado" aria-label="Confirmado"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:170px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><span class="grow"></span><span style=width:34px></span></div>
+  <div class="bigicon"><i data-lucide="smartphone"></i></div>
+  <h1 class="t-headline-lg mt24">Usar Luca sin cuenta</h1>
+  <p class="t-body-md muted mt8">Tus datos se guardan solo en este celular. Antes de seguir, ten en cuenta:</p>
+  <div class="points mt24">
+    <div class="pt"><i data-lucide="check"></i><span class="t-body-md">Funciona igual: correo, SMS, voz y estadísticas.</span></div>
+    <div class="pt"><i data-lucide="check"></i><span class="t-body-md">Nada sale de tu celular hacia Luca.</span></div>
+    <div class="pt no"><i data-lucide="x"></i><span class="t-body-md">No hay copia en la nube.</span></div>
+    <div class="pt no"><i data-lucide="x"></i><span class="t-body-md">No puedes pasar tus datos a otro celular ni entrar desde otro dispositivo.</span></div>
+  </div>
+  <div class="mt24"><div class="alert alert-warning"><i data-lucide="triangle-alert"></i><span class="grow"><strong>Si borras la app o pierdes el celular, pierdes tus datos.</strong> Puedes crear una cuenta después y respaldar todo.</span></div></div>
+  <div class="row mt16" style="min-height:44px"><span class="check on" role="checkbox" aria-checked="true"><i data-lucide="check"></i></span><span class="t-body-md">Entiendo que mis datos solo estarán en este celular.</span></div></div><div class="bottom-bar"><button class="btn btn-primary">Continuar sin cuenta</button><button class="btn btn-text">Mejor crear una cuenta</button></div></section>
+
+<script src="../../../_kit/kit.js"></script>
+</body>
+</html>

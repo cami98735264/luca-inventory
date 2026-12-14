@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Inteligencia artificial</title>
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../tokens/themes.css">
+<link rel="stylesheet" href="../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+<body>
+<section class="screen " data-state="asistente" aria-label="Primera vez (asistente)">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:150px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Cerrar" style="background:none;margin-left:-10px"><i data-lucide="x"></i></button><span class="t-body-sm muted">Paso 1 de 2</span><span style="width:34px"></span></div>
+    <div class="steps"><i class="on"></i><i></i></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">¿Cómo quieres que Luca te entienda?</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Para convertir lo que dices en movimientos, Luca usa inteligencia artificial. Tú eliges dónde funciona.</p>
+
+    <div class="section" role="radiogroup">
+      <div class="opt on" role="radio" aria-checked="true">
+        <div class="ic"><i data-lucide="smartphone"></i></div>
+        <div class="grow"><p class="t-title">En tu celular <span class="badge-rec">Recomendado</span></p>
+          <div class="facts"><span><i data-lucide="shield-check"></i>Tus audios nunca salen del teléfono</span><span><i data-lucide="wifi-off"></i>Funciona sin internet</span><span><i data-lucide="download"></i>Descarga única de ~1 GB</span></div></div>
+        <span class="radio"></span>
+      </div>
+      <div class="opt" role="radio" aria-checked="false">
+        <div class="ic"><i data-lucide="cloud"></i></div>
+        <div class="grow"><p class="t-title">Gratis en la nube</p>
+          <div class="facts"><span><i data-lucide="zap"></i>Lo más fácil: funciona de una</span><span><i data-lucide="send"></i>Tu mensaje va a un proveedor (te diremos cuál)</span></div></div>
+        <span class="radio"></span>
+      </div>
+      <div class="opt" role="radio" aria-checked="false">
+        <div class="ic"><i data-lucide="key-round"></i></div>
+        <div class="grow"><p class="t-title">Tu propia clave</p>
+          <div class="facts"><span><i data-lucide="settings-2"></i>Para usuarios avanzados: elige proveedor y modelo</span></div></div>
+        <span class="radio"></span>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <button class="btn btn-primary">Continuar</button>
+    <button class="btn btn-text">¿Qué significa esto?</button>
+  </div>
+</section><section class="screen " data-state="ajustes" aria-label="Desde Perfil">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:150px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-title">Inteligencia artificial</span><span style="width:34px"></span></div>
+    
+    <h1 class="t-headline-lg" style="margin-top:24px">Cómo te entiende Luca</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Para convertir lo que dices en movimientos, Luca usa inteligencia artificial. Tú eliges dónde funciona.</p>
+
+    <div class="section" role="radiogroup">
+      <div class="opt on" role="radio" aria-checked="true">
+        <div class="ic"><i data-lucide="smartphone"></i></div>
+        <div class="grow"><p class="t-title">En tu celular <span class="badge-rec">En uso</span></p>
+          <div class="facts"><span><i data-lucide="shield-check"></i>Tus audios nunca salen del teléfono</span><span><i data-lucide="wifi-off"></i>Funciona sin internet</span><span><i data-lucide="download"></i>Descarga única de ~1 GB</span></div></div>
+        <span class="radio"></span>
+      </div>
+      <div class="opt" role="radio" aria-checked="false">
+        <div class="ic"><i data-lucide="cloud"></i></div>
+        <div class="grow"><p class="t-title">Gratis en la nube</p>
+          <div class="facts"><span><i data-lucide="zap"></i>Lo más fácil: funciona de una</span><span><i data-lucide="send"></i>Tu mensaje va a un proveedor (te diremos cuál)</span></div></div>
+        <span class="radio"></span>
+      </div>
+      <div class="opt" role="radio" aria-checked="false">
+        <div class="ic"><i data-lucide="key-round"></i></div>
+        <div class="grow"><p class="t-title">Tu propia clave</p>
+          <div class="facts"><span><i data-lucide="settings-2"></i>Para usuarios avanzados: elige proveedor y modelo</span></div></div>
+        <span class="radio"></span>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <button class="btn btn-primary" disabled>Guardar cambios</button>
+    <button class="btn btn-text">¿Qué significa esto?</button>
+  </div>
+</section>
+
+<script src="../../_kit/kit.js"></script>
+</body>
+</html>

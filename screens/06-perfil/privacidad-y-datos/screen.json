@@ -1,0 +1,46 @@
+{
+  "title": "Privacidad y datos",
+  "summary": "The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion.",
+  "states": [
+    {
+      "id": "con-cuenta",
+      "label": "Con cuenta"
+    },
+    {
+      "id": "sin-cuenta",
+      "label": "Sin cuenta"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Permisos",
+      "to": "system:android-settings",
+      "note": "App permission screen."
+    },
+    {
+      "label": "Consentimientos de IA",
+      "to": "06-perfil/inteligencia-artificial",
+      "note": "Revoke or change the cloud provider."
+    },
+    {
+      "label": "Descargar mis datos",
+      "to": "06-perfil/privacidad-y-datos/exportar-datos"
+    },
+    {
+      "label": "Borrar todos mis datos",
+      "to": "06-perfil/privacidad-y-datos/borrar-datos"
+    },
+    {
+      "label": "Política de privacidad",
+      "to": "system:web"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 1000,
+    "schemes": false
+  }
+}

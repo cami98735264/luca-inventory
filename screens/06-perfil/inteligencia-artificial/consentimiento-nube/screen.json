@@ -1,0 +1,25 @@
+{
+  "title": "Consentimiento IA en la nube",
+  "summary": "Explicit consent before the first cloud use: names the provider, what is sent and what never is, limits, and how to revoke. The provider name is a placeholder.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Consentimiento"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Aceptar y continuar",
+      "to": "04-cuentale",
+      "note": "Consent stored and revocable in Privacidad y datos."
+    },
+    {
+      "label": "Elegir otra opción",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

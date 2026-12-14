@@ -1,0 +1,46 @@
+{
+  "title": "Revisión de lo que entendió",
+  "summary": "The AI output as editable drafts, one card per movement. Missing data becomes one short question with quick answers; saving is blocked until it is answered.",
+  "states": [
+    {
+      "id": "con-pregunta",
+      "label": "Falta un dato"
+    },
+    {
+      "id": "listo-para-guardar",
+      "label": "Todo completo"
+    },
+    {
+      "id": "guardado",
+      "label": "Guardado"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Guardar N movimientos",
+      "to": "self",
+      "note": "Shows guardado; undo available for 5 s."
+    },
+    {
+      "label": "Tocar un dato",
+      "to": "system:sheet",
+      "note": "Edit sheet for that field."
+    },
+    {
+      "label": "Contarle otro",
+      "to": "04-cuentale"
+    },
+    {
+      "label": "Ver mis movimientos",
+      "to": "03-movimientos"
+    },
+    {
+      "label": "Descartar",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

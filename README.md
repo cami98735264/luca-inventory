@@ -30,7 +30,7 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 | [`tokens/`](tokens/) | Generated tokens: DTCG JSON, CSS variables, Tailwind v3/v4 |
 | [`themes.yaml`](themes.yaml) | User-selectable colour schemes (source) |
 | [`docs/design/`](docs/design/) | Colour schemes, data visualization rules, voice/AI-setup flows, component-library recommendation |
-| [`examples/screens/`](examples/screens/) | Screen mockups built only from the tokens (HTML + PNG) |
+| [`screens/`](screens/) | **Every screen as a folder tree**: a folder per screen, sub-folders = screens its CTAs open, `states/` = its variants. Start at [`screens/README.md`](screens/README.md) |
 
 ## Design system at a glance
 
@@ -45,13 +45,13 @@ Typography: **Plus Jakarta Sans** for everything (the wordmark's typeface), with
 
 > This repo is the **design phase**: specs, tokens and mockups. There is no app code yet.
 
-![Screen mockups](examples/screens/board.png)
+![Screen mockups](screens/_boards/overview.png)
 
 ### Colour schemes
 
 Users can pick one of five schemes in Perfil → Apariencia: **Bosque** (default), **Café**, **Caribe**, **Orquídea** and **Páramo**. Coral, money colours, alerts and charts stay the same in all of them. Details: [`docs/design/color-schemes.md`](docs/design/color-schemes.md).
 
-![Colour schemes](examples/screens/schemes-board.png)
+![Colour schemes](screens/_boards/schemes.png)
 
 ## Working with tokens
 

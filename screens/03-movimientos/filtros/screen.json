@@ -1,0 +1,26 @@
+{
+  "title": "Filtros de movimientos",
+  "summary": "Bottom sheet over Movimientos: period, accounts and categories, with a live result count on the button.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Filtros abiertos"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Ver N movimientos",
+      "to": "back",
+      "note": "Applies filters and closes the sheet."
+    },
+    {
+      "label": "Limpiar",
+      "to": "self",
+      "note": "Resets every filter."
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

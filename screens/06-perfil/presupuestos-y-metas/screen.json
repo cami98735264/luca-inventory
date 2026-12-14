@@ -1,0 +1,46 @@
+{
+  "title": "Presupuestos y metas",
+  "summary": "Budgets per category with pace and overspend (warning, never error), and savings goals with projections.",
+  "states": [
+    {
+      "id": "presupuestos",
+      "label": "Presupuestos"
+    },
+    {
+      "id": "metas",
+      "label": "Metas"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin presupuestos"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Nuevo presupuesto",
+      "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto"
+    },
+    {
+      "label": "Nueva meta",
+      "to": "06-perfil/presupuestos-y-metas/nueva-meta"
+    },
+    {
+      "label": "Presupuesto (tarjeta)",
+      "to": "03-movimientos",
+      "note": "Movements of that category this period."
+    },
+    {
+      "label": "Presupuestos / Metas",
+      "to": "self",
+      "note": "Segmented control switches state."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

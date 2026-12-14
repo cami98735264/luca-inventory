@@ -1,0 +1,42 @@
+{
+  "title": "Tu cuenta",
+  "summary": "Account details. Signed-in: provider, backup status, devices, sign out, delete account. Offline: what is stored and the risk, with a backup CTA.",
+  "states": [
+    {
+      "id": "con-cuenta",
+      "label": "Con cuenta"
+    },
+    {
+      "id": "cerrar-sesion",
+      "label": "Confirmar cierre de sesión"
+    },
+    {
+      "id": "sin-cuenta",
+      "label": "Sin cuenta"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Respaldar con una cuenta",
+      "to": "06-perfil/cuenta/respaldar",
+      "note": "From sin-cuenta."
+    },
+    {
+      "label": "Cerrar sesión",
+      "to": "01-bienvenida",
+      "note": "After confirming; local data is removed from this phone, the backup stays."
+    },
+    {
+      "label": "Eliminar mi cuenta",
+      "to": "06-perfil/privacidad-y-datos/borrar-datos"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

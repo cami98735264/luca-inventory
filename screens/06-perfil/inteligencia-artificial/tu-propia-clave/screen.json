@@ -1,0 +1,38 @@
+{
+  "title": "Tu propia clave",
+  "summary": "Advanced option: provider, API key (masked, stored encrypted on the device), connection test, model picker.",
+  "states": [
+    {
+      "id": "conectado",
+      "label": "Conexión exitosa"
+    },
+    {
+      "id": "error",
+      "label": "Clave inválida"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Probar conexión",
+      "to": "self",
+      "note": "Validates the key: conectado or error."
+    },
+    {
+      "label": "¿Cómo consigo una clave?",
+      "to": "system:sheet",
+      "note": "Per-provider guide."
+    },
+    {
+      "label": "Guardar y continuar",
+      "to": "04-cuentale"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

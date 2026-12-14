@@ -1,6 +1,6 @@
 # Tell Luca (voice/text) and AI setup: UX flows
 
-> Screen-by-screen design of the voice/text capture feature and the AI setup wizard. Product rationale is in [`docs/product/description.md`](../product/description.md); component tokens are in [`DESIGN.md`](../../DESIGN.md); copy rules in [`docs/brand/voice-and-tone.md`](../brand/voice-and-tone.md). Mockups: [`examples/screens/`](../../examples/screens/).
+> Screen-by-screen design of the voice/text capture feature and the AI setup wizard. Product rationale is in [`docs/product/description.md`](../product/description.md); component tokens are in [`DESIGN.md`](../../DESIGN.md); copy rules in [`docs/brand/voice-and-tone.md`](../brand/voice-and-tone.md). Mockups: [`screens/04-cuentale/`](../../screens/04-cuentale/) and [`screens/06-perfil/inteligencia-artificial/`](../../screens/06-perfil/inteligencia-artificial/).
 
 ## Flow A: Tell Luca
 

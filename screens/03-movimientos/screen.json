@@ -1,0 +1,44 @@
+{
+  "title": "Movimientos",
+  "summary": "Movements tab: full history grouped by day with day totals, search, type chips and filters.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Lista"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin movimientos"
+    },
+    {
+      "id": "sin-resultados",
+      "label": "Búsqueda sin resultados"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Filtros",
+      "to": "03-movimientos/filtros"
+    },
+    {
+      "label": "Agregar (+)",
+      "to": "03-movimientos/agregar-movimiento"
+    },
+    {
+      "label": "Fila de movimiento",
+      "to": "03-movimientos/detalle-movimiento"
+    },
+    {
+      "label": "Botón de voz",
+      "to": "04-cuentale"
+    },
+    {
+      "label": "Tab bar",
+      "to": "tabs"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

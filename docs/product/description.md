@@ -94,6 +94,21 @@ Luca doesn't stop at a list of transactions. A full set of **advanced, detailed 
 
 Every chart can be filtered by date range, account, category and movement type, and tapping any point goes straight to the movements behind it. Charts follow the same rules as the rest of the app: easy to read at a glance, detailed when you dig in, and never alarming.
 
+## Accounts: with an account or fully offline
+
+On first launch, users choose how to use Luca:
+
+| | **With an account** | **Without an account (offline mode)** |
+| --- | --- | --- |
+| Sign-in | OAuth with a supported provider: Google, Apple or Microsoft (more can be added). No Luca password. | None |
+| Where data lives | On the phone, plus an end-to-end encrypted backup in Luca's cloud | **Only on the phone**. Nothing is uploaded to Luca |
+| Other devices | Sign in on a new phone or another device and everything is restored | Not possible: data can't be transferred and there is no login elsewhere |
+| If the phone is lost or the app is deleted | Restore from the backup | **Data is lost** |
+| Features | Everything | Everything that runs on the phone: email/SMS/notification reading, voice with the local AI (or the user's own key / a cloud AI if they consent), charts |
+| Later | Sign out, delete account | Upgrade at any time: "Respaldar con una cuenta" uploads an encrypted copy of local data |
+
+Offline mode is a first-class choice, not a degraded one, and the app is honest about its trade-off: before continuing, users must explicitly confirm that their data will exist only on that phone. Connecting an email inbox still works offline: the mail provider's read-only authorisation is stored on the device and alerts are read from the phone.
+
 ## Privacy promise
 
 Trust is the whole product, so it is part of the identity from day one:
@@ -105,6 +120,8 @@ Trust is the whole product, so it is part of the identity from day one:
 - You can disconnect any source and **delete all your data** at any time.
 - **Voice and text messages** are processed on the device with the local model whenever it's selected. With a cloud AI option, Luca tells the user which provider receives the content before anything is sent, and never sends it without consent.
 - **Your own API keys** stay encrypted on your device.
+- **Offline mode** keeps every record on the phone only; with an account, backups are end-to-end encrypted so Luca can't read them.
+- You can **download all your data** (Excel or CSV) at any time.
 
 ## Who it's for
 

@@ -1,0 +1,46 @@
+{
+  "title": "Estadísticas",
+  "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Mes"
+    },
+    {
+      "id": "tabla",
+      "label": "Ver como tabla"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin datos"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Barra de categoría",
+      "to": "05-estadisticas/detalle-categoria"
+    },
+    {
+      "label": "Columna de un mes",
+      "to": "03-movimientos",
+      "note": "Movements filtered to that month."
+    },
+    {
+      "label": "Ver como tabla",
+      "to": "self",
+      "note": "Shows tabla."
+    },
+    {
+      "label": "Filtros",
+      "to": "03-movimientos/filtros"
+    },
+    {
+      "label": "Tab bar",
+      "to": "tabs"
+    }
+  ],
+  "render": {
+    "height": 1250,
+    "schemes": false
+  }
+}

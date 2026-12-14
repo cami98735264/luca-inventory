@@ -1,0 +1,34 @@
+{
+  "title": "Permiso de notificaciones",
+  "summary": "Android pre-permission explainer for notification access, with an example Nequi notification. Android only.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Antes del permiso"
+    },
+    {
+      "id": "denegado",
+      "label": "Permiso negado"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Permitir",
+      "to": "system:permission-dialog",
+      "note": "Opens the Android permission dialog; on success returns to Conectar fuentes, on refusal shows denegado."
+    },
+    {
+      "label": "Ahora no",
+      "to": "back"
+    },
+    {
+      "label": "Abrir ajustes",
+      "to": "system:android-settings",
+      "note": "From the denegado state."
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

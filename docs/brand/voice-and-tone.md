@@ -62,6 +62,12 @@ Luca is a **smart, calm friend who's good with money**.
 | AI setup (local) | Usar la IA en mi celular: tus audios nunca salen del teléfono. |
 | AI setup (cloud consent) | Para entenderte, enviaremos tu mensaje a {proveedor}. ¿Continuamos? |
 | Chart empty state | Cuando tengas unos movimientos, aquí verás cómo se mueve tu plata. |
+| Account choice title | ¿Cómo quieres usar Luca? |
+| Account option | Con una cuenta: copia de seguridad cifrada y úsala en otro celular. |
+| Offline option | Sin cuenta: todo se queda solo en este celular. |
+| Offline warning | Si borras la app o pierdes el celular, pierdes tus datos. |
+| Offline acknowledgement | Entiendo que mis datos solo estarán en este celular. |
+| Offline → account | Respaldar con una cuenta |
 | Appearance title | Apariencia |
 | Scheme helper | Cambia los colores de Luca. Tus cifras, categorías y alertas se ven igual en todos. |
 | Scheme: Bosque | Bosque — Verde profundo, el de siempre |

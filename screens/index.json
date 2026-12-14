@@ -1,0 +1,1573 @@
+{
+  "generatedBy": "scripts/build-screens.mjs",
+  "screens": [
+    {
+      "id": "01-bienvenida",
+      "parent": null,
+      "title": "Bienvenida",
+      "summary": "First screen after install. Says what Luca does and why it is safe, in three points.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Primera apertura",
+          "png": "01-bienvenida/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Empezar",
+          "to": "01-bienvenida/elegir-cuenta",
+          "type": "child"
+        },
+        {
+          "label": "Ya tengo cuenta",
+          "to": "01-bienvenida/elegir-cuenta",
+          "note": "Same screen; the account path signs in and restores the backup.",
+          "type": "child"
+        }
+      ],
+      "children": [
+        "01-bienvenida/elegir-cuenta"
+      ]
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta",
+      "parent": "01-bienvenida",
+      "title": "Elegir cuenta",
+      "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Elegir",
+          "png": "01-bienvenida/elegir-cuenta/states/default.png"
+        },
+        {
+          "id": "conectando",
+          "label": "Conectando con Google",
+          "png": "01-bienvenida/elegir-cuenta/states/conectando.png"
+        },
+        {
+          "id": "error",
+          "label": "Error de conexión",
+          "png": "01-bienvenida/elegir-cuenta/states/error.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Continuar con Google",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+          "note": "After the system OAuth sheet succeeds. Provider sign-in buttons must follow each provider's branding rules.",
+          "type": "child"
+        },
+        {
+          "label": "Continuar con Apple",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+          "note": "System OAuth (Sign in with Apple).",
+          "type": "child"
+        },
+        {
+          "label": "Continuar con Microsoft",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+          "note": "System OAuth (Microsoft account).",
+          "type": "child"
+        },
+        {
+          "label": "Usar sin cuenta",
+          "to": "01-bienvenida/elegir-cuenta/sin-cuenta",
+          "type": "child"
+        },
+        {
+          "label": "Términos / Política de privacidad",
+          "to": "system:web",
+          "note": "Opens the legal pages.",
+          "type": "system"
+        }
+      ],
+      "children": [
+        "01-bienvenida/elegir-cuenta/conectar-fuentes",
+        "01-bienvenida/elegir-cuenta/sin-cuenta"
+      ]
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "parent": "01-bienvenida/elegir-cuenta",
+      "title": "Conectar fuentes",
+      "summary": "Hub where the user connects the sources Luca reads: email (all platforms), SMS and app notifications (Android only). Reached after signing in or choosing offline mode, and later from Perfil → Cuentas y fuentes.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Android, nada conectado",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/states/default.png"
+        },
+        {
+          "id": "correo-conectado",
+          "label": "Correo conectado",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/states/correo-conectado.png"
+        },
+        {
+          "id": "ios",
+          "label": "iPhone",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/states/ios.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Correo · Conectar",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+          "type": "child"
+        },
+        {
+          "label": "SMS · Conectar",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
+          "note": "Android only.",
+          "type": "child"
+        },
+        {
+          "label": "Notificaciones · Conectar",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones",
+          "note": "Android only.",
+          "type": "child"
+        },
+        {
+          "label": "Importar extracto",
+          "to": "system:file-picker",
+          "note": "iOS and Android; opens the file picker.",
+          "type": "system"
+        },
+        {
+          "label": "Continuar",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
+          "type": "child"
+        },
+        {
+          "label": "Hacerlo después",
+          "to": "02-inicio",
+          "note": "Lands on Inicio in its empty state.",
+          "type": "link"
+        }
+      ],
+      "children": [
+        "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+        "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones",
+        "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
+        "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo"
+      ]
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+      "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "title": "Conectar correo",
+      "summary": "Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Elegir correo",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/states/default.png"
+        },
+        {
+          "id": "conectado",
+          "label": "Gmail conectado",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/states/conectado.png"
+        },
+        {
+          "id": "error",
+          "label": "Permiso negado",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/states/error.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Gmail",
+          "to": "system:oauth-google",
+          "note": "Read-only Gmail scope; returns to the conectado or error state.",
+          "type": "system"
+        },
+        {
+          "label": "Outlook o Hotmail",
+          "to": "system:oauth-microsoft",
+          "note": "Read-only Mail scope.",
+          "type": "system"
+        },
+        {
+          "label": "Otro correo",
+          "to": "system:sheet",
+          "note": "Bottom sheet with the personal forwarding address (not mocked yet).",
+          "type": "system"
+        },
+        {
+          "label": "Listo",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones",
+      "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "title": "Permiso de notificaciones",
+      "summary": "Android pre-permission explainer for notification access, with an example Nequi notification. Android only.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Antes del permiso",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones/states/default.png"
+        },
+        {
+          "id": "denegado",
+          "label": "Permiso negado",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones/states/denegado.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Permitir",
+          "to": "system:permission-dialog",
+          "note": "Opens the Android permission dialog; on success returns to Conectar fuentes, on refusal shows denegado.",
+          "type": "system"
+        },
+        {
+          "label": "Ahora no",
+          "to": "back",
+          "type": "back"
+        },
+        {
+          "label": "Abrir ajustes",
+          "to": "system:android-settings",
+          "note": "From the denegado state.",
+          "type": "system"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
+      "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "title": "Permiso de SMS",
+      "summary": "Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Antes del permiso",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms/states/default.png"
+        },
+        {
+          "id": "denegado",
+          "label": "Permiso negado",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms/states/denegado.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Permitir",
+          "to": "system:permission-dialog",
+          "note": "Opens the Android permission dialog; on success returns to Conectar fuentes, on refusal shows denegado.",
+          "type": "system"
+        },
+        {
+          "label": "Ahora no",
+          "to": "back",
+          "type": "back"
+        },
+        {
+          "label": "Abrir ajustes",
+          "to": "system:android-settings",
+          "note": "From the denegado state.",
+          "type": "system"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
+      "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "title": "Primer escaneo",
+      "summary": "First import after connecting sources: progress while reading the last 90 days, then a summary of detected accounts.",
+      "states": [
+        {
+          "id": "escaneando",
+          "label": "Leyendo alertas",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo/states/escaneando.png"
+        },
+        {
+          "id": "listo",
+          "label": "Resultado",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo/states/listo.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Ir a mi inicio",
+          "to": "02-inicio",
+          "type": "link"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta/sin-cuenta",
+      "parent": "01-bienvenida/elegir-cuenta",
+      "title": "Modo sin cuenta",
+      "summary": "Explains offline mode honestly (local only, no backup, no transfer, no login on other devices) and asks for an explicit acknowledgement.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Sin confirmar",
+          "png": "01-bienvenida/elegir-cuenta/sin-cuenta/states/default.png"
+        },
+        {
+          "id": "confirmado",
+          "label": "Confirmado",
+          "png": "01-bienvenida/elegir-cuenta/sin-cuenta/states/confirmado.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Continuar sin cuenta",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+          "note": "Enabled only after ticking the acknowledgement.",
+          "type": "link"
+        },
+        {
+          "label": "Mejor crear una cuenta",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "02-inicio",
+      "parent": null,
+      "title": "Inicio",
+      "summary": "Home tab: total balance across all sources, at most one insight, recent movements.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Con movimientos",
+          "png": "02-inicio/states/default.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin movimientos",
+          "png": "02-inicio/states/vacio.png"
+        },
+        {
+          "id": "error-sincronizacion",
+          "label": "Fuente con error",
+          "png": "02-inicio/states/error-sincronizacion.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Campana",
+          "to": "02-inicio/notificaciones",
+          "type": "child"
+        },
+        {
+          "label": "Avatar",
+          "to": "06-perfil",
+          "type": "link"
+        },
+        {
+          "label": "Ponerme un límite",
+          "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
+          "note": "Prefilled with the insight category.",
+          "type": "link"
+        },
+        {
+          "label": "Ver todo",
+          "to": "03-movimientos",
+          "type": "link"
+        },
+        {
+          "label": "Fila de movimiento",
+          "to": "03-movimientos/detalle-movimiento",
+          "type": "link"
+        },
+        {
+          "label": "Reconectar",
+          "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
+          "note": "From the error state.",
+          "type": "link"
+        },
+        {
+          "label": "Conectar una fuente",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+          "note": "From the empty state.",
+          "type": "link"
+        },
+        {
+          "label": "Botón de voz",
+          "to": "04-cuentale",
+          "type": "link"
+        },
+        {
+          "label": "Tab bar",
+          "to": "tabs",
+          "note": "Movimientos, Estadísticas, Perfil.",
+          "type": "tabs"
+        }
+      ],
+      "children": [
+        "02-inicio/notificaciones"
+      ]
+    },
+    {
+      "id": "02-inicio/notificaciones",
+      "parent": "02-inicio",
+      "title": "Notificaciones",
+      "summary": "Inbox of in-app notices: new income, budget warnings, renewals, weekly summary, sync problems.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Con avisos",
+          "png": "02-inicio/notificaciones/states/default.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin avisos",
+          "png": "02-inicio/notificaciones/states/vacio.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Aviso",
+          "to": "context",
+          "note": "Each notice opens what it is about (movement, budget, summary).",
+          "type": "context"
+        },
+        {
+          "label": "Ajustes (engranaje)",
+          "to": "06-perfil/preferencias-notificaciones",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "03-movimientos",
+      "parent": null,
+      "title": "Movimientos",
+      "summary": "Movements tab: full history grouped by day with day totals, search, type chips and filters.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Lista",
+          "png": "03-movimientos/states/default.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin movimientos",
+          "png": "03-movimientos/states/vacio.png"
+        },
+        {
+          "id": "sin-resultados",
+          "label": "Búsqueda sin resultados",
+          "png": "03-movimientos/states/sin-resultados.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Filtros",
+          "to": "03-movimientos/filtros",
+          "type": "child"
+        },
+        {
+          "label": "Agregar (+)",
+          "to": "03-movimientos/agregar-movimiento",
+          "type": "child"
+        },
+        {
+          "label": "Fila de movimiento",
+          "to": "03-movimientos/detalle-movimiento",
+          "type": "child"
+        },
+        {
+          "label": "Botón de voz",
+          "to": "04-cuentale",
+          "type": "link"
+        },
+        {
+          "label": "Tab bar",
+          "to": "tabs",
+          "type": "tabs"
+        }
+      ],
+      "children": [
+        "03-movimientos/agregar-movimiento",
+        "03-movimientos/detalle-movimiento",
+        "03-movimientos/filtros"
+      ]
+    },
+    {
+      "id": "03-movimientos/agregar-movimiento",
+      "parent": "03-movimientos",
+      "title": "Agregar movimiento",
+      "summary": "Manual entry (always available, also the fallback when no AI is configured): type, amount, description, category, account, date. Suggests voice as the easier path.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Formulario vacío",
+          "png": "03-movimientos/agregar-movimiento/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Guardar",
+          "to": "back",
+          "type": "back"
+        },
+        {
+          "label": "Hablar (micrófono)",
+          "to": "04-cuentale",
+          "type": "link"
+        },
+        {
+          "label": "Cerrar",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "03-movimientos/detalle-movimiento",
+      "parent": "03-movimientos",
+      "title": "Detalle de movimiento",
+      "summary": "One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded.",
+      "states": [
+        {
+          "id": "gasto",
+          "label": "Gasto",
+          "png": "03-movimientos/detalle-movimiento/states/gasto.png"
+        },
+        {
+          "id": "transferencia",
+          "label": "Transferencia propia",
+          "png": "03-movimientos/detalle-movimiento/states/transferencia.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Editar",
+          "to": "03-movimientos/detalle-movimiento/editar-movimiento",
+          "type": "child"
+        },
+        {
+          "label": "Categoría (chip)",
+          "to": "system:sheet",
+          "note": "Category picker sheet.",
+          "type": "system"
+        },
+        {
+          "label": "No es mía: marcar como gasto",
+          "to": "self",
+          "note": "Turns the transfer into an expense.",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "03-movimientos/detalle-movimiento/editar-movimiento"
+      ]
+    },
+    {
+      "id": "03-movimientos/detalle-movimiento/editar-movimiento",
+      "parent": "03-movimientos/detalle-movimiento",
+      "title": "Editar movimiento",
+      "summary": "Edit form for a movement, with a destructive delete behind a confirmation sheet.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Editar",
+          "png": "03-movimientos/detalle-movimiento/editar-movimiento/states/default.png"
+        },
+        {
+          "id": "confirmar-eliminar",
+          "label": "Confirmar eliminación",
+          "png": "03-movimientos/detalle-movimiento/editar-movimiento/states/confirmar-eliminar.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Guardar cambios",
+          "to": "back",
+          "type": "back"
+        },
+        {
+          "label": "Eliminar movimiento",
+          "to": "self",
+          "note": "Opens confirmar-eliminar.",
+          "type": "self"
+        },
+        {
+          "label": "Eliminar (confirmación)",
+          "to": "03-movimientos",
+          "note": "Back to the list with an undo toast.",
+          "type": "link"
+        },
+        {
+          "label": "Cerrar",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "03-movimientos/filtros",
+      "parent": "03-movimientos",
+      "title": "Filtros de movimientos",
+      "summary": "Bottom sheet over Movimientos: period, accounts and categories, with a live result count on the button.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Filtros abiertos",
+          "png": "03-movimientos/filtros/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Ver N movimientos",
+          "to": "back",
+          "note": "Applies filters and closes the sheet.",
+          "type": "back"
+        },
+        {
+          "label": "Limpiar",
+          "to": "self",
+          "note": "Resets every filter.",
+          "type": "self"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "04-cuentale",
+      "parent": null,
+      "title": "Cuéntale a Luca",
+      "summary": "Voice/text capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\" with the live transcript. Includes the text and error states.",
+      "states": [
+        {
+          "id": "escuchando",
+          "label": "Escuchando",
+          "png": "04-cuentale/states/escuchando.png"
+        },
+        {
+          "id": "escribiendo",
+          "label": "Escribiendo",
+          "png": "04-cuentale/states/escribiendo.png"
+        },
+        {
+          "id": "sin-permiso-microfono",
+          "label": "Sin permiso de micrófono",
+          "png": "04-cuentale/states/sin-permiso-microfono.png"
+        },
+        {
+          "id": "no-entendi",
+          "label": "No entendió",
+          "png": "04-cuentale/states/no-entendi.png"
+        },
+        {
+          "id": "sin-conexion",
+          "label": "Sin internet (IA en la nube)",
+          "png": "04-cuentale/states/sin-conexion.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Listo",
+          "to": "04-cuentale/revision",
+          "type": "child"
+        },
+        {
+          "label": "Escribir",
+          "to": "self",
+          "note": "Switches to escribiendo.",
+          "type": "self"
+        },
+        {
+          "label": "Etiqueta de IA (chip)",
+          "to": "06-perfil/inteligencia-artificial",
+          "note": "Change engine; also opened automatically the first time if no AI is configured.",
+          "type": "link"
+        },
+        {
+          "label": "Abrir ajustes",
+          "to": "system:android-settings",
+          "note": "From sin-permiso-microfono.",
+          "type": "system"
+        },
+        {
+          "label": "Usar la IA en tu celular",
+          "to": "06-perfil/inteligencia-artificial/descarga-local",
+          "note": "From sin-conexion.",
+          "type": "link"
+        },
+        {
+          "label": "Cerrar",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "04-cuentale/revision"
+      ]
+    },
+    {
+      "id": "04-cuentale/revision",
+      "parent": "04-cuentale",
+      "title": "Revisión de lo que entendió",
+      "summary": "The AI output as editable drafts, one card per movement. Missing data becomes one short question with quick answers; saving is blocked until it is answered.",
+      "states": [
+        {
+          "id": "con-pregunta",
+          "label": "Falta un dato",
+          "png": "04-cuentale/revision/states/con-pregunta.png"
+        },
+        {
+          "id": "listo-para-guardar",
+          "label": "Todo completo",
+          "png": "04-cuentale/revision/states/listo-para-guardar.png"
+        },
+        {
+          "id": "guardado",
+          "label": "Guardado",
+          "png": "04-cuentale/revision/states/guardado.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Guardar N movimientos",
+          "to": "self",
+          "note": "Shows guardado; undo available for 5 s.",
+          "type": "self"
+        },
+        {
+          "label": "Tocar un dato",
+          "to": "system:sheet",
+          "note": "Edit sheet for that field.",
+          "type": "system"
+        },
+        {
+          "label": "Contarle otro",
+          "to": "04-cuentale",
+          "type": "link"
+        },
+        {
+          "label": "Ver mis movimientos",
+          "to": "03-movimientos",
+          "type": "link"
+        },
+        {
+          "label": "Descartar",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "05-estadisticas",
+      "parent": null,
+      "title": "Estadísticas",
+      "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Mes",
+          "png": "05-estadisticas/states/default.png"
+        },
+        {
+          "id": "tabla",
+          "label": "Ver como tabla",
+          "png": "05-estadisticas/states/tabla.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin datos",
+          "png": "05-estadisticas/states/vacio.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Barra de categoría",
+          "to": "05-estadisticas/detalle-categoria",
+          "type": "child"
+        },
+        {
+          "label": "Columna de un mes",
+          "to": "03-movimientos",
+          "note": "Movements filtered to that month.",
+          "type": "link"
+        },
+        {
+          "label": "Ver como tabla",
+          "to": "self",
+          "note": "Shows tabla.",
+          "type": "self"
+        },
+        {
+          "label": "Filtros",
+          "to": "03-movimientos/filtros",
+          "type": "link"
+        },
+        {
+          "label": "Tab bar",
+          "to": "tabs",
+          "type": "tabs"
+        }
+      ],
+      "children": [
+        "05-estadisticas/detalle-categoria"
+      ]
+    },
+    {
+      "id": "05-estadisticas/detalle-categoria",
+      "parent": "05-estadisticas",
+      "title": "Detalle de categoría",
+      "summary": "One category over time (6 months, average line, current month in coral), key stats, top places and its movements.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Comida",
+          "png": "05-estadisticas/detalle-categoria/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Lugar / movimiento",
+          "to": "03-movimientos",
+          "note": "Filtered to that place and category.",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil",
+      "parent": null,
+      "title": "Perfil",
+      "summary": "Profile tab and settings hub. The top card reflects the account mode: signed-in (backup status) or offline (with a backup CTA).",
+      "states": [
+        {
+          "id": "con-cuenta",
+          "label": "Con cuenta",
+          "png": "06-perfil/states/con-cuenta.png"
+        },
+        {
+          "id": "sin-cuenta",
+          "label": "Sin cuenta",
+          "png": "06-perfil/states/sin-cuenta.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Tarjeta de cuenta",
+          "to": "06-perfil/cuenta",
+          "type": "child"
+        },
+        {
+          "label": "Respaldar con una cuenta",
+          "to": "06-perfil/cuenta/respaldar",
+          "note": "From sin-cuenta.",
+          "type": "link"
+        },
+        {
+          "label": "Cuentas y fuentes",
+          "to": "06-perfil/cuentas-y-fuentes",
+          "type": "child"
+        },
+        {
+          "label": "Presupuestos y metas",
+          "to": "06-perfil/presupuestos-y-metas",
+          "type": "child"
+        },
+        {
+          "label": "Inteligencia artificial",
+          "to": "06-perfil/inteligencia-artificial",
+          "type": "child"
+        },
+        {
+          "label": "Apariencia",
+          "to": "06-perfil/apariencia",
+          "type": "child"
+        },
+        {
+          "label": "Notificaciones",
+          "to": "06-perfil/preferencias-notificaciones",
+          "type": "child"
+        },
+        {
+          "label": "Privacidad y datos",
+          "to": "06-perfil/privacidad-y-datos",
+          "type": "child"
+        },
+        {
+          "label": "Bloquear con huella",
+          "to": "self",
+          "note": "Toggle; asks for the fingerprint to enable.",
+          "type": "self"
+        },
+        {
+          "label": "Tab bar",
+          "to": "tabs",
+          "type": "tabs"
+        }
+      ],
+      "children": [
+        "06-perfil/apariencia",
+        "06-perfil/cuenta",
+        "06-perfil/cuentas-y-fuentes",
+        "06-perfil/inteligencia-artificial",
+        "06-perfil/preferencias-notificaciones",
+        "06-perfil/presupuestos-y-metas",
+        "06-perfil/privacidad-y-datos"
+      ]
+    },
+    {
+      "id": "06-perfil/apariencia",
+      "parent": "06-perfil",
+      "title": "Apariencia",
+      "summary": "Colour scheme picker with live preview, plus the separate light/dark/system mode (dark is \"pronto\"). Rules: docs/design/color-schemes.md.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Esquema Caribe elegido",
+          "png": "06-perfil/apariencia/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Esquema (fila)",
+          "to": "self",
+          "note": "Applies the scheme instantly, no save button.",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/cuenta",
+      "parent": "06-perfil",
+      "title": "Tu cuenta",
+      "summary": "Account details. Signed-in: provider, backup status, devices, sign out, delete account. Offline: what is stored and the risk, with a backup CTA.",
+      "states": [
+        {
+          "id": "con-cuenta",
+          "label": "Con cuenta",
+          "png": "06-perfil/cuenta/states/con-cuenta.png"
+        },
+        {
+          "id": "cerrar-sesion",
+          "label": "Confirmar cierre de sesión",
+          "png": "06-perfil/cuenta/states/cerrar-sesion.png"
+        },
+        {
+          "id": "sin-cuenta",
+          "label": "Sin cuenta",
+          "png": "06-perfil/cuenta/states/sin-cuenta.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Respaldar con una cuenta",
+          "to": "06-perfil/cuenta/respaldar",
+          "note": "From sin-cuenta.",
+          "type": "child"
+        },
+        {
+          "label": "Cerrar sesión",
+          "to": "01-bienvenida",
+          "note": "After confirming; local data is removed from this phone, the backup stays.",
+          "type": "link"
+        },
+        {
+          "label": "Eliminar mi cuenta",
+          "to": "06-perfil/privacidad-y-datos/borrar-datos",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "06-perfil/cuenta/respaldar"
+      ]
+    },
+    {
+      "id": "06-perfil/cuenta/respaldar",
+      "parent": "06-perfil/cuenta",
+      "title": "Respaldar con una cuenta",
+      "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Elegir proveedor",
+          "png": "06-perfil/cuenta/respaldar/states/default.png"
+        },
+        {
+          "id": "subiendo",
+          "label": "Subiendo",
+          "png": "06-perfil/cuenta/respaldar/states/subiendo.png"
+        },
+        {
+          "id": "listo",
+          "label": "Respaldado",
+          "png": "06-perfil/cuenta/respaldar/states/listo.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Continuar con Google / Apple / Microsoft",
+          "to": "system:oauth",
+          "note": "System OAuth, then subiendo.",
+          "type": "system"
+        },
+        {
+          "label": "Listo",
+          "to": "06-perfil",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/cuentas-y-fuentes",
+      "parent": "06-perfil",
+      "title": "Cuentas y fuentes",
+      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Todo bien",
+          "png": "06-perfil/cuentas-y-fuentes/states/default.png"
+        },
+        {
+          "id": "fuente-con-error",
+          "label": "Fuente desconectada",
+          "png": "06-perfil/cuentas-y-fuentes/states/fuente-con-error.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Fuente (Gmail, SMS, Notificaciones)",
+          "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
+          "type": "child"
+        },
+        {
+          "label": "Agregar fuente",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+          "note": "Same hub as onboarding, opened from settings.",
+          "type": "link"
+        },
+        {
+          "label": "Cuenta detectada",
+          "to": "03-movimientos",
+          "note": "Movements filtered to that account.",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "06-perfil/cuentas-y-fuentes/detalle-fuente"
+      ]
+    },
+    {
+      "id": "06-perfil/cuentas-y-fuentes/detalle-fuente",
+      "parent": "06-perfil/cuentas-y-fuentes",
+      "title": "Detalle de fuente",
+      "summary": "One source (example: Gmail): status, exactly which senders are read, activity, manual sync, disconnect behind a confirmation.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Conectada",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/default.png"
+        },
+        {
+          "id": "confirmar-desconexion",
+          "label": "Confirmar desconexión",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/confirmar-desconexion.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Sincronizar ahora",
+          "to": "self",
+          "type": "self"
+        },
+        {
+          "label": "Desconectar Gmail",
+          "to": "self",
+          "note": "Opens confirmar-desconexion; on confirm returns to Cuentas y fuentes.",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/inteligencia-artificial",
+      "parent": "06-perfil",
+      "title": "Inteligencia artificial",
+      "summary": "Choose the AI engine that turns voice/text into records: on the phone, free cloud, or the user's own key. Opened as a 2-step wizard the first time the voice button is used, and as a setting from Perfil.",
+      "states": [
+        {
+          "id": "asistente",
+          "label": "Primera vez (asistente)",
+          "png": "06-perfil/inteligencia-artificial/states/asistente.png"
+        },
+        {
+          "id": "ajustes",
+          "label": "Desde Perfil",
+          "png": "06-perfil/inteligencia-artificial/states/ajustes.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Continuar · En tu celular",
+          "to": "06-perfil/inteligencia-artificial/descarga-local",
+          "type": "child"
+        },
+        {
+          "label": "Continuar · Gratis en la nube",
+          "to": "06-perfil/inteligencia-artificial/consentimiento-nube",
+          "type": "child"
+        },
+        {
+          "label": "Continuar · Tu propia clave",
+          "to": "06-perfil/inteligencia-artificial/tu-propia-clave",
+          "type": "child"
+        },
+        {
+          "label": "¿Qué significa esto?",
+          "to": "system:sheet",
+          "note": "Plain-language explainer sheet.",
+          "type": "system"
+        },
+        {
+          "label": "Cerrar / Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "06-perfil/inteligencia-artificial/consentimiento-nube",
+        "06-perfil/inteligencia-artificial/descarga-local",
+        "06-perfil/inteligencia-artificial/tu-propia-clave"
+      ]
+    },
+    {
+      "id": "06-perfil/inteligencia-artificial/consentimiento-nube",
+      "parent": "06-perfil/inteligencia-artificial",
+      "title": "Consentimiento IA en la nube",
+      "summary": "Explicit consent before the first cloud use: names the provider, what is sent and what never is, limits, and how to revoke. The provider name is a placeholder.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Consentimiento",
+          "png": "06-perfil/inteligencia-artificial/consentimiento-nube/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Aceptar y continuar",
+          "to": "04-cuentale",
+          "note": "Consent stored and revocable in Privacidad y datos.",
+          "type": "link"
+        },
+        {
+          "label": "Elegir otra opción",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/inteligencia-artificial/descarga-local",
+      "parent": "06-perfil/inteligencia-artificial",
+      "title": "Descarga de la IA local",
+      "summary": "One-time download of the on-device model, Wi-Fi only by default, usable in the background; then a ready state that invites a first try.",
+      "states": [
+        {
+          "id": "descargando",
+          "label": "Descargando",
+          "png": "06-perfil/inteligencia-artificial/descarga-local/states/descargando.png"
+        },
+        {
+          "id": "listo",
+          "label": "Lista",
+          "png": "06-perfil/inteligencia-artificial/descarga-local/states/listo.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Seguir usando Luca",
+          "to": "back",
+          "note": "Download continues in the background.",
+          "type": "back"
+        },
+        {
+          "label": "Probar ahora",
+          "to": "04-cuentale",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/inteligencia-artificial/tu-propia-clave",
+      "parent": "06-perfil/inteligencia-artificial",
+      "title": "Tu propia clave",
+      "summary": "Advanced option: provider, API key (masked, stored encrypted on the device), connection test, model picker.",
+      "states": [
+        {
+          "id": "conectado",
+          "label": "Conexión exitosa",
+          "png": "06-perfil/inteligencia-artificial/tu-propia-clave/states/conectado.png"
+        },
+        {
+          "id": "error",
+          "label": "Clave inválida",
+          "png": "06-perfil/inteligencia-artificial/tu-propia-clave/states/error.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Probar conexión",
+          "to": "self",
+          "note": "Validates the key: conectado or error.",
+          "type": "self"
+        },
+        {
+          "label": "¿Cómo consigo una clave?",
+          "to": "system:sheet",
+          "note": "Per-provider guide.",
+          "type": "system"
+        },
+        {
+          "label": "Guardar y continuar",
+          "to": "04-cuentale",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/preferencias-notificaciones",
+      "parent": "06-perfil",
+      "title": "Notificaciones",
+      "summary": "Which notices Luca sends. Sync problems are always on because they affect data completeness.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Preferencias",
+          "png": "06-perfil/preferencias-notificaciones/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Interruptores",
+          "to": "self",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/presupuestos-y-metas",
+      "parent": "06-perfil",
+      "title": "Presupuestos y metas",
+      "summary": "Budgets per category with pace and overspend (warning, never error), and savings goals with projections.",
+      "states": [
+        {
+          "id": "presupuestos",
+          "label": "Presupuestos",
+          "png": "06-perfil/presupuestos-y-metas/states/presupuestos.png"
+        },
+        {
+          "id": "metas",
+          "label": "Metas",
+          "png": "06-perfil/presupuestos-y-metas/states/metas.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin presupuestos",
+          "png": "06-perfil/presupuestos-y-metas/states/vacio.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Nuevo presupuesto",
+          "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
+          "type": "child"
+        },
+        {
+          "label": "Nueva meta",
+          "to": "06-perfil/presupuestos-y-metas/nueva-meta",
+          "type": "child"
+        },
+        {
+          "label": "Presupuesto (tarjeta)",
+          "to": "03-movimientos",
+          "note": "Movements of that category this period.",
+          "type": "link"
+        },
+        {
+          "label": "Presupuestos / Metas",
+          "to": "self",
+          "note": "Segmented control switches state.",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "06-perfil/presupuestos-y-metas/nueva-meta",
+        "06-perfil/presupuestos-y-metas/nuevo-presupuesto"
+      ]
+    },
+    {
+      "id": "06-perfil/presupuestos-y-metas/nueva-meta",
+      "parent": "06-perfil/presupuestos-y-metas",
+      "title": "Nueva meta",
+      "summary": "Create a savings goal: name, target, date, where the money is kept; Luca computes the monthly amount needed.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Formulario",
+          "png": "06-perfil/presupuestos-y-metas/nueva-meta/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Crear meta",
+          "to": "back",
+          "type": "back"
+        },
+        {
+          "label": "Cerrar",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
+      "parent": "06-perfil/presupuestos-y-metas",
+      "title": "Nuevo presupuesto",
+      "summary": "Create a budget: category (prefilled when coming from an insight), amount, period, alert threshold. Shows last month as a reference.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Desde un insight (Domicilios)",
+          "png": "06-perfil/presupuestos-y-metas/nuevo-presupuesto/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Crear presupuesto",
+          "to": "back",
+          "type": "back"
+        },
+        {
+          "label": "Cerrar",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/privacidad-y-datos",
+      "parent": "06-perfil",
+      "title": "Privacidad y datos",
+      "summary": "The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion.",
+      "states": [
+        {
+          "id": "con-cuenta",
+          "label": "Con cuenta",
+          "png": "06-perfil/privacidad-y-datos/states/con-cuenta.png"
+        },
+        {
+          "id": "sin-cuenta",
+          "label": "Sin cuenta",
+          "png": "06-perfil/privacidad-y-datos/states/sin-cuenta.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Permisos",
+          "to": "system:android-settings",
+          "note": "App permission screen.",
+          "type": "system"
+        },
+        {
+          "label": "Consentimientos de IA",
+          "to": "06-perfil/inteligencia-artificial",
+          "note": "Revoke or change the cloud provider.",
+          "type": "link"
+        },
+        {
+          "label": "Descargar mis datos",
+          "to": "06-perfil/privacidad-y-datos/exportar-datos",
+          "type": "child"
+        },
+        {
+          "label": "Borrar todos mis datos",
+          "to": "06-perfil/privacidad-y-datos/borrar-datos",
+          "type": "child"
+        },
+        {
+          "label": "Política de privacidad",
+          "to": "system:web",
+          "type": "system"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "06-perfil/privacidad-y-datos/borrar-datos",
+        "06-perfil/privacidad-y-datos/exportar-datos"
+      ]
+    },
+    {
+      "id": "06-perfil/privacidad-y-datos/borrar-datos",
+      "parent": "06-perfil/privacidad-y-datos",
+      "title": "Borrar todos mis datos",
+      "summary": "Full deletion (local, backup and account) with an explicit list of what is deleted, an export reminder, an acknowledgement and a final confirmation.",
+      "states": [
+        {
+          "id": "confirmar",
+          "label": "Confirmar",
+          "png": "06-perfil/privacidad-y-datos/borrar-datos/states/confirmar.png"
+        },
+        {
+          "id": "borrado",
+          "label": "Borrado",
+          "png": "06-perfil/privacidad-y-datos/borrar-datos/states/borrado.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Descargar mis datos",
+          "to": "06-perfil/privacidad-y-datos/exportar-datos",
+          "type": "link"
+        },
+        {
+          "label": "Borrar todo",
+          "to": "self",
+          "note": "Shows borrado.",
+          "type": "self"
+        },
+        {
+          "label": "Salir",
+          "to": "01-bienvenida",
+          "note": "The app returns to its first-run state.",
+          "type": "link"
+        },
+        {
+          "label": "Cancelar",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/privacidad-y-datos/exportar-datos",
+      "parent": "06-perfil/privacidad-y-datos",
+      "title": "Descargar mis datos",
+      "summary": "Data portability: choose format and period, then share or save the file.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Elegir formato",
+          "png": "06-perfil/privacidad-y-datos/exportar-datos/states/default.png"
+        },
+        {
+          "id": "listo",
+          "label": "Archivo listo",
+          "png": "06-perfil/privacidad-y-datos/exportar-datos/states/listo.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Preparar archivo",
+          "to": "self",
+          "note": "Shows listo.",
+          "type": "self"
+        },
+        {
+          "label": "Compartir o guardar",
+          "to": "system:share-sheet",
+          "type": "system"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

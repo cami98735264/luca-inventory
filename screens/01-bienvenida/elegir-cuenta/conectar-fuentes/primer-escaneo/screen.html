@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Primer escaneo</title>
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../../../tokens/themes.css">
+<link rel="stylesheet" href="../../../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+<body>
+<section class="screen forest" data-state="escaneando" aria-label="Leyendo alertas"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:40px;padding-top:8px"><div style="padding-top:120px" class="center"><div class="spinner" style="margin:0 auto;width:56px;height:56px"></div>
+  <h1 class="t-headline-lg mt24">Buscando tus movimientos…</h1><p class="t-body-md mt8" style="color:var(--color-on-brand-deep-muted)">Estamos leyendo las alertas de los últimos 90 días.</p></div>
+  <div class="points" style="margin-top:48px">
+   <div class="pt"><i data-lucide="circle-check"></i><span class="t-body-md">Correo: 214 alertas leídas</span></div>
+   <div class="pt"><i data-lucide="circle-check"></i><span class="t-body-md">SMS: 38 mensajes de bancos</span></div>
+   <div class="pt"><i data-lucide="loader"></i><span class="t-body-md">Quitando duplicados y transferencias entre tus cuentas</span></div>
+  </div></div></section><section class="screen " data-state="listo" aria-label="Resultado"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:150px;padding-top:8px"><div class="bigicon ok" style="margin-top:24px"><i data-lucide="check"></i></div>
+  <h1 class="t-headline-lg mt24">Encontramos 132 movimientos en 5 cuentas</h1><p class="t-body-md muted mt8">De ahora en adelante, Luca los registra solo.</p>
+  <div class="menu mt24"><div class="mi"><span class="acct-dot" style="background:#7B2FBE;">N</span><div class="grow"><p class="t-label-lg">Nequi</p><p class="t-body-sm muted">58 movimientos</p></div></div><div class="mi"><span class="acct-dot" style="background:#FDDA24;color:#1B2022">B</span><div class="grow"><p class="t-label-lg">Bancolombia</p><p class="t-body-sm muted">41 movimientos</p></div></div><div class="mi"><span class="acct-dot" style="background:#EF3E42;">D</span><div class="grow"><p class="t-label-lg">Daviplata</p><p class="t-body-sm muted">17 movimientos</p></div></div><div class="mi"><span class="acct-dot" style="background:#0047BB;">AV</span><div class="grow"><p class="t-label-lg">AV Villas</p><p class="t-body-sm muted">9 movimientos</p></div></div><div class="mi"><span class="acct-dot" style="background:#2E8657;">L</span><div class="grow"><p class="t-label-lg">Lulo Bank</p><p class="t-body-sm muted">7 movimientos</p></div></div></div></div><div class="bottom-bar"><button class="btn btn-primary">Ir a mi inicio</button></div></section>
+
+<script src="../../../../_kit/kit.js"></script>
+</body>
+</html>

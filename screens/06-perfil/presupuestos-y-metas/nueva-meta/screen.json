@@ -1,0 +1,24 @@
+{
+  "title": "Nueva meta",
+  "summary": "Create a savings goal: name, target, date, where the money is kept; Luca computes the monthly amount needed.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Formulario"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Crear meta",
+      "to": "back"
+    },
+    {
+      "label": "Cerrar",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

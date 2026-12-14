@@ -1,0 +1,29 @@
+{
+  "title": "Modo sin cuenta",
+  "summary": "Explains offline mode honestly (local only, no backup, no transfer, no login on other devices) and asks for an explicit acknowledgement.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Sin confirmar"
+    },
+    {
+      "id": "confirmado",
+      "label": "Confirmado"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Continuar sin cuenta",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "note": "Enabled only after ticking the acknowledgement."
+    },
+    {
+      "label": "Mejor crear una cuenta",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 920,
+    "schemes": false
+  }
+}

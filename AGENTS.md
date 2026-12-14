@@ -23,7 +23,7 @@ When documents disagree, the higher one wins. Fix the lower one.
 1. `DESIGN.md` **front matter** (token values) and `themes.yaml` (colour-scheme overrides)
 2. `DESIGN.md` prose
 3. `docs/**`
-4. `examples/**` (illustrative only)
+4. `screens/**` (mockups; `screen.json` is the spec of each screen)
 5. `README.md` (summary only)
 
 `tokens/*` is **generated** from `DESIGN.md` and `themes.yaml`. It is never a source and never hand-edited.
@@ -44,7 +44,9 @@ tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.c
                              tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3),
                              themes.css ([data-theme] overrides), themes.json
 docs/design/               ← color-schemes.md, data-visualization.md, voice-and-ai-setup.md, component-library.md
-examples/screens/          ← screen mockups: index.html (#<screen-id>), one PNG per screen, board.png
+screens/                   ← SCREEN TREE: folder = screen, sub-folder = screen opened by a CTA, states/ = renders.
+                             screen.json (spec, source) + screen.html (mockup) + generated README.md;
+                             index.json (machine-readable tree); _kit/ (shared mockup CSS/JS); _boards/ (overview PNGs)
 scripts/build-tokens.mjs   ← lint DESIGN.md + regenerate tokens/
 package.json               ← npm scripts
 ```
@@ -58,10 +60,14 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 | Lint DESIGN.md (structure, references, WCAG AA contrast) | `npm run lint` |
 | Regenerate `tokens/` after editing DESIGN.md | `npm run build:tokens` |
 | Verify `tokens/` is in sync (used in CI) | `npm run check:tokens` |
+| Validate the screen tree + regenerate its READMEs/index | `npm run build:screens` |
+| Render every screen state to PNG (needs Chrome; set `CHROME=` if not on PATH) | `npm run render:screens` |
+| Verify screens: valid CTA targets, all states rendered, generated files in sync (CI) | `npm run check:screens` |
 
 ## Rules for changing things
 
-- **Changing a colour, font, spacing or radius:** edit the `DESIGN.md` front matter → `npm run build:tokens` → commit `DESIGN.md` and `tokens/` together. Update prose in `DESIGN.md` if the meaning changed, and `examples/screens/index.html` (then re-render its PNGs) if a component's look changed.
+- **Changing a colour, font, spacing or radius:** edit the `DESIGN.md` front matter → `npm run build:tokens` → commit `DESIGN.md` and `tokens/` together. Update prose in `DESIGN.md` if the meaning changed, and the affected `screens/**/screen.html` if a component's look changed, then `npm run render:screens`.
+- **Adding or changing a screen:** follow "Adding a screen" in `screens/README.md`. Never hand-edit generated files (`screens/**/README.md`, `screens/index.json`); run `npm run build:screens`. A screen reachable from several places lives once; other CTAs link to it.
 - **Lint must stay at 0 errors and 0 warnings.** Every component text/background pair must pass WCAG AA (4.5:1).
 - **Adding a component:** add it under `components:` using only the allowed properties (`backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`). Reference tokens (`"{colors.primary}"`); never hard-code hex. Variants are siblings (`button-primary-pressed`), not nested. Describe it in the `## Components` section.
 - **Keep the canonical section order in DESIGN.md:** Overview → Colors → Typography → Layout → Elevation & Depth → Shapes → Components → Do's and Don'ts. Put extra topics in `docs/`, not as new DESIGN.md sections.

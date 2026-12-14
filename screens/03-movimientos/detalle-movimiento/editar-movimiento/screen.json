@@ -1,0 +1,38 @@
+{
+  "title": "Editar movimiento",
+  "summary": "Edit form for a movement, with a destructive delete behind a confirmation sheet.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Editar"
+    },
+    {
+      "id": "confirmar-eliminar",
+      "label": "Confirmar eliminación"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Guardar cambios",
+      "to": "back"
+    },
+    {
+      "label": "Eliminar movimiento",
+      "to": "self",
+      "note": "Opens confirmar-eliminar."
+    },
+    {
+      "label": "Eliminar (confirmación)",
+      "to": "03-movimientos",
+      "note": "Back to the list with an undo toast."
+    },
+    {
+      "label": "Cerrar",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

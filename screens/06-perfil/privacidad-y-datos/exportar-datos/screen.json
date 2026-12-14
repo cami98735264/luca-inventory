@@ -1,0 +1,33 @@
+{
+  "title": "Descargar mis datos",
+  "summary": "Data portability: choose format and period, then share or save the file.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Elegir formato"
+    },
+    {
+      "id": "listo",
+      "label": "Archivo listo"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Preparar archivo",
+      "to": "self",
+      "note": "Shows listo."
+    },
+    {
+      "label": "Compartir o guardar",
+      "to": "system:share-sheet"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Inicio",
+  "summary": "Home tab: total balance across all sources, at most one insight, recent movements.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Con movimientos"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin movimientos"
+    },
+    {
+      "id": "error-sincronizacion",
+      "label": "Fuente con error"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Campana",
+      "to": "02-inicio/notificaciones"
+    },
+    {
+      "label": "Avatar",
+      "to": "06-perfil"
+    },
+    {
+      "label": "Ponerme un límite",
+      "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
+      "note": "Prefilled with the insight category."
+    },
+    {
+      "label": "Ver todo",
+      "to": "03-movimientos"
+    },
+    {
+      "label": "Fila de movimiento",
+      "to": "03-movimientos/detalle-movimiento"
+    },
+    {
+      "label": "Reconectar",
+      "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
+      "note": "From the error state."
+    },
+    {
+      "label": "Conectar una fuente",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "note": "From the empty state."
+    },
+    {
+      "label": "Botón de voz",
+      "to": "04-cuentale"
+    },
+    {
+      "label": "Tab bar",
+      "to": "tabs",
+      "note": "Movimientos, Estadísticas, Perfil."
+    }
+  ],
+  "render": {
+    "height": 1000,
+    "schemes": true
+  }
+}

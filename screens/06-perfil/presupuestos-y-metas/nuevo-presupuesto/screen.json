@@ -1,0 +1,24 @@
+{
+  "title": "Nuevo presupuesto",
+  "summary": "Create a budget: category (prefilled when coming from an insight), amount, period, alert threshold. Shows last month as a reference.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Desde un insight (Domicilios)"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Crear presupuesto",
+      "to": "back"
+    },
+    {
+      "label": "Cerrar",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

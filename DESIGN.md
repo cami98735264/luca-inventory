@@ -171,6 +171,26 @@ components:
     rounded: "{rounded.full}"
     height: 54px
     padding: 20px
+  button-destructive:
+    backgroundColor: "{colors.error}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.full}"
+    height: 54px
+    padding: 20px
+  button-on-brand:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.brand-deep}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.full}"
+    height: 54px
+    padding: 20px
+  toast:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.surface}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.md}"
+    padding: 14px
   button-text:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.primary-strong}"
@@ -493,6 +513,9 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 - **`badge-new`**, **`badge-recommended`**.
 - **`input`**, **`input-placeholder`**, **`input-label`**: white inputs with a `border` outline and a visible label above (never placeholder-only). Focus: 2 px `primary` ring.
 - **`alert-error`**, **`alert-warning`**, **`alert-info`**: system status.
+- **`button-destructive`**: only inside a confirmation (delete a movement, disconnect a source, delete all data); the action that opens the confirmation is a red text button.
+- **`button-on-brand`**: the primary action on Forest surfaces (welcome, voice-capture messages).
+- **`toast`**: short confirmation with an optional "Deshacer", 5 s.
 - **`tab-bar`** / **`tab-bar-active`**: 5 slots; the centre slot is the voice button.
 - **`progress-track`** / **`progress-fill`**, **`divider`**.
 
@@ -511,7 +534,7 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 **Charts**: rules in [`docs/design/data-visualization.md`](docs/design/data-visualization.md)
 - **`chart-series-1…5`**, **`chart-series-other`**, **`chart-income`**, **`chart-expense`**, **`chart-gridline`**, **`chart-axis-label`**, **`chart-tooltip`**, **`chart-highlight`**.
 
-Mockups of every screen: [`examples/screens/`](examples/screens/).
+Every screen, its states and the CTAs between them: [`screens/`](screens/) (a folder tree: one folder per screen, sub-folders are the screens its CTAs open). Shared mockup styles: [`screens/_kit/`](screens/_kit/).
 
 ## Do's and Don'ts
 

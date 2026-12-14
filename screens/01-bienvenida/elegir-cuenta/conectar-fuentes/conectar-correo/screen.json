@@ -1,0 +1,43 @@
+{
+  "title": "Conectar correo",
+  "summary": "Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Elegir correo"
+    },
+    {
+      "id": "conectado",
+      "label": "Gmail conectado"
+    },
+    {
+      "id": "error",
+      "label": "Permiso negado"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Gmail",
+      "to": "system:oauth-google",
+      "note": "Read-only Gmail scope; returns to the conectado or error state."
+    },
+    {
+      "label": "Outlook o Hotmail",
+      "to": "system:oauth-microsoft",
+      "note": "Read-only Mail scope."
+    },
+    {
+      "label": "Otro correo",
+      "to": "system:sheet",
+      "note": "Bottom sheet with the personal forwarding address (not mocked yet)."
+    },
+    {
+      "label": "Listo",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

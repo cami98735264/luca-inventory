@@ -1,0 +1,25 @@
+{
+  "title": "Bienvenida",
+  "summary": "First screen after install. Says what Luca does and why it is safe, in three points.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Primera apertura"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Empezar",
+      "to": "01-bienvenida/elegir-cuenta"
+    },
+    {
+      "label": "Ya tengo cuenta",
+      "to": "01-bienvenida/elegir-cuenta",
+      "note": "Same screen; the account path signs in and restores the backup."
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

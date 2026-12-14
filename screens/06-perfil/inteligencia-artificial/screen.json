@@ -1,0 +1,41 @@
+{
+  "title": "Inteligencia artificial",
+  "summary": "Choose the AI engine that turns voice/text into records: on the phone, free cloud, or the user's own key. Opened as a 2-step wizard the first time the voice button is used, and as a setting from Perfil.",
+  "states": [
+    {
+      "id": "asistente",
+      "label": "Primera vez (asistente)"
+    },
+    {
+      "id": "ajustes",
+      "label": "Desde Perfil"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Continuar · En tu celular",
+      "to": "06-perfil/inteligencia-artificial/descarga-local"
+    },
+    {
+      "label": "Continuar · Gratis en la nube",
+      "to": "06-perfil/inteligencia-artificial/consentimiento-nube"
+    },
+    {
+      "label": "Continuar · Tu propia clave",
+      "to": "06-perfil/inteligencia-artificial/tu-propia-clave"
+    },
+    {
+      "label": "¿Qué significa esto?",
+      "to": "system:sheet",
+      "note": "Plain-language explainer sheet."
+    },
+    {
+      "label": "Cerrar / Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

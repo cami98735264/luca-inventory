@@ -1,0 +1,28 @@
+{
+  "title": "Agregar movimiento",
+  "summary": "Manual entry (always available, also the fallback when no AI is configured): type, amount, description, category, account, date. Suggests voice as the easier path.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Formulario vacío"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Guardar",
+      "to": "back"
+    },
+    {
+      "label": "Hablar (micrófono)",
+      "to": "04-cuentale"
+    },
+    {
+      "label": "Cerrar",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

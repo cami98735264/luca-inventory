@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Nuevo presupuesto</title>
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../../tokens/themes.css">
+<link rel="stylesheet" href="../../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+<body>
+<section class="screen " data-state="default" aria-label="Desde un insight (Domicilios)"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:130px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Cerrar"><i data-lucide="x"></i></button><h1 class="t-title grow" style="margin-left:4px">Nuevo presupuesto</h1><span style=width:34px></span></div><div class="mt16"><div class="form-field"><label>Categoría</label><div class="input"><i data-lucide="bike" style="width:18px;height:18px;color:var(--color-chart-2)"></i> Domicilios<span class=tail><span><i data-lucide="chevron-down"></i></span></span></div></div>
+  <div class="form-field"><label>Límite</label><div class="input focus t-amount-md" style="font-size:1.25rem">$300.000</div><p class="helper"><i data-lucide="info"></i>El mes pasado gastaste $342.000 en domicilios.</p></div>
+  <div class="form-field"><label>Cada</label><div class="seg" style="grid-template-columns:1fr 1fr"><button>Semana</button><button class="on">Mes</button></div></div></div>
+  <div class="card mt24 row"><div class="grow"><p class="t-label-lg">Avisarme al 80 %</p><p class="t-body-sm muted">Te escribimos antes de pasarte</p></div><span class="toggle on"></span></div></div><div class="bottom-bar"><button class="btn btn-primary">Crear presupuesto</button></div></section>
+
+<script src="../../../_kit/kit.js"></script>
+</body>
+</html>

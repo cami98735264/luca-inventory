@@ -1,0 +1,52 @@
+{
+  "title": "Conectar fuentes",
+  "summary": "Hub where the user connects the sources Luca reads: email (all platforms), SMS and app notifications (Android only). Reached after signing in or choosing offline mode, and later from Perfil → Cuentas y fuentes.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Android, nada conectado"
+    },
+    {
+      "id": "correo-conectado",
+      "label": "Correo conectado"
+    },
+    {
+      "id": "ios",
+      "label": "iPhone"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Correo · Conectar",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo"
+    },
+    {
+      "label": "SMS · Conectar",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
+      "note": "Android only."
+    },
+    {
+      "label": "Notificaciones · Conectar",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones",
+      "note": "Android only."
+    },
+    {
+      "label": "Importar extracto",
+      "to": "system:file-picker",
+      "note": "iOS and Android; opens the file picker."
+    },
+    {
+      "label": "Continuar",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo"
+    },
+    {
+      "label": "Hacerlo después",
+      "to": "02-inicio",
+      "note": "Lands on Inicio in its empty state."
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

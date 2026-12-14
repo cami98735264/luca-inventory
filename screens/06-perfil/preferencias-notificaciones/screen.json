@@ -1,0 +1,24 @@
+{
+  "title": "Notificaciones",
+  "summary": "Which notices Luca sends. Sync problems are always on because they affect data completeness.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Preferencias"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Interruptores",
+      "to": "self"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

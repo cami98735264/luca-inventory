@@ -1,0 +1,33 @@
+{
+  "title": "Descarga de la IA local",
+  "summary": "One-time download of the on-device model, Wi-Fi only by default, usable in the background; then a ready state that invites a first try.",
+  "states": [
+    {
+      "id": "descargando",
+      "label": "Descargando"
+    },
+    {
+      "id": "listo",
+      "label": "Lista"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Seguir usando Luca",
+      "to": "back",
+      "note": "Download continues in the background."
+    },
+    {
+      "label": "Probar ahora",
+      "to": "04-cuentale"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

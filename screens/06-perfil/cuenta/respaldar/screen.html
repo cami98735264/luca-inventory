@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Respaldar con una cuenta</title>
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../../tokens/themes.css">
+<link rel="stylesheet" href="../../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+<body>
+<section class="screen " data-state="default" aria-label="Elegir proveedor"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:40px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><span class="grow"></span><span style=width:34px></span></div><div class="bigicon"><i data-lucide="cloud-upload"></i></div><h1 class="t-headline-lg mt24">Respalda tus datos con una cuenta</h1><p class="t-body-md muted mt8">Subiremos una copia cifrada de tus 1.284 movimientos. Nadie más puede leerla, ni siquiera Luca.</p>
+  <div class="stack mt24"><button class="btn btn-outline provider"><span class="mark" style="color:#4285F4">G</span>Continuar con Google</button><button class="btn btn-apple provider"><i data-lucide="apple"></i>Continuar con Apple</button><button class="btn btn-outline provider"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect width="8" height="8" fill="#F25022"/><rect x="10" width="8" height="8" fill="#7FBA00"/><rect y="10" width="8" height="8" fill="#00A4EF"/><rect x="10" y="10" width="8" height="8" fill="#FFB900"/></svg>Continuar con Microsoft</button></div>
+  <p class="legal mt16">Tus datos se quedan también en este celular.</p></div></section><section class="screen forest" data-state="subiendo" aria-label="Subiendo"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:40px;padding-top:8px"><div style="padding-top:120px" class="center"><div class="spinner" style="margin:0 auto;width:56px;height:56px"></div><h1 class="t-headline-lg mt24">Respaldando tus datos…</h1><p class="t-body-md mt8" style="color:var(--color-on-brand-deep-muted)">Subimos 1.284 movimientos cifrados. No cierres Luca.</p></div>
+  <div style="margin-top:48px"><div class="progress" style="background:rgba(255,255,255,.15)"><i style="width:64%;background:var(--color-accent)"></i></div><p class="t-body-sm mt8" style="color:var(--color-on-brand-deep-muted)">64 % · 820 de 1.284</p></div></div></section><section class="screen " data-state="listo" aria-label="Respaldado"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:120px;padding-top:8px"><div style="padding-top:110px" class="center"><div class="bigicon ok" style="margin:0 auto"><i data-lucide="cloud-upload"></i></div><h1 class="t-headline-lg mt24">Tus datos están respaldados</h1><p class="t-body-md muted mt8">Ya puedes entrar a Luca desde otro celular con tu cuenta de Google.</p></div></div><div class="bottom-bar"><button class="btn btn-primary">Listo</button></div></section>
+
+<script src="../../../_kit/kit.js"></script>
+</body>
+</html>

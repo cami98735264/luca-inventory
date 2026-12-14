@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Detalle de movimiento</title>
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../tokens/themes.css">
+<link rel="stylesheet" href="../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+<body>
+<section class="screen " data-state="gasto" aria-label="Gasto"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:130px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><span class="grow"></span><button class="icon-btn r" aria-label="Más opciones"><i data-lucide="ellipsis"></i></button></div><div class="center mt16"><div class="cat" style="background:#ECF1FC;color:var(--color-chart-1);width:56px;height:56px;margin:0 auto"><i data-lucide="utensils"></i></div>
+  <p class="amount-hero mt16">−$42.900</p><p class="t-title mt8">Rappi</p><button class="chip mt8" style="margin:8px auto 0"><i data-lucide="utensils"></i>Comida <i data-lucide="chevron-down"></i></button></div>
+  <div class="card mt24 kv"><div class="r"><span class="k">Cuenta</span><span class="v">Nequi</span></div><div class="r"><span class="k">Fecha</span><span class="v">Hoy, 1:24 p. m.</span></div><div class="r"><span class="k">Nota</span><span class="v" style="color:var(--color-primary-strong)">Agregar nota</span></div><div class="r"><span class="k">Contar en estadísticas</span><span class="toggle on"></span></div></div>
+  <p class="group-title">De dónde salió</p><div class="source-card"><i data-lucide="mail" style="width:16px;height:16px;vertical-align:-3px"></i> <strong>Correo de Nequi</strong> · leído a la 1:25 p. m.<br>“Pagaste $42.900 en RAPPI COLOMBIA desde tu Nequi.”</div></div><div class="bottom-bar"><button class="btn btn-secondary"><i data-lucide="pencil"></i>Editar</button></div></section><section class="screen " data-state="transferencia" aria-label="Transferencia propia"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:130px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><span class="grow"></span><button class="icon-btn r" aria-label="Más opciones"><i data-lucide="ellipsis"></i></button></div><div class="center mt16"><div class="cat" style="background:var(--color-surface-sunken);color:var(--color-ink-muted);width:56px;height:56px;margin:0 auto"><i data-lucide="arrow-left-right"></i></div>
+  <p class="amount-hero mt16 transfer">⇄ $500.000</p><p class="t-title mt8">A tu bolsillo Lulo</p></div>
+  <div class="card mt24 kv"><div class="r"><span class="k">Desde</span><span class="v">AV Villas</span></div><div class="r"><span class="k">Hacia</span><span class="v">Lulo Bank</span></div><div class="r"><span class="k">Fecha</span><span class="v">Ayer, 6:10 p. m.</span></div></div>
+  <div class="mt16"><div class="alert alert-info"><i data-lucide="info"></i><span class="grow"><strong>Es una transferencia entre tus cuentas.</strong> No cuenta como gasto ni como ingreso.</span></div></div>
+  <button class="link mt8">No es mía: marcar como gasto</button></div><div class="bottom-bar"><button class="btn btn-secondary"><i data-lucide="pencil"></i>Editar</button></div></section>
+
+<script src="../../_kit/kit.js"></script>
+</body>
+</html>

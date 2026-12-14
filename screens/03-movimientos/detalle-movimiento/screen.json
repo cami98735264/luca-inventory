@@ -1,0 +1,38 @@
+{
+  "title": "Detalle de movimiento",
+  "summary": "One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded.",
+  "states": [
+    {
+      "id": "gasto",
+      "label": "Gasto"
+    },
+    {
+      "id": "transferencia",
+      "label": "Transferencia propia"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Editar",
+      "to": "03-movimientos/detalle-movimiento/editar-movimiento"
+    },
+    {
+      "label": "Categoría (chip)",
+      "to": "system:sheet",
+      "note": "Category picker sheet."
+    },
+    {
+      "label": "No es mía: marcar como gasto",
+      "to": "self",
+      "note": "Turns the transfer into an expense."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

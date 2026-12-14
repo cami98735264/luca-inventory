@@ -1,0 +1,33 @@
+{
+  "title": "Notificaciones",
+  "summary": "Inbox of in-app notices: new income, budget warnings, renewals, weekly summary, sync problems.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Con avisos"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin avisos"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Aviso",
+      "to": "context",
+      "note": "Each notice opens what it is about (movement, budget, summary)."
+    },
+    {
+      "label": "Ajustes (engranaje)",
+      "to": "06-perfil/preferencias-notificaciones"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

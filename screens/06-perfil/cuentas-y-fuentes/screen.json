@@ -1,0 +1,38 @@
+{
+  "title": "Cuentas y fuentes",
+  "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Todo bien"
+    },
+    {
+      "id": "fuente-con-error",
+      "label": "Fuente desconectada"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Fuente (Gmail, SMS, Notificaciones)",
+      "to": "06-perfil/cuentas-y-fuentes/detalle-fuente"
+    },
+    {
+      "label": "Agregar fuente",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "note": "Same hub as onboarding, opened from settings."
+    },
+    {
+      "label": "Cuenta detectada",
+      "to": "03-movimientos",
+      "note": "Movements filtered to that account."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 1000,
+    "schemes": false
+  }
+}

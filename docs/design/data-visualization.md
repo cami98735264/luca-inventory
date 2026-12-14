@@ -1,6 +1,6 @@
 # Data visualization
 
-> How Luca draws charts and statistics. Colour values are tokens in [`DESIGN.md`](../../DESIGN.md); this file explains which chart to use, how to colour it and how to keep it readable and accessible. Mockup: [`examples/screens/estadisticas.png`](../../examples/screens/estadisticas.png).
+> How Luca draws charts and statistics. Colour values are tokens in [`DESIGN.md`](../../DESIGN.md); this file explains which chart to use, how to colour it and how to keep it readable and accessible. Mockup: [`screens/05-estadisticas/`](../../screens/05-estadisticas/).
 
 ## Principles
 

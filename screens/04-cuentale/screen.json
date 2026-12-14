@@ -1,0 +1,60 @@
+{
+  "title": "Cuéntale a Luca",
+  "summary": "Voice/text capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\" with the live transcript. Includes the text and error states.",
+  "states": [
+    {
+      "id": "escuchando",
+      "label": "Escuchando"
+    },
+    {
+      "id": "escribiendo",
+      "label": "Escribiendo"
+    },
+    {
+      "id": "sin-permiso-microfono",
+      "label": "Sin permiso de micrófono"
+    },
+    {
+      "id": "no-entendi",
+      "label": "No entendió"
+    },
+    {
+      "id": "sin-conexion",
+      "label": "Sin internet (IA en la nube)"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Listo",
+      "to": "04-cuentale/revision"
+    },
+    {
+      "label": "Escribir",
+      "to": "self",
+      "note": "Switches to escribiendo."
+    },
+    {
+      "label": "Etiqueta de IA (chip)",
+      "to": "06-perfil/inteligencia-artificial",
+      "note": "Change engine; also opened automatically the first time if no AI is configured."
+    },
+    {
+      "label": "Abrir ajustes",
+      "to": "system:android-settings",
+      "note": "From sin-permiso-microfono."
+    },
+    {
+      "label": "Usar la IA en tu celular",
+      "to": "06-perfil/inteligencia-artificial/descarga-local",
+      "note": "From sin-conexion."
+    },
+    {
+      "label": "Cerrar",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": true
+  }
+}

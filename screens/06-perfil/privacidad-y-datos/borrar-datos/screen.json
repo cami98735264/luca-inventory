@@ -1,0 +1,38 @@
+{
+  "title": "Borrar todos mis datos",
+  "summary": "Full deletion (local, backup and account) with an explicit list of what is deleted, an export reminder, an acknowledgement and a final confirmation.",
+  "states": [
+    {
+      "id": "confirmar",
+      "label": "Confirmar"
+    },
+    {
+      "id": "borrado",
+      "label": "Borrado"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Descargar mis datos",
+      "to": "06-perfil/privacidad-y-datos/exportar-datos"
+    },
+    {
+      "label": "Borrar todo",
+      "to": "self",
+      "note": "Shows borrado."
+    },
+    {
+      "label": "Salir",
+      "to": "01-bienvenida",
+      "note": "The app returns to its first-run state."
+    },
+    {
+      "label": "Cancelar",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

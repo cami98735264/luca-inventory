@@ -1,0 +1,37 @@
+{
+  "title": "Respaldar con una cuenta",
+  "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Elegir proveedor"
+    },
+    {
+      "id": "subiendo",
+      "label": "Subiendo"
+    },
+    {
+      "id": "listo",
+      "label": "Respaldado"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Continuar con Google / Apple / Microsoft",
+      "to": "system:oauth",
+      "note": "System OAuth, then subiendo."
+    },
+    {
+      "label": "Listo",
+      "to": "06-perfil"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

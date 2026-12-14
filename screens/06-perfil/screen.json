@@ -1,0 +1,62 @@
+{
+  "title": "Perfil",
+  "summary": "Profile tab and settings hub. The top card reflects the account mode: signed-in (backup status) or offline (with a backup CTA).",
+  "states": [
+    {
+      "id": "con-cuenta",
+      "label": "Con cuenta"
+    },
+    {
+      "id": "sin-cuenta",
+      "label": "Sin cuenta"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Tarjeta de cuenta",
+      "to": "06-perfil/cuenta"
+    },
+    {
+      "label": "Respaldar con una cuenta",
+      "to": "06-perfil/cuenta/respaldar",
+      "note": "From sin-cuenta."
+    },
+    {
+      "label": "Cuentas y fuentes",
+      "to": "06-perfil/cuentas-y-fuentes"
+    },
+    {
+      "label": "Presupuestos y metas",
+      "to": "06-perfil/presupuestos-y-metas"
+    },
+    {
+      "label": "Inteligencia artificial",
+      "to": "06-perfil/inteligencia-artificial"
+    },
+    {
+      "label": "Apariencia",
+      "to": "06-perfil/apariencia"
+    },
+    {
+      "label": "Notificaciones",
+      "to": "06-perfil/preferencias-notificaciones"
+    },
+    {
+      "label": "Privacidad y datos",
+      "to": "06-perfil/privacidad-y-datos"
+    },
+    {
+      "label": "Bloquear con huella",
+      "to": "self",
+      "note": "Toggle; asks for the fingerprint to enable."
+    },
+    {
+      "label": "Tab bar",
+      "to": "tabs"
+    }
+  ],
+  "render": {
+    "height": 1000,
+    "schemes": false
+  }
+}

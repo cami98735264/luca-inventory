@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Revisión de lo que entendió</title>
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../tokens/themes.css">
+<link rel="stylesheet" href="../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+<body>
+<section class="screen " data-state="con-pregunta" aria-label="Falta un dato">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:170px">
+    <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
+    <h1 class="t-headline-lg">Esto fue lo que entendí</h1>
+    <p class="t-body-md muted" style="margin-top:6px">Revísalo antes de guardar. Toca cualquier dato para cambiarlo.</p>
+    <div class="quote t-body-sm" style="margin-top:16px"><i data-lucide="mic"></i><span>“Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 lucas a mi hermano.”</span></div>
+
+    <div class="section">
+      <div class="draft">
+        <div class="row"><div class="cat" style="background:#ECF1FC;color:var(--color-chart-1)"><i data-lucide="utensils"></i></div>
+          <div class="grow"><p class="t-label-lg">Almuerzo</p><p class="t-body-sm muted">Gasto · Comida</p></div><p class="t-amount-lg nowrap">−$25.000</p></div>
+        <div class="fields">
+          <div class="field"><p class="k">Cuenta</p><p class="v">Nequi<i data-lucide="pencil"></i></p></div>
+          <div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div>
+        </div>
+      </div>
+      <div class="draft">
+        <div class="row"><div class="cat" style="background:#F6E8F3;color:var(--color-chart-3)"><i data-lucide="hand-coins"></i></div>
+          <div class="grow"><p class="t-label-lg">Préstamo a tu hermano</p><p class="t-body-sm muted">Gasto · Préstamos</p></div><p class="t-amount-lg nowrap">−$50.000</p></div>
+        <div class="question">
+          <p class="q"><i data-lucide="circle-help"></i>¿De qué cuenta salieron los $50.000?</p>
+          <div class="chips"><button class="chip">Nequi</button><button class="chip">Daviplata</button><button class="chip">Bancolombia</button><button class="chip">Efectivo</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <p class="t-body-sm muted" style="text-align:center;margin-bottom:6px">Responde 1 pregunta para poder guardar</p>
+    <button class="btn btn-primary" disabled>Guardar 2 movimientos</button>
+    <button class="btn btn-text">Descartar</button>
+  </div>
+</section><section class="screen " data-state="listo-para-guardar" aria-label="Todo completo">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:170px">
+    <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
+    <h1 class="t-headline-lg">Esto fue lo que entendí</h1>
+    <p class="t-body-md muted" style="margin-top:6px">Revísalo antes de guardar. Toca cualquier dato para cambiarlo.</p>
+    <div class="quote t-body-sm" style="margin-top:16px"><i data-lucide="mic"></i><span>“Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 lucas a mi hermano.”</span></div>
+
+    <div class="section">
+      <div class="draft">
+        <div class="row"><div class="cat" style="background:#ECF1FC;color:var(--color-chart-1)"><i data-lucide="utensils"></i></div>
+          <div class="grow"><p class="t-label-lg">Almuerzo</p><p class="t-body-sm muted">Gasto · Comida</p></div><p class="t-amount-lg nowrap">−$25.000</p></div>
+        <div class="fields">
+          <div class="field"><p class="k">Cuenta</p><p class="v">Nequi<i data-lucide="pencil"></i></p></div>
+          <div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div>
+        </div>
+      </div>
+      <div class="draft">
+        <div class="row"><div class="cat" style="background:#F6E8F3;color:var(--color-chart-3)"><i data-lucide="hand-coins"></i></div>
+          <div class="grow"><p class="t-label-lg">Préstamo a tu hermano</p><p class="t-body-sm muted">Gasto · Préstamos</p></div><p class="t-amount-lg nowrap">−$50.000</p></div>
+        <div class="fields"><div class="field"><p class="k">Cuenta</p><p class="v">Efectivo<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    
+    <button class="btn btn-primary">Guardar 2 movimientos</button>
+    <button class="btn btn-text">Descartar</button>
+  </div>
+</section><section class="screen " data-state="guardado" aria-label="Guardado"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:120px;padding-top:8px"><div style="padding-top:110px" class="center"><div class="bigicon ok" style="margin:0 auto"><i data-lucide="check"></i></div><h1 class="t-headline-lg mt24">Listo, guardamos 2 movimientos</h1><p class="t-body-md muted mt8">Almuerzo −$25.000 · Préstamo a tu hermano −$50.000</p></div></div><div class="bottom-bar"><button class="btn btn-secondary"><i data-lucide="mic"></i>Contarle otro</button><button class="btn btn-text">Ver mis movimientos</button></div><div class="toast" style="bottom:170px"><i data-lucide="circle-check"></i>Guardados en Movimientos<span class="undo">Deshacer</span></div></section>
+
+<script src="../../_kit/kit.js"></script>
+</body>
+</html>

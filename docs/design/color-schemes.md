@@ -1,6 +1,6 @@
 # Colour schemes
 
-> User-selectable colour schemes (Perfil → Apariencia). They are **not** light/dark modes: each scheme is a different brand mood in light mode, inspired by Colombia. Values live in [`themes.yaml`](../../themes.yaml); generated CSS/JSON in [`tokens/themes.css`](../../tokens/themes.css) and [`tokens/themes.json`](../../tokens/themes.json). Mockups: [`examples/screens/schemes-board.png`](../../examples/screens/schemes-board.png).
+> User-selectable colour schemes (Perfil → Apariencia). They are **not** light/dark modes: each scheme is a different brand mood in light mode, inspired by Colombia. Values live in [`themes.yaml`](../../themes.yaml); generated CSS/JSON in [`tokens/themes.css`](../../tokens/themes.css) and [`tokens/themes.json`](../../tokens/themes.json). Mockups: [`screens/_boards/schemes.png`](../../screens/_boards/schemes.png).
 
 ## The schemes
 
@@ -34,7 +34,7 @@ Every scheme is linted exactly like the base design: the build substitutes the s
 
 ## Settings UX (Perfil → Apariencia)
 
-Mockup: [`examples/screens/ajustes-apariencia.png`](../../examples/screens/ajustes-apariencia.png).
+Mockup: [`screens/06-perfil/apariencia/`](../../screens/06-perfil/apariencia/).
 
 1. **Live preview** at the top: a mini balance card, a primary button and the coral mic in the selected scheme.
 2. **Esquema de color**: a radio list. Each row shows a 3-stripe swatch (hero, action, background) with the coral dot, the name and a one-line description. Selecting a row applies the scheme **instantly** to the whole app, with no "Save" button; the choice is stored on the device and synced with the account.
@@ -47,7 +47,7 @@ Copy for the scheme rows is in [`docs/brand/voice-and-tone.md`](../brand/voice-a
 
 1. Add a block to `themes.yaml` (id in lowercase ASCII, `label` and `description` in double quotes, only the 9 allowed keys, hex values in double quotes).
 2. `npm run build:tokens`: it must report 0 errors and 0 warnings for every scheme.
-3. Add the row to the picker in `examples/screens/index.html` and re-render `inicio@<id>.png`, `cuentale-escuchando@<id>.png` and `schemes-board.png`.
+3. Add the row to the picker in `screens/06-perfil/apariencia/screen.html`, then `npm run render:screens` (re-renders every `@<scheme>` variant and the schemes board).
 4. Add the name and description to `voice-and-tone.md`.
 
 Rules for new schemes: a deep, dark `brand-deep` (white text ≥ 7:1 recommended), a mid-tone `primary` that reads as the scheme's colour, near-white tinted surfaces, and no hue that competes with coral (avoid reds, oranges and pinks as `primary`).

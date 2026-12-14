@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Descarga de la IA local</title>
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../../tokens/themes.css">
+<link rel="stylesheet" href="../../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+<body>
+<section class="screen " data-state="descargando" aria-label="Descargando">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:150px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-body-sm muted">Paso 2 de 2</span><span style="width:34px"></span></div>
+    <div class="steps"><i class="on"></i><i class="on"></i></div>
+    <div class="hero-ic" style="margin-top:36px"><i data-lucide="smartphone"></i></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">Descargando la IA a tu celular</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Solo pasa una vez. Después, Luca te entiende sin internet y tus audios se quedan en tu teléfono.</p>
+
+    <div class="card section">
+      <div class="row between"><span class="t-amount-lg">62 %</span><span class="t-body-sm muted">faltan ~3 min</span></div>
+      <div class="progress" style="margin-top:12px" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i style="width:62%"></i></div>
+      <p class="t-body-sm muted" style="margin-top:10px">640 MB de 1 GB</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row between"><div><p class="t-label-lg">Solo con wifi</p><p class="t-body-sm muted">Para no gastar tus datos</p></div><span class="switch" role="switch" aria-checked="true"></span></div>
+    </div>
+    <div class="alert alert-info" style="margin-top:12px"><i data-lucide="info"></i><span>Puedes seguir usando Luca mientras tanto. Te avisamos cuando termine.</span></div>
+  </div>
+  <div class="bottom-bar">
+    <button class="btn btn-secondary">Seguir usando Luca</button>
+  </div>
+</section><section class="screen " data-state="listo" aria-label="Lista"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:120px;padding-top:8px"><div style="padding-top:110px" class="center"><div class="bigicon ok" style="margin:0 auto"><i data-lucide="check"></i></div><h1 class="t-headline-lg mt24">Listo. Ya puedes contarme tus movimientos.</h1><p class="t-body-md muted mt8">La IA quedó en tu celular y funciona sin internet.</p></div></div><div class="bottom-bar"><button class="btn btn-primary"><i data-lucide="mic"></i>Probar ahora</button><button class="btn btn-text">Después</button></div></section>
+
+<script src="../../../_kit/kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "title": "Apariencia",
+  "summary": "Colour scheme picker with live preview, plus the separate light/dark/system mode (dark is \"pronto\"). Rules: docs/design/color-schemes.md.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Esquema Caribe elegido"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Esquema (fila)",
+      "to": "self",
+      "note": "Applies the scheme instantly, no save button."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 1000,
+    "schemes": false
+  }
+}

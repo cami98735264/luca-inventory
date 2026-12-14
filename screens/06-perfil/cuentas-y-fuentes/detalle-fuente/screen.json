@@ -1,0 +1,33 @@
+{
+  "title": "Detalle de fuente",
+  "summary": "One source (example: Gmail): status, exactly which senders are read, activity, manual sync, disconnect behind a confirmation.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Conectada"
+    },
+    {
+      "id": "confirmar-desconexion",
+      "label": "Confirmar desconexión"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Sincronizar ahora",
+      "to": "self"
+    },
+    {
+      "label": "Desconectar Gmail",
+      "to": "self",
+      "note": "Opens confirmar-desconexion; on confirm returns to Cuentas y fuentes."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

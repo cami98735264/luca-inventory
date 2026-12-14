@@ -1,0 +1,25 @@
+{
+  "title": "Detalle de categoría",
+  "summary": "One category over time (6 months, average line, current month in coral), key stats, top places and its movements.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Comida"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Lugar / movimiento",
+      "to": "03-movimientos",
+      "note": "Filtered to that place and category."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}
