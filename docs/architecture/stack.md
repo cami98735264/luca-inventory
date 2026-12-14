@@ -1,6 +1,6 @@
-# Stack proposal
+# Stack
 
-- **Status:** Proposed. For discussion with the owner (decision **A1** in the [decision log](../decisions/README.md)).
+- **Status:** Accepted on 2026-12-14 (decisions **A1** and **A3** in the [decision log](../decisions/README.md)).
 - **Owner's starting point:** React Native + Cloudflare for the database, everything on free plans.
 - **Short answer:** agreed, with one adjustment. **The user's money data lives in SQLite on the phone, not in Cloudflare D1.** Cloudflare holds the account directory (D1), the encrypted backups (Durable Objects) and the forwarding inbox (Email Workers). This keeps offline mode real, keeps the backup end-to-end encrypted, and fits comfortably inside the free plans.
 
@@ -48,7 +48,7 @@ To be honest about "all free": these are needed regardless of the stack.
 
 | Item | Cost | Needed for |
 | --- | --- | --- |
-| Apple Developer Program | USD 99 / year | Publishing on the App Store, and Sign in with Apple |
+| Apple Developer Program | USD 99 / year, **deferred** (Android first) | Publishing on the App Store, and Sign in with Apple |
 | Google Play developer account | USD 25 once | Publishing on Google Play |
 | A domain (for example `luca.app` or a `.co`) | about USD 10–40 / year | Sign-in redirect URLs, the privacy policy and the forwarding address `@alertas.…` |
 | Gmail restricted-scope security assessment (CASA) | lab fees, typically hundreds to a few thousand USD per year, **only if Google requires it** | Gmail reading ([alert-access](../product/alert-access.md)) |
@@ -63,8 +63,12 @@ To be honest about "all free": these are needed regardless of the stack.
 | **Flutter** instead of React Native | Strong UI performance | Can't share TypeScript parsers with the Worker. The design repo's component recommendations are React-based |
 | **Native Kotlin + Swift** | Best platform access | Two apps to build and maintain, which is too much for this team size |
 
-## To discuss
+## Decisions
 
-1. **A1:** accept this stack, especially "data on the phone, Cloudflare for accounts, backup and forwarding" rather than D1 as the main database?
-2. **A2:** backup key approach: platform key sync plus a recovery code (true end-to-end encryption, one extra screen), or Luca holds the keys (simpler, but the copy changes)? See [architecture §4](README.md#4-security-and-privacy).
-3. Accept the non-free costs above, or launch Android-only first (USD 25 once) and add iPhone later?
+Accepted by the owner on 2026-12-14:
+1. **A1: data on the phone.** Money data lives in encrypted SQLite on the phone. Cloudflare holds only the account directory (D1), the end-to-end encrypted backup (Durable Objects) and the forwarding inbox (Email Workers).
+2. **A2: end-to-end backup keys.** Platform key sync plus a one-time recovery code. Luca never holds keys. See [architecture §4](README.md#4-security-and-privacy).
+3. **A3: Android first.** Version 1 is Android only, which needs only the Google Play fee (USD 25 once). The iPhone version comes later, together with:
+   - the Apple Developer Program (USD 99/year), which Sign in with Apple also needs, so Android v1 shows Google and Microsoft sign-in only;
+   - iCloud Keychain for backup keys;
+   - the iPhone alert workarounds in [alert-access](../product/alert-access.md) (statement import, the Shortcuts spike).

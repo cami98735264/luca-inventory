@@ -1,0 +1,89 @@
+{
+  "title": "Detalle de préstamo",
+  "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense.",
+  "states": [
+    {
+      "id": "abierto",
+      "label": "Abierto"
+    },
+    {
+      "id": "sugerencia-abono",
+      "label": "Sugerencia de abono"
+    },
+    {
+      "id": "con-abono",
+      "label": "Con un abono"
+    },
+    {
+      "id": "perdonar",
+      "label": "Pasar a gasto"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Registrar abono",
+      "to": "system:sheet",
+      "note": "Amount and account; partial payments allowed."
+    },
+    {
+      "label": "Sí, es un abono",
+      "to": "self",
+      "note": "Shows con-abono."
+    },
+    {
+      "label": "No, es otra cosa",
+      "to": "self",
+      "note": "Keeps the incoming money as income; asks again only for a different amount or sender."
+    },
+    {
+      "label": "Ya no me lo va a pagar",
+      "to": "self",
+      "note": "Shows perdonar."
+    },
+    {
+      "label": "Pasar a gasto",
+      "to": "02-inicio/prestamos",
+      "note": "Closes the loan; the rest becomes a Gasto · Otros dated today."
+    },
+    {
+      "label": "Poner fecha",
+      "to": "system:date-picker",
+      "note": "Optional reminder; Luca only notifies the user, never the other person."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "sugerencia-abono",
+      "match": "Sí, es un abono",
+      "go": "state:con-abono"
+    },
+    {
+      "state": "sugerencia-abono",
+      "match": "No, es otra cosa",
+      "go": "state:abierto"
+    },
+    {
+      "state": "con-abono",
+      "match": "Ya no me lo va a pagar",
+      "go": "state:perdonar"
+    },
+    {
+      "state": "abierto",
+      "match": "Ya no me lo va a pagar",
+      "go": "state:perdonar"
+    },
+    {
+      "state": "perdonar",
+      "match": "Cancelar",
+      "go": "state:con-abono"
+    }
+  ]
+}

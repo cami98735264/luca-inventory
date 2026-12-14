@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Movimientos](../) › **Detalle de movimiento**
 
-> One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded.
+> One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003).
 
 - **Screen id:** `03-movimientos/detalle-movimiento`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `gasto` | Gasto | <img src="states/gasto.png" width="160" alt="Detalle de movimiento: Gasto"> |
 | `transferencia` | Transferencia propia | <img src="states/transferencia.png" width="160" alt="Detalle de movimiento: Transferencia propia"> |
+| `pago-tarjeta` | Pago de tarjeta | <img src="states/pago-tarjeta.png" width="160" alt="Detalle de movimiento: Pago de tarjeta"> |
+| `confirmar-pago-tarjeta` | Primer pago: ¿es tu tarjeta? | <img src="states/confirmar-pago-tarjeta.png" width="160" alt="Detalle de movimiento: Primer pago: ¿es tu tarjeta?"> |
 
 **Dark mode** (first state): <img src="states/gasto@dark.png" width="160" alt="Detalle de movimiento, modo oscuro">
 
@@ -26,6 +28,9 @@
 | Categoría (chip) | `system:sheet` | ⚙ system | Category picker sheet. |
 | No es mía: marcar como gasto | Changes state on this same screen | ↻ state | Turns the transfer into an expense. |
 | Volver | Back to the previous screen | ← back |  |
+| Ver mi tarjeta | [Tarjeta de crédito](../../02-inicio/tarjeta/) | ↪ link | From pago-tarjeta. |
+| Sí, es mi tarjeta | Changes state on this same screen | ↻ state | Shows pago-tarjeta. Creates the card account; later payments to the same payee match automatically (undo from the movement). |
+| No, es un gasto | Changes state on this same screen | ↻ state | Keeps it as an expense on Lulo Bank and asks for a category. |
 
 ## Child screens
 

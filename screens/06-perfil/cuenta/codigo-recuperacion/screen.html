@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Código de recuperación</title>
+<meta name="luca-screen-height" content="960">
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../../tokens/themes.css">
+<link rel="stylesheet" href="../../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+<body>
+<section class="screen " data-state="mostrar" aria-label="Mostrar código"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:170px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><span class="grow"></span><span style=width:34px></span></div><div class="bigicon"><i data-lucide="key-round"></i></div><h1 class="t-headline-lg mt24">Guarda tu código de recuperación</h1>
+  <p class="t-body-md muted mt8">En un celular nuevo de la misma marca, tu copia se abre sola. Si cambias de marca o tu celular no tiene la copia de Google, vas a necesitar este código.</p><div class="code-box mt24" aria-label="Código de recuperación"><span>K7QF</span><span>2M9D</span><span>X4TR</span><span>8WHN</span><span>P3LC</span><span>6YBE</span></div>
+  <div class="row mt16" style="gap:8px"><button class="btn btn-secondary"><i data-lucide="copy"></i>Copiar</button><button class="btn btn-secondary"><i data-lucide="share-2"></i>Compartir</button></div>
+  <div class="mt16"><div class="alert alert-warning"><i data-lucide="triangle-alert"></i><span class="grow"><strong>Luca no puede ver ni recuperar este código.</strong> Si lo pierdes y también pierdes tu celular, nadie puede abrir tu copia.</span></div></div><div class="row mt16" style="min-height:44px"><span class="check" role="checkbox" aria-checked="false" aria-label="Lo guardé en un lugar seguro."></span><span class="t-body-md">Lo guardé en un lugar seguro.</span></div></div><div class="bottom-bar"><p class="t-body-sm muted center" style="margin-bottom:6px">Marca la casilla para continuar</p><button class="btn btn-primary" disabled>Listo</button></div></section><section class="screen " data-state="confirmado" aria-label="Confirmado"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:170px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><span class="grow"></span><span style=width:34px></span></div><div class="bigicon"><i data-lucide="key-round"></i></div><h1 class="t-headline-lg mt24">Guarda tu código de recuperación</h1>
+  <p class="t-body-md muted mt8">En un celular nuevo de la misma marca, tu copia se abre sola. Si cambias de marca o tu celular no tiene la copia de Google, vas a necesitar este código.</p><div class="code-box mt24" aria-label="Código de recuperación"><span>K7QF</span><span>2M9D</span><span>X4TR</span><span>8WHN</span><span>P3LC</span><span>6YBE</span></div>
+  <div class="row mt16" style="gap:8px"><button class="btn btn-secondary"><i data-lucide="copy"></i>Copiar</button><button class="btn btn-secondary"><i data-lucide="share-2"></i>Compartir</button></div>
+  <div class="mt16"><div class="alert alert-warning"><i data-lucide="triangle-alert"></i><span class="grow"><strong>Luca no puede ver ni recuperar este código.</strong> Si lo pierdes y también pierdes tu celular, nadie puede abrir tu copia.</span></div></div><div class="row mt16" style="min-height:44px"><span class="check on" role="checkbox" aria-checked="true" aria-label="Lo guardé en un lugar seguro."></span><span class="t-body-md">Lo guardé en un lugar seguro.</span></div></div><div class="bottom-bar"><button class="btn btn-primary">Listo</button></div></section>
+
+<script type="application/json" id="luca-proto">{"id":"06-perfil/cuenta/codigo-recuperacion","states":["mostrar","confirmado"],"tabs":{"Inicio":"../../../02-inicio/screen.html?proto#default","Movimientos":"../../../03-movimientos/screen.html?proto#default","Estadísticas":"../../../05-estadisticas/screen.html?proto#default","Perfil":"../../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../../04-cuentale/screen.html?proto#escuchando"},"ctas":[{"label":"Copiar","to":"system:clipboard","note":"","href":null},{"label":"Compartir","to":"system:share","note":"Share sheet, e.g. to a password manager.","href":null},{"label":"Lo guardé en un lugar seguro.","to":"self","note":"Shows confirmado.","href":null},{"label":"Listo","to":"06-perfil/cuenta","note":"Enabled only after ticking the acknowledgement.","href":"../screen.html?proto#con-cuenta"},{"label":"Volver","to":"back","note":"","href":null}],"hotspots":[{"state":"mostrar","selector":".check, .check + span","go":"state:confirmado","href":null}]}</script>
+<script src="../../../_kit/kit.js"></script>
+</body>
+</html>

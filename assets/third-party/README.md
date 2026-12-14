@@ -27,3 +27,8 @@
 | `ai-providers/openrouter.svg` | OpenRouter | [Simple Icons](https://simpleicons.org/) 16.41.0 (`simple-icons` on npm, CC0-1.0 library), `icons/openrouter.svg` | Monochrome brand glyph |
 
 App icons are used for banks and wallets because they are the square marks each institution publishes itself, and they read well at the 22–40 px sizes used in lists and the balance card.
+## Missing official files (neutral icon in use)
+
+| Mark | Where it's needed | Status |
+| --- | --- | --- |
+| RappiCard | `02-inicio/tarjeta`, Cuentas y fuentes, Movimientos (card payment) | Not downloaded yet: rappicard.co blocks automated access, and the card has no separate Google Play app. The mockups use Lucide `credit-card`. Add the issuer's official file here, then replace the icon. |

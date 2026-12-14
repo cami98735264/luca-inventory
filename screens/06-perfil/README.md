@@ -32,6 +32,7 @@
 | Privacidad y datos | [Privacidad y datos](privacidad-y-datos/) | ⤵ child |  |
 | Bloquear con huella | Changes state on this same screen | ↻ state | Toggle; asks for the fingerprint to enable. |
 | Tab bar | Bottom tab bar (Inicio, Movimientos, Estadísticas, Perfil) | ▦ tabs |  |
+| Préstamos | [Préstamos](../02-inicio/prestamos/) | ↪ link |  |
 
 ## Child screens
 

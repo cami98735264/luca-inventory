@@ -1,0 +1,55 @@
+{
+  "title": "Tarjeta de crédito",
+  "summary": "One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Third-party mark: neutral icon until the official RappiCard file is added.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Resumen"
+    },
+    {
+      "id": "registrar-pago",
+      "label": "Registrar pago"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Registrar pago",
+      "to": "self",
+      "note": "Shows registrar-pago."
+    },
+    {
+      "label": "Guardar pago",
+      "to": "self",
+      "note": "Saves a card payment (transfer) and returns to default."
+    },
+    {
+      "label": "Fila de movimiento",
+      "to": "03-movimientos/detalle-movimiento"
+    },
+    {
+      "label": "Ver las 18 compras",
+      "to": "03-movimientos",
+      "note": "Filtered to this card since the last cut-off."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 1180,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "registrar-pago",
+      "match": "Cancelar",
+      "go": "state:default"
+    },
+    {
+      "state": "registrar-pago",
+      "match": "Guardar pago",
+      "go": "state:default"
+    }
+  ]
+}

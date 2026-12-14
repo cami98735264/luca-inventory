@@ -7,10 +7,13 @@ Decisions that change the product, the data model or the architecture. Each has 
 
 | # | Decision | Status | Where |
 | --- | --- | --- | --- |
-| 0001 | Loans between people are their own movement type (Préstamo), excluded from spending and budgets | Proposed | [0001-loans-between-people.md](0001-loans-between-people.md) |
-| 0002 | Default categories: 12 spending + Otros, 7 income; savings and card payments are transfers | Proposed | [0002-default-categories.md](0002-default-categories.md) |
-| 0003 | Credit cards: card = account holding debt; purchases are spending on the purchase date; paying the card (e.g. RappiCard from Lulo) is a card payment (transfer), never spending; cut-off, due date, cuotas, reminders | Proposed | [0003-credit-cards.md](0003-credit-cards.md) |
-| A1 | Stack: Expo/React Native, money data in SQLite on the phone, Cloudflare (Workers, D1, Durable Objects, Email Workers) for accounts, encrypted backup and forwarding | Proposed | [../architecture/stack.md](../architecture/stack.md) |
-| A2 | Backup keys: platform key sync + recovery code (end-to-end) vs. Luca-held keys | Proposed | [../architecture/README.md](../architecture/README.md#4-security-and-privacy) |
+| 0001 | Loans between people are their own movement type (Préstamo), excluded from spending and budgets | Accepted | [0001-loans-between-people.md](0001-loans-between-people.md) |
+| 0002 | Default categories: 12 spending + Otros, 7 income; savings and card payments are transfers | Accepted | [0002-default-categories.md](0002-default-categories.md) |
+| 0003 | Credit cards: card = account holding debt; purchases are spending on the purchase date; paying the card (e.g. RappiCard from Lulo) is a card payment (transfer), never spending; cut-off, due date, cuotas, reminders | Accepted | [0003-credit-cards.md](0003-credit-cards.md) |
+| A1 | Stack: Expo/React Native, money data in encrypted SQLite on the phone (not D1), Cloudflare (Workers, D1, Durable Objects, Email Workers) for accounts, encrypted backup and forwarding | Accepted | [../architecture/stack.md](../architecture/stack.md) |
+| A2 | Backup keys: end-to-end. The data key syncs through the platform (Android Block Store, later iCloud Keychain) and a one-time recovery code covers other platforms; Luca never holds keys | Accepted | [../architecture/README.md](../architecture/README.md#4-security-and-privacy) |
+| A3 | Android first. iPhone later (Apple developer programme, Sign in with Apple, iPhone alert workarounds) | Accepted | [../architecture/stack.md](../architecture/stack.md#decisions) |
+
+All five were accepted by the owner on 2026-12-14.
 
 When a decision is accepted, change its status here and in its file, then update every screen, doc and index it affects in the same commit.

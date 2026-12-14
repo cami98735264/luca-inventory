@@ -1,0 +1,50 @@
+{
+  "title": "Código de recuperación",
+  "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees it; the acknowledgement starts unticked.",
+  "states": [
+    {
+      "id": "mostrar",
+      "label": "Mostrar código"
+    },
+    {
+      "id": "confirmado",
+      "label": "Confirmado"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Copiar",
+      "to": "system:clipboard"
+    },
+    {
+      "label": "Compartir",
+      "to": "system:share",
+      "note": "Share sheet, e.g. to a password manager."
+    },
+    {
+      "label": "Lo guardé en un lugar seguro.",
+      "to": "self",
+      "note": "Shows confirmado."
+    },
+    {
+      "label": "Listo",
+      "to": "06-perfil/cuenta",
+      "note": "Enabled only after ticking the acknowledgement."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 960,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "mostrar",
+      "selector": ".check, .check + span",
+      "go": "state:confirmado"
+    }
+  ]
+}

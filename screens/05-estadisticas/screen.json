@@ -1,6 +1,6 @@
 {
   "title": "Estadísticas",
-  "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements.",
+  "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003).",
   "states": [
     {
       "id": "default",

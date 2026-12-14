@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Estadísticas**
 
-> Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements.
+> Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003).
 
 - **Screen id:** `05-estadisticas`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)

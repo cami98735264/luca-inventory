@@ -27,7 +27,9 @@
 | Cerrar sesión | [Bienvenida](../../01-bienvenida/) | ↪ link | After confirming; local data is removed from this phone, the backup stays. |
 | Eliminar mi cuenta | [Borrar todos mis datos](../privacidad-y-datos/borrar-datos/) | ↪ link |  |
 | Volver | Back to the previous screen | ← back |  |
+| Código de recuperación | [Código de recuperación](codigo-recuperacion/) | ⤵ child | Decision A2: shows or regenerates the recovery code. |
 
 ## Child screens
 
-- [Respaldar con una cuenta](respaldar/): Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm.
+- [Código de recuperación](codigo-recuperacion/): Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees it; the acknowledgement starts unticked.
+- [Respaldar con una cuenta](respaldar/): Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2).

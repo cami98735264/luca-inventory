@@ -1,6 +1,6 @@
 # 0003 · Credit cards
 
-- **Status:** Proposed, waiting for the owner's approval
+- **Status:** Accepted by the owner on 2026-12-14. Applied to the screens, DESIGN.md and docs.
 - **Raised by:** the owner. "I pay everything with my RappiCard, and at the end of the month I pay the full debt from my Lulo Bank account."
 - **Affects:** data model, alert parsing and matching, Inicio, Movimientos, Estadísticas, budgets, Cuentas y fuentes, notifications
 - **Related:** [0001 loans](0001-loans-between-people.md) (loans between people, not cards), [0002 categories](0002-default-categories.md) (card payments are transfers)
@@ -42,25 +42,26 @@ Colombian cards ask "¿a cuántas cuotas?" at checkout.
 - If the card **isn't connected**, Luca asks once: "¿Este pago es de una tarjeta de crédito tuya?". If yes, it creates the card account so later payments match automatically. That means purchases are only counted if the card's alerts reach Luca. If the user only connects Lulo, Luca says so plainly: "Para ver en qué gastaste, conecta las alertas de tu RappiCard."
 - Like loans, Luca **suggests** the match the first time and the user confirms. After that, the same payee is matched automatically, and the user can undo it.
 
-### 4. Where it appears (design changes if approved)
+### 4. Where it appears (applied)
 
 - **Inicio:**
   - The balance card keeps showing **money you have** (savings, wallets, cash).
   - A separate line below it: **"Tarjetas: debes $1.230.000 · paga antes del 5 de enero"**, in quiet text and amber when the due date is 3 days away or less.
   - It's a line, not a second hero card, so coral stays the screen's single point of attention.
-- **Tarjeta (new screen,** from the Inicio line and from Cuentas y fuentes):
+- **Tarjeta (new screen `02-inicio/tarjeta`,** from the Inicio line and from Cuentas y fuentes; states `default`, `registrar-pago`):
   - Debt now, and the current statement: "Corte 25 dic · Pago total $1.230.000 · Pago mínimo $123.000 · Fecha límite 5 ene".
   - *Cupo disponible*, with a meter.
   - Purchases since the last cut-off.
   - Installment plans in progress.
   - "Registrar pago".
 - **Movimientos:**
+  - The first card payment asks "¿Este pago es de una tarjeta de crédito tuya?" (`detalle-movimiento`, state `confirmar-pago-tarjeta`); after that it shows as `pago-tarjeta`.
   - Card purchases show the card's icon.
   - A card payment shows as *Pago de tarjeta* with an arrow icon, in neutral ink, and excluded from the month total.
 - **Estadísticas:** spending includes card purchases. "Pagos de tarjeta" are excluded, with a footnote.
 - **Notifications** (Preferencias): "Recordarme pagar la tarjeta" 3 days before the due date. On by default once a card exists.
 - **Statement import:** a card statement (*extracto*) fills in cut-off, due date, payment total and *cuotas*, and reconciles any purchases Luca missed.
-- **Third-party logos:** the RappiCard and other issuers' marks are added from official sources to `assets/third-party/banks/`, never drawn.
+- **Third-party logos:** the RappiCard and other issuers' marks are added from official sources to `assets/third-party/banks/`, never drawn. RappiCard's official file couldn't be downloaded yet (its site blocks automated access), so the mockups use the neutral `credit-card` icon until it's added.
 
 ### 5. What Luca does not do
 

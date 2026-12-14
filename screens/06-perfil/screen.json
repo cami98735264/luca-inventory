@@ -53,6 +53,10 @@
     {
       "label": "Tab bar",
       "to": "tabs"
+    },
+    {
+      "label": "Préstamos",
+      "to": "02-inicio/prestamos"
     }
   ],
   "render": {

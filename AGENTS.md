@@ -6,7 +6,7 @@ Instructions for AI agents (Claude Code, Codex, Cursor, Copilot, Gemini, etc.) w
 
 `luca-inventory` is the **single source of truth for Luca's identity**: product purpose, design system, design tokens, brand assets, voice and usage examples. Luca is a Colombian personal-finance mobile app that tracks money automatically by reading bank, neobank and wallet alerts from email, SMS and push notifications. Users can also describe movements by voice or text for an AI to turn into records, and explore them through advanced charts and statistics.
 
-There is no app code here: the project is in the **design phase**, moving toward build. Do not add implementation code (app scaffolds, component code); add specs, tokens, mockups, architecture docs and decision records. The architecture draft is in `docs/architecture/`, and decisions with their status are in `docs/decisions/`. Treat *Proposed* decisions as not binding. This repo is consumed *by* app/web repos and by agents that need to know how Luca looks, sounds and behaves.
+There is no app code here: the project is in the **design phase**, moving toward build. Do not add implementation code (app scaffolds, component code); add specs, tokens, mockups, architecture docs and decision records. The architecture is in `docs/architecture/`, and decisions with their status are in `docs/decisions/`. *Accepted* decisions are binding; *Proposed* ones are not. This repo is consumed *by* app/web repos and by agents that need to know how Luca looks, sounds and behaves.
 
 ## Read in this order
 
@@ -41,8 +41,8 @@ docs/brand/logo.md
 docs/brand/voice-and-tone.md
 logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg, luca-icon.svg
 logos/archive/             ← retired v1 logos (never use)
-docs/architecture/          ← system shape (local-first), components, data model, security, open questions; stack.md = stack proposal + free-tier budget
-docs/decisions/             ← decision log (README.md) + records: 0001 loans, 0002 categories, 0003 credit cards; A1 stack, A2 backup keys
+docs/architecture/          ← system shape (local-first), components, data model, security, open questions; stack.md = accepted stack + free-tier budget
+docs/decisions/             ← decision log (README.md) + records: 0001 loans, 0002 categories, 0003 credit cards; A1 stack, A2 backup keys, A3 Android first (all accepted)
 docs/research/              ← expert review (findings, open decisions), usability test plan (postponed) + results template
 assets/third-party/        ← official third-party logos used in mockups + README with the source of each file
 tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),

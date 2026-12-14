@@ -34,7 +34,7 @@
       "id": "01-bienvenida/elegir-cuenta",
       "parent": "01-bienvenida",
       "title": "Elegir cuenta",
-      "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone.",
+      "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2).",
       "states": [
         {
           "id": "default",
@@ -45,6 +45,11 @@
           "id": "entrar",
           "label": "Ya tengo cuenta",
           "png": "01-bienvenida/elegir-cuenta/states/entrar.png"
+        },
+        {
+          "id": "pedir-codigo",
+          "label": "Pedir código de recuperación",
+          "png": "01-bienvenida/elegir-cuenta/states/pedir-codigo.png"
         },
         {
           "id": "texto-grande",
@@ -97,6 +102,18 @@
           "to": "self",
           "note": "From entrar: back to the default choice (account or offline).",
           "type": "self"
+        },
+        {
+          "label": "Abrir mi copia",
+          "to": "02-inicio",
+          "note": "From pedir-codigo: decrypts the backup on the phone and restores it.",
+          "type": "link"
+        },
+        {
+          "label": "No tengo el código",
+          "to": "system:sheet",
+          "note": "Explains honestly that without the code the backup cannot be opened; offers Empezar de cero with this account.",
+          "type": "system"
         }
       ],
       "children": [
@@ -572,7 +589,7 @@
       "id": "02-inicio",
       "parent": null,
       "title": "Inicio",
-      "summary": "Home tab: total balance across all sources, at most one insight, recent movements.",
+      "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight, recent movements.",
       "states": [
         {
           "id": "default",
@@ -644,10 +661,24 @@
           "to": "tabs",
           "note": "Movimientos, Estadísticas, Perfil.",
           "type": "tabs"
+        },
+        {
+          "label": "Tarjetas",
+          "to": "02-inicio/tarjeta",
+          "note": "Card debt and due date, apart from the balance (decision 0003).",
+          "type": "child"
+        },
+        {
+          "label": "Préstamos",
+          "to": "02-inicio/prestamos",
+          "note": "What others owe you and what you owe (decision 0001).",
+          "type": "child"
         }
       ],
       "children": [
-        "02-inicio/notificaciones"
+        "02-inicio/notificaciones",
+        "02-inicio/prestamos",
+        "02-inicio/tarjeta"
       ]
     },
     {
@@ -677,6 +708,168 @@
         {
           "label": "Ajustes (engranaje)",
           "to": "06-perfil/preferencias-notificaciones",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "02-inicio/prestamos",
+      "parent": "02-inicio",
+      "title": "Préstamos",
+      "summary": "Loans between people (decision 0001), grouped into Te deben and Debes with totals. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Lista",
+          "png": "02-inicio/prestamos/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Tu hermano",
+          "to": "02-inicio/prestamos/detalle-prestamo",
+          "note": "Each row opens its loan.",
+          "type": "child"
+        },
+        {
+          "label": "Tienda Don José",
+          "to": "02-inicio/prestamos/detalle-prestamo",
+          "note": "Same screen, direction Debes.",
+          "type": "child"
+        },
+        {
+          "label": "Agregar préstamo",
+          "to": "03-movimientos/agregar-movimiento",
+          "note": "Manual entry with type Préstamo; voice also works (\"le presté…\", \"me prestó…\", \"quedé debiendo…\").",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "02-inicio/prestamos/detalle-prestamo"
+      ]
+    },
+    {
+      "id": "02-inicio/prestamos/detalle-prestamo",
+      "parent": "02-inicio/prestamos",
+      "title": "Detalle de préstamo",
+      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense.",
+      "states": [
+        {
+          "id": "abierto",
+          "label": "Abierto",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/abierto.png"
+        },
+        {
+          "id": "sugerencia-abono",
+          "label": "Sugerencia de abono",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/sugerencia-abono.png"
+        },
+        {
+          "id": "con-abono",
+          "label": "Con un abono",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/con-abono.png"
+        },
+        {
+          "id": "perdonar",
+          "label": "Pasar a gasto",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/perdonar.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Registrar abono",
+          "to": "system:sheet",
+          "note": "Amount and account; partial payments allowed.",
+          "type": "system"
+        },
+        {
+          "label": "Sí, es un abono",
+          "to": "self",
+          "note": "Shows con-abono.",
+          "type": "self"
+        },
+        {
+          "label": "No, es otra cosa",
+          "to": "self",
+          "note": "Keeps the incoming money as income; asks again only for a different amount or sender.",
+          "type": "self"
+        },
+        {
+          "label": "Ya no me lo va a pagar",
+          "to": "self",
+          "note": "Shows perdonar.",
+          "type": "self"
+        },
+        {
+          "label": "Pasar a gasto",
+          "to": "02-inicio/prestamos",
+          "note": "Closes the loan; the rest becomes a Gasto · Otros dated today.",
+          "type": "link"
+        },
+        {
+          "label": "Poner fecha",
+          "to": "system:date-picker",
+          "note": "Optional reminder; Luca only notifies the user, never the other person.",
+          "type": "system"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "02-inicio/tarjeta",
+      "parent": "02-inicio",
+      "title": "Tarjeta de crédito",
+      "summary": "One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Third-party mark: neutral icon until the official RappiCard file is added.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Resumen",
+          "png": "02-inicio/tarjeta/states/default.png"
+        },
+        {
+          "id": "registrar-pago",
+          "label": "Registrar pago",
+          "png": "02-inicio/tarjeta/states/registrar-pago.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Registrar pago",
+          "to": "self",
+          "note": "Shows registrar-pago.",
+          "type": "self"
+        },
+        {
+          "label": "Guardar pago",
+          "to": "self",
+          "note": "Saves a card payment (transfer) and returns to default.",
+          "type": "self"
+        },
+        {
+          "label": "Fila de movimiento",
+          "to": "03-movimientos/detalle-movimiento",
+          "type": "link"
+        },
+        {
+          "label": "Ver las 18 compras",
+          "to": "03-movimientos",
+          "note": "Filtered to this card since the last cut-off.",
           "type": "link"
         },
         {
@@ -734,6 +927,18 @@
           "label": "Tab bar",
           "to": "tabs",
           "type": "tabs"
+        },
+        {
+          "label": "Pago de tu RappiCard",
+          "to": "03-movimientos/detalle-movimiento",
+          "note": "Opens the pago-tarjeta state (decision 0003).",
+          "type": "child"
+        },
+        {
+          "label": "Le prestaste a tu hermano",
+          "to": "02-inicio/prestamos/detalle-prestamo",
+          "note": "Loan movements open their loan (decision 0001).",
+          "type": "link"
         }
       ],
       "children": [
@@ -777,7 +982,7 @@
       "id": "03-movimientos/detalle-movimiento",
       "parent": "03-movimientos",
       "title": "Detalle de movimiento",
-      "summary": "One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded.",
+      "summary": "One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003).",
       "states": [
         {
           "id": "gasto",
@@ -788,6 +993,16 @@
           "id": "transferencia",
           "label": "Transferencia propia",
           "png": "03-movimientos/detalle-movimiento/states/transferencia.png"
+        },
+        {
+          "id": "pago-tarjeta",
+          "label": "Pago de tarjeta",
+          "png": "03-movimientos/detalle-movimiento/states/pago-tarjeta.png"
+        },
+        {
+          "id": "confirmar-pago-tarjeta",
+          "label": "Primer pago: ¿es tu tarjeta?",
+          "png": "03-movimientos/detalle-movimiento/states/confirmar-pago-tarjeta.png"
         }
       ],
       "ctas": [
@@ -812,6 +1027,24 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Ver mi tarjeta",
+          "to": "02-inicio/tarjeta",
+          "note": "From pago-tarjeta.",
+          "type": "link"
+        },
+        {
+          "label": "Sí, es mi tarjeta",
+          "to": "self",
+          "note": "Shows pago-tarjeta. Creates the card account; later payments to the same payee match automatically (undo from the movement).",
+          "type": "self"
+        },
+        {
+          "label": "No, es un gasto",
+          "to": "self",
+          "note": "Keeps it as an expense on Lulo Bank and asks for a category.",
+          "type": "self"
         }
       ],
       "children": [
@@ -1019,7 +1252,7 @@
       "id": "05-estadisticas",
       "parent": null,
       "title": "Estadísticas",
-      "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements.",
+      "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003).",
       "states": [
         {
           "id": "default",
@@ -1078,7 +1311,7 @@
       "states": [
         {
           "id": "default",
-          "label": "Comida",
+          "label": "Mercado",
           "png": "05-estadisticas/detalle-categoria/states/default.png"
         }
       ],
@@ -1166,6 +1399,11 @@
           "label": "Tab bar",
           "to": "tabs",
           "type": "tabs"
+        },
+        {
+          "label": "Préstamos",
+          "to": "02-inicio/prestamos",
+          "type": "link"
         }
       ],
       "children": [
@@ -1260,17 +1498,73 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Código de recuperación",
+          "to": "06-perfil/cuenta/codigo-recuperacion",
+          "note": "Decision A2: shows or regenerates the recovery code.",
+          "type": "child"
         }
       ],
       "children": [
+        "06-perfil/cuenta/codigo-recuperacion",
         "06-perfil/cuenta/respaldar"
       ]
+    },
+    {
+      "id": "06-perfil/cuenta/codigo-recuperacion",
+      "parent": "06-perfil/cuenta",
+      "title": "Código de recuperación",
+      "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees it; the acknowledgement starts unticked.",
+      "states": [
+        {
+          "id": "mostrar",
+          "label": "Mostrar código",
+          "png": "06-perfil/cuenta/codigo-recuperacion/states/mostrar.png"
+        },
+        {
+          "id": "confirmado",
+          "label": "Confirmado",
+          "png": "06-perfil/cuenta/codigo-recuperacion/states/confirmado.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Copiar",
+          "to": "system:clipboard",
+          "type": "system"
+        },
+        {
+          "label": "Compartir",
+          "to": "system:share",
+          "note": "Share sheet, e.g. to a password manager.",
+          "type": "system"
+        },
+        {
+          "label": "Lo guardé en un lugar seguro.",
+          "to": "self",
+          "note": "Shows confirmado.",
+          "type": "self"
+        },
+        {
+          "label": "Listo",
+          "to": "06-perfil/cuenta",
+          "note": "Enabled only after ticking the acknowledgement.",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
     },
     {
       "id": "06-perfil/cuenta/respaldar",
       "parent": "06-perfil/cuenta",
       "title": "Respaldar con una cuenta",
-      "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm.",
+      "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2).",
       "states": [
         {
           "id": "default",
@@ -1296,14 +1590,21 @@
           "type": "system"
         },
         {
-          "label": "Listo",
-          "to": "06-perfil",
-          "type": "link"
-        },
-        {
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Guardar mi código",
+          "to": "06-perfil/cuenta/codigo-recuperacion",
+          "note": "From listo (decision A2).",
+          "type": "link"
+        },
+        {
+          "label": "Más tarde",
+          "to": "06-perfil",
+          "note": "Tu cuenta keeps a reminder row.",
+          "type": "link"
         }
       ],
       "children": []
@@ -1347,6 +1648,12 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "RappiCard",
+          "to": "02-inicio/tarjeta",
+          "note": "Cards hold debt and are listed apart from the money you have (decision 0003). Neutral icon until the official RappiCard file is added.",
+          "type": "link"
         }
       ],
       "children": [

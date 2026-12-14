@@ -29,6 +29,11 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "RappiCard",
+      "to": "02-inicio/tarjeta",
+      "note": "Cards hold debt and are listed apart from the money you have (decision 0003). Neutral icon until the official RappiCard file is added."
     }
   ],
   "render": {

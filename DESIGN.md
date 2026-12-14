@@ -428,6 +428,26 @@ components:
     textColor: "{colors.brand-ink}"
     rounded: "{rounded.lg}"
     size: 72px
+  tag:
+    backgroundColor: "{colors.surface-sunken}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.full}"
+    height: 20px
+  credit-limit-track:
+    backgroundColor: "{colors.surface-sunken}"
+    rounded: "{rounded.full}"
+    height: 8px
+  credit-limit-fill:
+    backgroundColor: "{colors.primary-strong}"
+    rounded: "{rounded.full}"
+    height: 8px
+  recovery-code:
+    backgroundColor: "{colors.surface-sunken}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.lg}"
+    padding: 18px
   budget-meter-track:
     backgroundColor: "{colors.surface-sunken}"
     rounded: "{rounded.full}"
@@ -582,6 +602,10 @@ All text/background pairs defined in `components` meet **WCAG AA (≥ 4.5:1)**; 
 - **Income** uses `income` (#27724A) with a leading `+`.
 - **Expenses** use **Ink** with a leading `−`. Spending is normal, not an error, so **never** colour expenses red or coral.
 - **Transfers between the user's own accounts** use Ink-muted with a ⇄ icon and are excluded from totals.
+- **Card payments** (paying your own credit card from another account, e.g. Lulo → RappiCard) are transfers: Ink-muted, ⇄, never counted as spending, because the purchases were counted on the day they were made ([decision 0003](docs/decisions/0003-credit-cards.md)).
+- **Loans between people** use Ink-muted without a sign, a neutral `hand-coins` icon and a `tag` ("Te debe" / "Debes"). They are excluded from spending, income and budgets ([decision 0001](docs/decisions/0001-loans-between-people.md)).
+- **Debt is never mixed into the balance.** `card-balance` shows only money the user has. Card debt and loans appear on a separate quiet line below it; a due date 3 days away or less turns that line's text `warning`, never `error`.
+- **Category colours** come from the default list in [decision 0002](docs/decisions/0002-default-categories.md) and follow the chart rule below: the 5 biggest categories get `chart-1…5` (stored, so they don't jump around), every other one uses `chart-other`.
 
 **Status:** `error` (#C8372D), `warning` (#8A5200) and `info` (#2F6FB0), each with a `-soft` background. Always pair status colours with an icon and text. `error` is reserved for real failures (sync errors, a disconnected source), never for spending.
 
@@ -672,6 +696,10 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 - **`toast`**: short confirmation with an optional "Deshacer", 5 s.
 - **`tab-bar`** / **`tab-bar-active`**: 5 slots; the centre slot is the voice button.
 - **`progress-track`** / **`progress-fill`**, **`divider`**.
+- **`tag`**: 20 px pill, `surface-sunken` with `ink-muted` `label-sm` text, after a row title. Only for states the amount can't show ("Te debe", "Debes").
+- **Pending line (Inicio)**: a `list-group` right under `card-balance` with up to two `list-row`s, "Tarjetas" ("Debes $1.230.000 · paga antes del 5 de enero") and "Préstamos" ("Te deben $50.000 · debes $38.000"). Shown only when not zero. It's a line, not a second hero, so coral stays the screen's single point of attention.
+- **`credit-limit-track`** / **`-fill`**: 8 px meter of used credit on a card, with the available amount written next to it ("Cupo disponible: $2.770.000 de $4.000.000"). `primary-strong`, not coral and not red: using credit is normal.
+- **`recovery-code`**: the one-time backup code ([decision A2](docs/architecture/README.md#4-security-and-privacy)) in 6 groups of 4, monospace, on `surface-sunken`, with Copiar and Compartir, an `alert-warning` that Luca can't recover it, and an unticked `checkbox` ("Lo guardé en un lugar seguro.") that enables "Listo".
 - **`alert-success`**: a finished action that needs a lasting note (backup done, file ready). Transient confirmations use `toast` instead.
 
 **Forms and controls**
@@ -694,6 +722,8 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 **Accounts and sign-in**: product rules in [`docs/product/description.md`](docs/product/description.md#accounts-with-an-account-or-fully-offline), screens in [`screens/01-bienvenida/elegir-cuenta/`](screens/01-bienvenida/elegir-cuenta/)
 - **Returning users (`elegir-cuenta`, state `entrar`)**: "Ya tengo cuenta" on the welcome screen opens a sign-in-only view, never the account-or-offline choice. It says plainly that data from offline mode stayed on the other phone and can't be brought over, with "Empezar de cero" as the way out.
 - **Before any third-party permission dialog, explain its wording.** When the system or provider dialog will sound broader than what Luca does (Google says Luca can "ver tus mensajes de correo electrónico"), show a `bottom-sheet` first. It quotes the dialog's words, then says what Luca actually does (bank senders only, read on the phone, can't send or delete), with "Continuar a Google" and "Cancelar". Same pattern as the Android permission explainers.
+- **Restoring without the key (`elegir-cuenta`, state `pedir-codigo`)**: when the backup key isn't on the new phone (another platform, or no key sync), ask for the recovery code. "No tengo el código" explains honestly that the backup can't be opened without it.
+- **Android first ([decision A3](docs/decisions/README.md))**: version 1 ships on Android. Sign in with Apple needs Apple's developer programme, so Android v1 shows Google and Microsoft only; the Apple button appears with the iPhone release. The mockups keep all three because the design covers both platforms.
 - **Choosing an account (`elegir-cuenta`)**: the sign-in buttons stacked full-width, in this order: Google, Apple, Microsoft. Below a divider ("o"), **"Usar sin cuenta"** as a `button-text`, never hidden or styled as second-class beyond that. Legal links (`caption`) at the bottom. No Luca password field exists anywhere.
 - **`sign-in-button`**: 54 px pill, white with a 1 px `border` ring, `label-lg` Ink text "Continuar con …", the provider's **official** mark at 20–22 px on the left. All three providers use this **same** button, so the labels match in size and weight. Apple's mark is Apple's **official logo-only asset**, the form Apple's guidelines allow for custom "Continuar con Apple" buttons, in the "white with outline" style. The buttons stay white in dark mode too; all three providers allow white buttons on dark backgrounds. Each provider's own guidelines win over this file (see the third-party rules below).
 - **Offline-mode confirmation (`sin-cuenta`)**: a plain list of what the user gives up (no backup, no other devices, data lost with the phone), one `alert-warning` with the loss sentence, and an unchecked `checkbox` **"Entiendo que mis datos solo estarán en este celular."** that enables `button-primary` "Continuar sin cuenta". A `button-text` "Mejor crear una cuenta" goes back. No dark patterns: equal honesty both ways, no countdowns, no guilt copy.

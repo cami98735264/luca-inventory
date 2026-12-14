@@ -1,6 +1,6 @@
 {
   "title": "Detalle de movimiento",
-  "summary": "One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded.",
+  "summary": "One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003).",
   "states": [
     {
       "id": "gasto",
@@ -9,6 +9,14 @@
     {
       "id": "transferencia",
       "label": "Transferencia propia"
+    },
+    {
+      "id": "pago-tarjeta",
+      "label": "Pago de tarjeta"
+    },
+    {
+      "id": "confirmar-pago-tarjeta",
+      "label": "Primer pago: ¿es tu tarjeta?"
     }
   ],
   "ctas": [
@@ -29,10 +37,42 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Ver mi tarjeta",
+      "to": "02-inicio/tarjeta",
+      "note": "From pago-tarjeta."
+    },
+    {
+      "label": "Sí, es mi tarjeta",
+      "to": "self",
+      "note": "Shows pago-tarjeta. Creates the card account; later payments to the same payee match automatically (undo from the movement)."
+    },
+    {
+      "label": "No, es un gasto",
+      "to": "self",
+      "note": "Keeps it as an expense on Lulo Bank and asks for a category."
     }
   ],
   "render": {
     "height": 844,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "confirmar-pago-tarjeta",
+      "match": "Sí, es mi tarjeta",
+      "go": "state:pago-tarjeta"
+    },
+    {
+      "state": "confirmar-pago-tarjeta",
+      "match": "No, es un gasto",
+      "go": "state:gasto"
+    },
+    {
+      "state": "pago-tarjeta",
+      "match": "Ver mi tarjeta",
+      "go": "02-inicio/tarjeta#default"
+    }
+  ]
 }

@@ -13,7 +13,7 @@
 
 | State | What it shows | Render |
 | --- | --- | --- |
-| `default` | Comida | <img src="states/default.png" width="160" alt="Detalle de categoría: Comida"> |
+| `default` | Mercado | <img src="states/default.png" width="160" alt="Detalle de categoría: Mercado"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Detalle de categoría, modo oscuro">
 

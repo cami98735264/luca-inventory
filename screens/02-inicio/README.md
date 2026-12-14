@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Inicio**
 
-> Home tab: total balance across all sources, at most one insight, recent movements.
+> Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight, recent movements.
 
 - **Screen id:** `02-inicio`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -33,7 +33,11 @@
 | Conectar una fuente | [Conectar fuentes](../01-bienvenida/elegir-cuenta/conectar-fuentes/) | ↪ link | From the empty state. |
 | Botón de voz | [Cuéntale a Luca](../04-cuentale/) | ↪ link |  |
 | Tab bar | Bottom tab bar (Inicio, Movimientos, Estadísticas, Perfil) | ▦ tabs | Movimientos, Estadísticas, Perfil. |
+| Tarjetas | [Tarjeta de crédito](tarjeta/) | ⤵ child | Card debt and due date, apart from the balance (decision 0003). |
+| Préstamos | [Préstamos](prestamos/) | ⤵ child | What others owe you and what you owe (decision 0001). |
 
 ## Child screens
 
 - [Notificaciones](notificaciones/): Inbox of in-app notices: new income, budget warnings, renewals, weekly summary, sync problems.
+- [Préstamos](prestamos/): Loans between people (decision 0001), grouped into Te deben and Debes with totals. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.
+- [Tarjeta de crédito](tarjeta/): One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Third-party mark: neutral icon until the official RappiCard file is added.

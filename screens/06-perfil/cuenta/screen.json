@@ -33,6 +33,11 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Código de recuperación",
+      "to": "06-perfil/cuenta/codigo-recuperacion",
+      "note": "Decision A2: shows or regenerates the recovery code."
     }
   ],
   "render": {

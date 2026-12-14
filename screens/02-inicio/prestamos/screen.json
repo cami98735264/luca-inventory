@@ -1,0 +1,42 @@
+{
+  "title": "Préstamos",
+  "summary": "Loans between people (decision 0001), grouped into Te deben and Debes with totals. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Lista"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Tu hermano",
+      "to": "02-inicio/prestamos/detalle-prestamo",
+      "note": "Each row opens its loan."
+    },
+    {
+      "label": "Tienda Don José",
+      "to": "02-inicio/prestamos/detalle-prestamo",
+      "note": "Same screen, direction Debes."
+    },
+    {
+      "label": "Agregar préstamo",
+      "to": "03-movimientos/agregar-movimiento",
+      "note": "Manual entry with type Préstamo; voice also works (\"le presté…\", \"me prestó…\", \"quedé debiendo…\")."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Tu hermano",
+      "go": "02-inicio/prestamos/detalle-prestamo#abierto"
+    }
+  ]
+}

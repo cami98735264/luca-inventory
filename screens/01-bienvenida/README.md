@@ -26,4 +26,4 @@
 
 ## Child screens
 
-- [Elegir cuenta](elegir-cuenta/): Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone.
+- [Elegir cuenta](elegir-cuenta/): Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2).

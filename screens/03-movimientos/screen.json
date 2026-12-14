@@ -35,10 +35,32 @@
     {
       "label": "Tab bar",
       "to": "tabs"
+    },
+    {
+      "label": "Pago de tu RappiCard",
+      "to": "03-movimientos/detalle-movimiento",
+      "note": "Opens the pago-tarjeta state (decision 0003)."
+    },
+    {
+      "label": "Le prestaste a tu hermano",
+      "to": "02-inicio/prestamos/detalle-prestamo",
+      "note": "Loan movements open their loan (decision 0001)."
     }
   ],
   "render": {
-    "height": 900,
+    "height": 1000,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Pago de tu RappiCard",
+      "go": "03-movimientos/detalle-movimiento#pago-tarjeta"
+    },
+    {
+      "state": "default",
+      "match": "Le prestaste a tu hermano",
+      "go": "02-inicio/prestamos/detalle-prestamo#abierto"
+    }
+  ]
 }

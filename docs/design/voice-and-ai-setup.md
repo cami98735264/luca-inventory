@@ -18,7 +18,7 @@ Entry point: the coral **voice button** in the centre of the tab bar, available 
 ### A2. Review drafts (`cuentale-revision.png`)
 
 - Light screen, title _"Esto fue lo que entendí"_ and the original sentence quoted in small text (so users can check what was heard).
-- One **`draft-record`** card per movement: category icon, merchant/description, amount (income green `+` / expense Ink `−`), account, date. Every field is tappable to edit in a bottom sheet.
+- One **`draft-record`** card per movement: category icon, merchant/description, amount (income green `+` / expense Ink `−` / loan neutral with no sign), account, date. Every field is tappable to edit in a bottom sheet. Loans ("le presté…", "me prestó…", "quedé debiendo…") become a **Préstamo** draft ("Le prestaste a tu hermano · Préstamo · Te debe"), never an expense ([decision 0001](../decisions/0001-loans-between-people.md)).
 - If something is missing or ambiguous, the card shows a **`draft-record-question`** with quick answers as chips (_"¿Con qué cuenta pagaste?"_ → Nequi · Daviplata · Efectivo). Never guess silently.
 - Primary button: **"Guardar 2 movimientos"** (count in the label). Disabled until every question is answered. Secondary: "Descartar".
 - After saving: toast _"Listo, guardamos 2 movimientos"_ with "Deshacer" for 5 s.

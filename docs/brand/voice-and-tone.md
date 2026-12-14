@@ -75,6 +75,19 @@ Luca is a **smart, calm friend who's good with money**.
 | Before Google's permission | Google te va a pedir permiso. Verás un aviso que dice que Luca podrá “ver tus mensajes de correo electrónico”. Es el permiso de solo lectura más pequeño que ofrece Google. |
 | Voice capture, finish | Terminar |
 | Balance with nothing connected | — · Conecta una fuente para ver tu saldo |
+| Inicio, card line | Tarjetas · Debes $1.230.000 · paga antes del 5 de enero |
+| Inicio, loans line | Préstamos · Te deben $50.000 · debes $38.000 |
+| Loan tags | Te debe · Debes |
+| Loan from voice | Le prestaste a tu hermano · Préstamo · Te debe · no cuenta como gasto |
+| Repayment suggestion | ¿Es un abono de tu hermano? Recibiste $20.000 en Nequi de JUAN PÉREZ hoy, 9:40 a. m. Si es un abono, lo descontamos de lo que te debe y no cuenta como ingreso. |
+| Forgive a loan | ¿Pasar a gasto lo que falta? · Ya no me lo va a pagar |
+| First card payment | ¿Este pago es de una tarjeta de crédito tuya? … lo contamos como pago de tarjeta y no como gasto, para no contar tus compras dos veces. |
+| Card payment explained | Es el pago de tu tarjeta. No cuenta como gasto: tus compras ya se contaron el día que las hiciste. |
+| Credit limit | Cupo disponible: $2.770.000 de $4.000.000 |
+| Card reminder (setting) | Pago de tarjetas · 3 días antes de la fecha límite |
+| Statistics exclusion | No incluye transferencias entre tus cuentas, préstamos ni pagos de tarjeta. |
+| Recovery code | Guarda tu código de recuperación · Luca no puede ver ni recuperar este código. · Lo guardé en un lugar seguro. |
+| Restore with code | Escribe tu código de recuperación · Abrir mi copia · No tengo el código |
 | Offline → account | Respaldar con una cuenta |
 | Appearance title | Apariencia |
 | Scheme helper | Cambia los colores de Luca. Tus cifras, categorías y alertas se ven igual en todos. |

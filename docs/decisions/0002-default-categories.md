@@ -1,6 +1,6 @@
 # 0002 · Default category list
 
-- **Status:** Proposed, waiting for the owner's approval
+- **Status:** Accepted by the owner on 2026-12-14. Applied to the screens, DESIGN.md and docs.
 - **Raised by:** [expert review round 1](../research/expert-review-round-1.md), finding #9
 - **Affects:** data model, auto-categorization, budgets, insights, charts, every screen that shows a category
 
@@ -56,9 +56,9 @@
 - **Transferencia** between your own accounts, including into savings pockets (Nequi *Colchón* or *Bolsillos*, DaviPlata, Lulo *Bolsillos*). It's excluded from totals and counts toward a **goal** if linked to one. *Ahorro* is shown through goals, not as a spending category.
 - **Préstamo** and **abono**: see [0001](0001-loans-between-people.md).
 
-## Changes to the current mockups if approved
+## Applied to the mockups
 
-The current screens use *Comida* (12 places, which become *Mercado*, *Comida fuera* or *Domicilios* depending on the movement), *Hogar* (becomes *Vivienda* or *Servicios*), *Ahorro* as a category (becomes a transfer to a goal), *Préstamos* as a category (becomes the type in 0001) and *Transferencia(s)* (stays a type). The chart labels, budget examples, Inicio insight and voice review cards would be updated in the same commit, following the change-propagation rule.
+The current screens use *Comida* (12 places, which become *Mercado*, *Comida fuera* or *Domicilios* depending on the movement), *Hogar* (becomes *Vivienda* or *Servicios*), *Ahorro* as a category (becomes a transfer to a goal), *Préstamos* as a category (becomes the type in 0001) and *Transferencia(s)* (stays a type). All of this was applied: Estadísticas now shows Vivienda, Mercado, Transporte, Domicilios, Comida fuera and Otros (colours by rank), the category detail example is Mercado, the budget example is Mercado, Rappi rows are Domicilios, and lunch is Comida fuera.
 
 ## Data model
 

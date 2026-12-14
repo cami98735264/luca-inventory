@@ -1,6 +1,6 @@
 {
   "title": "Elegir cuenta",
-  "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone.",
+  "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2).",
   "states": [
     {
       "id": "default",
@@ -9,6 +9,10 @@
     {
       "id": "entrar",
       "label": "Ya tengo cuenta"
+    },
+    {
+      "id": "pedir-codigo",
+      "label": "Pedir código de recuperación"
     },
     {
       "id": "texto-grande",
@@ -52,6 +56,16 @@
       "label": "Empezar de cero",
       "to": "self",
       "note": "From entrar: back to the default choice (account or offline)."
+    },
+    {
+      "label": "Abrir mi copia",
+      "to": "02-inicio",
+      "note": "From pedir-codigo: decrypts the backup on the phone and restores it."
+    },
+    {
+      "label": "No tengo el código",
+      "to": "system:sheet",
+      "note": "Explains honestly that without the code the backup cannot be opened; offers Empezar de cero with this account."
     }
   ],
   "render": {

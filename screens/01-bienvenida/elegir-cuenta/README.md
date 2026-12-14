@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Bienvenida](../) › **Elegir cuenta**
 
-> Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone.
+> Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2).
 
 - **Screen id:** `01-bienvenida/elegir-cuenta`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | `default` | Elegir | <img src="states/default.png" width="160" alt="Elegir cuenta: Elegir"> |
 | `entrar` | Ya tengo cuenta | <img src="states/entrar.png" width="160" alt="Elegir cuenta: Ya tengo cuenta"> |
+| `pedir-codigo` | Pedir código de recuperación | <img src="states/pedir-codigo.png" width="160" alt="Elegir cuenta: Pedir código de recuperación"> |
 | `texto-grande` | Texto grande (200 %) | <img src="states/texto-grande.png" width="160" alt="Elegir cuenta: Texto grande (200 %)"> |
 | `conectando` | Conectando con Google | <img src="states/conectando.png" width="160" alt="Elegir cuenta: Conectando con Google"> |
 | `error` | Error de conexión | <img src="states/error.png" width="160" alt="Elegir cuenta: Error de conexión"> |
@@ -31,6 +32,8 @@
 | Usar sin cuenta | [Modo sin cuenta](sin-cuenta/) | ⤵ child |  |
 | Términos / Política de privacidad | `system:web` | ⚙ system | Opens the legal pages. |
 | Empezar de cero | Changes state on this same screen | ↻ state | From entrar: back to the default choice (account or offline). |
+| Abrir mi copia | [Inicio](../../02-inicio/) | ↪ link | From pedir-codigo: decrypts the backup on the phone and restores it. |
+| No tengo el código | `system:sheet` | ⚙ system | Explains honestly that without the code the backup cannot be opened; offers Empezar de cero with this account. |
 
 ## Child screens
 

@@ -2,6 +2,8 @@
 
 > Decision record for the three access risks listed in [`description.md`](description.md#open-considerations). It covers what each platform and provider allows, what that changes in the design, and the fallback screens. Research date: 2026-12-14. Policies change, so re-check every source before building. **Nothing here is legal advice.** The Ley 1581 and open-finance points need a lawyer's review.
 
+> **Android first (decision A3):** version 1 ships on Android. The iPhone column below is the plan for the later iPhone release.
+
 ## Summary
 
 | Channel | Android | iPhone | Works offline (no account) | Main risk | Fallback |

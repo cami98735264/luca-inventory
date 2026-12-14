@@ -28,9 +28,11 @@
 | Fila de movimiento | [Detalle de movimiento](detalle-movimiento/) | ⤵ child |  |
 | Botón de voz | [Cuéntale a Luca](../04-cuentale/) | ↪ link |  |
 | Tab bar | Bottom tab bar (Inicio, Movimientos, Estadísticas, Perfil) | ▦ tabs |  |
+| Pago de tu RappiCard | [Detalle de movimiento](detalle-movimiento/) | ⤵ child | Opens the pago-tarjeta state (decision 0003). |
+| Le prestaste a tu hermano | [Detalle de préstamo](../02-inicio/prestamos/detalle-prestamo/) | ↪ link | Loan movements open their loan (decision 0001). |
 
 ## Child screens
 
 - [Agregar movimiento](agregar-movimiento/): Manual entry (always available, also the fallback when no AI is configured): type, amount, description, category, account, date. Suggests voice as the easier path.
-- [Detalle de movimiento](detalle-movimiento/): One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded.
+- [Detalle de movimiento](detalle-movimiento/): One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003).
 - [Filtros de movimientos](filtros/): Bottom sheet over Movimientos: period, accounts and categories, with a live result count on the button.

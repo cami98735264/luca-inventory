@@ -24,7 +24,9 @@ No typing expenses. No linking bank credentials. No uploading statements. You co
 
 From there, Luca:
 
-- **Categorizes** every transaction (food, transport, subscriptions, transfers, savings) and learns from your corrections.
+- **Categorizes** every transaction into a short Colombian list (Mercado, Comida fuera, Domicilios, Transporte, Vivienda, Servicios…; [decision 0002](../decisions/0002-default-categories.md)) and learns from your corrections.
+- **Tracks credit cards properly**: purchases count as spending the day you make them, paying the card from another account (RappiCard from Lulo, for example) never counts again, and Inicio shows what you owe and when to pay ([decision 0003](../decisions/0003-credit-cards.md)).
+- **Keeps track of loans between people** ("le presté 50 lucas a mi hermano") without counting them as spending, and suggests matching repayments ([decision 0001](../decisions/0001-loans-between-people.md)).
 - **Spots patterns**: your favourite places to spend, subscriptions you forgot about, the weeks your money runs low.
 - **Shows the real balance** across all your accounts at once.
 - **Listens when you talk**: describe a movement by voice or text (_"pagué 25 mil de almuerzo con Nequi"_) and Luca records it for you.
@@ -50,7 +52,7 @@ Not every peso leaves an alert. Cash, a loan between friends, or a payment from 
 
 1. Tap the microphone and speak, or type a message.
    > _"Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 lucas a mi hermano en efectivo."_
-2. Luca understands it and shows the records it built: amount, type (income, expense or transfer), category, account and date. One message can contain several movements.
+2. Luca understands it and shows the records it built: amount, type (income, expense, transfer or loan), category, account and date. One message can contain several movements.
 3. You check them, fix anything with a tap, and confirm. **Nothing is saved without your confirmation.**
 
 **What Luca understands**
@@ -145,11 +147,9 @@ Example message:
 
 Constraints to resolve early in the product roadmap:
 
-- **Loans to people** — "le presté 50 lucas a mi hermano" shouldn't count as spending. Proposed: a Préstamo type excluded from spending and budgets, tracked as "Te debe" until repaid. Proposal: [decision 0001](../decisions/0001-loans-between-people.md) (owner decision pending).
-- **Default category list** — budgets, insights and charts depend on it. Proposal: 12 spending categories + Otros (Domicilios separate), 7 income; savings and card payments are transfers. See [decision 0002](../decisions/0002-default-categories.md) (owner decision pending).
-- **Credit cards** — purchases count as spending when made; paying the card from another account (e.g. RappiCard from Lulo Bank) is a card payment, never spending; Inicio shows card debt and the due date separately. See [decision 0003](../decisions/0003-credit-cards.md) (owner decision pending).
-- **Architecture** — local-first: money data on the phone, cloud only for accounts, encrypted backup and forwarding. Draft in [`docs/architecture/`](../architecture/README.md), under discussion.
-- **iOS limits** — iPhones don't let apps read SMS or other apps' notifications. On iOS, Luca works through email first, then statement import, then bank SMS via an Apple Shortcuts automation (needs a spike). Researched and designed: [alert-access.md](alert-access.md#5-iphone-email-first-then-shortcuts-and-import).
+Decided on 2026-12-14 ([decision log](../decisions/README.md)): loans are their own type (0001), the default category list (0002), credit cards (0003), the local-first architecture and stack (A1), end-to-end backup keys with a recovery code (A2) and **Android first** (A3).
+
+- **iOS limits** (iPhone comes after the Android launch) — iPhones don't let apps read SMS or other apps' notifications. On iOS, Luca works through email first, then statement import, then bank SMS via an Apple Shortcuts automation (needs a spike). Researched and designed: [alert-access.md](alert-access.md#5-iphone-email-first-then-shortcuts-and-import).
 - **Google Play policy** — SMS access is restricted; "SMS-based money management" is a listed exception, subject to review. The app works without SMS if it's refused. See [alert-access.md](alert-access.md#3-android-sms-plan-for-play-review).
 - **Gmail access** — reading mail needs Google's restricted-scope verification; the annual security assessment (CASA) applies to apps that access the data through a server, so Luca reads Gmail only on the phone. Other providers use IMAP from the phone or forwarding (account only). See [alert-access.md](alert-access.md#1-gmail-keep-mail-on-the-phone).
 - **On-device AI** — local models must be small enough for mid-range Android phones common in Colombia; download size, battery use and accuracy (speech recognition for Colombian accents and slang) need testing.

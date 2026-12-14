@@ -26,7 +26,7 @@ Completion: ✅ alone · 🟡 with a hint · ❌ not done. Time in seconds.
 | 2. Conectar Gmail | | | | | | /5 |
 | 2b. Trust 1–5 | | | | | | avg |
 | 3. Gasto por voz | | | | | | /5 |
-| 4. Gasto en comida ($612.000) | | | | | | /5 |
+| 4. Gasto en mercado ($432.000) | | | | | | /5 |
 | 5. Límite de domicilios | | | | | | /5 |
 
 ## Problems found

@@ -1,6 +1,6 @@
 # 0001 · Loans between people
 
-- **Status:** Proposed, waiting for the owner's approval
+- **Status:** Accepted by the owner on 2026-12-14. Applied to the screens, DESIGN.md and docs.
 - **Raised by:** [expert review round 1](../research/expert-review-round-1.md), finding #6
 - **Affects:** data model, voice parsing, Inicio, Movimientos, Estadísticas, budgets
 
@@ -33,15 +33,15 @@ Add **Préstamo** as its own movement type, alongside *Gasto*, *Ingreso* and *Tr
 - Bank credit and credit-card debt. Card purchases, payments and debt are covered in [0003](0003-credit-cards.md). Bank loan installments and interest go to *Bancos y créditos* ([0002](0002-default-categories.md)).
 - Contacting the other person. Luca never messages anyone. An optional reminder notifies only the user.
 
-## Where it appears (design changes if approved)
+## Where it appears (applied)
 
-- **Revisión (voice):** the draft card shows type *Préstamo · Prestaste*, with the person's name as a required field.
+- **Revisión (voice):** the draft card reads "Le prestaste a tu hermano · Préstamo · Te debe · no cuenta como gasto", with a neutral amount (no sign) and the person as a required field.
 - **Inicio:** one quiet line under the balance card, only when not zero: "Te deben $50.000 · Debes $0".
 - **Movimientos:** a new type chip *Préstamos*, and loan movements carry a small "Te debe" or "Debes" tag.
 - **New screens:**
-  - `Préstamos`: a list grouped into *Te deben* and *Debes*, reached from the Inicio line and from Perfil.
-  - `Préstamo` detail: amount, abonos, outstanding, "Registrar abono", "Ya no me lo va a pagar".
-  - A bottom sheet suggesting a repayment match.
+  - `02-inicio/prestamos`: a list grouped into *Te deben* and *Debes*, reached from the Inicio line and from Perfil.
+  - `02-inicio/prestamos/detalle-prestamo`: amount, abonos, outstanding, "Registrar abono", "Ya no me lo va a pagar" (states `abierto`, `sugerencia-abono`, `con-abono`, `perdonar`).
+  - The repayment suggestion is the `sugerencia-abono` bottom sheet.
 - **Estadísticas and budgets:** loans are excluded, and a footnote says so ("No incluye préstamos").
 - **Voice and tone:** new strings ("Te debe", "Debes", "Registrar abono", "¿Es un abono…?").
 

@@ -37,6 +37,7 @@ Avoid: 3D charts, pie charts with more than 5 slices, dual axes, stacked areas w
 | Axis labels | `ink-subtle` | #677071, `caption` |
 | Tooltip | `chart-tooltip` | Ink background, white text |
 
+- Spending charts **exclude** transfers between own accounts, loans between people and credit-card payments, with a one-line footnote saying so ([decisions 0001](../decisions/0001-loans-between-people.md), [0003](../decisions/0003-credit-cards.md)). Card purchases count on the purchase date.
 - Categories keep **the same colour everywhere** in the app (a category's colour is assigned once, by rank in the user's all-time spending, and stored).
 - All series colours are ≥ 3:1 on white. Under simulated deuteranopia, protanopia and tritanopia the closest pair still differs by ΔE ≈ 17, so they stay distinguishable; labels are still mandatory.
 - No gradients. Area fills use the series colour at 12 % opacity.
@@ -50,7 +51,7 @@ Avoid: 3D charts, pie charts with more than 5 slices, dual axes, stacked areas w
 
 ## Accessibility
 
-- Every chart has a text summary for screen readers ("Gastaste $1.954.700 en diciembre, 8 % menos que en noviembre. La categoría más alta fue Comida, con $612.000").
+- Every chart has a text summary for screen readers ("Gastaste $1.954.700 en diciembre, 8 % menos que en noviembre. La categoría más alta fue Vivienda, con $480.000").
 - A "Ver como tabla" action shows the same data as a list.
 - Focus/tap reveals the value of each bar or point; touch targets ≥ 44 pt even for thin bars.
 - Respect reduced motion: no animated chart entrances when it's on.

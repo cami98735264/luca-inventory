@@ -1,6 +1,6 @@
 {
   "title": "Inicio",
-  "summary": "Home tab: total balance across all sources, at most one insight, recent movements.",
+  "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight, recent movements.",
   "states": [
     {
       "id": "default",
@@ -59,10 +59,20 @@
       "label": "Tab bar",
       "to": "tabs",
       "note": "Movimientos, Estadísticas, Perfil."
+    },
+    {
+      "label": "Tarjetas",
+      "to": "02-inicio/tarjeta",
+      "note": "Card debt and due date, apart from the balance (decision 0003)."
+    },
+    {
+      "label": "Préstamos",
+      "to": "02-inicio/prestamos",
+      "note": "What others owe you and what you owe (decision 0001)."
     }
   ],
   "render": {
-    "height": 1000,
+    "height": 1120,
     "schemes": true
   }
 }

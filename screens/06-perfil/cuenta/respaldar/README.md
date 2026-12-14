@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Tu cuenta](../) › **Respaldar con una cuenta**
 
-> Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm.
+> Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2).
 
 - **Screen id:** `06-perfil/cuenta/respaldar`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -24,5 +24,6 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Continuar con Google / Apple / Microsoft | `system:oauth` | ⚙ system | System OAuth, then subiendo. |
-| Listo | [Perfil](../../) | ↪ link |  |
 | Volver | Back to the previous screen | ← back |  |
+| Guardar mi código | [Código de recuperación](../codigo-recuperacion/) | ↪ link | From listo (decision A2). |
+| Más tarde | [Perfil](../../) | ↪ link | Tu cuenta keeps a reminder row. |

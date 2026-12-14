@@ -1,7 +1,7 @@
 # Architecture
 
-- **Status:** Draft for discussion with the owner. Nothing here is final until each item in [the decision log](../decisions/README.md) is *Accepted*.
-- **Stack proposal and free-tier budget:** [`stack.md`](stack.md)
+- **Status:** Accepted on 2026-12-14 (A1 stack, A2 backup keys, A3 Android first; see [the decision log](../decisions/README.md)). Open questions in §5 are for technical spikes.
+- **Stack and free-tier budget:** [`stack.md`](stack.md)
 - **Scope:** how the app described in [`docs/product/description.md`](../product/description.md) and drawn in [`screens/`](../../screens/) would be built. No code lives in this repo; the app will be a separate repository that consumes this one (tokens, screens, specs).
 
 ## 1. Shape of the system: local-first
@@ -99,18 +99,19 @@ outbox(seq, record_table, record_id, op, hlc)   -- account mode only
 
 - **On the phone:** SQLCipher database, keys in the iOS Keychain or Android Keystore, optional app lock with fingerprint or face ("Bloquear con huella"), and no analytics on money data.
 - **In the cloud:** only ciphertext, plus the minimum metadata needed to route it (user id, device ids, sizes, timestamps).
-- **Key management for backups (decision A2):** proposed approach, which keeps "Luca can't read your backup" true:
+- **Key management for backups (decision A2, accepted):** the approach, which keeps "Luca can't read your backup" true:
   1. A random **data key** is created when the first backup is made. It encrypts everything (XChaCha20-Poly1305, libsodium).
   2. The data key is kept in the platform's end-to-end encrypted key sync: **iCloud Keychain** on iPhone, **Android Block Store** on Android. That way, signing in on a new phone **of the same platform** restores everything with no extra step, which matches the current `entrar` screen.
   3. A **recovery code** shown once, when the backup is created, covers moving between iPhone and Android, or a phone without key sync. The server stores the data key encrypted with a key derived from that code (Argon2id, computed on the phone).
-  4. **Design impact:** one new screen, "Guarda tu código de recuperación", and a step in `entrar` that asks for the code when needed. The alternative is that **Luca holds the keys**, which is simpler and needs no code, but then the backup isn't end-to-end encrypted and the current copy must change.
+  4. **Screens:** `06-perfil/cuenta/codigo-recuperacion` (offered right after the first backup, and kept as a row in Tu cuenta) and `elegir-cuenta` state `pedir-codigo` (restore when the key isn't on the phone). The rejected alternative was Luca holding the keys.
+  5. **Android first (A3):** at launch only Android Block Store is needed. iCloud Keychain is added with the iPhone version.
 - **Ley 1581 (Colombian data protection law):** an explicit consent screen already exists for cloud AI. The privacy policy must list the cloud parts above, and "Eliminar mi cuenta" deletes the D1 rows and the user's Durable Object.
 
 ## 5. Open questions
 
 | # | Question | Blocks |
 | --- | --- | --- |
-| O1 | Do iOS Shortcuts automations still pass bank SMS text to apps reliably? (half-day spike) | iPhone SMS screen |
+| O1 | Do iOS Shortcuts automations still pass bank SMS text to apps reliably? (half-day spike; deferred to the iPhone phase, A3) | iPhone SMS screen |
 | O2 | Can a ~1B-parameter local model on a mid-range Android phone (4 GB RAM) parse Colombian voice notes in under 3 s? | "Local" AI option and its default |
 | O3 | Does a typical HTML bank email parse within the Workers Free plan's **10 ms CPU** limit? If not, forwarding needs Workers Paid (USD 5/month) | Free-only forwarding |
 | O4 | Keep raw alert text for 7 days ("¿Por qué este movimiento?") or never? | Privacy copy |

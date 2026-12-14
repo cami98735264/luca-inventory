@@ -12,7 +12,7 @@
 | Q2 | Do people who choose **"Usar sin cuenta"** understand what they give up (no backup, no other device, data lost with the phone)? | `elegir-cuenta`, `sin-cuenta` | Offline warning copy, whether the tick-box is enough |
 | Q3 | Can people connect Gmail without help, and do they believe the "read-only, bank senders only" promise? | `conectar-fuentes`, `conectar-correo` | Source hub layout, trust copy |
 | Q4 | Can people record a cash expense by voice, answer Luca's question and save, without errors? | `04-cuentale`, `revision` | Review screen, question pattern |
-| Q5 | Can people find "how much did I spend on food this month" and set a spending limit? | `05-estadisticas`, insight, `nuevo-presupuesto` | Navigation, insight banner |
+| Q5 | Can people find "how much did I spend on groceries (mercado) this month" and set a spending limit? | `05-estadisticas`, insight, `nuevo-presupuesto` | Navigation, insight banner |
 
 ## Participants
 
@@ -56,10 +56,10 @@ Success: Gmail connected, then Continuar, then the first scan reaches "Ir a mi i
 Success: microphone, then **Terminar** (coral button), then answer "¿De qué cuenta salieron los $50.000?", then Guardar, then the "guardado" confirmation. **Ask:**
 > ¿Quedó guardado algo que no querías? ¿Cómo lo cambiarías?
 
-**Tarea 4: gasto en comida (Q5)**
-> ¿Cuánto llevas gastado en comida este mes?
+**Tarea 4: gasto en mercado (Q5)**
+> ¿Cuánto llevas gastado en mercado este mes?
 
-Success: says **$612.000** (Estadísticas tab).
+Success: says **$432.000** (Estadísticas tab).
 
 **Tarea 5: ponerse un límite (Q5)**
 > Sientes que estás gastando mucho en domicilios. Ponte un límite.

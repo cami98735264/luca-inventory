@@ -1,6 +1,6 @@
 {
   "title": "Respaldar con una cuenta",
-  "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm.",
+  "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2).",
   "states": [
     {
       "id": "default",
@@ -22,12 +22,18 @@
       "note": "System OAuth, then subiendo."
     },
     {
-      "label": "Listo",
-      "to": "06-perfil"
-    },
-    {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Guardar mi código",
+      "to": "06-perfil/cuenta/codigo-recuperacion",
+      "note": "From listo (decision A2)."
+    },
+    {
+      "label": "Más tarde",
+      "to": "06-perfil",
+      "note": "Tu cuenta keeps a reminder row."
     }
   ],
   "render": {
