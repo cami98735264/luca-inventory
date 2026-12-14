@@ -37,7 +37,6 @@ Every text style scales: no fixed pixel font sizes. Use `sp` on Android, Dynamic
 - Touch targets stay at least 44 × 44 pt / 48 × 48 dp and grow with their content.
 
 **Not scaled (on purpose)**
-- Third-party official buttons that are images (Apple's "Continuar con Apple" mockup asset). In code, use the platform's native Sign in with Apple button, which Apple maintains.
 - The status bar, and logos.
 
 ## How to check

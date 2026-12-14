@@ -291,8 +291,6 @@
   /* ---------- Third-party brand marks: official files only, from assets/third-party/ (see its README). Never redraw. ---------- */
   .gmark{width:22px;height:22px;overflow:hidden;position:relative;display:inline-block;flex:none}
   .gmark img{position:absolute;width:44px;height:44px;left:-11px;top:-11px}   /* crops the official Google icon button to its G */
-  .btn-img{padding:0;background:none;height:auto}
-  .btn-img img{width:100%;display:block}
   .brand-tile{width:44px;height:44px;border-radius:var(--rounded-md);display:grid;place-items:center;background:var(--color-surface-alt);color:var(--color-ink-muted);flex:none}
   img.bank{width:40px;height:40px;border-radius:var(--rounded-md);flex:none;box-shadow:0 0 0 1px var(--color-border)}
   img.app{width:36px;height:36px;border-radius:10px;flex:none}
@@ -312,7 +310,6 @@
   [data-mode="dark"] .scrim{background:rgba(0,0,0,.6)}
   /* Logos and official buttons: swap to the variant made for dark backgrounds (files, never recoloured). */
   [data-mode="dark"] img[src$="logos/luca.svg"]{content:url("../../logos/luca-reversed.svg")}
-  [data-mode="dark"] img[src$="apple-continuar-con-apple-es-black@3x.png"]{content:url("../../assets/third-party/sign-in/apple-continuar-con-apple-es-white@3x.png")}
 
   /* ---------- Large text (docs/design/text-scaling.md). --ts = the phone's font scale; mockups show 200 % with .ts-200. ---------- */
   .ts-130{--ts:1.3}
@@ -329,8 +326,7 @@
   .ts-200 .tabbar .tab svg.lucide{width:28px;height:28px}
   .ts-200 .bottom-bar{position:static;background:none}     /* a sticky bar may not take > 1/3 of the screen; it scrolls instead */
   .ts-200 .content{overflow:visible}
-  .ts-130 .btn,.ts-200 .btn:not(.btn-img){height:auto;min-height:54px;padding-block:12px;line-height:1.2}
-  .ts-200 .btn-img{max-width:100%}
+  .ts-130 .btn,.ts-200 .btn{height:auto;min-height:54px;padding-block:12px;line-height:1.2}
   /* ---------- Motion tokens (docs/design/motion.md) for prototypes ---------- */
   :root{--motion-instant:100ms;--motion-fast:150ms;--motion-base:250ms;--motion-slow:350ms;--motion-chart:400ms;
     --ease-standard:cubic-bezier(.2,0,0,1);--ease-enter:cubic-bezier(0,0,0,1);--ease-exit:cubic-bezier(.3,0,1,1)}
@@ -344,3 +340,6 @@
   body.proto .screen .content{overflow-y:auto}
   .proto-toast{bottom:40px}
   [data-mode="dark"] img[src*="third-party/ai-providers/"]{background:#FFFFFF;border-radius:6px;padding:2px}  /* mono glyph keeps its official black-on-light */
+  /* Sign-in buttons: one style for every provider (white with outline, allowed by Google, Apple and Microsoft on light and dark). */
+  .provider img.apple-mark{width:44px;height:44px;margin:-6px -12px -6px -14px}   /* Apple's logo-only asset is padded; Apple sizes it to the button height */
+  [data-mode="dark"] .btn-outline.provider{background:#FFFFFF;color:#1F1F1F;box-shadow:inset 0 0 0 1px #747775}

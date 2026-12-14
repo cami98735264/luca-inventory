@@ -53,7 +53,7 @@ Success: Gmail connected, then Continuar, then the first scan reaches "Ir a mi i
 **Tarea 3: contar un gasto en efectivo (Q4)**
 > Ayer pagaste 25 mil pesos de almuerzo con Nequi y le prestaste 50 mil a tu hermano. Cuéntaselo a Luca. (Imagina que hablas; el prototipo ya tiene la frase escrita.)
 
-Success: microphone, then Listo, then answer "¿De qué cuenta salieron los $50.000?", then Guardar, then the "guardado" confirmation. **Ask:**
+Success: microphone, then **Terminar** (coral button), then answer "¿De qué cuenta salieron los $50.000?", then Guardar, then the "guardado" confirmation. **Ask:**
 > ¿Quedó guardado algo que no querías? ¿Cómo lo cambiarías?
 
 **Tarea 4: gasto en comida (Q5)**

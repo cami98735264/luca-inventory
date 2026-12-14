@@ -27,7 +27,9 @@
 | 9 | Inicio insight → Nuevo presupuesto | The insight talks about "domicilios", but Estadísticas has no "Domicilios" category (Rappi sits under Comida). | Consistency | 1 | Decide category list (see below) |
 | 10 | Movimientos | The type chips run off the edge ("Transferencia…"). This is the standard sign of a scrollable row, but older users may miss it. | Recognition | 1 | Kept; watch in real tests |
 
-No blockers (severity 4) were found.
+| 11 | Elegir cuenta, Respaldar | The "Continuar con Apple" label was larger than Google's and Microsoft's, because it was Apple's full-button image (reported by the owner). | Consistency | 2 | **Fixed:** all three use the same button. Apple's mark is its official logo-only asset (allowed by Apple's guidelines) |
+
+No blockers (severity 4) were found. Every fix is reflected in the mockups, the prototype, DESIGN.md, voice-and-tone, voice-and-ai-setup, alert-access, dark-mode and the test plan.
 
 ## Decisions for the owner
 

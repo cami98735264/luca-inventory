@@ -40,7 +40,7 @@ If the stack ends up being Flutter, the equivalent is Material 3 components them
 | `budget-meter-*`, `step-indicator` | Progress |
 | `empty-state` | Empty |
 | `alert-success` | Alert |
-| `sign-in-button` | Button (outline) + the provider's **official** mark; Apple: `AppleAuthenticationButton` (expo-apple-authentication) or Apple's JS button, never a restyled copy. Google on Android: Credential Manager / official button |
+| `sign-in-button` | Button (outline) + the provider's **official** mark; Apple: `AppleAuthenticationButton` (expo-apple-authentication, style `WHITE_OUTLINE`, type `CONTINUE`) so it matches the other two, never a hand-drawn Apple logo. Google on Android: Credential Manager / official button |
 | `brand-tile`, `bank-icon` | Avatar (square) showing an official file from `assets/third-party/` |
 | Charts | Chart (shadcn wrapper over Recharts) |
 

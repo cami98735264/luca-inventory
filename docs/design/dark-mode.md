@@ -21,7 +21,7 @@ The default is **Automático**. The choice applies instantly and is saved on the
 6. **Same meanings, lighter colours.** Income stays green with `+`, expenses are Ink (now light) with `−`, and `error`, `warning` and `info` keep their hues, lightened, on darker `-soft` backgrounds. Over-budget is still `warning`, never `error`.
 7. **Coral never changes.** `accent`, `on-accent` and `on-brand-deep` are forbidden in dark overrides; the build rejects them. Only `accent-strong` (insight link text) and `accent-soft` (insight background) get dark values.
 8. **Charts get their own dark palette** with the same hues and order. Every series reaches ≥ 3:1 on the card. Under a simulated protan/deutan/tritan check (OKLab distance), the dark palette's worst pair is about twice as far apart as the light palette's. Category tints behind icons are 20 % of the category colour mixed into `surface`.
-9. **Logos are swapped, never recoloured.** "luca." uses `logos/luca-reversed.svg`. Apple's sign-in button uses Apple's official **white** variant (as Apple's guidelines ask on dark backgrounds). Third-party marks (Gmail, Outlook, banks) keep the light tile they were designed for.
+9. **Logos are swapped, never recoloured.** "luca." uses `logos/luca-reversed.svg`. Sign-in buttons (Google, Apple, Microsoft) stay **white with an outline** in dark mode, which all three providers allow on dark backgrounds. Third-party marks (Gmail, Outlook, banks) keep the light tile they were designed for.
 
 ## What the build checks
 

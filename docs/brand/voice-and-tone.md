@@ -54,7 +54,7 @@ Luca is a **smart, calm friend who's good with money**.
 | Forgotten subscription | Llevas 3 meses pagando Spotify y Deezer. ¿Necesitas los dos? |
 | Budget near limit | Vas en el 80 % de tu presupuesto de transporte y faltan 9 días del mes. |
 | Sync error | No pudimos sincronizar Gmail. Vuelve a conectarlo para seguir viendo tus movimientos. |
-| Empty state | Aún no hay movimientos. Conecta tu primera cuenta y Luca hará el resto. |
+| Empty state | Aún no hay movimientos. Conecta tu correo o tus apps del banco y Luca hará el resto. |
 | Voice capture prompt | Cuéntame qué movimientos hiciste. |
 | Voice capture example hint | Ej.: "Pagué 25 mil de almuerzo con Nequi" |
 | AI review | Esto fue lo que entendí. Revísalo antes de guardar. |
@@ -69,6 +69,12 @@ Luca is a **smart, calm friend who's good with money**.
 | Offline option | Sin cuenta: todo se queda solo en este celular. |
 | Offline warning | Si borras la app o pierdes el celular, pierdes tus datos. |
 | Offline acknowledgement | Entiendo que mis datos solo estarán en este celular. |
+| Disabled button reason (offline) | Marca la casilla para continuar |
+| Returning user, title | Entra a tu cuenta |
+| Returning user, offline note | ¿Usabas Luca sin cuenta? Esos datos se quedaron solo en tu otro celular y no se pueden traer aquí. |
+| Before Google's permission | Google te va a pedir permiso. Verás un aviso que dice que Luca podrá “ver tus mensajes de correo electrónico”. Es el permiso de solo lectura más pequeño que ofrece Google. |
+| Voice capture, finish | Terminar |
+| Balance with nothing connected | — · Conecta una fuente para ver tu saldo |
 | Offline → account | Respaldar con una cuenta |
 | Appearance title | Apariencia |
 | Scheme helper | Cambia los colores de Luca. Tus cifras, categorías y alertas se ven igual en todos. |

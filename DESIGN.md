@@ -656,10 +656,11 @@ Shapes are rounded and soft, matching the app icon's superellipse (squircle) and
 Component tokens live in the front matter; names are stable and should map 1:1 to future code components. Each component is modelled on a standard, accessible primitive from established libraries (see [`docs/design/component-library.md`](docs/design/component-library.md)), so implementation can later use prebuilt components instead of custom ones.
 
 **Core**
+- **Disabled buttons always say why.** When `button-primary` is disabled, a `body-sm` `ink-muted` line right above it says what's missing ("Marca la casilla para continuar", "Responde 1 pregunta para poder guardar").
 - **`button-primary`**: one per screen, for the main action. Pill, `primary-strong`, 54 px. `-pressed` turns Forest; `-disabled` is sunken grey with an Ink-muted label and disabled semantics.
 - **`button-secondary`**, **`button-text`**: supporting and low-emphasis actions.
 - **`card`**, **`stat-tile`**: containers; stat tiles show one number (`amount-lg`), a label and a change indicator with an arrow icon (never colour alone).
-- **`card-balance`** + **`card-balance-meta`**: the Forest hero on Inicio. Total balance in `amount-display`, month income/expense below.
+- **`card-balance`** + **`card-balance-meta`**: the Forest hero on Inicio. Total balance in `amount-display`, month income/expense below. With no source connected it shows "—" (never `$0`, which reads as "you have no money"), no bank icons, and "Conecta una fuente para ver tu saldo".
 - **`transaction-row`**, **`transaction-row-meta`**, **`amount-income`**, **`amount-expense`**: the core list item.
 - **`category-chip`** / **`-selected`**: filters. **`segmented-control`** / **`-active`**: period switches (Semana, Mes, Año).
 - **`insight-banner`** (+ **`insight-banner-action`**): one observation with a coral dot, Ink text and one action. Max one per screen.
@@ -691,8 +692,10 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 - **`budget-meter-track`** / **`-fill`**: 10 px pill. The fill is `primary`; when spending passes the budget it turns **`warning`** (`budget-meter-fill-over`), never `error` or coral: overspending is information, not a failure. The amount and "te pasaste por $X" are always written out.
 
 **Accounts and sign-in**: product rules in [`docs/product/description.md`](docs/product/description.md#accounts-with-an-account-or-fully-offline), screens in [`screens/01-bienvenida/elegir-cuenta/`](screens/01-bienvenida/elegir-cuenta/)
+- **Returning users (`elegir-cuenta`, state `entrar`)**: "Ya tengo cuenta" on the welcome screen opens a sign-in-only view, never the account-or-offline choice. It says plainly that data from offline mode stayed on the other phone and can't be brought over, with "Empezar de cero" as the way out.
+- **Before any third-party permission dialog, explain its wording.** When the system or provider dialog will sound broader than what Luca does (Google says Luca can "ver tus mensajes de correo electrónico"), show a `bottom-sheet` first. It quotes the dialog's words, then says what Luca actually does (bank senders only, read on the phone, can't send or delete), with "Continuar a Google" and "Cancelar". Same pattern as the Android permission explainers.
 - **Choosing an account (`elegir-cuenta`)**: the sign-in buttons stacked full-width, in this order: Google, Apple, Microsoft. Below a divider ("o"), **"Usar sin cuenta"** as a `button-text`, never hidden or styled as second-class beyond that. Legal links (`caption`) at the bottom. No Luca password field exists anywhere.
-- **`sign-in-button`**: 54 px pill, white with a 1 px `border` ring, `label-lg` Ink text "Continuar con …", the provider's **official** mark at 20–22 px on the left. Exception: Apple's button is the **complete official image** from Apple's button service ("Continuar con Apple", black, Spanish), shown unmodified at the same 54 px height and full width. Each provider's own guidelines win over this file (see the third-party rules below).
+- **`sign-in-button`**: 54 px pill, white with a 1 px `border` ring, `label-lg` Ink text "Continuar con …", the provider's **official** mark at 20–22 px on the left. All three providers use this **same** button, so the labels match in size and weight. Apple's mark is Apple's **official logo-only asset**, the form Apple's guidelines allow for custom "Continuar con Apple" buttons, in the "white with outline" style. The buttons stay white in dark mode too; all three providers allow white buttons on dark backgrounds. Each provider's own guidelines win over this file (see the third-party rules below).
 - **Offline-mode confirmation (`sin-cuenta`)**: a plain list of what the user gives up (no backup, no other devices, data lost with the phone), one `alert-warning` with the loss sentence, and an unchecked `checkbox` **"Entiendo que mis datos solo estarán en este celular."** that enables `button-primary` "Continuar sin cuenta". A `button-text` "Mejor crear una cuenta" goes back. No dark patterns: equal honesty both ways, no countdowns, no guilt copy.
 - **Two variants for account-dependent screens.** Perfil, Tu cuenta and Privacidad y datos each have a `con-cuenta` and a `sin-cuenta` state:
   - *Con cuenta:* account card with the provider mark, email and "Respaldado hoy"; actions Cerrar sesión and Eliminar mi cuenta (red text → confirmation sheet).
@@ -708,7 +711,7 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 
 **Tell Luca (voice/text capture)**: flow in [`docs/design/voice-and-ai-setup.md`](docs/design/voice-and-ai-setup.md)
 - **`voice-button`**: the coral circle with an Ink microphone. It is the screen's coral point.
-- **`voice-capture-surface`** + **`voice-capture-hint`**: full-screen Forest while listening; the live transcript is large white text.
+- **`voice-capture-surface`** + **`voice-capture-hint`**: full-screen Forest while listening; the live transcript is large white text. **One way to finish:** the coral stop button, labelled "Terminar", ends listening and opens the review (nothing is discarded). "Escribir" switches to the keyboard; X closes.
 - **`draft-record`**: one card per understood movement (amount, type, category, account, date), editable before confirming.
 - **`draft-record-question`**: one short clarification inside the draft, when something is missing.
 

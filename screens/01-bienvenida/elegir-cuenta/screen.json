@@ -61,8 +61,8 @@
   "prototype": [
     {
       "state": "default",
-      "selector": "[aria-label=\"Continuar con Apple\"]",
-      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes"
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "match": "Continuar con Apple"
     },
     {
       "state": "entrar",
@@ -71,7 +71,7 @@
     },
     {
       "state": "entrar",
-      "selector": ".provider, .btn-img",
+      "selector": ".provider",
       "go": "02-inicio#default"
     }
   ]
