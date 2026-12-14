@@ -6,7 +6,7 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 
 ## Start here
 
-- [AGENTS.md](AGENTS.md): rules for agents, repo map, commands, how to change tokens safely
+- [AGENTS.md](AGENTS.md): rules for agents, repo map, commands, how to change tokens safely, and the change-propagation rule (every change must be reflected across the whole repo in the same commit)
 - [Alert access](docs/product/alert-access.md): what Luca can read per platform (Gmail on-device, Outlook, IMAP, Android SMS Play exception, notifications, iPhone via Shortcuts + statement import, open finance later), sources, fallback screens, open items
 - [Product description](docs/product/description.md): what Luca is, problem, solution, how it works, voice/text capture and AI options, charts and statistics, accounts (OAuth sign-in vs. offline mode), privacy promise, audience, open considerations
 

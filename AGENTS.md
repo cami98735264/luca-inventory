@@ -71,6 +71,23 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 | Print every state to the vector PDF `screens/_boards/luca-pantallas.pdf` (needs Chrome) | `npm run pdf:screens` |
 | Verify screens: valid CTA targets, all states rendered, generated files in sync (CI) | `npm run check:screens` |
 
+## Change propagation (no exceptions)
+
+**Every change must be reflected everywhere it appears in the repository, in the same commit.** A change is not done until every item that mentions, shows or depends on it matches. Before committing, go through this checklist:
+
+1. **Search the whole repo** for the old wording, names, values, file names and behaviour (`grep -rn`), including Spanish UI copy. Update or remove every hit except historical records (`docs/research/*` findings, `logos/archive/`).
+2. **Design system:** `DESIGN.md` (tokens and rationale), `themes.yaml`, then `npm run build:tokens`.
+3. **Screens:** the affected `screens/**/screen.html` + `screen.json` (states, CTAs, `prototype` hotspots), then `npm run build:screens`, `npm run render:screens` and `npm run pdf:screens`.
+4. **Docs that describe it:** `docs/product/*`, `docs/design/*`, `docs/brand/voice-and-tone.md` (Spanish copy), `docs/research/usability-test-plan.md` (tasks and expected paths), `assets/third-party/README.md` (logo files).
+5. **Indexes:** `README.md`, `AGENTS.md`, `llms.txt` (counts, file lists, descriptions).
+6. **Verify:**
+   - `npm run check:tokens`
+   - `npm run check:screens`
+   - no broken links or images
+   - no stale references left
+   - for UI changes, the clickable prototype still completes the test tasks
+7. **Commit once with everything.** The message lists what changed. Push and confirm CI passes.
+
 ## Rules for changing things
 
 - **Changing a colour, font, spacing or radius:** edit the `DESIGN.md` front matter → `npm run build:tokens` → commit `DESIGN.md` and `tokens/` together. Update prose in `DESIGN.md` if the meaning changed, and the affected `screens/**/screen.html` if a component's look changed, then `npm run render:screens`.
