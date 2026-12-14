@@ -1,103 +1,122 @@
 ---
 version: alpha
 name: Luca
-description: Calm, trustworthy and friendly Colombian personal-finance identity. Luca Green carries the brand and every primary action; Luca Coral marks the single point of attention, just like the coral dot in both logos.
+description: Calm, trustworthy and friendly Colombian personal-finance identity. Luca Forest and Luca Green carry the brand and every primary action; Luca Coral marks the single point of attention, just like the coral dot in both logos.
 colors:
   primary: "#2E8657"
   primary-strong: "#27724A"
-  primary-soft: "#DDF3E7"
+  primary-soft: "#E3F1E9"
   on-primary: "#FFFFFF"
+  brand-deep: "#0F3B28"
+  on-brand-deep: "#FFFFFF"
+  on-brand-deep-muted: "#B9D7C6"
   accent: "#F66F5E"
+  on-accent: "#1B2022"
   accent-strong: "#B83A2B"
-  accent-soft: "#FEF0EE"
+  accent-soft: "#FFF1EE"
   ink: "#1B2022"
   ink-muted: "#4F5859"
   ink-subtle: "#677071"
   surface: "#FFFFFF"
-  surface-alt: "#F6F8F8"
-  border: "#DDE2E2"
+  surface-alt: "#F3F6F4"
+  surface-sunken: "#E9EEEB"
+  border: "#DDE4E0"
   income: "#27724A"
   error: "#C8372D"
   error-soft: "#FDECEA"
-  warning: "#9A5B00"
+  warning: "#8A5200"
   warning-soft: "#FEF3DC"
   info: "#2F6FB0"
   info-soft: "#E8F0FA"
+  chart-1: "#3D6FE0"
+  chart-2: "#B7801A"
+  chart-3: "#A3338F"
+  chart-4: "#1F7A4D"
+  chart-5: "#1B2A5C"
+  chart-other: "#5C6566"
+  chart-income: "#2E8657"
+  chart-expense: "#363E3F"
+  chart-grid: "#E3E8E6"
 typography:
   display:
     fontFamily: Plus Jakarta Sans
-    fontSize: 2.5rem
+    fontSize: 2.25rem
     fontWeight: 800
     lineHeight: 1.1
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.025em"
   headline-lg:
     fontFamily: Plus Jakarta Sans
-    fontSize: 2rem
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "-0.01em"
+    fontSize: 1.75rem
+    fontWeight: 800
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
   headline-md:
     fontFamily: Plus Jakarta Sans
-    fontSize: 1.5rem
+    fontSize: 1.375rem
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   title:
     fontFamily: Plus Jakarta Sans
-    fontSize: 1.125rem
+    fontSize: 1.0625rem
     fontWeight: 700
     lineHeight: 1.3
   body-lg:
-    fontFamily: Inter
+    fontFamily: Plus Jakarta Sans
     fontSize: 1.0625rem
     fontWeight: 400
     lineHeight: 1.5
   body-md:
-    fontFamily: Inter
-    fontSize: 1rem
-    fontWeight: 400
-    lineHeight: 1.5
-  body-sm:
-    fontFamily: Inter
-    fontSize: 0.875rem
-    fontWeight: 400
+    fontFamily: Plus Jakarta Sans
+    fontSize: 0.9375rem
+    fontWeight: 500
     lineHeight: 1.45
+  body-sm:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 0.8125rem
+    fontWeight: 500
+    lineHeight: 1.4
   label-lg:
-    fontFamily: Inter
+    fontFamily: Plus Jakarta Sans
     fontSize: 1rem
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.25
   label-sm:
-    fontFamily: Inter
-    fontSize: 0.875rem
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "0.01em"
-  caption:
-    fontFamily: Inter
-    fontSize: 0.75rem
-    fontWeight: 500
-    lineHeight: 1.35
-    letterSpacing: "0.01em"
-  amount-display:
-    fontFamily: Inter
-    fontSize: 2.5rem
+    fontFamily: Plus Jakarta Sans
+    fontSize: 0.8125rem
     fontWeight: 700
-    lineHeight: 1.1
+    lineHeight: 1.2
+  caption:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 0.75rem
+    fontWeight: 600
+    lineHeight: 1.35
+  amount-display:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 2.5rem
+    fontWeight: 800
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
+    fontFeature: "\"tnum\" 1"
+  amount-lg:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 1.375rem
+    fontWeight: 800
+    lineHeight: 1.15
     letterSpacing: "-0.02em"
     fontFeature: "\"tnum\" 1"
   amount-md:
-    fontFamily: Inter
-    fontSize: 1rem
-    fontWeight: 600
+    fontFamily: Plus Jakarta Sans
+    fontSize: 0.9375rem
+    fontWeight: 700
     lineHeight: 1.25
     fontFeature: "\"tnum\" 1"
 rounded:
   xs: 4px
   sm: 8px
   md: 12px
-  lg: 16px
-  xl: 24px
+  lg: 20px
+  xl: 28px
   full: 9999px
 spacing:
   xxs: 4px
@@ -109,26 +128,49 @@ spacing:
   xxl: 48px
   screen-margin: 20px
 components:
+  screen-background:
+    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.ink}"
+  page-title:
+    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.ink}"
+    typography: "{typography.headline-lg}"
+  section-title:
+    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.ink}"
+    typography: "{typography.title}"
+  onboarding-hero:
+    backgroundColor: "{colors.brand-deep}"
+    textColor: "{colors.on-brand-deep}"
+    typography: "{typography.display}"
+  sheet-title:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.headline-md}"
+  body-copy:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.body-lg}"
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.label-lg}"
-    rounded: "{rounded.full}"
-    height: 52px
-    padding: 16px
-  button-primary-pressed:
     backgroundColor: "{colors.primary-strong}"
     textColor: "{colors.on-primary}"
-  button-primary-disabled:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink-subtle}"
-  button-secondary:
-    backgroundColor: "{colors.primary-soft}"
-    textColor: "{colors.primary-strong}"
     typography: "{typography.label-lg}"
     rounded: "{rounded.full}"
-    height: 52px
-    padding: 16px
+    height: 54px
+    padding: 20px
+  button-primary-pressed:
+    backgroundColor: "{colors.brand-deep}"
+    textColor: "{colors.on-brand-deep}"
+  button-primary-disabled:
+    backgroundColor: "{colors.surface-sunken}"
+    textColor: "{colors.ink-muted}"
+  button-secondary:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.brand-deep}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.full}"
+    height: 54px
+    padding: 20px
   button-text:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.primary-strong}"
@@ -141,14 +183,21 @@ components:
     rounded: "{rounded.lg}"
     padding: 16px
   card-balance:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+    backgroundColor: "{colors.brand-deep}"
+    textColor: "{colors.on-brand-deep}"
     typography: "{typography.amount-display}"
     rounded: "{rounded.xl}"
     padding: 24px
-  screen-background:
-    backgroundColor: "{colors.surface-alt}"
+  card-balance-meta:
+    backgroundColor: "{colors.brand-deep}"
+    textColor: "{colors.on-brand-deep-muted}"
+    typography: "{typography.body-sm}"
+  stat-tile:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
+    typography: "{typography.amount-lg}"
+    rounded: "{rounded.lg}"
+    padding: 16px
   transaction-row:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -168,38 +217,62 @@ components:
     textColor: "{colors.ink}"
     typography: "{typography.amount-md}"
   category-chip:
-    backgroundColor: "{colors.surface-alt}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink-muted}"
     typography: "{typography.label-sm}"
     rounded: "{rounded.full}"
-    height: 32px
-    padding: 12px
+    height: 36px
+    padding: 14px
   category-chip-selected:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.surface}"
+  segmented-control:
+    backgroundColor: "{colors.surface-sunken}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.full}"
+    height: 40px
+  segmented-control-active:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
   insight-banner:
     backgroundColor: "{colors.accent-soft}"
-    textColor: "{colors.accent-strong}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.md}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
     padding: 16px
+  insight-banner-action:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-strong}"
+    typography: "{typography.label-sm}"
   badge-new:
     backgroundColor: "{colors.accent}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.on-accent}"
     typography: "{typography.caption}"
     rounded: "{rounded.full}"
     height: 20px
     padding: 6px
+  badge-recommended:
+    backgroundColor: "{colors.brand-deep}"
+    textColor: "{colors.on-brand-deep}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+    height: 22px
+    padding: 8px
   input:
-    backgroundColor: "{colors.surface-alt}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.body-md}"
     rounded: "{rounded.md}"
     height: 52px
     padding: 16px
   input-placeholder:
-    backgroundColor: "{colors.surface-alt}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink-subtle}"
+  input-label:
+    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label-sm}"
   divider:
     backgroundColor: "{colors.border}"
     height: 1px
@@ -225,91 +298,152 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink-subtle}"
     typography: "{typography.caption}"
-    height: 64px
+    height: 72px
   tab-bar-active:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.primary-strong}"
-  page-title:
-    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.brand-deep}"
+  voice-button:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.full}"
+    size: 60px
+  voice-capture-surface:
+    backgroundColor: "{colors.brand-deep}"
+    textColor: "{colors.on-brand-deep}"
+    typography: "{typography.headline-md}"
+  voice-capture-hint:
+    backgroundColor: "{colors.brand-deep}"
+    textColor: "{colors.on-brand-deep-muted}"
+    typography: "{typography.body-md}"
+  draft-record:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    typography: "{typography.headline-lg}"
-  section-title:
-    backgroundColor: "{colors.surface-alt}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 16px
+  draft-record-question:
+    backgroundColor: "{colors.warning-soft}"
+    textColor: "{colors.warning}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.md}"
+    padding: 12px
+  ai-option-card:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.title}"
-  onboarding-hero:
+    rounded: "{rounded.lg}"
+    padding: 16px
+  ai-option-card-selected:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.brand-deep}"
+  progress-track:
+    backgroundColor: "{colors.surface-sunken}"
+    height: 8px
+    rounded: "{rounded.full}"
+  progress-fill:
+    backgroundColor: "{colors.primary}"
+    height: 8px
+  chart-series-1:
+    backgroundColor: "{colors.chart-1}"
+  chart-series-2:
+    backgroundColor: "{colors.chart-2}"
+  chart-series-3:
+    backgroundColor: "{colors.chart-3}"
+  chart-series-4:
+    backgroundColor: "{colors.chart-4}"
+  chart-series-5:
+    backgroundColor: "{colors.chart-5}"
+  chart-series-other:
+    backgroundColor: "{colors.chart-other}"
+  chart-income:
+    backgroundColor: "{colors.chart-income}"
+  chart-expense:
+    backgroundColor: "{colors.chart-expense}"
+  chart-gridline:
+    backgroundColor: "{colors.chart-grid}"
+    height: 1px
+  chart-axis-label:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    typography: "{typography.display}"
-  sheet-title:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    typography: "{typography.headline-md}"
-  body-copy:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink-muted}"
-    typography: "{typography.body-lg}"
+    textColor: "{colors.ink-subtle}"
+    typography: "{typography.caption}"
+  chart-tooltip:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.surface}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.sm}"
+    padding: 8px
+  chart-highlight:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.caption}"
 ---
 
 # Luca Design System
 
-> Source of truth for Luca's visual identity. The YAML front matter holds the **normative token values**; the prose below explains **when and why** to use them. If prose and tokens ever disagree, the tokens win. Exports in [`tokens/`](tokens/) are generated from this file and must never be edited by hand.
+> Source of truth for Luca's visual identity. The YAML front matter holds the **normative token values**; the prose below explains **when and why** to use them. If prose and tokens ever disagree, the tokens win. Exports in [`tokens/`](tokens/) are generated from this file and must never be edited by hand. This repo is the **design phase**: it holds specs and mockups, not app code.
 
 ## Overview
 
-Luca is a Colombian mobile app that automatically tracks money moving across banks, neobanks and digital wallets (see [`docs/product/description.md`](docs/product/description.md)). The interface has to feel **calm, trustworthy and friendly**: like a smart friend who's good with money, never like a bank statement and never like a scolding.
+Luca is a Colombian mobile app that automatically tracks money moving across banks, neobanks and digital wallets. Users can also tell Luca about movements by voice or text, and explore their money through detailed charts (see [`docs/product/description.md`](docs/product/description.md)). The interface has to feel **calm, trustworthy and friendly**: like a smart friend who's good with money, never like a bank statement and never like a scolding.
 
-The identity comes straight from the two logos (see [`docs/brand/logo.md`](docs/brand/logo.md)): the **"luca." wordmark**, which ends in a **Luca Coral** full stop, and the **icon**, a white **L** on a **Luca Green** squircle holding a coral coin. The coral dot is the shared signature: "every peso, accounted for" and "every peso in its place". Three principles follow from it:
+The identity comes straight from the two logos (see [`docs/brand/logo.md`](docs/brand/logo.md)): the **"luca." wordmark**, which ends in a **Luca Coral** full stop, and the **icon**, a white **L** on a **Luca Green** squircle holding a coral coin. Four principles follow from it:
 
-1. **Green leads.** Brand surfaces, primary actions and positive money (income) use Luca Green.
-2. **Coral is the dot.** Coral marks the single thing that deserves attention on a screen: an insight, a new transaction or a highlighted data point. Use it sparingly, ideally once per screen.
-3. **Numbers first.** Money amounts are the hero content. They get large, tabular, high-contrast type and plenty of space.
+1. **Forest and green lead.** The deep **Luca Forest** carries hero surfaces (balance, voice capture, onboarding); **Luca Green** carries actions, progress and income. Together they make Luca recognisable at a glance.
+2. **Coral is the dot.** Coral marks the single thing that deserves attention on a screen: the voice button, an insight, a new transaction, a highlighted data point. One per screen is the goal.
+3. **Numbers first.** Money amounts are the hero content: large, ExtraBold, tabular, high contrast.
+4. **Talk, then confirm.** Anything an AI produces is shown as a draft the user confirms. Nothing is saved silently.
 
 Platform: mobile first (Android and iOS), designed at 360–430 pt wide. UI copy is Spanish (es-CO). See [`docs/brand/voice-and-tone.md`](docs/brand/voice-and-tone.md).
 
 ## Colors
 
-All text/background pairs defined in `components` meet **WCAG AA (≥ 4.5:1)**; `npm run lint` checks this.
+All text/background pairs defined in `components` meet **WCAG AA (≥ 4.5:1)**; `npm run lint` checks this. Non-text graphics (chart series, icons, control borders) must reach **3:1** against their background.
 
 **Brand**
-- **Primary / Luca Green (#2E8657):** the brand colour. Use it for primary buttons, the balance card, the app icon and selected states. White text on it is 4.50:1, so keep text on green at ≥ 16 px and semibold.
-- **Primary-strong (#27724A):** pressed state of primary, and green *text* on white or tinted backgrounds (5.8:1 on white).
-- **Primary-soft (#DDF3E7):** tinted backgrounds such as secondary buttons and success areas.
-- **Accent / Luca Coral (#F66F5E):** the logos' dot (the icon's coin and the wordmark's full stop). Use it for fills only (badges, chart highlights, notification dots). Never use it for text on white (2.9:1). Text *on* coral must be Ink.
-- **Accent-strong (#B83A2B):** coral-family text, e.g. inside the insight banner.
-- **Accent-soft (#FEF0EE):** background of insight banners.
+- **Brand-deep / Luca Forest (#0F3B28):** the signature surface. Balance card, voice capture screen, onboarding hero, recommended badges, pressed primary buttons. White on it is 12.5:1; coral fills on it are 4.4:1.
+- **On-brand-deep-muted (#B9D7C6):** secondary text on Forest (8.1:1).
+- **Primary / Luca Green (#2E8657):** the logo colour. Use it for the app icon, progress fills, chart income and large brand moments. Avoid small white text on it (4.50:1 is the bare minimum).
+- **Primary-strong (#27724A):** **all primary buttons**, green text and links (white on it 5.9:1).
+- **Primary-soft (#E3F1E9):** secondary buttons and selected cards, with Forest text.
+- **Accent / Luca Coral (#F66F5E):** the logos' dot. Fills only: voice button, "new" badges, chart highlight, notification dots. Text and icons *on* coral are Ink (`on-accent`, 5.8:1). Never coral text on white (2.9:1).
+- **Accent-strong (#B83A2B):** coral-family text, only for the action link inside the insight banner.
+- **Accent-soft (#FFF1EE):** insight banner background, with **Ink** text (red text would read as an error).
 
 **Neutrals**
-- **Ink (#1B2022):** primary text, expense amounts and the "luca" in the wordmark.
-- **Ink-muted (#4F5859):** secondary text such as transaction meta, dates and account names.
-- **Ink-subtle (#677071):** tertiary text, placeholders and inactive tabs. This is the lightest text colour allowed.
-- **Surface (#FFFFFF):** cards, sheets and rows.
-- **Surface-alt (#F6F8F8):** screen background, inputs and chips.
-- **Border (#DDE2E2):** dividers and hairlines only, never text.
+- **Ink (#1B2022):** primary text and expense amounts.
+- **Ink-muted (#4F5859):** secondary text (meta, dates, account names), disabled button labels.
+- **Ink-subtle (#677071):** tertiary text, placeholders, inactive tabs, chart axis labels. The lightest text colour allowed.
+- **Surface (#FFFFFF):** cards, rows, inputs, sheets.
+- **Surface-alt (#F3F6F4):** screen background, with a faint green tint so white cards lift off it.
+- **Surface-sunken (#E9EEEB):** tracks (progress, segmented controls), disabled buttons.
+- **Border (#DDE4E0):** dividers and input outlines only, never text.
 
 **Money semantics (important)**
 - **Income** uses `income` (#27724A) with a leading `+`.
 - **Expenses** use **Ink** with a leading `−`. Spending is normal, not an error, so **never** colour expenses red or coral.
 - **Transfers between the user's own accounts** use Ink-muted with a ⇄ icon and are excluded from totals.
 
-**Status:** `error` (#C8372D), `warning` (#9A5B00) and `info` (#2F6FB0), each with a `-soft` background. Always pair status colours with an icon and text; never rely on colour alone. `error` is reserved for real failures (sync errors, a disconnected source), never for spending.
+**Status:** `error` (#C8372D), `warning` (#8A5200) and `info` (#2F6FB0), each with a `-soft` background. Always pair status colours with an icon and text. `error` is reserved for real failures (sync errors, a disconnected source), never for spending.
+
+**Charts** (full rules in [`docs/design/data-visualization.md`](docs/design/data-visualization.md))
+- Categorical series, in this order: `chart-1` blue #3D6FE0, `chart-2` amber #B7801A, `chart-3` plum #A3338F, `chart-4` green #1F7A4D, `chart-5` navy #1B2A5C, then `chart-other` #5C6566 for "Otros". All are ≥ 3:1 on white and stay distinguishable under deuteranopia, protanopia and tritanopia (minimum simulated ΔE ≈ 17).
+- **Max 5 categories + "Otros" per chart**, always with direct labels or a legend; never colour alone.
+- Cash flow: income `chart-income` (Luca Green), expenses `chart-expense` (#363E3F, consistent with "expenses are Ink").
+- Gridlines `chart-grid`; axis labels `ink-subtle`; the selected point or the one bar that matters is **coral** (`chart-highlight`).
 
 Dark theme: **not defined yet** (planned). Don't invent dark values ad hoc. Add them here first.
 
 ## Typography
 
-Two families, both free on Google Fonts (SIL OFL):
-
-- **Plus Jakarta Sans** (display, headlines and titles): geometric and friendly. The "luca." wordmark is set in its ExtraBold weight.
-- **Inter** (body, labels and **all money amounts**): highly legible at small sizes on Android and iOS.
+**One family: Plus Jakarta Sans** (Google Fonts, SIL OFL), the same typeface as the "luca." wordmark, so the app and the logo speak with one voice. Weights 400–800. It includes tabular figures.
 
 Rules:
-- **Every amount uses `amount-display` or `amount-md`**, which enable tabular figures (`"tnum" 1`) so columns of numbers align.
-- Format money as Colombian pesos: `$180.000`, with a dot for thousands and no decimals unless the source has them (`$12.500,50`). Put a non-breaking space before currency codes if shown (`$180.000 COP`).
-- Use sentence case everywhere, never ALL CAPS for headings.
-- Minimum text size is 12 px (`caption`), and only for meta information.
+- **Every amount uses `amount-display`, `amount-lg` or `amount-md`**, which enable tabular figures (`"tnum" 1`) so numbers align. Amounts are ExtraBold/Bold; labels around them are lighter.
+- Format money as Colombian pesos: `$180.000` (dot for thousands, no decimals unless the source has them: `$12.500,50`).
+- Sentence case everywhere. No ALL-CAPS labels.
+- Minimum text size is 12 px (`caption`), only for meta information.
 
-Scale: `display` 40 · `headline-lg` 32 · `headline-md` 24 · `title` 18 · `body-lg` 17 · `body-md` 16 · `body-sm` 14 · `label-lg` 16 · `label-sm` 14 · `caption` 12 (px at a 16 px root).
+Scale: `display` 36 · `headline-lg` 28 · `headline-md` 22 · `title` 17 · `body-lg` 17 · `body-md` 15 · `body-sm` 13 · `label-lg` 16 · `label-sm` 13 · `caption` 12 · `amount-display` 40 · `amount-lg` 22 · `amount-md` 15 (px at a 16 px root).
 
 ## Layout
 
@@ -317,62 +451,79 @@ Scale: `display` 40 · `headline-lg` 32 · `headline-md` 24 · `title` 18 · `bo
 - **Screen margin:** 20 px left and right (`screen-margin`).
 - **Vertical rhythm:** 24 px between sections and 12 px between items inside a section.
 - **Touch targets:** at least 44 × 44 pt (iOS) and 48 × 48 dp (Android).
-- **Transaction list:** 64 px rows. Left to right: category icon (40 px circle), merchant + meta, then the amount, right-aligned.
-- **Home screen order:** balance card → coral insight (optional, max one) → recent transactions → sources/accounts.
+- **Safe areas:** fixed headers, tab bars and bottom CTA bars respect the status bar and home indicator; scroll content gets a bottom inset so the tab bar never hides it.
+- **Transaction list:** 64 px rows. Category icon (40 px circle) → merchant + meta → amount, right-aligned.
+- **Navigation:** bottom tab bar with Inicio, Movimientos, **the coral voice button in the centre**, Estadísticas and Perfil.
+- **Home order:** balance card → insight (optional, max one) → recent movements → accounts.
 
 ## Elevation & Depth
 
-Luca is **mostly flat**. Depth comes from surface contrast (white cards on the `surface-alt` background), not from heavy shadows.
+Luca is **mostly flat**. Depth comes from surface contrast (white cards on `surface-alt`, Forest hero on a light screen), not from heavy shadows.
 
 - **Level 0:** screen background (`surface-alt`).
-- **Level 1:** cards and rows (`surface`), no shadow, separated by spacing or a `divider`.
-- **Level 2:** bottom sheets, menus and the floating action button, with a soft shadow `0 4px 16px rgba(27, 32, 34, 0.08)`.
-- **Scrim** behind modals: `rgba(27, 32, 34, 0.40)`.
+- **Level 1:** cards and rows (`surface`), no shadow.
+- **Level 2:** bottom sheets, menus, tab bar and the voice button: `0 6px 20px rgba(15, 59, 40, 0.12)`.
+- **Scrim** behind modals: `rgba(15, 59, 40, 0.45)`.
 
 ## Shapes
 
-Shapes are rounded and soft, matching the app icon's superellipse (squircle) container and the rounded caps of its L.
+Shapes are rounded and soft, matching the app icon's superellipse (squircle) and the rounded caps of its L.
 
-- `full` (pill): buttons, chips and badges.
-- `xl` (24 px): balance card and bottom-sheet top corners.
-- `lg` (16 px): cards.
-- `md` (12 px): inputs, banners and alerts.
-- `sm` / `xs`: small elements such as checkboxes and progress bars.
-- Category icons sit inside **circles**. Line icons use rounded caps and joins (2 px stroke at 24 px), the same as the L.
+- `full` (pill): buttons, chips, badges, segmented controls, the voice button.
+- `xl` (28 px): balance card and bottom-sheet top corners.
+- `lg` (20 px): cards, stat tiles, AI option cards, draft records.
+- `md` (12 px): inputs, alerts, questions inside drafts.
+- `sm` / `xs`: tooltips, checkboxes, progress bars.
+- Icons: **Lucide** (rounded caps and joins, 2 px stroke at 24 px, matching the L). Category icons sit inside 40 px circles.
 
 ## Components
 
-Component tokens live in the front matter; names are stable and should map 1:1 to code components.
+Component tokens live in the front matter; names are stable and should map 1:1 to future code components. Each component is modelled on a standard, accessible primitive from established libraries (see [`docs/design/component-library.md`](docs/design/component-library.md)), so implementation can later use prebuilt components instead of custom ones.
 
-- **`button-primary`**: one per screen, for the main action ("Conectar correo", "Guardar"). Pill, green, 52 px tall. States: `-pressed`, `-disabled`.
-- **`button-secondary`**: supporting actions on a tinted green background.
-- **`button-text`**: low-emphasis actions ("Ahora no", "Ver todo").
-- **`card-balance`**: the hero card on the home screen. It shows the total balance across all connected sources in `amount-display`, white on green.
-- **`card`**: generic container on `screen-background`.
-- **`transaction-row`** with **`transaction-row-meta`**, **`amount-income`** and **`amount-expense`**: the core list item.
-- **`category-chip`** / **`category-chip-selected`**: filters and category pickers. Selected chips invert to Ink.
-- **`insight-banner`**: the coral "dot" of a screen, one smart observation (_"Esta semana gastaste $180.000 en domicilios"_). Max one per screen.
-- **`badge-new`**: marks freshly detected transactions.
-- **`input`** / **`input-placeholder`**: filled inputs, no outline until focus. Focus shows a 2 px `primary` ring.
-- **`alert-error`**, **`alert-warning`**, **`alert-info`**: system status (sync failed, source disconnected, permission needed).
-- **`tab-bar`** / **`tab-bar-active`**: bottom navigation with 4 tabs max (Inicio, Movimientos, Presupuestos, Perfil).
-- **`divider`**: 1 px hairline between rows.
+**Core**
+- **`button-primary`**: one per screen, for the main action. Pill, `primary-strong`, 54 px. `-pressed` turns Forest; `-disabled` is sunken grey with an Ink-muted label and disabled semantics.
+- **`button-secondary`**, **`button-text`**: supporting and low-emphasis actions.
+- **`card`**, **`stat-tile`**: containers; stat tiles show one number (`amount-lg`), a label and a change indicator with an arrow icon (never colour alone).
+- **`card-balance`** + **`card-balance-meta`**: the Forest hero on Inicio. Total balance in `amount-display`, month income/expense below.
+- **`transaction-row`**, **`transaction-row-meta`**, **`amount-income`**, **`amount-expense`**: the core list item.
+- **`category-chip`** / **`-selected`**: filters. **`segmented-control`** / **`-active`**: period switches (Semana, Mes, Año).
+- **`insight-banner`** (+ **`insight-banner-action`**): one observation with a coral dot, Ink text and one action. Max one per screen.
+- **`badge-new`**, **`badge-recommended`**.
+- **`input`**, **`input-placeholder`**, **`input-label`**: white inputs with a `border` outline and a visible label above (never placeholder-only). Focus: 2 px `primary` ring.
+- **`alert-error`**, **`alert-warning`**, **`alert-info`**: system status.
+- **`tab-bar`** / **`tab-bar-active`**: 5 slots; the centre slot is the voice button.
+- **`progress-track`** / **`progress-fill`**, **`divider`**.
 
-A living preview of these components is in [`examples/ui-preview.html`](examples/ui-preview.html).
+**Tell Luca (voice/text capture)**: flow in [`docs/design/voice-and-ai-setup.md`](docs/design/voice-and-ai-setup.md)
+- **`voice-button`**: the coral circle with an Ink microphone. It is the screen's coral point.
+- **`voice-capture-surface`** + **`voice-capture-hint`**: full-screen Forest while listening; the live transcript is large white text.
+- **`draft-record`**: one card per understood movement (amount, type, category, account, date), editable before confirming.
+- **`draft-record-question`**: one short clarification inside the draft, when something is missing.
+
+**AI setup**
+- **`ai-option-card`** / **`-selected`**: radio cards for "En tu celular", "Gratis" and "Tu propia clave"; the suggested one carries **`badge-recommended`**.
+
+**Charts**: rules in [`docs/design/data-visualization.md`](docs/design/data-visualization.md)
+- **`chart-series-1…5`**, **`chart-series-other`**, **`chart-income`**, **`chart-expense`**, **`chart-gridline`**, **`chart-axis-label`**, **`chart-tooltip`**, **`chart-highlight`**.
+
+Mockups of every screen: [`examples/screens/`](examples/screens/).
 
 ## Do's and Don'ts
 
 **Do**
-- Use Luca Green for the main action and brand moments.
-- Reserve Coral for one point of attention per screen.
+- Use Forest for hero surfaces and `primary-strong` for the main action.
+- Reserve Coral for one point of attention per screen (the voice button counts).
 - Show expenses in Ink and income in green with `+`.
 - Use tabular figures for every amount.
-- Pair status colours with icons and text.
+- Pair status and chart colours with icons, labels or patterns.
+- Show AI results as editable drafts and ask before saving.
 - Reference tokens (`{colors.primary}`, `var(--color-primary)`) instead of hard-coding hex values.
 
 **Don't**
 - Colour expenses red or coral, or use `error` for spending.
 - Put coral text on white, or white text on coral.
+- Put small white text on Luca Green (#2E8657); use Forest or `primary-strong`.
 - Use more than one `button-primary` or one `insight-banner` on a screen.
-- Add gradients, heavy drop shadows or new brand colours without updating this file.
+- Use more than 5 category colours plus "Otros" in one chart.
+- Add gradients, glassmorphism, heavy shadows or new brand colours without updating this file.
 - Recreate, recolour or distort the logo. Use the files in [`logos/`](logos/) and follow [`docs/brand/logo.md`](docs/brand/logo.md).

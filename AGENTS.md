@@ -6,7 +6,7 @@ Instructions for AI agents (Claude Code, Codex, Cursor, Copilot, Gemini, etc.) w
 
 `luca-inventory` is the **single source of truth for Luca's identity**: product purpose, design system, design tokens, brand assets, voice and usage examples. Luca is a Colombian personal-finance mobile app that tracks money automatically by reading bank, neobank and wallet alerts from email, SMS and push notifications. Users can also describe movements by voice or text for an AI to turn into records, and explore them through advanced charts and statistics.
 
-There is no app code here. This repo is consumed *by* app/web repos and by agents that need to know how Luca looks, sounds and behaves.
+There is no app code here: the project is in the **design phase**. Do not add implementation code (app scaffolds, component code); add specs, tokens and mockups. This repo is consumed *by* app/web repos and by agents that need to know how Luca looks, sounds and behaves.
 
 ## Read in this order
 
@@ -41,7 +41,8 @@ logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg
 logos/archive/             ← retired v1 logos (never use)
 tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),
                              tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3)
-examples/ui-preview.html   ← living component preview (+ ui-preview.png screenshot)
+docs/design/               ← data-visualization.md, voice-and-ai-setup.md, component-library.md
+examples/screens/          ← screen mockups: index.html (#<screen-id>), one PNG per screen, board.png
 scripts/build-tokens.mjs   ← lint DESIGN.md + regenerate tokens/
 package.json               ← npm scripts
 ```
@@ -58,7 +59,7 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 
 ## Rules for changing things
 
-- **Changing a colour, font, spacing or radius:** edit the `DESIGN.md` front matter → `npm run build:tokens` → commit `DESIGN.md` and `tokens/` together. Update prose in `DESIGN.md` if the meaning changed, and `examples/ui-preview.html` if a component's look changed.
+- **Changing a colour, font, spacing or radius:** edit the `DESIGN.md` front matter → `npm run build:tokens` → commit `DESIGN.md` and `tokens/` together. Update prose in `DESIGN.md` if the meaning changed, and `examples/screens/index.html` (then re-render its PNGs) if a component's look changed.
 - **Lint must stay at 0 errors and 0 warnings.** Every component text/background pair must pass WCAG AA (4.5:1).
 - **Adding a component:** add it under `components:` using only the allowed properties (`backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`). Reference tokens (`"{colors.primary}"`); never hard-code hex. Variants are siblings (`button-primary-pressed`), not nested. Describe it in the `## Components` section.
 - **Keep the canonical section order in DESIGN.md:** Overview → Colors → Typography → Layout → Elevation & Depth → Shapes → Components → Do's and Don'ts. Put extra topics in `docs/`, not as new DESIGN.md sections.
@@ -72,7 +73,8 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 - Luca Green `#2E8657` = brand and primary action. Luca Coral `#F66F5E` = one point of attention per screen; fills only, never text on white.
 - **Expenses are Ink with `−`, never red or coral.** Income is green with `+`. `error` is only for real failures.
 - Money is `es-CO`: `$2.845.300`, tabular figures.
-- Fonts: Plus Jakarta Sans (headings) and Inter (body and all amounts).
+- Font: Plus Jakarta Sans for everything, tabular figures for amounts. Hero surfaces: Luca Forest `#0F3B28`. Primary buttons: `primary-strong` `#27724A`.
+- Charts: max 5 category colours (`chart-1…5`) + `chart-other`, always labelled; income `chart-income`, expenses `chart-expense`; coral only for the highlighted point.
 - Logos: "luca." wordmark (`logos/luca.svg`) wherever a word fits and the icon (`logos/luca-icon.svg`) for small squares. **Never put them side by side as one lockup.** In running text the name is "Luca" (no dot).
 - Dark theme and monochrome logos are **not defined yet**. Don't improvise them.
 

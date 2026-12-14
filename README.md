@@ -28,7 +28,8 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 | [`docs/brand/voice-and-tone.md`](docs/brand/voice-and-tone.md) | How Luca writes: es-CO copy rules, formats, microcopy |
 | [`logos/`](logos/) | Official SVGs: `luca.svg` (main logo), `luca-reversed.svg`, `luca-icon.svg`; retired v1 in `archive/` |
 | [`tokens/`](tokens/) | Generated tokens: DTCG JSON, CSS variables, Tailwind v3/v4 |
-| [`examples/`](examples/) | Living UI preview built from the tokens |
+| [`docs/design/`](docs/design/) | Data visualization rules, voice/AI-setup flows, component-library recommendation |
+| [`examples/screens/`](examples/screens/) | Screen mockups built only from the tokens (HTML + PNG) |
 
 ## Design system at a glance
 
@@ -39,9 +40,11 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 | Ink: text and expenses | `ink` | `#1B2022` |
 | Screen background | `surface-alt` | `#F6F8F8` |
 
-Typography: **Plus Jakarta Sans** (headings) and **Inter** (body and amounts, tabular figures). Full details are in [`DESIGN.md`](DESIGN.md).
+Typography: **Plus Jakarta Sans** for everything (the wordmark's typeface), with tabular figures for amounts. Hero surfaces use **Luca Forest** `#0F3B28`. Full details are in [`DESIGN.md`](DESIGN.md).
 
-![UI preview](examples/ui-preview.png)
+> This repo is the **design phase**: specs, tokens and mockups. There is no app code yet.
+
+![Screen mockups](examples/screens/board.png)
 
 ## Working with tokens
 

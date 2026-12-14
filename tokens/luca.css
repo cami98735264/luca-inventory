@@ -2,24 +2,38 @@
 :root {
   --color-primary: #2e8657;
   --color-primary-strong: #27724a;
-  --color-primary-soft: #ddf3e7;
+  --color-primary-soft: #e3f1e9;
   --color-on-primary: #ffffff;
+  --color-brand-deep: #0f3b28;
+  --color-on-brand-deep: #ffffff;
+  --color-on-brand-deep-muted: #b9d7c6;
   --color-accent: #f66f5e;
+  --color-on-accent: #1b2022;
   --color-accent-strong: #b83a2b;
-  --color-accent-soft: #fef0ee;
+  --color-accent-soft: #fff1ee;
   --color-ink: #1b2022;
   --color-ink-muted: #4f5859;
   --color-ink-subtle: #677071;
   --color-surface: #ffffff;
-  --color-surface-alt: #f6f8f8;
-  --color-border: #dde2e2;
+  --color-surface-alt: #f3f6f4;
+  --color-surface-sunken: #e9eeeb;
+  --color-border: #dde4e0;
   --color-income: #27724a;
   --color-error: #c8372d;
   --color-error-soft: #fdecea;
-  --color-warning: #9a5b00;
+  --color-warning: #8a5200;
   --color-warning-soft: #fef3dc;
   --color-info: #2f6fb0;
   --color-info-soft: #e8f0fa;
+  --color-chart-1: #3d6fe0;
+  --color-chart-2: #b7801a;
+  --color-chart-3: #a3338f;
+  --color-chart-4: #1f7a4d;
+  --color-chart-5: #1b2a5c;
+  --color-chart-other: #5c6566;
+  --color-chart-income: #2e8657;
+  --color-chart-expense: #363e3f;
+  --color-chart-grid: #e3e8e6;
   --spacing-xxs: 4px;
   --spacing-xs: 8px;
   --spacing-sm: 12px;
@@ -31,8 +45,8 @@
   --rounded-xs: 4px;
   --rounded-sm: 8px;
   --rounded-md: 12px;
-  --rounded-lg: 16px;
-  --rounded-xl: 24px;
+  --rounded-lg: 20px;
+  --rounded-xl: 28px;
   --rounded-full: 9999px;
 }
 

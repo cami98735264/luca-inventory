@@ -1,0 +1,37 @@
+# Component library (design-phase recommendation)
+
+> Which prebuilt component library Luca's components are modelled on, so that the future app can use accessible, tested components instead of custom ones. **Nothing here is implemented yet**: this is a design decision record. The final choice depends on the app's tech stack, which is not decided.
+
+## Recommendation
+
+| Layer | Recommendation | Why |
+| --- | --- | --- |
+| Component primitives | **shadcn/ui** patterns (built on Radix) for web; **React Native Reusables** (the shadcn/ui port for React Native) if the app is React Native | Unstyled, accessible primitives (focus, keyboard, screen readers, disabled states) that take Luca's tokens directly; widely known by developers and AI coding agents |
+| Icons | **Lucide** (`lucide`, `lucide-react`, `lucide-react-native`) | Rounded caps/joins at 2 px, matching the L in the icon; same set on every platform |
+| Charts | **Recharts** (web) or **Victory Native** (React Native) | Mature, support custom colours, tooltips, accessible labels; both cover every chart type in [`data-visualization.md`](data-visualization.md) |
+| Font | Plus Jakarta Sans via Google Fonts / `@expo-google-fonts/plus-jakarta-sans` | Same family as the wordmark |
+
+If the stack ends up being Flutter, the equivalent is Material 3 components themed with Luca tokens and `fl_chart`.
+
+## Mapping: Luca component → standard primitive
+
+| Luca component (DESIGN.md) | shadcn/ui / Radix primitive |
+| --- | --- |
+| `button-primary`, `button-secondary`, `button-text` | Button (variants: default, secondary, ghost) |
+| `card`, `card-balance`, `stat-tile`, `draft-record` | Card |
+| `category-chip` | Toggle Group (multiple) |
+| `segmented-control` | Tabs / Toggle Group (single) |
+| `ai-option-card` | Radio Group (card style) |
+| `badge-new`, `badge-recommended` | Badge |
+| `input`, `input-label` | Input + Label (+ Form for validation) |
+| Provider / model pickers | Select |
+| `alert-*` | Alert |
+| `insight-banner` | Alert (custom variant) |
+| `progress-track` / `progress-fill` | Progress |
+| Edit sheets, filters | Drawer / Sheet (bottom) |
+| Save confirmation with undo | Toast (Sonner) |
+| Charts | Chart (shadcn wrapper over Recharts) |
+
+## Theming
+
+Map Luca tokens onto the library's semantic variables (e.g. shadcn's `--primary` → `primary-strong`, `--background` → `surface-alt`, `--card` → `surface`, `--muted-foreground` → `ink-muted`, `--ring` → `primary`, `--chart-1…5` → `chart-1…5`). The mapping should be generated from `DESIGN.md` when implementation starts, never hand-copied.

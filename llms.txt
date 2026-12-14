@@ -13,6 +13,9 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 
 - [DESIGN.md](DESIGN.md): design tokens (YAML front matter, Google DESIGN.md spec) plus rationale for colours, typography, layout, elevation, shapes, components, do's and don'ts
 - [Logo usage](docs/brand/logo.md): two-logo system (wordmark "luca." + icon, never joined), anatomy, clear space, minimum sizes, backgrounds, misuse
+- [Data visualization](docs/design/data-visualization.md): chart types per question, colour-blind-safe chart palette, formatting, accessibility
+- [Voice capture and AI setup](docs/design/voice-and-ai-setup.md): screen-by-screen UX flows for "Cuéntale a Luca" and the AI setup wizard, states and errors
+- [Component library](docs/design/component-library.md): design-phase recommendation (shadcn/ui or React Native Reusables, Lucide, Recharts/Victory Native) and component mapping; not implemented
 - [Voice and tone](docs/brand/voice-and-tone.md): personality, es-CO copy rules, money/date formatting, microcopy library
 
 ## Machine-readable tokens (generated, do not edit)
@@ -32,5 +35,5 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 
 ## Examples
 
-- [examples/ui-preview.html](examples/ui-preview.html): living preview of the home screen and components, built only from tokens
-- [examples/ui-preview.png](examples/ui-preview.png): screenshot of the preview
+- [examples/screens/index.html](examples/screens/index.html): design-phase mockups of 7 screens (Inicio, Estadísticas, Cuéntale a Luca: escuchando/revisión, Configurar IA: elegir/descarga/tu clave), built only from tokens; open with #<screen-id> for one screen
+- examples/screens/<screen-id>.png: one screenshot per screen; examples/screens/board.png: all screens

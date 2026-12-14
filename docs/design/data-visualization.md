@@ -1,0 +1,56 @@
+# Data visualization
+
+> How Luca draws charts and statistics. Colour values are tokens in [`DESIGN.md`](../../DESIGN.md); this file explains which chart to use, how to colour it and how to keep it readable and accessible. Mockup: [`examples/screens/estadisticas.png`](../../examples/screens/estadisticas.png).
+
+## Principles
+
+1. **Answer one question per chart.** Every chart has a plain-language title that is the question it answers ("¿En qué se me fue la plata este mes?"), not a technical label ("Distribución por categoría").
+2. **The number comes first.** Show the headline figure in `amount-lg` above the chart; the chart explains the number, not the other way round.
+3. **One coral point.** Coral (`chart-highlight`) marks the one bar, point or slice that matters (the selected period, the biggest category, the current day). Everything else stays calm.
+4. **Never colour alone.** Every series has a direct label or legend with its value; changes use an arrow icon plus text ("↑ 12 % vs. noviembre").
+5. **Tap to drill down.** Every bar, point and slice opens the movements behind it.
+
+## Chart types
+
+| Question | Chart | Notes |
+| --- | --- | --- |
+| ¿Cuánto entró y cuánto salió? (cash flow) | Grouped columns per week/month: income `chart-income`, expenses `chart-expense` | Net result as a number above; selected period in coral outline + tooltip |
+| ¿En qué se me fue la plata? | **Horizontal bars**, sorted descending, max 5 + "Otros" | Preferred over donuts on mobile: labels fit and lengths compare better. A donut is allowed only as a summary ring with ≤ 5 slices and labels outside |
+| ¿Cómo va mi saldo? | Line (area fill at 12 % opacity) | One line per account max 3; otherwise total only. Dashed line for projections |
+| ¿Voy bien con mi presupuesto? | Progress bars (`progress-track` / `progress-fill`) with a pace marker | Over budget: fill turns `warning`, plus text. Never `error` |
+| ¿Cuánto pago en suscripciones? | List with amount per month and per year | A chart adds nothing here |
+| Este mes vs. el anterior | Paired bars or a stat tile with change arrow | Same category order in both periods |
+| ¿Qué días gasto más? | Calendar heatmap using Luca Green tints, 5 steps | Legend with ranges; tap a day for its movements |
+
+Avoid: 3D charts, pie charts with more than 5 slices, dual axes, stacked areas with more than 3 series, and candlestick/trading charts.
+
+## Colour
+
+| Role | Token | Value |
+| --- | --- | --- |
+| Categories 1–5 (in order) | `chart-1` … `chart-5` | #3D6FE0 blue · #B7801A amber · #A3338F plum · #1F7A4D green · #1B2A5C navy |
+| Everything else | `chart-other` | #5C6566 |
+| Income | `chart-income` | #2E8657 |
+| Expenses | `chart-expense` | #363E3F |
+| Highlight / selection | `chart-highlight` | #F66F5E (coral) |
+| Gridlines | `chart-grid` | #E3E8E6, 1 px, horizontal only |
+| Axis labels | `ink-subtle` | #677071, `caption` |
+| Tooltip | `chart-tooltip` | Ink background, white text |
+
+- Categories keep **the same colour everywhere** in the app (a category's colour is assigned once, by rank in the user's all-time spending, and stored).
+- All series colours are ≥ 3:1 on white. Under simulated deuteranopia, protanopia and tritanopia the closest pair still differs by ΔE ≈ 17, so they stay distinguishable; labels are still mandatory.
+- No gradients. Area fills use the series colour at 12 % opacity.
+
+## Typography and layout
+
+- Headline number: `amount-lg`; chart title: `title`; axis and legend: `caption`.
+- Amounts on axes are abbreviated in es-CO style: `$1,2 M`, `$850 mil`. Tooltips show the full value: `$1.245.300`.
+- Charts sit inside a `card` (20 px radius, 16 px padding), full width, 180–220 px tall on phones.
+- Period switch: `segmented-control` (Semana · Mes · Año) above the charts; filters (cuenta, categoría, tipo) in a bottom sheet.
+
+## Accessibility
+
+- Every chart has a text summary for screen readers ("Gastaste $1.954.700 en diciembre, 8 % menos que en noviembre. La categoría más alta fue Comida, con $612.000").
+- A "Ver como tabla" action shows the same data as a list.
+- Focus/tap reveals the value of each bar or point; touch targets ≥ 44 pt even for thin bars.
+- Respect reduced motion: no animated chart entrances when it's on.
