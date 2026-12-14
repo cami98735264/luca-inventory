@@ -55,7 +55,7 @@ flowchart LR
 - **Parsers (`@luca/parsers`)** are deterministic, one per sender format (Bancolombia email, Nequi push, DaviPlata SMS…), tested against a fixtures corpus. The same TypeScript package runs on the phone and in the Email Worker. AI is used only for voice input and for alerts no parser recognizes, and its output is always a draft.
 - **Dedupe and matching:**
   - The same movement arriving by email and SMS is merged, using account, amount, time window and reference number.
-  - Transfers between your own accounts are paired.
+  - Transfers between your own accounts are paired, including **card payments** (e.g. Lulo → RappiCard), which are never counted as spending ([0003](../decisions/0003-credit-cards.md)). A credit card's balance is debt, shown apart from the money you have.
   - Loan repayments are suggested, never applied automatically ([0001](../decisions/0001-loans-between-people.md)).
 - **Database:** SQLite encrypted with SQLCipher, with the key in the Keychain or Keystore. Typed queries and migrations go through an ORM.
 - **Sync engine** (account mode): every change is written to a local outbox, encrypted on the phone and pushed. On pull, changes are decrypted and merged last-writer-wins per record, using a hybrid logical clock. Personal finance data is rarely edited on two phones at once, so this is enough. No CRDT library is needed.
@@ -78,8 +78,10 @@ Amounts are **integers in centavos** (`amount_cents`). Some bank alerts show `$5
 
 ```
 account(id, institution, kind: savings|checking|wallet|credit_card|cash, name, last4?, currency='COP', is_own)
+credit_card(account_id, cutoff_day, due_day, limit_cents?)   -- see decisions/0003
+statement(…)  installment_plan(…)                              -- see decisions/0003
 source(id, kind: gmail|outlook|sms|notification|statement|forwarding|voice|manual, status, last_seen_at)
-movement(id, type: expense|income|transfer|loan|loan_repayment, amount_cents, account_id,
+movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amount_cents, account_id,
          counterparty?, merchant?, category_id?, occurred_at, source_id, source_ref_hash,
          status: draft|confirmed, transfer_group_id?, loan_id?, note?, updated_at, hlc)
 category(…)  category_rule(…)          -- see decisions/0002

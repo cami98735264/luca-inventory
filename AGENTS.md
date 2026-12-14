@@ -42,7 +42,7 @@ docs/brand/voice-and-tone.md
 logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg, luca-icon.svg
 logos/archive/             ← retired v1 logos (never use)
 docs/architecture/          ← system shape (local-first), components, data model, security, open questions; stack.md = stack proposal + free-tier budget
-docs/decisions/             ← decision log (README.md) + records: 0001 loans, 0002 categories; A1 stack, A2 backup keys
+docs/decisions/             ← decision log (README.md) + records: 0001 loans, 0002 categories, 0003 credit cards; A1 stack, A2 backup keys
 docs/research/              ← expert review (findings, open decisions), usability test plan (postponed) + results template
 assets/third-party/        ← official third-party logos used in mockups + README with the source of each file
 tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),

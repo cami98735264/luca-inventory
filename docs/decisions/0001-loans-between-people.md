@@ -30,7 +30,7 @@ Add **Préstamo** as its own movement type, alongside *Gasto*, *Ingreso* and *Tr
 4. **Forgiven:** "Ya no me lo va a pagar" turns the outstanding amount into a *Gasto* (category *Otros*, note "Préstamo perdonado") dated that day. From then on it counts as spending, because it now is.
 
 **Out of scope**
-- Bank credit and credit-card debt. Those are products in *Bancos y créditos* (see [0002](0002-default-categories.md)).
+- Bank credit and credit-card debt. Card purchases, payments and debt are covered in [0003](0003-credit-cards.md). Bank loan installments and interest go to *Bancos y créditos* ([0002](0002-default-categories.md)).
 - Contacting the other person. Luca never messages anyone. An optional reminder notifies only the user.
 
 ## Where it appears (design changes if approved)

@@ -36,7 +36,7 @@
 - **Domicilios is its own category**, separate from *Comida fuera* and *Mercado*. It's the spending people most often want to cut, and the Inicio insight and budget example are about it. A Rappi Turbo grocery order counts as *Domicilios*, because the delivery habit is what matters.
 - **Mercado and Comida fuera are split.** Groceries are needed, eating out is a choice, and the budget advice differs.
 - **Vivienda and Servicios are split.** Rent is fixed, while services vary and can be cut.
-- **Paying your own credit card is a transfer**, not spending. The purchases were already counted when the card was used, and counting the payment again would double them. If the card isn't connected, Luca asks once how to treat its payments.
+- **Paying your own credit card is a transfer** (a *card payment*), not spending. The purchases were already counted when the card was used, and counting the payment again would double them. Full card handling (cut-off, due date, *cuotas*, matching the payment from another account) is in [0003](0003-credit-cards.md).
 - **Bank fees and the 4x1000** have a home (*Bancos y créditos*), so they stay visible instead of disappearing into *Otros*.
 
 ## Income (Ingreso)
