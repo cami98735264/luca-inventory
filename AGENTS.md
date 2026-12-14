@@ -40,6 +40,7 @@ docs/brand/logo.md
 docs/brand/voice-and-tone.md
 logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg, luca-icon.svg
 logos/archive/             ← retired v1 logos (never use)
+assets/third-party/        ← official third-party logos used in mockups + README with the source of each file
 tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),
                              tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3),
                              themes.css ([data-theme] overrides), themes.json
@@ -72,6 +73,7 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 - **Lint must stay at 0 errors and 0 warnings.** Every component text/background pair must pass WCAG AA (4.5:1).
 - **Adding a component:** add it under `components:` using only the allowed properties (`backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`). Reference tokens (`"{colors.primary}"`); never hard-code hex. Variants are siblings (`button-primary-pressed`), not nested. Describe it in the `## Components` section.
 - **Keep the canonical section order in DESIGN.md:** Overview → Colors → Typography → Layout → Elevation & Depth → Shapes → Components → Do's and Don'ts. Put extra topics in `docs/`, not as new DESIGN.md sections.
+- **Third-party logos** (Google, Apple, Microsoft, Gmail, Outlook, banks, AI providers) come only from official sources and live unmodified in `assets/third-party/`, with their source recorded in its README. Never draw, retype or recolour another company's logo; letters in circles are not acceptable stand-ins.
 - **Never alter logo artwork** in `logos/`. New variants are new files, documented in `docs/brand/logo.md`.
 - **New documents:** add them under `docs/<area>/`, start them with a one-line `>` summary, link them from `llms.txt` and the README map.
 - **Language:** docs in English. Product/UI copy examples in Spanish (es-CO), following `voice-and-tone.md`.

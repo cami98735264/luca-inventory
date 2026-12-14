@@ -37,6 +37,10 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 - logos/archive/: retired v1 logos (history only; never use)
 - Rule: the icon and the wordmark are never placed side by side as one lockup (see docs/brand/logo.md)
 
+## Third-party assets
+
+- [assets/third-party/README.md](assets/third-party/README.md): official logos of Google, Apple, Microsoft, Gmail, Outlook, Nequi, Bancolombia, DaviPlata, AV Villas, Lulo Bank and OpenRouter used in mockups; the source of each file and the usage rules (never redraw)
+
 ## Examples
 
 - [screens/README.md](screens/README.md): THE SCREEN TREE. Every designed screen (36) as a folder: sub-folders are the screens its CTAs open, states/ holds renders of its states. Top level: 01-bienvenida (onboarding, account vs offline), 02-inicio, 03-movimientos, 04-cuentale, 05-estadisticas, 06-perfil

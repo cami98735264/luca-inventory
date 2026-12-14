@@ -226,8 +226,6 @@
   .btn-danger-text{height:44px;color:var(--color-error)}
   .btn-outline{background:var(--color-surface);color:var(--color-ink);box-shadow:inset 0 0 0 1px var(--color-border)}
   .provider{display:flex;align-items:center;justify-content:center;gap:10px}
-  .provider .mark{width:22px;height:22px;display:grid;place-items:center;font:800 17px var(--ff)}
-  .btn-apple{background:#000;color:#fff}
   .fab{width:44px;height:44px;border-radius:50%;background:var(--color-primary-strong);color:#fff;display:grid;place-items:center}
   .search{height:48px;border-radius:var(--rounded-full);background:var(--color-surface);border:1px solid var(--color-border);display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--color-ink-subtle);font:500 .9375rem var(--ff)}
   .search svg.lucide{width:20px;height:20px}
@@ -290,3 +288,15 @@
   .or{display:flex;align-items:center;gap:12px;color:var(--color-ink-subtle);font:600 .8125rem var(--ff);margin:16px 0}
   .or::before,.or::after{content:"";flex:1;height:1px;background:var(--color-border)}
   .forest .bottom-bar{background:none}
+
+  /* ---------- Third-party brand marks: official files only, from assets/third-party/ (see its README). Never redraw. ---------- */
+  .gmark{width:22px;height:22px;overflow:hidden;position:relative;display:inline-block;flex:none}
+  .gmark img{position:absolute;width:44px;height:44px;left:-11px;top:-11px}   /* crops the official Google icon button to its G */
+  .btn-img{padding:0;background:none;height:auto}
+  .btn-img img{width:100%;display:block}
+  .brand-tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--color-surface-alt);color:var(--color-ink-muted);flex:none}
+  img.bank{width:40px;height:40px;border-radius:12px;flex:none;box-shadow:0 0 0 1px var(--color-border)}
+  img.app{width:36px;height:36px;border-radius:10px;flex:none}
+  .balance .dots img{width:22px;height:22px;border-radius:7px;border:2px solid var(--color-brand-deep);margin-left:-6px;display:block}
+  .balance .dots img:first-child{margin-left:0}
+  .input img{flex:none}
