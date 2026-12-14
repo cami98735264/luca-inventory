@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `default` | Desde un insight (Domicilios) | <img src="states/default.png" width="160" alt="Nuevo presupuesto: Desde un insight (Domicilios)"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Nuevo presupuesto, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

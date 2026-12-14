@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Apariencia**
 
-> Colour scheme picker with live preview, plus the separate light/dark/system mode (dark is "pronto"). Rules: docs/design/color-schemes.md.
+> Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md.
 
 - **Screen id:** `06-perfil/apariencia`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -13,11 +13,15 @@
 
 | State | What it shows | Render |
 | --- | --- | --- |
-| `default` | Esquema Caribe elegido | <img src="states/default.png" width="160" alt="Apariencia: Esquema Caribe elegido"> |
+| `default` | Caribe, claro | <img src="states/default.png" width="160" alt="Apariencia: Caribe, claro"> |
+| `oscuro` | Caribe, oscuro | <img src="states/oscuro.png" width="160" alt="Apariencia: Caribe, oscuro"> |
+
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Apariencia, modo oscuro">
 
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Esquema (fila) | Changes state on this same screen | ↻ state | Applies the scheme instantly, no save button. |
+| Claro / Oscuro / Automático | Changes state on this same screen | ↻ state | Applies instantly; Automático follows the system setting. |
 | Volver | Back to the previous screen | ← back |  |

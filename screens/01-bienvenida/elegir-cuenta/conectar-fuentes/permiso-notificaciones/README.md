@@ -16,6 +16,8 @@
 | `default` | Antes del permiso | <img src="states/default.png" width="160" alt="Permiso de notificaciones: Antes del permiso"> |
 | `denegado` | Permiso negado | <img src="states/denegado.png" width="160" alt="Permiso de notificaciones: Permiso negado"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Permiso de notificaciones, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

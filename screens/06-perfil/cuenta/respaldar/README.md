@@ -17,6 +17,8 @@
 | `subiendo` | Subiendo | <img src="states/subiendo.png" width="160" alt="Respaldar con una cuenta: Subiendo"> |
 | `listo` | Respaldado | <img src="states/listo.png" width="160" alt="Respaldar con una cuenta: Respaldado"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Respaldar con una cuenta, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

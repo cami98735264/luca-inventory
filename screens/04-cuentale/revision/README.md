@@ -17,6 +17,8 @@
 | `listo-para-guardar` | Todo completo | <img src="states/listo-para-guardar.png" width="160" alt="Revisión de lo que entendió: Todo completo"> |
 | `guardado` | Guardado | <img src="states/guardado.png" width="160" alt="Revisión de lo que entendió: Guardado"> |
 
+**Dark mode** (first state): <img src="states/con-pregunta@dark.png" width="160" alt="Revisión de lo que entendió, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

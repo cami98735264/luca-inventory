@@ -1,16 +1,57 @@
-# Luca colour schemes (user-selectable in Perfil → Apariencia).
-# SOURCE OF TRUTH for scheme overrides. Each scheme overrides ONLY the listed DESIGN.md colour tokens;
-# every other token (accent/coral, ink, income, status, chart palette) is shared and must never be overridden.
-# Allowed override keys: primary, primary-strong, primary-soft, brand-deep, on-brand-deep-muted, accent-soft,
-# surface-alt, surface-sunken, border. Rebuild with `npm run build:tokens` (lints every scheme for WCAG AA).
-# Format: flat 3-level YAML, double-quoted strings only (parsed by scripts/build-tokens.mjs without dependencies).
+# Luca colour schemes and dark mode (user-selectable in Perfil → Apariencia).
+# SOURCE OF TRUTH for scheme and dark-mode overrides of DESIGN.md colour tokens. Rebuild with `npm run build:tokens`,
+# which lints every scheme in light AND dark against WCAG AA (and non-text pairs at 3:1). See docs/design/color-schemes.md
+# and docs/design/dark-mode.md.
+#
+# - schemes.<id>.colors: light-mode overrides. Allowed keys: primary, primary-strong, primary-soft, brand-deep, brand-ink,
+#   on-brand-deep-muted, accent-soft, surface-alt, surface-sunken, border. Coral, ink, income, status, charts never change.
+# - dark.colors: dark-mode values shared by every scheme (neutrals, money, status, charts, accent-soft).
+# - schemes.<id>.dark: that scheme's dark-mode brand colours and tinted surfaces.
+# Dark mode is independent of the scheme: every scheme has a light and a dark variant.
+# Format: flat YAML, double-quoted "#RRGGBB" values only (parsed by scripts/build-tokens.mjs without dependencies).
+# Dark values were derived in OKLCH from each scheme's hue (see docs/design/dark-mode.md) and then fixed here as hex.
 
 default: bosque
+dark:
+  colors:
+    ink: "#EBF0ED"
+    ink-muted: "#BABFBB"
+    ink-subtle: "#A1A6A2"
+    accent-soft: "#2B1E1B"
+    accent-strong: "#FDA294"
+    income: "#6ED889"
+    error: "#F97770"
+    error-soft: "#3F1917"
+    warning: "#F5B75B"
+    warning-soft: "#352206"
+    info: "#85BCF5"
+    info-soft: "#12283E"
+    chart-1: "#4A78DB"
+    chart-2: "#9C7434"
+    chart-3: "#F19ADD"
+    chart-4: "#78E1A4"
+    chart-5: "#CEDCFF"
+    chart-other: "#8F9696"
+    chart-income: "#6ED889"
+    chart-expense: "#CED2CF"
+    chart-grid: "#2A2F2C"
 schemes:
   bosque:
     label: "Bosque"
     description: "Default. Andean forest: deep green hero, green actions."
     colors: {}
+    dark:
+      surface-alt: "#0B100D"
+      surface: "#141A16"
+      surface-sunken: "#1E2520"
+      border: "#2C352F"
+      primary: "#5BC388"
+      primary-strong: "#71CE97"
+      primary-soft: "#123622"
+      brand-deep: "#0A3D23"
+      brand-ink: "#ACDFBE"
+      on-brand-deep-muted: "#A8D4B7"
+      on-primary: "#0B100D"
   cafe:
     label: "Café"
     description: "Eje Cafetero: espresso hero, roasted-bean actions, warm paper surfaces."
@@ -24,6 +65,19 @@ schemes:
       surface-alt: "#F7F3EE"
       surface-sunken: "#EDE5DB"
       border: "#E3D9CD"
+      brand-ink: "#3A2418"
+    dark:
+      surface-alt: "#110D0A"
+      surface: "#1C1713"
+      surface-sunken: "#28221C"
+      border: "#39312A"
+      primary: "#D99D62"
+      primary-strong: "#E3AA75"
+      primary-soft: "#3E2913"
+      brand-deep: "#472C0F"
+      brand-ink: "#ECCAAB"
+      on-brand-deep-muted: "#DFC1A6"
+      on-primary: "#110D0A"
   caribe:
     label: "Caribe"
     description: "Caribbean coast: deep-sea hero, teal actions, cool sand surfaces."
@@ -37,6 +91,19 @@ schemes:
       surface-alt: "#F1F6F6"
       surface-sunken: "#E3ECEC"
       border: "#D5E2E2"
+      brand-ink: "#0B3A47"
+    dark:
+      surface-alt: "#091010"
+      surface: "#121A1B"
+      surface-sunken: "#1B2526"
+      border: "#2A3537"
+      primary: "#48BDCC"
+      primary-strong: "#62C9D7"
+      primary-soft: "#08343A"
+      brand-deep: "#023A41"
+      brand-ink: "#A6DCE4"
+      on-brand-deep-muted: "#A1D1D8"
+      on-primary: "#091010"
   orquidea:
     label: "Orquídea"
     description: "Cattleya trianae, the national flower: deep plum hero, orchid actions."
@@ -50,6 +117,19 @@ schemes:
       surface-alt: "#F7F3F7"
       surface-sunken: "#ECE4EC"
       border: "#E2D6E2"
+      brand-ink: "#3A1640"
+    dark:
+      surface-alt: "#110D11"
+      surface: "#1B161B"
+      surface-sunken: "#272126"
+      border: "#373037"
+      primary: "#E37EE4"
+      primary-strong: "#ED8FED"
+      primary-soft: "#401F40"
+      brand-deep: "#4A1F4B"
+      brand-ink: "#F3BBF2"
+      on-brand-deep-muted: "#E3B6E2"
+      on-primary: "#110D11"
   paramo:
     label: "Páramo"
     description: "High-Andes moorland and frailejones: slate-green hero, muted sage actions; the calmest scheme."
@@ -63,3 +143,16 @@ schemes:
       surface-alt: "#F3F4F2"
       surface-sunken: "#E6E9E5"
       border: "#DADFD9"
+      brand-ink: "#26332E"
+    dark:
+      surface-alt: "#0C0F0D"
+      surface: "#151A17"
+      surface-sunken: "#1F2422"
+      border: "#2E3531"
+      primary: "#8FB5A2"
+      primary-strong: "#9EC1B0"
+      primary-soft: "#21322A"
+      brand-deep: "#23382E"
+      brand-ink: "#C2D7CC"
+      on-brand-deep-muted: "#B7CEC2"
+      on-primary: "#0C0F0D"

@@ -16,6 +16,8 @@
 | `descargando` | Descargando | <img src="states/descargando.png" width="160" alt="Descarga de la IA local: Descargando"> |
 | `listo` | Lista | <img src="states/listo.png" width="160" alt="Descarga de la IA local: Lista"> |
 
+**Dark mode** (first state): <img src="states/descargando@dark.png" width="160" alt="Descarga de la IA local, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

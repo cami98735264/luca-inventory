@@ -25,5 +25,12 @@
   "render": {
     "height": 920,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "selector": ".check, .check + span",
+      "go": "state:confirmado"
+    }
+  ]
 }

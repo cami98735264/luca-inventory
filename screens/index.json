@@ -42,6 +42,11 @@
           "png": "01-bienvenida/elegir-cuenta/states/default.png"
         },
         {
+          "id": "texto-grande",
+          "label": "Texto grande (200 %)",
+          "png": "01-bienvenida/elegir-cuenta/states/texto-grande.png"
+        },
+        {
           "id": "conectando",
           "label": "Conectando con Google",
           "png": "01-bienvenida/elegir-cuenta/states/conectando.png"
@@ -130,9 +135,15 @@
         },
         {
           "label": "Importar extracto",
-          "to": "system:file-picker",
-          "note": "iOS and Android; opens the file picker.",
-          "type": "system"
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
+          "note": "iOS row; Android text link.",
+          "type": "child"
+        },
+        {
+          "label": "SMS del banco con Atajos",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone",
+          "note": "iPhone only.",
+          "type": "child"
         },
         {
           "label": "Continuar",
@@ -147,11 +158,68 @@
         }
       ],
       "children": [
+        "01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone",
         "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+        "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
         "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones",
         "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
         "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo"
       ]
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone",
+      "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "title": "SMS en iPhone (Atajos)",
+      "summary": "iPhone-only workaround for banks that alert by SMS: a guided Apple Shortcuts personal automation (\"Message\" trigger, sender = bank short codes) that passes matching SMS to a Luca App Intent. Requires a technical spike before build; see docs/product/alert-access.md.",
+      "states": [
+        {
+          "id": "pasos",
+          "label": "Guía de 3 pasos",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone/states/pasos.png"
+        },
+        {
+          "id": "esperando",
+          "label": "Esperando prueba",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone/states/esperando.png"
+        },
+        {
+          "id": "listo",
+          "label": "Funcionando",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone/states/listo.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Abrir Atajos",
+          "to": "system:shortcuts-app",
+          "note": "Deep link to the Shortcuts app; on return shows esperando.",
+          "type": "system"
+        },
+        {
+          "label": "Ver video de 1 minuto",
+          "to": "system:video",
+          "note": "Inline video.",
+          "type": "system"
+        },
+        {
+          "label": "Ya lo hice",
+          "to": "self",
+          "note": "Re-checks; stays in esperando until a test arrives.",
+          "type": "self"
+        },
+        {
+          "label": "Continuar",
+          "to": "back",
+          "note": "Back to Conectar fuentes, SMS row marked Listo.",
+          "type": "back"
+        },
+        {
+          "label": "Hacerlo después",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
     },
     {
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
@@ -190,12 +258,154 @@
         },
         {
           "label": "Otro correo",
-          "to": "system:sheet",
-          "note": "Bottom sheet with the personal forwarding address (not mocked yet).",
-          "type": "system"
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo",
+          "note": "IMAP from the phone, or forwarding (account only).",
+          "type": "child"
         },
         {
           "label": "Listo",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo"
+      ]
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo",
+      "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+      "title": "Otro correo",
+      "summary": "Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed).",
+      "states": [
+        {
+          "id": "opciones",
+          "label": "Elegir cómo",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo/states/opciones.png"
+        },
+        {
+          "id": "desde-celular",
+          "label": "Desde el celular (IMAP)",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo/states/desde-celular.png"
+        },
+        {
+          "id": "reenvio",
+          "label": "Reenvío (con cuenta)",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo/states/reenvio.png"
+        },
+        {
+          "id": "reenvio-sin-cuenta",
+          "label": "Reenvío en modo sin cuenta",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo/states/reenvio-sin-cuenta.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Conectar desde este celular",
+          "to": "self",
+          "note": "opciones → desde-celular.",
+          "type": "self"
+        },
+        {
+          "label": "Reenviar tus alertas a Luca",
+          "to": "self",
+          "note": "opciones → reenvio (with account) or reenvio-sin-cuenta (offline).",
+          "type": "self"
+        },
+        {
+          "label": "Conectar",
+          "to": "back",
+          "note": "Tests the IMAP login, then returns to Conectar correo in its conectado state.",
+          "type": "back"
+        },
+        {
+          "label": "Copiar dirección",
+          "to": "system:clipboard",
+          "type": "system"
+        },
+        {
+          "label": "Ver guía para Yahoo, iCloud y otros",
+          "to": "system:browser",
+          "note": "Help article per provider.",
+          "type": "system"
+        },
+        {
+          "label": "Respaldar con una cuenta",
+          "to": "06-perfil/cuenta/respaldar",
+          "type": "link"
+        },
+        {
+          "label": "Cancelar",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
+      "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "title": "Importar extracto",
+      "summary": "Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. Handles password-protected PDFs, de-duplicates against alerts, and rejects scans/photos.",
+      "states": [
+        {
+          "id": "elegir",
+          "label": "Elegir archivo",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/states/elegir.png"
+        },
+        {
+          "id": "clave-pdf",
+          "label": "PDF con clave",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/states/clave-pdf.png"
+        },
+        {
+          "id": "procesando",
+          "label": "Leyendo",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/states/procesando.png"
+        },
+        {
+          "id": "revision",
+          "label": "Resultado",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/states/revision.png"
+        },
+        {
+          "id": "error",
+          "label": "Archivo no válido",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/states/error.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Elegir archivo",
+          "to": "system:file-picker",
+          "note": "Document picker filtered to PDF, XLSX, CSV. Opens clave-pdf if the PDF is encrypted, else procesando.",
+          "type": "system"
+        },
+        {
+          "label": "Abrir extracto",
+          "to": "self",
+          "note": "clave-pdf → procesando.",
+          "type": "self"
+        },
+        {
+          "label": "Agregar 46 movimientos",
+          "to": "02-inicio",
+          "note": "Saves and returns to where the import started (Conectar fuentes or Cuentas y fuentes).",
+          "type": "link"
+        },
+        {
+          "label": "Revisar los 4 primero",
+          "to": "03-movimientos/detalle-movimiento/editar-movimiento",
+          "note": "Opens the first uncategorized movement.",
+          "type": "link"
+        },
+        {
+          "label": "Elegir otro archivo",
+          "to": "system:file-picker",
+          "type": "system"
+        },
+        {
+          "label": "Cancelar",
           "to": "back",
           "type": "back"
         }
@@ -356,6 +566,11 @@
           "id": "error-sincronizacion",
           "label": "Fuente con error",
           "png": "02-inicio/states/error-sincronizacion.png"
+        },
+        {
+          "id": "texto-grande",
+          "label": "Texto grande (200 %)",
+          "png": "02-inicio/states/texto-grande.png"
         }
       ],
       "ctas": [
@@ -944,12 +1159,17 @@
       "id": "06-perfil/apariencia",
       "parent": "06-perfil",
       "title": "Apariencia",
-      "summary": "Colour scheme picker with live preview, plus the separate light/dark/system mode (dark is \"pronto\"). Rules: docs/design/color-schemes.md.",
+      "summary": "Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md.",
       "states": [
         {
           "id": "default",
-          "label": "Esquema Caribe elegido",
+          "label": "Caribe, claro",
           "png": "06-perfil/apariencia/states/default.png"
+        },
+        {
+          "id": "oscuro",
+          "label": "Caribe, oscuro",
+          "png": "06-perfil/apariencia/states/oscuro.png"
         }
       ],
       "ctas": [
@@ -957,6 +1177,12 @@
           "label": "Esquema (fila)",
           "to": "self",
           "note": "Applies the scheme instantly, no save button.",
+          "type": "self"
+        },
+        {
+          "label": "Claro / Oscuro / Automático",
+          "to": "self",
+          "note": "Applies instantly; Automático follows the system setting.",
           "type": "self"
         },
         {

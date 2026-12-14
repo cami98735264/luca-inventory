@@ -16,6 +16,8 @@
 | `default` | Editar | <img src="states/default.png" width="160" alt="Editar movimiento: Editar"> |
 | `confirmar-eliminar` | Confirmar eliminación | <img src="states/confirmar-eliminar.png" width="160" alt="Editar movimiento: Confirmar eliminación"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Editar movimiento, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

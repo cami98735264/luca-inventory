@@ -14,8 +14,11 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Elegir | <img src="states/default.png" width="160" alt="Elegir cuenta: Elegir"> |
+| `texto-grande` | Texto grande (200 %) | <img src="states/texto-grande.png" width="160" alt="Elegir cuenta: Texto grande (200 %)"> |
 | `conectando` | Conectando con Google | <img src="states/conectando.png" width="160" alt="Elegir cuenta: Conectando con Google"> |
 | `error` | Error de conexión | <img src="states/error.png" width="160" alt="Elegir cuenta: Error de conexión"> |
+
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Elegir cuenta, modo oscuro">
 
 ## Calls to action
 

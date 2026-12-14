@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `default` | Primera apertura | <img src="states/default.png" width="160" alt="Bienvenida: Primera apertura"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Bienvenida, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

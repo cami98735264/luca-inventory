@@ -28,8 +28,8 @@
     },
     {
       "label": "Otro correo",
-      "to": "system:sheet",
-      "note": "Bottom sheet with the personal forwarding address (not mocked yet)."
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo",
+      "note": "IMAP from the phone, or forwarding (account only)."
     },
     {
       "label": "Listo",
@@ -39,5 +39,21 @@
   "render": {
     "height": 900,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Gmail",
+      "go": "state:conectado"
+    },
+    {
+      "state": "default",
+      "match": "Outlook o Hotmail",
+      "go": "state:conectado"
+    },
+    {
+      "match": "Listo",
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes#correo-conectado"
+    }
+  ]
 }

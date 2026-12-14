@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · SMS en iPhone (Atajos)</title>
+<meta name="luca-screen-height" content="900">
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../../../tokens/themes.css">
+<link rel="stylesheet" href="../../../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+<body>
+<section class="screen " data-state="pasos" aria-label="Guía de 3 pasos"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:150px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><h1 class="t-title grow" style="margin-left:4px">SMS en iPhone</h1><span style=width:34px></span></div><div class="bigicon"><i data-lucide="workflow"></i></div><h1 class="t-headline-lg mt24">Que tus SMS del banco lleguen a Luca</h1>
+  <p class="t-body-md muted mt8">El iPhone no deja que las apps lean tus mensajes. Con la app <strong>Atajos</strong> de Apple puedes pasarle a Luca solo los SMS de tus bancos.</p>
+  <div class="menu mt24"><div class="mi"><span class="mic" style="font:800 1rem var(--ff)">1</span><div class="grow"><p class="t-label-lg">Abre Atajos → Automatización</p><p class="t-body-sm muted">Toca “Nueva automatización” y elige “Mensaje”.</p></div></div><div class="mi"><span class="mic" style="font:800 1rem var(--ff)">2</span><div class="grow"><p class="t-label-lg">Elige quién envía</p><p class="t-body-sm muted">Escribe los números de tus bancos, como 85540 o 899764.</p></div></div><div class="mi"><span class="mic" style="font:800 1rem var(--ff)">3</span><div class="grow"><p class="t-label-lg">Agrega “Enviar a Luca”</p><p class="t-body-sm muted">Busca Luca en las acciones y marca “Ejecutar de inmediato”.</p></div></div></div>
+  <p class="t-caption subtle mt16">Tú decides qué remitentes; Luca no ve ningún otro mensaje.</p></div><div class="bottom-bar"><button class="btn btn-primary"><i data-lucide="external-link"></i>Abrir Atajos</button><button class="btn btn-text">Ver video de 1 minuto</button></div></section><section class="screen " data-state="esperando" aria-label="Esperando prueba"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:150px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><h1 class="t-title grow" style="margin-left:4px">SMS en iPhone</h1><span style=width:34px></span></div><div class="center" style="padding-top:110px"><div class="spinner" style="margin:0 auto;width:56px;height:56px"></div>
+  <h1 class="t-headline-md mt24">Esperando un SMS de prueba</h1><p class="t-body-md muted mt8">En Atajos, abre tu automatización y toca <strong>Probar</strong>. También sirve esperar tu próxima compra.</p></div></div><div class="bottom-bar"><button class="btn btn-secondary">Ya lo hice</button><button class="btn btn-text">Hacerlo después</button></div></section><section class="screen " data-state="listo" aria-label="Funcionando"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:150px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><h1 class="t-title grow" style="margin-left:4px">SMS en iPhone</h1><span style=width:34px></span></div><div class="bigicon ok"><i data-lucide="check"></i></div><h1 class="t-headline-lg mt24">¡Listo! Luca recibió tu SMS</h1>
+  <div class="bubble t-body-sm mt24"><strong>Bancolombia</strong><br>Compraste $42.900 en RAPPI con tu T.Deb *4821.</div>
+  <p class="t-caption subtle mt8" style="margin-left:6px">Se registró como gasto en Comida</p>
+  <div class="mt24"><div class="alert alert-info"><i data-lucide="info"></i><span class="grow"><strong>Si cambias de iPhone</strong> tendrás que crear la automatización otra vez.</span></div></div></div><div class="bottom-bar"><button class="btn btn-primary">Continuar</button></div></section>
+
+<script type="application/json" id="luca-proto">{"id":"01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone","states":["pasos","esperando","listo"],"tabs":{"Inicio":"../../../../02-inicio/screen.html?proto#default","Movimientos":"../../../../03-movimientos/screen.html?proto#default","Estadísticas":"../../../../05-estadisticas/screen.html?proto#default","Perfil":"../../../../06-perfil/screen.html?proto#con-cuenta","Cuéntale a Luca":"../../../../04-cuentale/screen.html?proto#escuchando"},"ctas":[{"label":"Abrir Atajos","to":"system:shortcuts-app","note":"Deep link to the Shortcuts app; on return shows esperando.","href":null},{"label":"Ver video de 1 minuto","to":"system:video","note":"Inline video.","href":null},{"label":"Ya lo hice","to":"self","note":"Re-checks; stays in esperando until a test arrives.","href":null},{"label":"Continuar","to":"back","note":"Back to Conectar fuentes, SMS row marked Listo.","href":null},{"label":"Hacerlo después","to":"back","note":"","href":null}],"hotspots":[]}</script>
+<script src="../../../../_kit/kit.js"></script>
+</body>
+</html>

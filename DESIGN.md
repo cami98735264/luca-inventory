@@ -8,6 +8,7 @@ colors:
   primary-soft: "#E3F1E9"
   on-primary: "#FFFFFF"
   brand-deep: "#0F3B28"
+  brand-ink: "#0F3B28"
   on-brand-deep: "#FFFFFF"
   on-brand-deep-muted: "#B9D7C6"
   accent: "#F66F5E"
@@ -166,7 +167,7 @@ components:
     textColor: "{colors.ink-muted}"
   button-secondary:
     backgroundColor: "{colors.primary-soft}"
-    textColor: "{colors.brand-deep}"
+    textColor: "{colors.brand-ink}"
     typography: "{typography.label-lg}"
     rounded: "{rounded.full}"
     height: 54px
@@ -179,7 +180,7 @@ components:
     height: 54px
     padding: 20px
   button-on-brand:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.on-brand-deep}"
     textColor: "{colors.brand-deep}"
     typography: "{typography.label-lg}"
     rounded: "{rounded.full}"
@@ -316,7 +317,7 @@ components:
     padding: 16px
   alert-success:
     backgroundColor: "{colors.primary-soft}"
-    textColor: "{colors.brand-deep}"
+    textColor: "{colors.brand-ink}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
     padding: 14px
@@ -373,7 +374,7 @@ components:
     padding: 12px
   list-row-icon:
     backgroundColor: "{colors.surface-alt}"
-    textColor: "{colors.brand-deep}"
+    textColor: "{colors.brand-ink}"
     rounded: "{rounded.md}"
     size: 40px
   list-row-trailing:
@@ -424,7 +425,7 @@ components:
     padding: 40px
   empty-state-icon:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.brand-deep}"
+    textColor: "{colors.brand-ink}"
     rounded: "{rounded.lg}"
     size: 72px
   budget-meter-track:
@@ -459,7 +460,7 @@ components:
     height: 72px
   tab-bar-active:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.brand-deep}"
+    textColor: "{colors.brand-ink}"
   voice-button:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.on-accent}"
@@ -493,7 +494,7 @@ components:
     padding: 16px
   ai-option-card-selected:
     backgroundColor: "{colors.primary-soft}"
-    textColor: "{colors.brand-deep}"
+    textColor: "{colors.brand-ink}"
   progress-track:
     backgroundColor: "{colors.surface-sunken}"
     height: 8px
@@ -559,6 +560,7 @@ All text/background pairs defined in `components` meet **WCAG AA (≥ 4.5:1)**; 
 
 **Brand**
 - **Brand-deep / Luca Forest (#0F3B28):** the signature surface. Balance card, voice capture screen, onboarding hero, recommended badges, pressed primary buttons. White on it is 12.5:1; coral fills on it are 4.4:1.
+- **Brand-ink (#0F3B28):** Forest used **as text or icon colour** (selected tabs, list-row icons, success alerts, text on `primary-soft`). Same value as `brand-deep` in light mode; it exists separately because in dark mode the hero surface stays dark while brand text must turn light.
 - **On-brand-deep-muted (#B9D7C6):** secondary text on Forest (8.1:1).
 - **Primary / Luca Green (#2E8657):** the logo colour. Use it for the app icon, progress fills, chart income and large brand moments. Avoid small white text on it (4.50:1 is the bare minimum).
 - **Primary-strong (#27724A):** **all primary buttons**, green text and links (white on it 5.9:1).
@@ -589,9 +591,16 @@ All text/background pairs defined in `components` meet **WCAG AA (≥ 4.5:1)**; 
 - Cash flow: income `chart-income` (Luca Green), expenses `chart-expense` (#363E3F, consistent with "expenses are Ink").
 - Gridlines `chart-grid`; axis labels `ink-subtle`; the selected point or the one bar that matters is **coral** (`chart-highlight`).
 
-**Colour schemes:** users can switch the app between five light-mode schemes (Bosque, the default described above, plus Café, Caribe, Orquídea and Páramo). A scheme may override only 9 tokens (`primary`, `primary-strong`, `primary-soft`, `brand-deep`, `on-brand-deep-muted`, `accent-soft`, `surface-alt`, `surface-sunken`, `border`); coral, money, status and chart colours never change. Values: [`themes.yaml`](themes.yaml); rules: [`docs/design/color-schemes.md`](docs/design/color-schemes.md).
+**Colour schemes:** users can switch the app between five schemes (Bosque, the default described above, plus Café, Caribe, Orquídea and Páramo). A scheme may override only 10 light-mode tokens (`primary`, `primary-strong`, `primary-soft`, `brand-deep`, `brand-ink`, `on-brand-deep-muted`, `accent-soft`, `surface-alt`, `surface-sunken`, `border`); coral, money, status and chart colours never change. Values: [`themes.yaml`](themes.yaml); rules: [`docs/design/color-schemes.md`](docs/design/color-schemes.md).
 
-Dark theme: **not defined yet** (planned, one dark variant per scheme). Don't invent dark values ad hoc. Add them here first.
+**Dark mode:** every colour scheme has a light and a dark variant, chosen independently in Perfil → Apariencia (Claro, Oscuro, or Automático = follow the phone). Dark values live in [`themes.yaml`](themes.yaml) (`dark.colors` shared, `schemes.<id>.dark` per scheme) and are linted for WCAG AA exactly like light. Key rules:
+- Backgrounds are near-black tinted with the scheme's hue (`surface-alt` #0B100D in Bosque), and cards are lighter than the screen (`surface` #141A16): **elevation = lighter**, never shadows.
+- The Forest hero stays a dark brand surface (#0A3D23 in Bosque) so the balance card still reads as "the brand"; brand **text** switches to light `brand-ink`.
+- Primary buttons turn light green (`primary-strong` #71CE97) with **dark** labels (`on-primary` = the screen background), because white on a mid green fails AA on dark.
+- Coral, `on-accent` and `on-brand-deep` never change. Money keeps its semantics: income is light green with `+`, expenses are Ink (now light) with `−`.
+- Status and chart colours have dark variants (lighter, same hues). The dark chart palette is again checked for colour-blind separation.
+- Third-party logos are never inverted or recoloured; tiles keep a light background where the official mark needs it.
+Full rules: [`docs/design/dark-mode.md`](docs/design/dark-mode.md).
 
 ## Typography
 
@@ -602,6 +611,7 @@ Rules:
 - Format money as Colombian pesos: `$180.000` (dot for thousands, no decimals unless the source has them: `$12.500,50`).
 - Sentence case everywhere. No ALL-CAPS labels.
 - Minimum text size is 12 px (`caption`), only for meta information.
+- **Every style scales with the phone's text size** (Android font scale up to 2.0, iOS Dynamic Type up to AX3 fully usable). Containers grow and nothing is clipped. Amounts never wrap and keep their sign attached. Only `amount-display` is capped (140 %, then shrink-to-fit). Layouts reflow at 130 % (stacked columns, amount under the merchant) and 160 % (icon-only tab bar, the sticky bottom bar scrolls). Rules: [`docs/design/text-scaling.md`](docs/design/text-scaling.md).
 
 Scale: `display` 36 · `headline-lg` 28 · `headline-md` 22 · `title` 17 · `body-lg` 17 · `body-md` 15 · `body-sm` 13 · `label-lg` 16 · `label-sm` 13 · `caption` 12 · `amount-display` 40 · `amount-lg` 22 · `amount-md` 15 (px at a 16 px root).
 
@@ -625,6 +635,8 @@ Luca is **mostly flat**. Depth comes from surface contrast (white cards on `surf
 - **Level 0:** screen background (`surface-alt`).
 - **Level 1:** cards and rows (`surface`), no shadow.
 - **Level 2:** bottom sheets, menus, tab bar and the voice button: `0 6px 20px rgba(15, 59, 40, 0.12)`.
+- **Motion:** platform-native screen transitions; sheets and toasts 250 ms in, 200 ms out; amounts never animate or count up; everything becomes a 150 ms fade under Reduce Motion. Tokens, patterns and haptics: [`docs/design/motion.md`](docs/design/motion.md).
+- **Dark mode:** shadows are dropped; elevation is shown by lighter surfaces (see Colors → Dark mode).
 - **Scrim** behind modals and bottom sheets: `rgba(15, 59, 40, 0.45)` (`scrim`, stored as `#0F3B2873`).
 
 ## Shapes
@@ -686,6 +698,7 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
   - *Con cuenta:* account card with the provider mark, email and "Respaldado hoy"; actions Cerrar sesión and Eliminar mi cuenta (red text → confirmation sheet).
   - *Sin cuenta:* the card reads "Modo sin cuenta · tus datos solo están en este celular" with `alert-warning`, and the single coral-free primary action **"Respaldar con una cuenta"**, which opens the same sign-in buttons and then a `progress-track` upload.
   - Data rights (Descargar mis datos, Borrar todos mis datos) are identical in both modes.
+- **Sources that need a server are account-only.** Forwarding alerts to a Luca address (and, later, open finance) can't work in offline mode; those screens explain why and offer the on-phone alternative (IMAP from the phone, statement import). What each platform allows: [`docs/product/alert-access.md`](docs/product/alert-access.md).
 
 **Brand marks and money sources**
 - **`brand-tile`**: 44 px `surface-alt` tile, `md` corners, holding an official third-party mark (Gmail, Outlook) or a neutral Lucide icon for generic options ("Otro correo").

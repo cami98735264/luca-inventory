@@ -145,9 +145,9 @@ Example message:
 
 Constraints to resolve early in the product roadmap:
 
-- **iOS limits** — iPhones don't let apps read SMS or other apps' notifications. On iOS, Luca works mainly through email (plus statement imports), so the email pipeline must be very strong.
-- **Google Play policy** — SMS access is restricted; apps that manage money from SMS can qualify for an exception, but the review process must be planned for.
-- **Gmail access** — reading users' mail requires Google's verification and an annual security assessment (CASA). Start early, or begin with users forwarding alerts to a Luca email address.
+- **iOS limits** — iPhones don't let apps read SMS or other apps' notifications. On iOS, Luca works through email first, then statement import, then bank SMS via an Apple Shortcuts automation (needs a spike). Researched and designed: [alert-access.md](alert-access.md#5-iphone-email-first-then-shortcuts-and-import).
+- **Google Play policy** — SMS access is restricted; "SMS-based money management" is a listed exception, subject to review. The app works without SMS if it's refused. See [alert-access.md](alert-access.md#3-android-sms-plan-for-play-review).
+- **Gmail access** — reading mail needs Google's restricted-scope verification; the annual security assessment (CASA) applies to apps that access the data through a server, so Luca reads Gmail only on the phone. Other providers use IMAP from the phone or forwarding (account only). See [alert-access.md](alert-access.md#1-gmail-keep-mail-on-the-phone).
 - **On-device AI** — local models must be small enough for mid-range Android phones common in Colombia; download size, battery use and accuracy (speech recognition for Colombian accents and slang) need testing.
 - **Free AI options** — free tiers change limits and terms often; Luca needs a way to update the recommended options without an app release, and the onboarding must explain them honestly.
 - **Cloud AI and data law** — sending financial details to a third-party model counts as data transfer under Ley 1581; consent screens and the privacy policy must cover it.

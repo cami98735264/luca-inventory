@@ -77,7 +77,7 @@ Luca is a **smart, calm friend who's good with money**.
 | Scheme: Caribe | Caribe — Fresco, como el mar de la costa |
 | Scheme: Orquídea | Orquídea — Morado, por nuestra flor nacional |
 | Scheme: Páramo | Páramo — Sobrio y calmado, de frailejones |
-| Dark mode not ready | Oscuro · pronto |
+| Appearance mode options | Claro · Oscuro · Automático |
 | Delete data | Borrar todos mis datos |
 | Delete confirmation | Listo. Borramos todos tus datos de Luca. |
 

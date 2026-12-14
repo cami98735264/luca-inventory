@@ -1,0 +1,48 @@
+{
+  "title": "SMS en iPhone (Atajos)",
+  "summary": "iPhone-only workaround for banks that alert by SMS: a guided Apple Shortcuts personal automation (\"Message\" trigger, sender = bank short codes) that passes matching SMS to a Luca App Intent. Requires a technical spike before build; see docs/product/alert-access.md.",
+  "states": [
+    {
+      "id": "pasos",
+      "label": "Guía de 3 pasos"
+    },
+    {
+      "id": "esperando",
+      "label": "Esperando prueba"
+    },
+    {
+      "id": "listo",
+      "label": "Funcionando"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Abrir Atajos",
+      "to": "system:shortcuts-app",
+      "note": "Deep link to the Shortcuts app; on return shows esperando."
+    },
+    {
+      "label": "Ver video de 1 minuto",
+      "to": "system:video",
+      "note": "Inline video."
+    },
+    {
+      "label": "Ya lo hice",
+      "to": "self",
+      "note": "Re-checks; stays in esperando until a test arrives."
+    },
+    {
+      "label": "Continuar",
+      "to": "back",
+      "note": "Back to Conectar fuentes, SMS row marked Listo."
+    },
+    {
+      "label": "Hacerlo después",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

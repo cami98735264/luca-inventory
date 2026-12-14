@@ -17,6 +17,8 @@
 | `tabla` | Ver como tabla | <img src="states/tabla.png" width="160" alt="Estadísticas: Ver como tabla"> |
 | `vacio` | Sin datos | <img src="states/vacio.png" width="160" alt="Estadísticas: Sin datos"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Estadísticas, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

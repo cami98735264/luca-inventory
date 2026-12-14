@@ -16,6 +16,8 @@
 | `default` | Todo bien | <img src="states/default.png" width="160" alt="Cuentas y fuentes: Todo bien"> |
 | `fuente-con-error` | Fuente desconectada | <img src="states/fuente-con-error.png" width="160" alt="Cuentas y fuentes: Fuente desconectada"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Cuentas y fuentes, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

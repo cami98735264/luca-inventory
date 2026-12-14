@@ -16,6 +16,8 @@
 | `gasto` | Gasto | <img src="states/gasto.png" width="160" alt="Detalle de movimiento: Gasto"> |
 | `transferencia` | Transferencia propia | <img src="states/transferencia.png" width="160" alt="Detalle de movimiento: Transferencia propia"> |
 
+**Dark mode** (first state): <img src="states/gasto@dark.png" width="160" alt="Detalle de movimiento, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

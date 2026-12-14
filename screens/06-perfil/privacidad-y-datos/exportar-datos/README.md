@@ -16,6 +16,8 @@
 | `default` | Elegir formato | <img src="states/default.png" width="160" alt="Descargar mis datos: Elegir formato"> |
 | `listo` | Archivo listo | <img src="states/listo.png" width="160" alt="Descargar mis datos: Archivo listo"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Descargar mis datos, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

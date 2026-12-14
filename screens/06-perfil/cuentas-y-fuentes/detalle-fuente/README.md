@@ -16,6 +16,8 @@
 | `default` | Conectada | <img src="states/default.png" width="160" alt="Detalle de fuente: Conectada"> |
 | `confirmar-desconexion` | Confirmar desconexión | <img src="states/confirmar-desconexion.png" width="160" alt="Detalle de fuente: Confirmar desconexión"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Detalle de fuente, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

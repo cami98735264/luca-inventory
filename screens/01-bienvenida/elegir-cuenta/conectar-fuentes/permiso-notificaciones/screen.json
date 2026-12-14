@@ -30,5 +30,12 @@
   "render": {
     "height": 844,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Permitir",
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes#correo-conectado"
+    }
+  ]
 }

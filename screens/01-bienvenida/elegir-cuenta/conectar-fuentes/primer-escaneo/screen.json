@@ -20,5 +20,12 @@
   "render": {
     "height": 844,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "escaneando",
+      "after": 2500,
+      "go": "state:listo"
+    }
+  ]
 }

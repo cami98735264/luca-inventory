@@ -13,6 +13,10 @@
     {
       "id": "error-sincronizacion",
       "label": "Fuente con error"
+    },
+    {
+      "id": "texto-grande",
+      "label": "Texto grande (200 %)"
     }
   ],
   "ctas": [

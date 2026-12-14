@@ -17,6 +17,8 @@
 | `metas` | Metas | <img src="states/metas.png" width="160" alt="Presupuestos y metas: Metas"> |
 | `vacio` | Sin presupuestos | <img src="states/vacio.png" width="160" alt="Presupuestos y metas: Sin presupuestos"> |
 
+**Dark mode** (first state): <img src="states/presupuestos@dark.png" width="160" alt="Presupuestos y metas, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

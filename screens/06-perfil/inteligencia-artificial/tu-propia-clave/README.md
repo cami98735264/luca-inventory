@@ -16,6 +16,8 @@
 | `conectado` | Conexión exitosa | <img src="states/conectado.png" width="160" alt="Tu propia clave: Conexión exitosa"> |
 | `error` | Clave inválida | <img src="states/error.png" width="160" alt="Tu propia clave: Clave inválida"> |
 
+**Dark mode** (first state): <img src="states/conectado@dark.png" width="160" alt="Tu propia clave, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

@@ -16,6 +16,8 @@
 | `confirmar` | Confirmar | <img src="states/confirmar.png" width="160" alt="Borrar todos mis datos: Confirmar"> |
 | `borrado` | Borrado | <img src="states/borrado.png" width="160" alt="Borrar todos mis datos: Borrado"> |
 
+**Dark mode** (first state): <img src="states/confirmar@dark.png" width="160" alt="Borrar todos mis datos, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

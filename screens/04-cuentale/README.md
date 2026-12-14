@@ -19,6 +19,8 @@
 | `no-entendi` | No entendió | <img src="states/no-entendi.png" width="160" alt="Cuéntale a Luca: No entendió"> |
 | `sin-conexion` | Sin internet (IA en la nube) | <img src="states/sin-conexion.png" width="160" alt="Cuéntale a Luca: Sin internet (IA en la nube)"> |
 
+**Dark mode** (first state): <img src="states/escuchando@dark.png" width="160" alt="Cuéntale a Luca, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

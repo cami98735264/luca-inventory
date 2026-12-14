@@ -1,6 +1,6 @@
 # Colour schemes
 
-> User-selectable colour schemes (Perfil → Apariencia). They are **not** light/dark modes: each scheme is a different brand mood in light mode, inspired by Colombia. Values live in [`themes.yaml`](../../themes.yaml); generated CSS/JSON in [`tokens/themes.css`](../../tokens/themes.css) and [`tokens/themes.json`](../../tokens/themes.json). Mockups: [`screens/_boards/schemes.png`](../../screens/_boards/schemes.png).
+> User-selectable colour schemes (Perfil → Apariencia). They are **not** light/dark modes: each scheme is a different brand mood inspired by Colombia, and each has a light and a dark variant ([`dark-mode.md`](dark-mode.md)). Values live in [`themes.yaml`](../../themes.yaml); generated CSS/JSON in [`tokens/themes.css`](../../tokens/themes.css) and [`tokens/themes.json`](../../tokens/themes.json). Mockups: [`screens/_boards/schemes.png`](../../screens/_boards/schemes.png).
 
 ## The schemes
 
@@ -16,9 +16,9 @@ Each scheme also sets its own `primary`, `primary-soft`, `on-brand-deep-muted`, 
 
 ## What a scheme may change, and what it never changes
 
-A scheme is a **skin over the brand**, not a new brand. Only these 9 tokens can be overridden (enforced by `scripts/build-tokens.mjs`):
+A scheme is a **skin over the brand**, not a new brand. Only these 10 tokens can be overridden in light mode (enforced by `scripts/build-tokens.mjs`):
 
-`primary`, `primary-strong`, `primary-soft`, `brand-deep`, `on-brand-deep-muted`, `accent-soft`, `surface-alt`, `surface-sunken`, `border`.
+`primary`, `primary-strong`, `primary-soft`, `brand-deep`, `brand-ink` (= `brand-deep` in light mode), `on-brand-deep-muted`, `accent-soft`, `surface-alt`, `surface-sunken`, `border`.
 
 Everything else is **shared by all schemes**, because it carries meaning or identity:
 
@@ -39,13 +39,13 @@ Mockup: [`screens/06-perfil/apariencia/`](../../screens/06-perfil/apariencia/).
 1. **Live preview** at the top: a mini balance card, a primary button and the coral mic in the selected scheme.
 2. **Esquema de color**: a radio list. Each row shows a 3-stripe swatch (hero, action, background) with the coral dot, the name and a one-line description. Selecting a row applies the scheme **instantly** to the whole app, with no "Save" button; the choice is stored on the device and synced with the account.
 3. Helper text explains what doesn't change: _"Tus cifras, categorías y alertas se ven igual en todos."_
-4. **Modo** (Claro / Oscuro / Sistema) is a separate control. Dark mode is not defined yet, so Oscuro and Sistema are shown as "pronto" (disabled). When dark mode arrives, **each scheme gets a dark variant**; scheme and mode stay independent choices.
+4. **Modo** (Claro / Oscuro / Automático) is a separate control. Every scheme has a dark variant; scheme and mode are independent choices. See [`dark-mode.md`](dark-mode.md).
 
 Copy for the scheme rows is in [`docs/brand/voice-and-tone.md`](../brand/voice-and-tone.md).
 
 ## Adding or editing a scheme
 
-1. Add a block to `themes.yaml` (id in lowercase ASCII, `label` and `description` in double quotes, only the 9 allowed keys, hex values in double quotes).
+1. Add a block to `themes.yaml` (id in lowercase ASCII, `label` and `description` in double quotes, only the 10 allowed keys under `colors`, plus a `dark` block with the same keys as the other schemes' `dark` blocks; hex values in double quotes).
 2. `npm run build:tokens`: it must report 0 errors and 0 warnings for every scheme.
 3. Add the row to the picker in `screens/06-perfil/apariencia/screen.html`, then `npm run render:screens` (re-renders every `@<scheme>` variant and the schemes board).
 4. Add the name and description to `voice-and-tone.md`.
@@ -54,5 +54,4 @@ Rules for new schemes: a deep, dark `brand-deep` (white text ≥ 7:1 recommended
 
 ## Roadmap
 
-- Dark variant for every scheme.
 - Optional alternate app icons matching each scheme (Android/iOS support this), keeping the coral coin.

@@ -76,6 +76,7 @@
     document.getElementById('cats').innerHTML=d.map(([n,ic,c,v])=>`<div class="hbar"><span class="row t-body-md" style="gap:8px"><i data-lucide="${ic}" style="width:16px;height:16px;color:var(${c})"></i>${n}</span><span class="t-amount-md">${f(v)} <span class="t-caption subtle">${Math.round(v/tot*100)} %</span></span><div class="track"><div class="fill" style="width:${v/max*100}%;background:var(${c})"></div></div></div>`).join('');
   })();
   </script>
+<script type="application/json" id="luca-proto">{"id":"05-estadisticas","states":["default","tabla","vacio"],"tabs":{"Inicio":"../02-inicio/screen.html?proto#default","Movimientos":"../03-movimientos/screen.html?proto#default","Estadísticas":"./screen.html?proto#default","Perfil":"../06-perfil/screen.html?proto#con-cuenta","Cuéntale a Luca":"../04-cuentale/screen.html?proto#escuchando"},"ctas":[{"label":"Barra de categoría","to":"05-estadisticas/detalle-categoria","note":"","href":"detalle-categoria/screen.html?proto#default"},{"label":"Columna de un mes","to":"03-movimientos","note":"Movements filtered to that month.","href":"../03-movimientos/screen.html?proto#default"},{"label":"Ver como tabla","to":"self","note":"Shows tabla.","href":null},{"label":"Filtros","to":"03-movimientos/filtros","note":"","href":"../03-movimientos/filtros/screen.html?proto#default"},{"label":"Tab bar","to":"tabs","note":"","href":null}],"hotspots":[]}</script>
 <script src="../_kit/kit.js"></script>
 </body>
 </html>

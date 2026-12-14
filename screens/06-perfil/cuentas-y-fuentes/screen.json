@@ -34,5 +34,15 @@
   "render": {
     "height": 1000,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "selector": "p.group-title:first-of-type + .menu .mi",
+      "go": "06-perfil/cuentas-y-fuentes/detalle-fuente"
+    },
+    {
+      "selector": "button + p.group-title + .menu .mi",
+      "go": "03-movimientos"
+    }
+  ]
 }

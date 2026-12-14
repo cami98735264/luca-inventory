@@ -56,5 +56,22 @@
   "render": {
     "height": 844,
     "schemes": true
-  }
+  },
+  "prototype": [
+    {
+      "state": "escuchando",
+      "selector": "[aria-label=\"Listo\"]",
+      "go": "04-cuentale/revision#con-pregunta"
+    },
+    {
+      "state": "escuchando",
+      "selector": "[aria-label=\"Detener\"]",
+      "go": "04-cuentale/revision#con-pregunta"
+    },
+    {
+      "state": "escuchando",
+      "selector": "[aria-label=\"Escribir\"]",
+      "go": "state:escribiendo"
+    }
+  ]
 }

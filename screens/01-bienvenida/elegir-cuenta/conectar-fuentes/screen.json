@@ -32,8 +32,13 @@
     },
     {
       "label": "Importar extracto",
-      "to": "system:file-picker",
-      "note": "iOS and Android; opens the file picker."
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
+      "note": "iOS row; Android text link."
+    },
+    {
+      "label": "SMS del banco con Atajos",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone",
+      "note": "iPhone only."
     },
     {
       "label": "Continuar",
@@ -46,7 +51,18 @@
     }
   ],
   "render": {
-    "height": 844,
+    "height": 920,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "match": "Hacerlo después",
+      "go": "02-inicio#vacio"
+    },
+    {
+      "state": "default",
+      "selector": ".src:first-child",
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo"
+    }
+  ]
 }

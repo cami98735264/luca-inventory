@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `default` | Formulario vacío | <img src="states/default.png" width="160" alt="Agregar movimiento: Formulario vacío"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Agregar movimiento, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

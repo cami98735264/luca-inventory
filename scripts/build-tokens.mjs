@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerates every file in tokens/ from DESIGN.md + themes.yaml (the sources of truth).
+// Regenerates every file in tokens/ from DESIGN.md + themes.yaml (the sources of truth): base tokens, colour schemes, dark mode.
 // Usage: npm run build:tokens   (or: node scripts/build-tokens.mjs)
 // Never edit tokens/* by hand; edit DESIGN.md / themes.yaml and re-run this script.
 // Fails (exit 1) on any lint error or warning, in the base design or in any colour scheme.
@@ -30,21 +30,32 @@ function lint(label, source) {
 const design = readFileSync("DESIGN.md", "utf8");
 lint("DESIGN.md", design);
 
-// ---- 2. Colour schemes (themes.yaml: flat 3-level YAML, double-quoted values)
-const ALLOWED = new Set(["primary", "primary-strong", "primary-soft", "brand-deep", "on-brand-deep-muted",
+// ---- 2. Colour schemes + dark mode (themes.yaml: flat YAML, double-quoted "#RRGGBB" values)
+const ALLOWED = new Set(["primary", "primary-strong", "primary-soft", "brand-deep", "brand-ink", "on-brand-deep-muted",
   "accent-soft", "surface-alt", "surface-sunken", "border"]);
+// Dark mode may change neutrals, brand, money, status and chart colours, but never the coral fill, on-accent or on-brand-deep.
+const DARK_FORBIDDEN = new Set(["accent", "on-accent", "on-brand-deep"]);
 const schemes = {};
-let defaultScheme, cur;
+const darkShared = {};
+let defaultScheme, section, cur, block;
 for (const raw of readFileSync("themes.yaml", "utf8").split("\n")) {
   if (!raw.trim() || raw.trim().startsWith("#")) continue;
   let m;
   if ((m = raw.match(/^default:\s*(\S+)/))) defaultScheme = m[1];
-  else if ((m = raw.match(/^  ([a-z0-9-]+):\s*$/))) schemes[(cur = m[1])] = { colors: {} };
-  else if ((m = raw.match(/^    (label|description):\s*"(.*)"\s*$/))) schemes[cur][m[1]] = m[2];
-  else if ((m = raw.match(/^      ([a-z0-9-]+):\s*"(#[0-9A-Fa-f]{6})"\s*$/))) {
-    if (!ALLOWED.has(m[1])) { console.error(`themes.yaml: "${m[1]}" may not be overridden (scheme ${cur})`); failed = true; }
-    schemes[cur].colors[m[1]] = m[2];
+  else if ((m = raw.match(/^([a-z]+):\s*$/))) section = m[1];
+  else if (section === "dark" && raw.match(/^  colors:\s*$/)) block = darkShared;
+  else if (section === "dark" && (m = raw.match(/^    ([a-z0-9-]+):\s*"(#[0-9A-Fa-f]{6})"\s*$/))) {
+    if (DARK_FORBIDDEN.has(m[1])) { console.error(`themes.yaml: dark mode may not change "${m[1]}"`); failed = true; }
+    darkShared[m[1]] = m[2];
   }
+  else if (section === "schemes" && (m = raw.match(/^  ([a-z0-9-]+):\s*$/))) schemes[(cur = m[1])] = { colors: {}, dark: {} };
+  else if (section === "schemes" && (m = raw.match(/^    (label|description):\s*"(.*)"\s*$/))) schemes[cur][m[1]] = m[2];
+  else if (section === "schemes" && (m = raw.match(/^    (colors|dark):\s*(\{\})?\s*$/))) block = m[1];
+  else if (section === "schemes" && (m = raw.match(/^      ([a-z0-9-]+):\s*"(#[0-9A-Fa-f]{6})"\s*$/))) {
+    if (block === "colors" && !ALLOWED.has(m[1])) { console.error(`themes.yaml: "${m[1]}" may not be overridden (scheme ${cur})`); failed = true; }
+    if (block === "dark" && DARK_FORBIDDEN.has(m[1])) { console.error(`themes.yaml: dark mode may not change "${m[1]}" (scheme ${cur})`); failed = true; }
+    schemes[cur][block][m[1]] = m[2];
+  } else { console.error(`themes.yaml: unrecognised line: ${raw}`); failed = true; }
 }
 if (!schemes[defaultScheme]) { console.error("themes.yaml: default scheme missing"); failed = true; }
 
@@ -58,24 +69,46 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
 const baseColor = (k) => design.match(new RegExp(`\\n  ${k}: "(#[0-9A-Fa-f]{6})"`))[1];
 
 const themeCss = [`/* ${HEADER} */`,
-  `/* Load after tokens/luca.css. Apply with data-theme="<id>" on <html> or any element; "${defaultScheme}" equals the :root defaults. */`];
-const themeJson = { default: defaultScheme, schemes: {} };
-for (const [id, s] of Object.entries(schemes)) {
-  let src = design;
-  for (const [k, v] of Object.entries(s.colors)) src = src.replace(new RegExp(`(\\n  ${k}: )"#[0-9A-Fa-f]{6}"`), `$1"${v}"`);
-  lint(`scheme ${id}`, src);
-  const col = (k) => s.colors[k] ?? baseColor(k);
-  for (const [a, b, min, what] of [
-    ["accent", "brand-deep", 3, "coral voice button / dot on the hero"],
-    ["primary", "surface", 3, "focus ring and progress fill on white"],
-  ]) {
-    const r = ratio(col(a), col(b));
-    if (r < min) { console.error(`[scheme ${id}] ${what}: ${a} on ${b} is ${r.toFixed(2)}:1 (< ${min})`); failed = true; }
+  `/* Load after tokens/luca.css. Scheme: data-theme="<id>" on <html> or any element ("${defaultScheme}" equals the :root defaults).`,
+  `   Dark mode: data-mode="dark" on <html> (or any element). Both can be combined and nested. */`];
+const themeJson = { default: defaultScheme, dark: { colors: darkShared }, schemes: {} };
+const substitute = (src, colors) => {
+  for (const [k, v] of Object.entries(colors)) {
+    const re = new RegExp(`(\\n  ${k}: )"#[0-9A-Fa-f]{6}"`);
+    if (!re.test(src)) { console.error(`themes.yaml: unknown colour token "${k}"`); failed = true; }
+    src = src.replace(re, `$1"${v}"`);
   }
-  themeJson.schemes[id] = { label: s.label, description: s.description, colors: s.colors };
-  // Every block sets ALL overridable keys, so schemes can also be nested (e.g. swatches in a picker).
+  return src;
+};
+const nonText = (label, col, pairs) => {
+  for (const [a, b, min, what] of pairs) {
+    const r = ratio(col(a), col(b));
+    if (r < min) { console.error(`[${label}] ${what}: ${a} on ${b} is ${r.toFixed(2)}:1 (< ${min})`); failed = true; }
+  }
+};
+const LIGHT_PAIRS = [["accent", "brand-deep", 3, "coral voice button / dot on the hero"], ["primary", "surface", 3, "focus ring and progress fill on the card"]];
+const DARK_PAIRS = [...LIGHT_PAIRS, ...["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart-other", "chart-income", "chart-expense"]
+  .map((c) => [c, "surface", 3, `${c} on the card`]), ["accent", "surface", 3, "coral fills on the card"]];
+const darkKeys = new Set([...Object.keys(darkShared), ...Object.values(schemes).flatMap((s) => Object.keys(s.dark))]);
+for (const [id, s] of Object.entries(schemes)) {
+  lint(`scheme ${id}`, substitute(design, s.colors));
+  const col = (k) => s.colors[k] ?? baseColor(k);
+  nonText(`scheme ${id}`, col, LIGHT_PAIRS);
+  const dark = { ...darkShared, ...s.dark };
+  lint(`scheme ${id} dark`, substitute(design, dark));
+  const dcol = (k) => dark[k] ?? baseColor(k);
+  nonText(`scheme ${id} dark`, dcol, DARK_PAIRS);
+  for (const k of darkKeys) if (!(k in dark)) { console.error(`[scheme ${id} dark] missing "${k}" (every dark variant must set the same keys)`); failed = true; }
+  themeJson.schemes[id] = { label: s.label, description: s.description, colors: s.colors, dark: s.dark };
+  // Every block sets ALL overridable keys, so schemes and modes can be nested (e.g. swatches in a picker).
   themeCss.push(`[data-theme="${id}"] { /* ${s.label} */`);
   for (const k of ALLOWED) themeCss.push(`  --color-${k}: ${col(k).toLowerCase()};`);
+  themeCss.push("}");
+  const sel = id === defaultScheme
+    ? `[data-mode="dark"], [data-mode="dark"] [data-theme="${id}"], [data-theme="${id}"][data-mode="dark"], [data-theme="${id}"] [data-mode="dark"]`
+    : `[data-mode="dark"] [data-theme="${id}"], [data-theme="${id}"][data-mode="dark"], [data-theme="${id}"] [data-mode="dark"]`;
+  themeCss.push(`${sel} { /* ${s.label} · oscuro */`, "  color-scheme: dark;");
+  for (const k of [...darkKeys].sort()) themeCss.push(`  --color-${k}: ${dcol(k).toLowerCase()};`);
   themeCss.push("}");
 }
 

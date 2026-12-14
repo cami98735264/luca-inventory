@@ -23,13 +23,14 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 | [`AGENTS.md`](AGENTS.md) | Rules and workflow for AI agents and contributors |
 | [`llms.txt`](llms.txt) | Machine-readable index of every document |
 | [`DESIGN.md`](DESIGN.md) | **Design system**: tokens (YAML) + rationale ([Google DESIGN.md spec](https://github.com/google-labs-code/design.md)) |
-| [`docs/product/`](docs/product/) | Product purpose, description, audience and positioning |
+| [`docs/product/`](docs/product/) | Product purpose, description, audience and positioning; [alert access per platform](docs/product/alert-access.md) |
 | [`docs/brand/logo.md`](docs/brand/logo.md) | The two-logo system (wordmark "luca." + icon), anatomy, clear space, misuse |
 | [`docs/brand/voice-and-tone.md`](docs/brand/voice-and-tone.md) | How Luca writes: es-CO copy rules, formats, microcopy |
 | [`logos/`](logos/) | Official SVGs: `luca.svg` (main logo), `luca-reversed.svg`, `luca-icon.svg`; retired v1 in `archive/` |
 | [`tokens/`](tokens/) | Generated tokens: DTCG JSON, CSS variables, Tailwind v3/v4 |
 | [`themes.yaml`](themes.yaml) | User-selectable colour schemes (source) |
-| [`docs/design/`](docs/design/) | Colour schemes, data visualization rules, voice/AI-setup flows, component-library recommendation |
+| [`docs/research/`](docs/research/) | Usability test plan (script, tasks, pass criteria) and results template for the clickable prototype |
+| [`docs/design/`](docs/design/) | Colour schemes, dark mode, motion, large text, data visualization rules, voice/AI-setup flows, component-library recommendation |
 | [`screens/`](screens/) | **Every screen as a folder tree**: a folder per screen, sub-folders = screens its CTAs open, `states/` = its variants. Start at [`screens/README.md`](screens/README.md) |
 
 ## Design system at a glance
@@ -46,6 +47,8 @@ Typography: **Plus Jakarta Sans** for everything (the wordmark's typeface), with
 > This repo is the **design phase**: specs, tokens and mockups. There is no app code yet.
 
 ![Screen mockups](screens/_boards/overview.png)
+
+🌙 **Dark mode:** [`screens/_boards/dark.png`](screens/_boards/dark.png) · 👆 **Clickable prototype:** [`screens/_prototype/`](screens/_prototype/) ([live, once GitHub Pages is on](https://cami98735264.github.io/luca-inventory/screens/_prototype/)) · 🧪 **Usability test:** [`docs/research/`](docs/research/)
 
 📄 **All screens as a PDF** (one vector page per state, full quality): [`screens/_boards/luca-pantallas.pdf`](screens/_boards/luca-pantallas.pdf)
 

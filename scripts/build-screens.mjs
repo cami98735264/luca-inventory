@@ -52,8 +52,16 @@ for (const s of screens.values()) {
     if (SPECIAL[c.to] || c.to.startsWith("system:")) continue;
     if (!screens.has(c.to)) errors.push(`${id}: CTA "${c.label}" points to missing screen "${c.to}"`);
   }
+  for (const pr of spec.prototype ?? []) {
+    const [tid, tst] = pr.go.startsWith("state:") ? [id, pr.go.slice(6)] : pr.go.split("#");
+    if (["back"].includes(pr.go) || pr.go.startsWith("toast:")) continue;
+    if (!screens.has(tid)) { errors.push(`${id}: prototype hotspot goes to missing screen "${tid}"`); continue; }
+    if (tst && !screens.get(tid).spec.states.some((x) => x.id === tst)) errors.push(`${id}: prototype hotspot goes to missing state "${tid}#${tst}"`);
+  }
   if (args.has("--check")) for (const st of spec.states ?? [])
     if (!existsSync(join(s.dir, "states", `${st.id}.png`))) errors.push(`${id}: missing render states/${st.id}.png (run npm run render:screens)`);
+  if (args.has("--check") && spec.states?.[0] && !existsSync(join(s.dir, "states", `${spec.states[0].id}@dark.png`)))
+    errors.push(`${id}: missing dark render states/${spec.states[0].id}@dark.png (run npm run render:screens)`);
 }
 if (errors.length) { console.error(errors.map((e) => "✗ " + e).join("\n")); process.exit(1); }
 
@@ -78,6 +86,7 @@ for (const s of screens.values()) {
     "## States", "",
     "| State | What it shows | Render |", "| --- | --- | --- |",
     ...spec.states.map((st) => `| \`${st.id}\` | ${st.label} | <img src="states/${st.id}.png" width="160" alt="${spec.title}: ${st.label}"> |`), "",
+    `**Dark mode** (first state): <img src="states/${spec.states[0].id}@dark.png" width="160" alt="${spec.title}, modo oscuro">`, "",
     "## Calls to action", "",
     "| CTA | Goes to | Type | Notes |", "| --- | --- | --- | --- |",
     ...spec.ctas.map((c) => {
@@ -90,6 +99,27 @@ for (const s of screens.values()) {
   const kids = children(s.id);
   if (kids.length) L.push("## Child screens", "", ...kids.map((k) => `- [${k.spec.title}](${rel(s, k.id)}/): ${k.spec.summary}`), "");
   writeFileSync(join(s.dir, "README.md"), L.join("\n"));
+}
+
+// ---------- 3b. Clickable prototype data, injected into every screen.html (read by _kit/kit.js when opened with ?proto)
+const hrefTo = (from, target) => {
+  if (!target.includes("/") && !screens.has(target) && !target.includes("#")) return null;
+  const [tid, tst] = target.split("#");
+  if (!screens.has(tid)) return null;
+  return `${rel(from, tid)}/screen.html?proto#${tst ?? screens.get(tid).spec.states[0].id}`;
+};
+for (const s of screens.values()) {
+  const data = {
+    id: s.id, states: s.spec.states.map((x) => x.id),
+    tabs: Object.fromEntries([["Inicio", "02-inicio"], ["Movimientos", "03-movimientos"], ["Estadísticas", "05-estadisticas"], ["Perfil", "06-perfil"], ["Cuéntale a Luca", "04-cuentale"]]
+      .map(([k, v]) => [k, hrefTo(s, v)])),
+    ctas: s.spec.ctas.map((c) => ({ label: c.label, to: c.to, note: c.note ?? "", href: screens.has(c.to) ? hrefTo(s, c.to) : null })),
+    hotspots: (s.spec.prototype ?? []).map((p) => ({ ...p, href: p.go.startsWith("state:") || p.go === "back" || p.go.startsWith("toast:") ? null : hrefTo(s, p.go) })),
+  };
+  const file = join(s.dir, "screen.html");
+  let html = readFileSync(file, "utf8").replace(/\n?<script type="application\/json" id="luca-proto">[\s\S]*?<\/script>/, "");
+  html = html.replace(/(<script src="[^"]*_kit\/kit\.js"><\/script>)/, `<script type="application/json" id="luca-proto">${JSON.stringify(data)}</script>\n$1`);
+  writeFileSync(file, html);
 }
 
 // ---------- 4. screens/README.md (the tree) + index.json
@@ -115,6 +145,10 @@ writeFileSync(join(ROOT, "README.md"), [
   "- **A screen reachable from several places lives once**, under its most natural parent; the other CTAs point to it as a **↪ link** (see each screen's README).",
   "- **Each screen folder contains:** `screen.json` (spec: summary, states, CTAs; the source of truth), `screen.html` (mockup of every state), `states/<state>.png` (renders; `@<scheme>` = colour-scheme variant) and a generated `README.md`.",
   "- **CTA types:** ⤵ child (sub-folder) · ↪ link (elsewhere in the tree) · ← back · ↻ state change on the same screen · ⚙ system (OS dialog, OAuth, share sheet) · ▦ tab bar.", "",
+  "## Clickable prototype", "",
+  "Open [`_prototype/index.html`](_prototype/index.html) (or any `screen.html?proto`) to tap through the screens: buttons follow the CTAs in each `screen.json`, plus the optional `prototype` hotspots (explicit taps, auto-advance) defined there. Press **H** to outline tappable areas. Used for the usability test in [`docs/research/usability-test-plan.md`](../docs/research/usability-test-plan.md). Looks: append `@<scheme>`, `@dark` or `@<scheme>.dark` to the hash.", "",
+  "## Dark mode and large text", "",
+  "Every screen's first state is also rendered in dark mode (`states/<state>@dark.png`; board: [`_boards/dark.png`](_boards/dark.png)). Screens at risk with big fonts have a `texto-grande` state (200 %). Rules: [`dark-mode.md`](../docs/design/dark-mode.md), [`text-scaling.md`](../docs/design/text-scaling.md).", "",
   "## Tree", "",
   ...tree.map((t) => t + "  "), "",
   "## Adding a screen", "",
@@ -138,17 +172,26 @@ const areas = roots.map((r) => {
   return `<h2>${r.id} · ${r.spec.title}</h2><div class="row">` + all.map((s) =>
     `<figure><img src="../${s.id}/states/${s.spec.states[0].id}.png"><figcaption>${s.spec.title}</figcaption></figure>`).join("") + "</div>";
 }).join("");
+const areasDark = roots.map((r) => {
+  const all = [...screens.values()].filter((s) => s.id === r.id || s.id.startsWith(r.id + "/"));
+  return `<h2>${r.id} · ${r.spec.title}</h2><div class="row">` + all.map((s) =>
+    `<figure><img src="../${s.id}/states/${s.spec.states[0].id}@dark.png"><figcaption>${s.spec.title}</figcaption></figure>`).join("") + "</div>";
+}).join("");
+writeFileSync(join(ROOT, "_boards", "dark.html"), boardHead("Luca · modo oscuro").replace("background:#DCE3DF", "background:#1B201D").replace("color:#1B2022", "color:#E8EEEA").replace("color:#4F5859", "color:#A1A6A2") + `<h1>Luca · modo oscuro · ${screens.size} pantallas</h1>` + areasDark + "</body></html>\n");
 writeFileSync(join(ROOT, "_boards", "overview.html"), boardHead("Luca · pantallas") + `<h1>Luca · ${screens.size} pantallas</h1>` + areas + "</body></html>\n");
 const themes = JSON.parse(readFileSync("tokens/themes.json", "utf8"));
 const schemeScreens = [...screens.values()].filter((s) => s.spec.render?.schemes);
 writeFileSync(join(ROOT, "_boards", "schemes.html"), boardHead("Luca · esquemas") + "<h1>Esquemas de color</h1>" +
   schemeScreens.map((s) => `<h2>${s.spec.title}</h2><div class="row">` + Object.entries(themes.schemes).map(([id, t]) =>
-    `<figure><img src="../${s.id}/states/${s.spec.states[0].id}@${id}.png"><figcaption>${t.label}</figcaption></figure>`).join("") + "</div>").join("") + "</body></html>\n");
+    `<figure><img src="../${s.id}/states/${s.spec.states[0].id}@${id}.png"><figcaption>${t.label}</figcaption></figure>`).join("") + "</div>" +
+    `<h2>${s.spec.title} · oscuro</h2><div class="row">` + Object.entries(themes.schemes).map(([id, t]) =>
+    `<figure><img src="../${s.id}/states/${s.spec.states[0].id}@${id}.dark.png"><figcaption>${t.label} · oscuro</figcaption></figure>`).join("") + "</div>").join("") + "</body></html>\n");
 
 
 // ---------- 5b. Print book (all states as vector pages) → --pdf writes screens/_boards/luca-pantallas.pdf
 {
-  const heights = [...new Set([...screens.values()].map((s) => s.spec.render?.height ?? 844))];
+  const heights = [...new Set([...screens.values()].flatMap((s) => [s.spec.render?.height ?? 844,
+    ...[...readFileSync(join(s.dir, "screen.html"), "utf8").matchAll(/data-height="(\d+)"/g)].map((m) => +m[1])]))];
   const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const pages = [];
   pages.push(`<section class="pg cover h844"><img src="../../logos/luca-reversed.svg" alt="luca." style="height:40px"><div><h1>Pantallas</h1><p>${screens.size} pantallas · ${nStates} estados</p><p class="sm">Diseño, no código de la app. Cada página es un estado; el título muestra su ruta en screens/.</p></div></section>`);
@@ -158,7 +201,8 @@ writeFileSync(join(ROOT, "_boards", "schemes.html"), boardHead("Luca · esquemas
       all.map((s) => `<li style="margin-left:${(s.depth - 1) * 14}px">${esc(s.spec.title)} <span>· ${s.spec.states.map((x) => esc(x.id)).join(", ")}</span></li>`).join("") + "</ol></section>");
     for (const s of all) for (const st of s.spec.states) {
       const h = s.spec.render?.height ?? 844;
-      pages.push(`<section class="pg h${h}"><iframe src="../${s.id}/screen.html#${st.id}" width="390" height="${h}" title="${esc(s.spec.title)}: ${esc(st.label)}"></iframe></section>`);
+      const sh = parseInt(readFileSync(join(s.dir, "screen.html"), "utf8").match(new RegExp(`data-state="${st.id}"[^>]*data-height="(\\d+)"`))?.[1] ?? h, 10);
+      pages.push(`<section class="pg h${sh}"><iframe src="../${s.id}/screen.html#${st.id}" width="390" height="${sh}" title="${esc(s.spec.title)}: ${esc(st.label)}"></iframe></section>`);
     }
   }
   writeFileSync(join(ROOT, "_boards", "print.html"), `<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><title>Luca · pantallas</title>
@@ -196,9 +240,15 @@ if (args.has("--render") || args.has("--pdf")) {
   for (const s of screens.values()) {
     mkdirSync(join(s.dir, "states"), { recursive: true });
     const html = join(s.dir, "screen.html"), h = s.spec.render?.height ?? 844;
-    for (const st of s.spec.states) jobs.push(() => shot(html, st.id, join(s.dir, "states", `${st.id}.png`), 390, h));
-    if (s.spec.render?.schemes) for (const th of Object.keys(themes.schemes))
-      jobs.push(() => shot(html, `${s.spec.states[0].id}@${th}`, join(s.dir, "states", `${s.spec.states[0].id}@${th}.png`), 390, h));
+    const src = readFileSync(html, "utf8");
+    const stateH = (id) => parseInt(src.match(new RegExp(`data-state="${id}"[^>]*data-height="(\\d+)"|data-height="(\\d+)"[^>]*data-state="${id}"`))?.slice(1).find(Boolean) ?? h, 10);
+    for (const st of s.spec.states) jobs.push(() => shot(html, st.id, join(s.dir, "states", `${st.id}.png`), 390, stateH(st.id)));
+    const first = s.spec.states[0].id;
+    jobs.push(() => shot(html, `${first}@dark`, join(s.dir, "states", `${first}@dark.png`), 390, h));
+    if (s.spec.render?.schemes) for (const th of Object.keys(themes.schemes)) {
+      jobs.push(() => shot(html, `${first}@${th}`, join(s.dir, "states", `${first}@${th}.png`), 390, h));
+      jobs.push(() => shot(html, `${first}@${th}.dark`, join(s.dir, "states", `${first}@${th}.dark.png`), 390, h));
+    }
   }
   let i = 0;
   await Promise.all(Array.from({ length: 4 }, async () => { while (i < jobs.length) await jobs[i++](); }));
@@ -208,9 +258,10 @@ if (args.has("--render") || args.has("--pdf")) {
   const areaH = (list) => { let t = AREA; for (let i = 0; i < list.length; i += PER_ROW) t += Math.max(...list.slice(i, i + PER_ROW).map(H)) + CAP + GAP; return t; };
   const overviewH = 130 + roots.reduce((a, r) => a + areaH([...screens.values()].filter((s) => s.id === r.id || s.id.startsWith(r.id + "/"))), 0);
   await shot(join(ROOT, "_boards", "overview.html"), "", join(ROOT, "_boards", "overview.png"), 80 + PER_ROW * 223, overviewH);
+  await shot(join(ROOT, "_boards", "dark.html"), "", join(ROOT, "_boards", "dark.png"), 80 + PER_ROW * 223, overviewH);
   const nThemes = Object.keys(themes.schemes).length;
-  await shot(join(ROOT, "_boards", "schemes.html"), "", join(ROOT, "_boards", "schemes.png"), 80 + nThemes * 223, 130 + schemeScreens.reduce((a, s) => a + AREA + H(s) + CAP + GAP, 0));
-  console.log(`✓ rendered ${jobs.length} state images + 2 boards`);
+  await shot(join(ROOT, "_boards", "schemes.html"), "", join(ROOT, "_boards", "schemes.png"), 80 + nThemes * 223, 130 + schemeScreens.reduce((a, s) => a + 2 * (AREA + H(s) + CAP + GAP), 0));
+  console.log(`✓ rendered ${jobs.length} state images + 3 boards`);
 }
 function execFileSyncSafe(bin) {
   for (const p of (process.env.PATH ?? "").split(":")) if (existsSync(join(p, bin))) return join(p, bin);

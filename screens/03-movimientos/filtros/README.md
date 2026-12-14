@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `default` | Filtros abiertos | <img src="states/default.png" width="160" alt="Filtros de movimientos: Filtros abiertos"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Filtros de movimientos, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

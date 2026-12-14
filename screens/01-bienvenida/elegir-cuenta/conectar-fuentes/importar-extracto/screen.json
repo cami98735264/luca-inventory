@@ -1,0 +1,60 @@
+{
+  "title": "Importar extracto",
+  "summary": "Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. Handles password-protected PDFs, de-duplicates against alerts, and rejects scans/photos.",
+  "states": [
+    {
+      "id": "elegir",
+      "label": "Elegir archivo"
+    },
+    {
+      "id": "clave-pdf",
+      "label": "PDF con clave"
+    },
+    {
+      "id": "procesando",
+      "label": "Leyendo"
+    },
+    {
+      "id": "revision",
+      "label": "Resultado"
+    },
+    {
+      "id": "error",
+      "label": "Archivo no válido"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Elegir archivo",
+      "to": "system:file-picker",
+      "note": "Document picker filtered to PDF, XLSX, CSV. Opens clave-pdf if the PDF is encrypted, else procesando."
+    },
+    {
+      "label": "Abrir extracto",
+      "to": "self",
+      "note": "clave-pdf → procesando."
+    },
+    {
+      "label": "Agregar 46 movimientos",
+      "to": "02-inicio",
+      "note": "Saves and returns to where the import started (Conectar fuentes or Cuentas y fuentes)."
+    },
+    {
+      "label": "Revisar los 4 primero",
+      "to": "03-movimientos/detalle-movimiento/editar-movimiento",
+      "note": "Opens the first uncategorized movement."
+    },
+    {
+      "label": "Elegir otro archivo",
+      "to": "system:file-picker"
+    },
+    {
+      "label": "Cancelar",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

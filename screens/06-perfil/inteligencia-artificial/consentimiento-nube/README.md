@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `default` | Consentimiento | <img src="states/default.png" width="160" alt="Consentimiento IA en la nube: Consentimiento"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Consentimiento IA en la nube, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

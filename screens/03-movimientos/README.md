@@ -17,6 +17,8 @@
 | `vacio` | Sin movimientos | <img src="states/vacio.png" width="160" alt="Movimientos: Sin movimientos"> |
 | `sin-resultados` | Búsqueda sin resultados | <img src="states/sin-resultados.png" width="160" alt="Movimientos: Búsqueda sin resultados"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Movimientos, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

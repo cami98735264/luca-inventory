@@ -16,6 +16,8 @@
 | `asistente` | Primera vez (asistente) | <img src="states/asistente.png" width="160" alt="Inteligencia artificial: Primera vez (asistente)"> |
 | `ajustes` | Desde Perfil | <img src="states/ajustes.png" width="160" alt="Inteligencia artificial: Desde Perfil"> |
 
+**Dark mode** (first state): <img src="states/asistente@dark.png" width="160" alt="Inteligencia artificial, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

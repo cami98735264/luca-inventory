@@ -34,17 +34,20 @@ When documents disagree, the higher one wins. Fix the lower one.
 AGENTS.md                  ← you are here (CLAUDE.md points here)
 llms.txt                   ← machine-readable index
 DESIGN.md                  ← design system, Google DESIGN.md spec (version: alpha)
-themes.yaml                ← user-selectable colour schemes (overrides of 9 colour tokens)
+themes.yaml                ← user-selectable colour schemes (overrides of 10 colour tokens) + dark mode for each
 docs/product/description.md
+docs/product/alert-access.md ← what each platform lets Luca read + fallbacks (research, sources)
 docs/brand/logo.md
 docs/brand/voice-and-tone.md
 logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg, luca-icon.svg
 logos/archive/             ← retired v1 logos (never use)
+docs/research/              ← usability test plan + results template (prototype testing)
 assets/third-party/        ← official third-party logos used in mockups + README with the source of each file
 tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),
                              tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3),
                              themes.css ([data-theme] overrides), themes.json
-docs/design/               ← color-schemes.md, data-visualization.md, voice-and-ai-setup.md, component-library.md
+docs/design/               ← color-schemes.md, dark-mode.md, motion.md, text-scaling.md, data-visualization.md,
+                             voice-and-ai-setup.md, component-library.md
                              (account/offline patterns + third-party mark rules live in DESIGN.md → Components)
 screens/                   ← SCREEN TREE: folder = screen, sub-folder = screen opened by a CTA, states/ = renders.
                              screen.json (spec, source) + screen.html (mockup) + generated README.md;
@@ -64,6 +67,7 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 | Verify `tokens/` is in sync (used in CI) | `npm run check:tokens` |
 | Validate the screen tree + regenerate its READMEs/index | `npm run build:screens` |
 | Render every screen state to PNG (needs Chrome; set `CHROME=` if not on PATH) | `npm run render:screens` |
+| Try the clickable prototype | open `screens/_prototype/index.html` (or `screen.html?proto#<state>`; press H for hotspots) |
 | Print every state to the vector PDF `screens/_boards/luca-pantallas.pdf` (needs Chrome) | `npm run pdf:screens` |
 | Verify screens: valid CTA targets, all states rendered, generated files in sync (CI) | `npm run check:screens` |
 
@@ -86,10 +90,10 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 - **Expenses are Ink with `−`, never red or coral.** Income is green with `+`. `error` is only for real failures.
 - Money is `es-CO`: `$2.845.300`, tabular figures.
 - Font: Plus Jakarta Sans for everything, tabular figures for amounts. Hero surfaces: Luca Forest `#0F3B28`. Primary buttons: `primary-strong` `#27724A`.
-- Colour schemes (Bosque default, Café, Caribe, Orquídea, Páramo) may override only the 9 keys listed in `docs/design/color-schemes.md`; never coral, income/expense, status or chart colours. Every scheme must lint clean.
+- Colour schemes (Bosque default, Café, Caribe, Orquídea, Páramo) may override only the 10 keys listed in `docs/design/color-schemes.md`; never coral, income/expense, status or chart colours. Every scheme must lint clean.
 - Charts: max 5 category colours (`chart-1…5`) + `chart-other`, always labelled; income `chart-income`, expenses `chart-expense`; coral only for the highlighted point.
 - Logos: "luca." wordmark (`logos/luca.svg`) wherever a word fits and the icon (`logos/luca-icon.svg`) for small squares. **Never put them side by side as one lockup.** In running text the name is "Luca" (no dot).
-- Dark theme and monochrome logos are **not defined yet**. Don't improvise them.
+- Dark mode is defined in `themes.yaml` + `docs/design/dark-mode.md` (every scheme × light/dark is linted). Use `brand-ink`, not `brand-deep`, for brand-coloured text and icons. Monochrome logos are **not defined yet**; don't improvise them.
 
 ## Known tooling limitations
 

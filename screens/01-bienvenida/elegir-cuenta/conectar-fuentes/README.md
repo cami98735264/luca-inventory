@@ -17,6 +17,8 @@
 | `correo-conectado` | Correo conectado | <img src="states/correo-conectado.png" width="160" alt="Conectar fuentes: Correo conectado"> |
 | `ios` | iPhone | <img src="states/ios.png" width="160" alt="Conectar fuentes: iPhone"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Conectar fuentes, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |
@@ -24,13 +26,16 @@
 | Correo · Conectar | [Conectar correo](conectar-correo/) | ⤵ child |  |
 | SMS · Conectar | [Permiso de SMS](permiso-sms/) | ⤵ child | Android only. |
 | Notificaciones · Conectar | [Permiso de notificaciones](permiso-notificaciones/) | ⤵ child | Android only. |
-| Importar extracto | `system:file-picker` | ⚙ system | iOS and Android; opens the file picker. |
+| Importar extracto | [Importar extracto](importar-extracto/) | ⤵ child | iOS row; Android text link. |
+| SMS del banco con Atajos | [SMS en iPhone (Atajos)](atajo-iphone/) | ⤵ child | iPhone only. |
 | Continuar | [Primer escaneo](primer-escaneo/) | ⤵ child |  |
 | Hacerlo después | [Inicio](../../../02-inicio/) | ↪ link | Lands on Inicio in its empty state. |
 
 ## Child screens
 
+- [SMS en iPhone (Atajos)](atajo-iphone/): iPhone-only workaround for banks that alert by SMS: a guided Apple Shortcuts personal automation ("Message" trigger, sender = bank short codes) that passes matching SMS to a Luca App Intent. Requires a technical spike before build; see docs/product/alert-access.md.
 - [Conectar correo](conectar-correo/): Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise.
+- [Importar extracto](importar-extracto/): Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. Handles password-protected PDFs, de-duplicates against alerts, and rejects scans/photos.
 - [Permiso de notificaciones](permiso-notificaciones/): Android pre-permission explainer for notification access, with an example Nequi notification. Android only.
 - [Permiso de SMS](permiso-sms/): Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only.
 - [Primer escaneo](primer-escaneo/): First import after connecting sources: progress while reading the last 90 days, then a summary of detected accounts.

@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `default` | Formulario | <img src="states/default.png" width="160" alt="Nueva meta: Formulario"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Nueva meta, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

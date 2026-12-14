@@ -16,6 +16,8 @@
 | `con-cuenta` | Con cuenta | <img src="states/con-cuenta.png" width="160" alt="Privacidad y datos: Con cuenta"> |
 | `sin-cuenta` | Sin cuenta | <img src="states/sin-cuenta.png" width="160" alt="Privacidad y datos: Sin cuenta"> |
 
+**Dark mode** (first state): <img src="states/con-cuenta@dark.png" width="160" alt="Privacidad y datos, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

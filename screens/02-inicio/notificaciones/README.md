@@ -16,6 +16,8 @@
 | `default` | Con avisos | <img src="states/default.png" width="160" alt="Notificaciones: Con avisos"> |
 | `vacio` | Sin avisos | <img src="states/vacio.png" width="160" alt="Notificaciones: Sin avisos"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Notificaciones, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

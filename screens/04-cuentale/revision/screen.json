@@ -42,5 +42,17 @@
   "render": {
     "height": 844,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "con-pregunta",
+      "selector": ".question .chip",
+      "go": "state:listo-para-guardar"
+    },
+    {
+      "state": "listo-para-guardar",
+      "match": "Guardar 2 movimientos",
+      "go": "state:guardado"
+    }
+  ]
 }

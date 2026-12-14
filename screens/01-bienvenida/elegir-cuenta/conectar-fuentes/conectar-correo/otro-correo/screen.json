@@ -1,0 +1,60 @@
+{
+  "title": "Otro correo",
+  "summary": "Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed).",
+  "states": [
+    {
+      "id": "opciones",
+      "label": "Elegir cómo"
+    },
+    {
+      "id": "desde-celular",
+      "label": "Desde el celular (IMAP)"
+    },
+    {
+      "id": "reenvio",
+      "label": "Reenvío (con cuenta)"
+    },
+    {
+      "id": "reenvio-sin-cuenta",
+      "label": "Reenvío en modo sin cuenta"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Conectar desde este celular",
+      "to": "self",
+      "note": "opciones → desde-celular."
+    },
+    {
+      "label": "Reenviar tus alertas a Luca",
+      "to": "self",
+      "note": "opciones → reenvio (with account) or reenvio-sin-cuenta (offline)."
+    },
+    {
+      "label": "Conectar",
+      "to": "back",
+      "note": "Tests the IMAP login, then returns to Conectar correo in its conectado state."
+    },
+    {
+      "label": "Copiar dirección",
+      "to": "system:clipboard"
+    },
+    {
+      "label": "Ver guía para Yahoo, iCloud y otros",
+      "to": "system:browser",
+      "note": "Help article per provider."
+    },
+    {
+      "label": "Respaldar con una cuenta",
+      "to": "06-perfil/cuenta/respaldar"
+    },
+    {
+      "label": "Cancelar",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

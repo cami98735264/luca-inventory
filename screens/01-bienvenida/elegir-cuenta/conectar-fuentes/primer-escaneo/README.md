@@ -16,6 +16,8 @@
 | `escaneando` | Leyendo alertas | <img src="states/escaneando.png" width="160" alt="Primer escaneo: Leyendo alertas"> |
 | `listo` | Resultado | <img src="states/listo.png" width="160" alt="Primer escaneo: Resultado"> |
 
+**Dark mode** (first state): <img src="states/escaneando@dark.png" width="160" alt="Primer escaneo, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

@@ -1,10 +1,14 @@
 {
   "title": "Apariencia",
-  "summary": "Colour scheme picker with live preview, plus the separate light/dark/system mode (dark is \"pronto\"). Rules: docs/design/color-schemes.md.",
+  "summary": "Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md.",
   "states": [
     {
       "id": "default",
-      "label": "Esquema Caribe elegido"
+      "label": "Caribe, claro"
+    },
+    {
+      "id": "oscuro",
+      "label": "Caribe, oscuro"
     }
   ],
   "ctas": [
@@ -12,6 +16,11 @@
       "label": "Esquema (fila)",
       "to": "self",
       "note": "Applies the scheme instantly, no save button."
+    },
+    {
+      "label": "Claro / Oscuro / Automático",
+      "to": "self",
+      "note": "Applies instantly; Automático follows the system setting."
     },
     {
       "label": "Volver",

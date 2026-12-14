@@ -16,6 +16,9 @@
 | `default` | Con movimientos | <img src="states/default.png" width="160" alt="Inicio: Con movimientos"> |
 | `vacio` | Sin movimientos | <img src="states/vacio.png" width="160" alt="Inicio: Sin movimientos"> |
 | `error-sincronizacion` | Fuente con error | <img src="states/error-sincronizacion.png" width="160" alt="Inicio: Fuente con error"> |
+| `texto-grande` | Texto grande (200 %) | <img src="states/texto-grande.png" width="160" alt="Inicio: Texto grande (200 %)"> |
+
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Inicio, modo oscuro">
 
 ## Calls to action
 

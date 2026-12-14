@@ -17,11 +17,17 @@
 | `conectado` | Gmail conectado | <img src="states/conectado.png" width="160" alt="Conectar correo: Gmail conectado"> |
 | `error` | Permiso negado | <img src="states/error.png" width="160" alt="Conectar correo: Permiso negado"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Conectar correo, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Gmail | `system:oauth-google` | ⚙ system | Read-only Gmail scope; returns to the conectado or error state. |
 | Outlook o Hotmail | `system:oauth-microsoft` | ⚙ system | Read-only Mail scope. |
-| Otro correo | `system:sheet` | ⚙ system | Bottom sheet with the personal forwarding address (not mocked yet). |
+| Otro correo | [Otro correo](otro-correo/) | ⤵ child | IMAP from the phone, or forwarding (account only). |
 | Listo | Back to the previous screen | ← back |  |
+
+## Child screens
+
+- [Otro correo](otro-correo/): Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed).

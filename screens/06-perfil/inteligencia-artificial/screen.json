@@ -37,5 +37,20 @@
   "render": {
     "height": 900,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "asistente",
+      "match": "Continuar",
+      "go": "06-perfil/inteligencia-artificial/descarga-local"
+    },
+    {
+      "selector": ".opt:nth-of-type(2)",
+      "go": "06-perfil/inteligencia-artificial/consentimiento-nube"
+    },
+    {
+      "selector": ".opt:nth-of-type(3)",
+      "go": "06-perfil/inteligencia-artificial/tu-propia-clave"
+    }
+  ]
 }

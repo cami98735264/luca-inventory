@@ -7,6 +7,10 @@
       "label": "Elegir"
     },
     {
+      "id": "texto-grande",
+      "label": "Texto grande (200 %)"
+    },
+    {
       "id": "conectando",
       "label": "Conectando con Google"
     },
@@ -44,5 +48,12 @@
   "render": {
     "height": 900,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "selector": "[aria-label=\"Continuar con Apple\"]",
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes"
+    }
+  ]
 }

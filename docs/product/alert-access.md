@@ -1,0 +1,67 @@
+# Alert access: what Luca can read, on which platform, and the fallbacks
+
+> Decision record for the three access risks listed in [`description.md`](description.md#open-considerations). It covers what each platform and provider allows, what that changes in the design, and the fallback screens. Research date: 2026-12-14. Policies change, so re-check every source before building. **Nothing here is legal advice.** The Ley 1581 and open-finance points need a lawyer's review.
+
+## Summary
+
+| Channel | Android | iPhone | Works offline (no account) | Main risk | Fallback |
+| --- | --- | --- | --- | --- | --- |
+| Email: Gmail | ✅ Gmail API, read-only | ✅ | ✅ | Google restricted-scope verification | Statement import, forwarding |
+| Email: Outlook / Hotmail | ✅ Microsoft Graph `Mail.Read` | ✅ | ✅ | Publisher verification; some work tenants block user consent | Same |
+| Email: other (Yahoo, iCloud, work mail) | ✅ IMAP + app password | ✅ | ✅ | User has to create an app password | Forwarding (account only) |
+| Bank SMS | ✅ Play "SMS-based money management" exception | ⚠️ Apple Shortcuts automation (needs a spike) | ✅ | Play review can refuse | Notifications, email, import |
+| App notifications (Nequi, DaviPlata…) | ✅ Notification access | ❌ Not possible | ✅ | Wallets change notification wording | Email, import |
+| Bank statement import (PDF, Excel, CSV) | ✅ | ✅ | ✅ | Each bank's format differs | None needed; this is the fallback |
+| Open finance (direct bank connection) | 🔜 | 🔜 | ❌ (needs a server) | Not available yet; receiver requirements unclear | n/a |
+
+**Design consequence:** no single channel is required. Onboarding asks for **at least one** source, and every platform has at least two that are always possible: email (Gmail or Outlook first, other providers through IMAP) and statement import.
+
+## 1. Gmail: keep mail on the phone
+
+- Reading Gmail needs a **restricted scope** such as `gmail.readonly`. That means Google's OAuth verification for every public app: brand verification, a justification for the scope, and a demo video.
+- An **annual third-party security assessment (CASA)** is required for "every app that requests access to Google users' restricted data **and has the ability to access data from or through a third-party server**" ([Google: restricted scope verification](https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification), [annual recertification](https://support.google.com/cloud/answer/13463816)).
+- **Decision:** Luca reads Gmail **only on the phone**. The OAuth token stays in the device keystore, mail never passes through Luca's servers, and only the resulting movements are backed up (end-to-end encrypted, for users with an account). This matches the privacy promise and is the strongest case for not needing CASA. **Google makes the final call during verification**, so budget for CASA in case it is required anyway.
+- **Scope:** request the narrowest scope that works (`gmail.readonly`, searching only known bank senders). Never request `https://mail.google.com/` (full access).
+- **Screens:** [`conectar-correo`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/) already promises read-only access, bank senders only, and no sending or deleting. That promise must stay true to the scope actually requested.
+
+## 2. Outlook and other mail
+
+- **Outlook / Hotmail:** Microsoft Graph delegated `Mail.Read` works with personal Microsoft accounts. Become a **verified publisher**, because unverified apps can be blocked by user-consent settings in work and school tenants ([Graph permissions overview](https://learn.microsoft.com/en-us/graph/permissions-overview)).
+- **Yahoo, iCloud, work mail:** IMAP on the phone with an **app password** the user creates with their mail provider. It is not their mail password and not a bank password, and it is stored encrypted on the device. This works in offline mode. Screen: [`otro-correo`, state `desde-celular`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo/).
+- **Forwarding to a personal Luca address** (for example `cami.r7k2@alertas.luca.app`) is the "just works" option for any provider. It **requires an account** and mail **does pass through Luca's servers**. The screen says so before the user commits: forwarded alerts are parsed, deleted right away, and only the encrypted movement is kept. Offline users see why it isn't available and are offered the phone option (state `reenvio-sin-cuenta`).
+
+## 3. Android SMS: plan for Play review
+
+- Google Play restricts SMS permissions. "**SMS-based money management**: apps that track and manage budget" is an explicitly listed exception for `READ_SMS` and `RECEIVE_SMS`, "subject to Google Play review and approval" ([Play Console Help: SMS and Call Log permissions](https://support.google.com/googleplay/android-developer/answer/10208820)).
+- **Requirements for the design:**
+  - Money management must be the app's **core function**. It is.
+  - Show a **prominent in-app disclosure before the system dialog**. That is [`permiso-sms`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms/), with an example alert and "Solo leemos mensajes de bancos y billeteras".
+  - The app must keep working when SMS is refused. The `denegado` state already continues without it.
+- **If Play refuses:** ship without the SMS permission. Remove the SMS row from Conectar fuentes and rely on notifications, email and import. The screens need no other change.
+
+## 4. Android notifications
+
+- Notification access (`NotificationListenerService`) is a special access the user grants in system settings. It isn't a Play-restricted permission like SMS, but it still needs the same prominent disclosure, and Luca must only process notifications from financial apps. Screen: [`permiso-notificaciones`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones/).
+- **Risk:** wallets (Nequi, DaviPlata) change their notification text. Parsers need versioned templates per sender and a "Para revisar" path when parsing fails, never silent guesses.
+
+## 5. iPhone: email first, then Shortcuts and import
+
+- iOS doesn't let third-party apps read SMS, other apps' notifications or the Mail app. On iPhone, Luca relies on:
+  1. **Email** (recommended row).
+  2. **Statement import** from PDF, Excel or CSV. Screen: [`importar-extracto`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/), including password-protected PDFs (Colombian banks often use the cédula). The copy says it's the file's password, used once and never stored.
+  3. **Bank SMS through Apple Shortcuts** (personal automation, "Message" trigger filtered by the bank's sender, "Run immediately", passing the text to a Luca App Intent). Screen: [`atajo-iphone`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone/).
+- ⚠️ **The Shortcuts route needs a technical spike before it's promised.** Confirm on current iOS that the Message trigger runs without asking each time, that the App Intent receives the message text, and that it holds up in App Review. If it fails, drop the row; email and import still cover the iPhone.
+
+## 6. Open finance (later)
+
+- Colombia made open finance **mandatory** with **Decreto 0368 of 7 April 2026**, replacing the voluntary scheme of Decreto 1297 of 2022. Supervised entities must share customer data with authorised third-party receivers within **12 months** (extendable by 6) after the Superintendencia Financiera publishes the technical standards. Consent is two-layer: the receiver asks the user, and the bank confirms with the user ([Forbes Colombia, 10 Apr 2026](https://forbes.co/2026/04/10/economia-y-finanzas/colombia-obligara-a-todos-los-bancos-a-compartir-datos-de-clientes)).
+- **Not designed yet, on purpose.** The standards and the requirements to become a receiver (including whether a non-supervised app can be one) aren't settled. When they are, it becomes a new source row ("Conectar con tu banco") that needs an account, since it goes through a server. Re-check in 2027.
+
+## Open items (owner: product)
+
+- [ ] Google OAuth verification for `gmail.readonly` with on-device processing; get a written answer on CASA.
+- [ ] Microsoft publisher verification.
+- [ ] Play SMS declaration form and disclosure video; test build with SMS removed.
+- [ ] iOS Shortcuts spike (half a day).
+- [ ] Statement parsers: top 5 banks and wallets first (Bancolombia, Nequi, Davivienda/DaviPlata, AV Villas, Lulo Bank).
+- [ ] Lawyer review: Ley 1581 consent for forwarding and cloud AI, and the open-finance receiver path.

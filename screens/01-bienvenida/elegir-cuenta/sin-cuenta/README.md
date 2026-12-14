@@ -16,6 +16,8 @@
 | `default` | Sin confirmar | <img src="states/default.png" width="160" alt="Modo sin cuenta: Sin confirmar"> |
 | `confirmado` | Confirmado | <img src="states/confirmado.png" width="160" alt="Modo sin cuenta: Confirmado"> |
 
+**Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Modo sin cuenta, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |

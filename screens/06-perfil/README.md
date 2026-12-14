@@ -16,6 +16,8 @@
 | `con-cuenta` | Con cuenta | <img src="states/con-cuenta.png" width="160" alt="Perfil: Con cuenta"> |
 | `sin-cuenta` | Sin cuenta | <img src="states/sin-cuenta.png" width="160" alt="Perfil: Sin cuenta"> |
 
+**Dark mode** (first state): <img src="states/con-cuenta@dark.png" width="160" alt="Perfil, modo oscuro">
+
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |
@@ -33,7 +35,7 @@
 
 ## Child screens
 
-- [Apariencia](apariencia/): Colour scheme picker with live preview, plus the separate light/dark/system mode (dark is "pronto"). Rules: docs/design/color-schemes.md.
+- [Apariencia](apariencia/): Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md.
 - [Tu cuenta](cuenta/): Account details. Signed-in: provider, backup status, devices, sign out, delete account. Offline: what is stored and the risk, with a backup CTA.
 - [Cuentas y fuentes](cuentas-y-fuentes/): Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances.
 - [Inteligencia artificial](inteligencia-artificial/): Choose the AI engine that turns voice/text into records: on the phone, free cloud, or the user's own key. Opened as a 2-step wizard the first time the voice button is used, and as a setting from Perfil.
