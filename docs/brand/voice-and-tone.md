@@ -62,6 +62,14 @@ Luca is a **smart, calm friend who's good with money**.
 | AI setup (local) | Usar la IA en mi celular: tus audios nunca salen del teléfono. |
 | AI setup (cloud consent) | Para entenderte, enviaremos tu mensaje a {proveedor}. ¿Continuamos? |
 | Chart empty state | Cuando tengas unos movimientos, aquí verás cómo se mueve tu plata. |
+| Appearance title | Apariencia |
+| Scheme helper | Cambia los colores de Luca. Tus cifras, categorías y alertas se ven igual en todos. |
+| Scheme: Bosque | Bosque — Verde profundo, el de siempre |
+| Scheme: Café | Café — Cálido, como el Eje Cafetero |
+| Scheme: Caribe | Caribe — Fresco, como el mar de la costa |
+| Scheme: Orquídea | Orquídea — Morado, por nuestra flor nacional |
+| Scheme: Páramo | Páramo — Sobrio y calmado, de frailejones |
+| Dark mode not ready | Oscuro · pronto |
 | Delete data | Borrar todos mis datos |
 | Delete confirmation | Listo. Borramos todos tus datos de Luca. |
 

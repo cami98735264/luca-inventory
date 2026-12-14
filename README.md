@@ -28,7 +28,8 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 | [`docs/brand/voice-and-tone.md`](docs/brand/voice-and-tone.md) | How Luca writes: es-CO copy rules, formats, microcopy |
 | [`logos/`](logos/) | Official SVGs: `luca.svg` (main logo), `luca-reversed.svg`, `luca-icon.svg`; retired v1 in `archive/` |
 | [`tokens/`](tokens/) | Generated tokens: DTCG JSON, CSS variables, Tailwind v3/v4 |
-| [`docs/design/`](docs/design/) | Data visualization rules, voice/AI-setup flows, component-library recommendation |
+| [`themes.yaml`](themes.yaml) | User-selectable colour schemes (source) |
+| [`docs/design/`](docs/design/) | Colour schemes, data visualization rules, voice/AI-setup flows, component-library recommendation |
 | [`examples/screens/`](examples/screens/) | Screen mockups built only from the tokens (HTML + PNG) |
 
 ## Design system at a glance
@@ -46,6 +47,12 @@ Typography: **Plus Jakarta Sans** for everything (the wordmark's typeface), with
 
 ![Screen mockups](examples/screens/board.png)
 
+### Colour schemes
+
+Users can pick one of five schemes in Perfil → Apariencia: **Bosque** (default), **Café**, **Caribe**, **Orquídea** and **Páramo**. Coral, money colours, alerts and charts stay the same in all of them. Details: [`docs/design/color-schemes.md`](docs/design/color-schemes.md).
+
+![Colour schemes](examples/screens/schemes-board.png)
+
 ## Working with tokens
 
 `DESIGN.md` is the only place token values are defined. After editing it:
@@ -55,7 +62,7 @@ npm run lint           # structure + WCAG AA contrast (must be 0 errors, 0 warni
 npm run build:tokens   # regenerates tokens/
 ```
 
-CI (`.github/workflows/design-tokens.yml`) fails if `tokens/` is out of sync with `DESIGN.md`.
+CI (`.github/workflows/design-tokens.yml`) fails if any scheme fails contrast or `tokens/` is out of sync with `DESIGN.md` / `themes.yaml`.
 
 ## Brand assets
 

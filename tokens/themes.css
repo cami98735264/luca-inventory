@@ -1,0 +1,57 @@
+/* Generated from DESIGN.md and themes.yaml by scripts/build-tokens.mjs. Do not edit by hand. */
+/* Load after tokens/luca.css. Apply with data-theme="<id>" on <html> or any element; "bosque" equals the :root defaults. */
+[data-theme="bosque"] { /* Bosque */
+  --color-primary: #2e8657;
+  --color-primary-strong: #27724a;
+  --color-primary-soft: #e3f1e9;
+  --color-brand-deep: #0f3b28;
+  --color-on-brand-deep-muted: #b9d7c6;
+  --color-accent-soft: #fff1ee;
+  --color-surface-alt: #f3f6f4;
+  --color-surface-sunken: #e9eeeb;
+  --color-border: #dde4e0;
+}
+[data-theme="cafe"] { /* Café */
+  --color-primary: #9a6a3a;
+  --color-primary-strong: #7e5228;
+  --color-primary-soft: #f2e7da;
+  --color-brand-deep: #3a2418;
+  --color-on-brand-deep-muted: #e0c9b2;
+  --color-accent-soft: #ffede7;
+  --color-surface-alt: #f7f3ee;
+  --color-surface-sunken: #ede5db;
+  --color-border: #e3d9cd;
+}
+[data-theme="caribe"] { /* Caribe */
+  --color-primary: #13808c;
+  --color-primary-strong: #0d6a74;
+  --color-primary-soft: #ddf0f1;
+  --color-brand-deep: #0b3a47;
+  --color-on-brand-deep-muted: #a9d3d8;
+  --color-accent-soft: #fff0ec;
+  --color-surface-alt: #f1f6f6;
+  --color-surface-sunken: #e3ecec;
+  --color-border: #d5e2e2;
+}
+[data-theme="orquidea"] { /* Orquídea */
+  --color-primary: #9b4a9c;
+  --color-primary-strong: #7d3480;
+  --color-primary-soft: #f4e7f4;
+  --color-brand-deep: #3a1640;
+  --color-on-brand-deep-muted: #dcc0de;
+  --color-accent-soft: #ffefec;
+  --color-surface-alt: #f7f3f7;
+  --color-surface-sunken: #ece4ec;
+  --color-border: #e2d6e2;
+}
+[data-theme="paramo"] { /* Páramo */
+  --color-primary: #5e7d6e;
+  --color-primary-strong: #4b675a;
+  --color-primary-soft: #e5ece8;
+  --color-brand-deep: #26332e;
+  --color-on-brand-deep-muted: #c2cfc8;
+  --color-accent-soft: #fff1ee;
+  --color-surface-alt: #f3f4f2;
+  --color-surface-sunken: #e6e9e5;
+  --color-border: #dadfd9;
+}

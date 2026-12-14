@@ -431,7 +431,9 @@ All text/background pairs defined in `components` meet **WCAG AA (≥ 4.5:1)**; 
 - Cash flow: income `chart-income` (Luca Green), expenses `chart-expense` (#363E3F, consistent with "expenses are Ink").
 - Gridlines `chart-grid`; axis labels `ink-subtle`; the selected point or the one bar that matters is **coral** (`chart-highlight`).
 
-Dark theme: **not defined yet** (planned). Don't invent dark values ad hoc. Add them here first.
+**Colour schemes:** users can switch the app between five light-mode schemes (Bosque, the default described above, plus Café, Caribe, Orquídea and Páramo). A scheme may override only 9 tokens (`primary`, `primary-strong`, `primary-soft`, `brand-deep`, `on-brand-deep-muted`, `accent-soft`, `surface-alt`, `surface-sunken`, `border`); coral, money, status and chart colours never change. Values: [`themes.yaml`](themes.yaml); rules: [`docs/design/color-schemes.md`](docs/design/color-schemes.md).
+
+Dark theme: **not defined yet** (planned, one dark variant per scheme). Don't invent dark values ad hoc. Add them here first.
 
 ## Typography
 
@@ -500,6 +502,9 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 - **`draft-record`**: one card per understood movement (amount, type, category, account, date), editable before confirming.
 - **`draft-record-question`**: one short clarification inside the draft, when something is missing.
 
+**Settings**
+- **Apariencia**: live preview, scheme radio list with 3-stripe swatches and the coral dot, and a separate Modo control. See [`docs/design/color-schemes.md`](docs/design/color-schemes.md).
+
 **AI setup**
 - **`ai-option-card`** / **`-selected`**: radio cards for "En tu celular", "Gratis" and "Tu propia clave"; the suggested one carries **`badge-recommended`**.
 
@@ -526,4 +531,5 @@ Mockups of every screen: [`examples/screens/`](examples/screens/).
 - Use more than one `button-primary` or one `insight-banner` on a screen.
 - Use more than 5 category colours plus "Otros" in one chart.
 - Add gradients, glassmorphism, heavy shadows or new brand colours without updating this file.
+- Let a colour scheme change coral, income, status or chart colours, or recolour the logos.
 - Recreate, recolour or distort the logo. Use the files in [`logos/`](logos/) and follow [`docs/brand/logo.md`](docs/brand/logo.md).

@@ -20,13 +20,13 @@ There is no app code here: the project is in the **design phase**. Do not add im
 
 When documents disagree, the higher one wins. Fix the lower one.
 
-1. `DESIGN.md` **front matter** (token values)
+1. `DESIGN.md` **front matter** (token values) and `themes.yaml` (colour-scheme overrides)
 2. `DESIGN.md` prose
 3. `docs/**`
 4. `examples/**` (illustrative only)
 5. `README.md` (summary only)
 
-`tokens/*` is **generated** from `DESIGN.md`. It is never a source and never hand-edited.
+`tokens/*` is **generated** from `DESIGN.md` and `themes.yaml`. It is never a source and never hand-edited.
 
 ## Repository map
 
@@ -34,14 +34,16 @@ When documents disagree, the higher one wins. Fix the lower one.
 AGENTS.md                  ← you are here (CLAUDE.md points here)
 llms.txt                   ← machine-readable index
 DESIGN.md                  ← design system, Google DESIGN.md spec (version: alpha)
+themes.yaml                ← user-selectable colour schemes (overrides of 9 colour tokens)
 docs/product/description.md
 docs/brand/logo.md
 docs/brand/voice-and-tone.md
 logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg, luca-icon.svg
 logos/archive/             ← retired v1 logos (never use)
 tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),
-                             tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3)
-docs/design/               ← data-visualization.md, voice-and-ai-setup.md, component-library.md
+                             tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3),
+                             themes.css ([data-theme] overrides), themes.json
+docs/design/               ← color-schemes.md, data-visualization.md, voice-and-ai-setup.md, component-library.md
 examples/screens/          ← screen mockups: index.html (#<screen-id>), one PNG per screen, board.png
 scripts/build-tokens.mjs   ← lint DESIGN.md + regenerate tokens/
 package.json               ← npm scripts
@@ -74,6 +76,7 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 - **Expenses are Ink with `−`, never red or coral.** Income is green with `+`. `error` is only for real failures.
 - Money is `es-CO`: `$2.845.300`, tabular figures.
 - Font: Plus Jakarta Sans for everything, tabular figures for amounts. Hero surfaces: Luca Forest `#0F3B28`. Primary buttons: `primary-strong` `#27724A`.
+- Colour schemes (Bosque default, Café, Caribe, Orquídea, Páramo) may override only the 9 keys listed in `docs/design/color-schemes.md`; never coral, income/expense, status or chart colours. Every scheme must lint clean.
 - Charts: max 5 category colours (`chart-1…5`) + `chart-other`, always labelled; income `chart-income`, expenses `chart-expense`; coral only for the highlighted point.
 - Logos: "luca." wordmark (`logos/luca.svg`) wherever a word fits and the icon (`logos/luca-icon.svg`) for small squares. **Never put them side by side as one lockup.** In running text the name is "Luca" (no dot).
 - Dark theme and monochrome logos are **not defined yet**. Don't improvise them.

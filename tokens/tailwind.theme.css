@@ -1,4 +1,4 @@
-/* Generated from DESIGN.md by scripts/build-tokens.mjs. Do not edit by hand. */
+/* Generated from DESIGN.md and themes.yaml by scripts/build-tokens.mjs. Do not edit by hand. */
 @theme {
   --color-primary: #2e8657;
   --color-primary-strong: #27724a;

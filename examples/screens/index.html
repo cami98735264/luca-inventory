@@ -9,12 +9,14 @@
   ../../tokens/luca.css, generated from ../../DESIGN.md. Typography mirrors the DESIGN.md
   typography tokens. Icons: Lucide (the icon set chosen in docs/design/component-library.md).
   Data and names are illustrative. Open with #<screen-id> to show a single screen:
-  inicio, estadisticas, cuentale-escuchando, cuentale-revision, ia-elegir, ia-descarga, ia-clave.
+  inicio, estadisticas, cuentale-escuchando, cuentale-revision, ia-elegir, ia-descarga, ia-clave, ajustes-apariencia.
+  Add @<scheme> to render it in a colour scheme from ../../themes.yaml, e.g. #inicio@cafe.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../tokens/luca.css">
+<link rel="stylesheet" href="../../tokens/themes.css">
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <style>
   /* Typography tokens (mirror DESIGN.md) */
@@ -69,7 +71,7 @@
   .btn-primary:disabled{background:var(--color-surface-sunken);color:var(--color-ink-muted);cursor:not-allowed}
   .btn-secondary{background:var(--color-primary-soft);color:var(--color-brand-deep)}
   .btn-text{height:44px;color:var(--color-primary-strong)}
-  .bottom-bar{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 34px;background:linear-gradient(to top,var(--color-surface-alt) 75%,rgba(243,246,244,0));display:grid;gap:4px}
+  .bottom-bar{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 34px;background:linear-gradient(to top,var(--color-surface-alt) 75%,transparent);display:grid;gap:4px}
 
   /* Home */
   .header .avatar{width:40px;height:40px;border-radius:50%;background:var(--color-primary-soft);color:var(--color-brand-deep);display:grid;place-items:center;font:800 14px var(--ff)}
@@ -191,6 +193,25 @@
   .helper{display:flex;gap:6px;margin-top:8px;font:500 .8125rem/1.4 var(--ff);color:var(--color-ink-muted)}
   .helper svg.lucide{width:16px;height:16px;margin-top:1px}
   .mask{letter-spacing:.06em}
+
+  /* Appearance settings */
+  .preview{border-radius:var(--rounded-xl);background:var(--color-surface-alt);border:1px solid var(--color-border);padding:14px;display:grid;gap:10px}
+  .preview .mini-balance{background:var(--color-brand-deep);color:#fff;border-radius:18px;padding:14px 16px}
+  .preview .mini-balance p:first-child{color:var(--color-on-brand-deep-muted)}
+  .preview .mini-row{display:flex;gap:8px;align-items:center}
+  .preview .mini-btn{flex:1;height:36px;border-radius:var(--rounded-full);background:var(--color-primary-strong);color:#fff;display:grid;place-items:center;font:700 .8125rem var(--ff)}
+  .preview .mini-mic{width:36px;height:36px;border-radius:50%;background:var(--color-accent);display:grid;place-items:center;color:var(--color-on-accent)}
+  .preview .mini-mic svg.lucide{width:18px;height:18px}
+  .scheme{display:flex;align-items:center;gap:14px;background:var(--color-surface);border-radius:var(--rounded-lg);padding:12px 14px;border:2px solid transparent;min-height:68px}
+  .scheme+.scheme{margin-top:10px}
+  .scheme.on{border-color:var(--color-primary-strong)}
+  .sw3{display:flex;flex:none;position:relative}
+  .sw3 i{display:block;width:26px;height:44px}
+  .sw3 i:first-child{border-radius:13px 0 0 13px;background:var(--color-brand-deep)}
+  .sw3 i:nth-child(2){background:var(--color-primary)}
+  .sw3 i:nth-child(3){border-radius:0 13px 13px 0;background:var(--color-surface-alt);box-shadow:inset 0 0 0 1px var(--color-border)}
+  .sw3 b{position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:50%;background:var(--color-accent);border:3px solid var(--color-surface)}
+  .seg button:disabled{color:var(--color-ink-subtle);cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -433,6 +454,31 @@
   </div>
 </section></div>
 
+<!-- ============ 8. AJUSTES: APARIENCIA ============ -->
+<div class="wrap"><div class="label">8 · Ajustes: apariencia (esquema Caribe elegido)</div>
+<section class="screen" id="ajustes-apariencia" data-theme="caribe" aria-label="Apariencia">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:40px">
+    <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><h1 class="t-title">Apariencia</h1></div>
+
+    <div class="preview" aria-label="Vista previa">
+      <div class="mini-balance"><p class="t-caption">Saldo total</p><p class="t-amount-lg">$2.845.300</p></div>
+      <div class="mini-row"><span class="mini-btn">Guardar</span><span class="mini-mic"><i data-lucide="mic"></i></span></div>
+    </div>
+
+    <div class="section">
+      <h2 class="t-title">Esquema de color</h2>
+      <p class="t-body-sm muted" style="margin:4px 0 12px">Cambia los colores de Luca. Tus cifras, categorías y alertas se ven igual en todos.</p>
+      <div role="radiogroup" aria-label="Esquema de color" id="schemes"></div>
+    </div>
+
+    <div class="section">
+      <h2 class="t-title" style="margin-bottom:12px">Modo</h2>
+      <div class="seg"><button class="on">Claro</button><button disabled>Oscuro · pronto</button><button disabled>Sistema</button></div>
+    </div>
+  </div>
+</section></div>
+
 <script>
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   // Cash flow: grouped columns, Jul–Dic (illustrative data, thousands of COP)
@@ -459,8 +505,15 @@
   })();
   // Voice level meter (static frame)
   document.getElementById('meter').innerHTML=[10,18,30,44,26,52,38,20,46,56,34,22,40,28,16,24,12].map(h=>`<i style="height:${h}px"></i>`).join('');
+
+  // Scheme picker rows: each swatch renders its own scheme via data-theme (same tokens/themes.css)
+  (function(){
+    const sc=[['bosque','Bosque','Verde profundo, el de siempre'],['cafe','Café','Cálido, como el Eje Cafetero'],['caribe','Caribe','Fresco, como el mar de la costa'],['orquidea','Orquídea','Morado, por nuestra flor nacional'],['paramo','Páramo','Sobrio y calmado, de frailejones']];
+    const cur='caribe';
+    document.getElementById('schemes').innerHTML=sc.map(([id,n,d])=>`<div class="scheme${id===cur?' on':''}" role="radio" aria-checked="${id===cur}"><span class="sw3" data-theme="${id}" aria-hidden="true"><i></i><i></i><i></i><b></b></span><div class="grow"><p class="t-label-lg">${n}</p><p class="t-body-sm muted">${d}</p></div>${id===cur?'<i data-lucide="circle-check" style="color:var(--color-primary-strong)"></i>':''}</div>`).join('');
+  })();
   lucide.createIcons();
-  if(location.hash){document.body.classList.add('single');document.querySelector(location.hash).classList.add('show')}
+  if(location.hash){const [id,th]=location.hash.slice(1).split('@');const el=document.getElementById(id);document.body.classList.add('single');el.classList.add('show');if(th){el.dataset.theme=th;document.body.dataset.theme=th}}
 </script>
 </body>
 </html>

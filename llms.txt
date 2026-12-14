@@ -13,6 +13,8 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 
 - [DESIGN.md](DESIGN.md): design tokens (YAML front matter, Google DESIGN.md spec) plus rationale for colours, typography, layout, elevation, shapes, components, do's and don'ts
 - [Logo usage](docs/brand/logo.md): two-logo system (wordmark "luca." + icon, never joined), anatomy, clear space, minimum sizes, backgrounds, misuse
+- [Colour schemes](docs/design/color-schemes.md): 5 user-selectable light schemes (Bosque default, Café, Caribe, Orquídea, Páramo), which 9 tokens they may override, what never changes, settings UX, how to add one
+- [themes.yaml](themes.yaml): SOURCE of colour-scheme override values
 - [Data visualization](docs/design/data-visualization.md): chart types per question, colour-blind-safe chart palette, formatting, accessibility
 - [Voice capture and AI setup](docs/design/voice-and-ai-setup.md): screen-by-screen UX flows for "Cuéntale a Luca" and the AI setup wizard, states and errors
 - [Component library](docs/design/component-library.md): design-phase recommendation (shadcn/ui or React Native Reusables, Lucide, Recharts/Victory Native) and component mapping; not implemented
@@ -24,6 +26,8 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 - [tokens/luca.css](tokens/luca.css): CSS custom properties (colours, spacing, radii)
 - [tokens/tailwind.theme.css](tokens/tailwind.theme.css): Tailwind v4 `@theme` block
 - [tokens/tailwind.theme.json](tokens/tailwind.theme.json): Tailwind v3 `theme.extend` JSON
+- [tokens/themes.css](tokens/themes.css): `[data-theme="<id>"]` blocks for each colour scheme (load after luca.css)
+- [tokens/themes.json](tokens/themes.json): colour schemes as JSON (label, description, overrides)
 
 ## Assets
 
@@ -35,5 +39,5 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 
 ## Examples
 
-- [examples/screens/index.html](examples/screens/index.html): design-phase mockups of 7 screens (Inicio, Estadísticas, Cuéntale a Luca: escuchando/revisión, Configurar IA: elegir/descarga/tu clave), built only from tokens; open with #<screen-id> for one screen
-- examples/screens/<screen-id>.png: one screenshot per screen; examples/screens/board.png: all screens
+- [examples/screens/index.html](examples/screens/index.html): design-phase mockups of 7 screens (Inicio, Estadísticas, Cuéntale a Luca: escuchando/revisión, Configurar IA: elegir/descarga/tu clave, Ajustes: apariencia), built only from tokens; open with #<screen-id> for one screen
+- examples/screens/<screen-id>.png: one screenshot per screen; examples/screens/board.png: all screens; examples/screens/schemes-board.png: Inicio and voice capture in every colour scheme (files <screen>@<scheme>.png)

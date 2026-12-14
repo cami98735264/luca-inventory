@@ -1,0 +1,65 @@
+# Luca colour schemes (user-selectable in Perfil → Apariencia).
+# SOURCE OF TRUTH for scheme overrides. Each scheme overrides ONLY the listed DESIGN.md colour tokens;
+# every other token (accent/coral, ink, income, status, chart palette) is shared and must never be overridden.
+# Allowed override keys: primary, primary-strong, primary-soft, brand-deep, on-brand-deep-muted, accent-soft,
+# surface-alt, surface-sunken, border. Rebuild with `npm run build:tokens` (lints every scheme for WCAG AA).
+# Format: flat 3-level YAML, double-quoted strings only (parsed by scripts/build-tokens.mjs without dependencies).
+
+default: bosque
+schemes:
+  bosque:
+    label: "Bosque"
+    description: "Default. Andean forest: deep green hero, green actions."
+    colors: {}
+  cafe:
+    label: "Café"
+    description: "Eje Cafetero: espresso hero, roasted-bean actions, warm paper surfaces."
+    colors:
+      primary: "#9A6A3A"
+      primary-strong: "#7E5228"
+      primary-soft: "#F2E7DA"
+      brand-deep: "#3A2418"
+      on-brand-deep-muted: "#E0C9B2"
+      accent-soft: "#FFEDE7"
+      surface-alt: "#F7F3EE"
+      surface-sunken: "#EDE5DB"
+      border: "#E3D9CD"
+  caribe:
+    label: "Caribe"
+    description: "Caribbean coast: deep-sea hero, teal actions, cool sand surfaces."
+    colors:
+      primary: "#13808C"
+      primary-strong: "#0D6A74"
+      primary-soft: "#DDF0F1"
+      brand-deep: "#0B3A47"
+      on-brand-deep-muted: "#A9D3D8"
+      accent-soft: "#FFF0EC"
+      surface-alt: "#F1F6F6"
+      surface-sunken: "#E3ECEC"
+      border: "#D5E2E2"
+  orquidea:
+    label: "Orquídea"
+    description: "Cattleya trianae, the national flower: deep plum hero, orchid actions."
+    colors:
+      primary: "#9B4A9C"
+      primary-strong: "#7D3480"
+      primary-soft: "#F4E7F4"
+      brand-deep: "#3A1640"
+      on-brand-deep-muted: "#DCC0DE"
+      accent-soft: "#FFEFEC"
+      surface-alt: "#F7F3F7"
+      surface-sunken: "#ECE4EC"
+      border: "#E2D6E2"
+  paramo:
+    label: "Páramo"
+    description: "High-Andes moorland and frailejones: slate-green hero, muted sage actions; the calmest scheme."
+    colors:
+      primary: "#5E7D6E"
+      primary-strong: "#4B675A"
+      primary-soft: "#E5ECE8"
+      brand-deep: "#26332E"
+      on-brand-deep-muted: "#C2CFC8"
+      accent-soft: "#FFF1EE"
+      surface-alt: "#F3F4F2"
+      surface-sunken: "#E6E9E5"
+      border: "#DADFD9"
