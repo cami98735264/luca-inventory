@@ -3,6 +3,7 @@
 //
 //   node scripts/build-screens.mjs            validate + regenerate READMEs, screens/index.json, board pages
 //   node scripts/build-screens.mjs --render   also render every state to PNG (needs Chrome/Chromium; set CHROME=path)
+//   node scripts/build-screens.mjs --pdf      also print every state as a vector page to screens/_boards/luca-pantallas.pdf
 //   node scripts/build-screens.mjs --check    validate + fail if any state PNG is missing (used in CI)
 //
 // Conventions (also written to screens/README.md):
@@ -131,7 +132,7 @@ writeFileSync(join(ROOT, "index.json"), JSON.stringify({
 
 // ---------- 5. Board pages (rendered to PNG with --render)
 mkdirSync(join(ROOT, "_boards"), { recursive: true });
-const boardHead = (t) => `<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><title>${t}</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet"><style>body{margin:0;padding:40px;background:#DCE3DF;font-family:"Plus Jakarta Sans",sans-serif;color:#1B2022}h1{margin:0 0 8px;font-size:34px}h2{margin:40px 0 16px;font-size:24px}.row{display:flex;flex-wrap:wrap;gap:28px}figure{margin:0;width:195px}img{width:195px;height:422px;object-fit:cover;object-position:top;border-radius:18px;display:block;box-shadow:0 8px 20px rgba(15,59,40,.15)}figcaption{font-size:13px;font-weight:600;margin-top:8px;color:#4F5859}</style></head><body>`;
+const boardHead = (t) => `<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><title>${t}</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet"><style>body{margin:0;padding:40px;background:#DCE3DF;font-family:"Plus Jakarta Sans",sans-serif;color:#1B2022}h1{margin:0 0 8px;font-size:34px}h2{margin:40px 0 16px;font-size:24px}.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}figure{margin:0;width:195px}img{width:195px;height:auto;border-radius:18px;display:block;box-shadow:0 8px 20px rgba(15,59,40,.15)}figcaption{font-size:13px;font-weight:600;margin-top:8px;color:#4F5859}</style></head><body>`;
 const areas = roots.map((r) => {
   const all = [...screens.values()].filter((s) => s.id === r.id || s.id.startsWith(r.id + "/"));
   return `<h2>${r.id} · ${r.spec.title}</h2><div class="row">` + all.map((s) =>
@@ -144,10 +145,39 @@ writeFileSync(join(ROOT, "_boards", "schemes.html"), boardHead("Luca · esquemas
   schemeScreens.map((s) => `<h2>${s.spec.title}</h2><div class="row">` + Object.entries(themes.schemes).map(([id, t]) =>
     `<figure><img src="../${s.id}/states/${s.spec.states[0].id}@${id}.png"><figcaption>${t.label}</figcaption></figure>`).join("") + "</div>").join("") + "</body></html>\n");
 
+
+// ---------- 5b. Print book (all states as vector pages) → --pdf writes screens/_boards/luca-pantallas.pdf
+{
+  const heights = [...new Set([...screens.values()].map((s) => s.spec.render?.height ?? 844))];
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const pages = [];
+  pages.push(`<section class="pg cover h844"><img src="../../logos/luca-reversed.svg" alt="luca." style="height:40px"><div><h1>Pantallas</h1><p>${screens.size} pantallas · ${nStates} estados</p><p class="sm">Diseño, no código de la app. Cada página es un estado; el título muestra su ruta en screens/.</p></div></section>`);
+  for (const r of roots) {
+    const all = [...screens.values()].filter((s) => s.id === r.id || s.id.startsWith(r.id + "/"));
+    pages.push(`<section class="pg divider h844"><p class="sm">${esc(r.id)}</p><h1>${esc(r.spec.title)}</h1><ol>` +
+      all.map((s) => `<li style="margin-left:${(s.depth - 1) * 14}px">${esc(s.spec.title)} <span>· ${s.spec.states.map((x) => esc(x.id)).join(", ")}</span></li>`).join("") + "</ol></section>");
+    for (const s of all) for (const st of s.spec.states) {
+      const h = s.spec.render?.height ?? 844;
+      pages.push(`<section class="pg h${h}"><iframe src="../${s.id}/screen.html#${st.id}" width="390" height="${h}" title="${esc(s.spec.title)}: ${esc(st.label)}"></iframe></section>`);
+    }
+  }
+  writeFileSync(join(ROOT, "_boards", "print.html"), `<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><title>Luca · pantallas</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens/luca.css">
+<style>${heights.map((h) => `@page p${h}{size:390px ${h}px;margin:0}.h${h}{page:p${h};height:${h}px}`).join("")}
+html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"Plus Jakarta Sans",sans-serif}
+.pg{width:390px;break-after:page;overflow:hidden;position:relative;box-sizing:border-box}iframe{border:0;display:block}
+.cover,.divider{background:var(--color-brand-deep);color:#fff;padding:48px 32px}.cover{display:flex;flex-direction:column;justify-content:space-between}
+h1{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:8px 0 12px}.sm{color:var(--color-on-brand-deep-muted);font-size:13px;font-weight:700}
+ol{list-style:none;padding:0;margin:24px 0 0;font-size:14px;font-weight:700;line-height:1.9}ol span{color:var(--color-on-brand-deep-muted);font-weight:500;font-size:12px}
+.divider::after{content:"";position:absolute;right:32px;bottom:40px;width:28px;height:28px;border-radius:50%;background:var(--color-accent)}</style></head><body>
+${pages.join("\n")}
+</body></html>
+`);
+}
 console.log(`✓ ${screens.size} screens, ${nStates} states; READMEs, screens/README.md, screens/index.json and boards written`);
 
 // ---------- 6. Render (optional)
-if (args.has("--render")) {
+if (args.has("--render") || args.has("--pdf")) {
   const chrome = process.env.CHROME || ["google-chrome", "chromium", "chromium-browser"].find((b) => {
     try { return execFileSyncSafe(b); } catch { return false; } });
   if (!chrome) { console.error("No Chrome/Chromium found. Set CHROME=/path/to/chrome."); process.exit(1); }
@@ -155,6 +185,13 @@ if (args.has("--render")) {
   const shot = (html, hash, out, w, h) => run(chrome, ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
     "--force-device-scale-factor=2", `--window-size=${w},${h}`, "--virtual-time-budget=8000", `--screenshot=${out}`,
     `file://${html}${hash ? "#" + hash : ""}`], { timeout: 120000 });
+  if (args.has("--pdf")) {
+    const out = join(ROOT, "_boards", "luca-pantallas.pdf");
+    await run(chrome, ["--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=60000",
+      "--run-all-compositor-stages-before-draw", `--print-to-pdf=${out}`, `file://${join(ROOT, "_boards", "print.html")}`], { timeout: 600000 });
+    console.log(`✓ wrote ${posix(relative(process.cwd(), out))}`);
+    if (!args.has("--render")) process.exit(0);
+  }
   const jobs = [];
   for (const s of screens.values()) {
     mkdirSync(join(s.dir, "states"), { recursive: true });
@@ -166,12 +203,13 @@ if (args.has("--render")) {
   let i = 0;
   await Promise.all(Array.from({ length: 4 }, async () => { while (i < jobs.length) await jobs[i++](); }));
   // Boards are a single image per page; heights are generous and trimmed by the page itself.
-  const PER_ROW = 7, ROW = 422 + 34 + 28, AREA = 86;
-  const rowsOf = (n) => Math.ceil(n / PER_ROW);
-  const overviewH = 130 + roots.reduce((a, r) => a + AREA + rowsOf([...screens.values()].filter((s) => s.id === r.id || s.id.startsWith(r.id + "/")).length) * ROW, 0);
+  // Boards: never crop a screen. Row height = tallest screen in that row (renders are 390 px wide → 195 px in the board).
+  const PER_ROW = 7, AREA = 86, CAP = 34, GAP = 28, H = (s) => (s.spec.render?.height ?? 844) / 2;
+  const areaH = (list) => { let t = AREA; for (let i = 0; i < list.length; i += PER_ROW) t += Math.max(...list.slice(i, i + PER_ROW).map(H)) + CAP + GAP; return t; };
+  const overviewH = 130 + roots.reduce((a, r) => a + areaH([...screens.values()].filter((s) => s.id === r.id || s.id.startsWith(r.id + "/"))), 0);
   await shot(join(ROOT, "_boards", "overview.html"), "", join(ROOT, "_boards", "overview.png"), 80 + PER_ROW * 223, overviewH);
   const nThemes = Object.keys(themes.schemes).length;
-  await shot(join(ROOT, "_boards", "schemes.html"), "", join(ROOT, "_boards", "schemes.png"), 80 + nThemes * 223, 130 + schemeScreens.length * (AREA + ROW));
+  await shot(join(ROOT, "_boards", "schemes.html"), "", join(ROOT, "_boards", "schemes.png"), 80 + nThemes * 223, 130 + schemeScreens.reduce((a, s) => a + AREA + H(s) + CAP + GAP, 0));
   console.log(`✓ rendered ${jobs.length} state images + 2 boards`);
 }
 function execFileSyncSafe(bin) {

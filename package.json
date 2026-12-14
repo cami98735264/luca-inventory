@@ -9,6 +9,7 @@
     "check:tokens": "node scripts/build-tokens.mjs && git diff --exit-code -- tokens/",
     "build:screens": "node scripts/build-screens.mjs",
     "render:screens": "node scripts/build-screens.mjs --render",
-    "check:screens": "node scripts/build-screens.mjs --check && git diff --exit-code -- screens/"
+    "check:screens": "node scripts/build-screens.mjs --check && git diff --exit-code -- screens/",
+    "pdf:screens": "node scripts/build-screens.mjs --pdf"
   }
 }

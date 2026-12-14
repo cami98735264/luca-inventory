@@ -194,6 +194,8 @@
   body.single .state-label{display:none}
   body.single .state-wrap:not(.show){display:none}
   body.single .screen{border-radius:0;box-shadow:none;width:100vw;height:100vh}
+  body.single{min-height:0}
+  html:has(body.single){background:var(--color-surface-alt)}
   .content{overflow:hidden}
 
   /* ---------- Shared building blocks added for the screen tree ---------- */

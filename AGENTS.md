@@ -62,6 +62,7 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 | Verify `tokens/` is in sync (used in CI) | `npm run check:tokens` |
 | Validate the screen tree + regenerate its READMEs/index | `npm run build:screens` |
 | Render every screen state to PNG (needs Chrome; set `CHROME=` if not on PATH) | `npm run render:screens` |
+| Print every state to the vector PDF `screens/_boards/luca-pantallas.pdf` (needs Chrome) | `npm run pdf:screens` |
 | Verify screens: valid CTA targets, all states rendered, generated files in sync (CI) | `npm run check:screens` |
 
 ## Rules for changing things

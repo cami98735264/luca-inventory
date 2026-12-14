@@ -19,5 +19,12 @@
     w.classList.add("show");
   }
   if (scheme) document.documentElement.dataset.theme = scheme;
+  // Real screen height (from screen.json render.height) so long screens never clip, on screen and in print/PDF.
+  const h = parseInt(document.querySelector('meta[name="luca-screen-height"]')?.content || "844", 10);
+  document.querySelectorAll("section.screen").forEach((s) => (s.style.height = h + "px"));
+  const st = document.createElement("style");
+  st.textContent = `@page{size:390px ${h}px;margin:0}@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}` +
+    (state ? `body.single .screen{width:390px;height:${h}px}` : "");
+  document.head.append(st);
   if (window.lucide) lucide.createIcons();
 })();

@@ -47,6 +47,8 @@ Typography: **Plus Jakarta Sans** for everything (the wordmark's typeface), with
 
 ![Screen mockups](screens/_boards/overview.png)
 
+📄 **All screens as a PDF** (one vector page per state, full quality): [`screens/_boards/luca-pantallas.pdf`](screens/_boards/luca-pantallas.pdf)
+
 ### Colour schemes
 
 Users can pick one of five schemes in Perfil → Apariencia: **Bosque** (default), **Café**, **Caribe**, **Orquídea** and **Páramo**. Coral, money colours, alerts and charts stay the same in all of them. Details: [`docs/design/color-schemes.md`](docs/design/color-schemes.md).
