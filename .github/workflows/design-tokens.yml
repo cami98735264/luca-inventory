@@ -1,0 +1,16 @@
+name: design-tokens
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Fails if DESIGN.md has lint errors or tokens/ is out of sync with DESIGN.md.
+      - run: npm run check:tokens

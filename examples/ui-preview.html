@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca — UI preview</title>
+<!--
+  Living preview of the components defined in ../DESIGN.md.
+  Colours/spacing/radii come ONLY from ../tokens/luca.css (generated).
+  Typography values mirror DESIGN.md `typography` tokens (css-vars export does not include them yet).
+  Copy is es-CO, following docs/brand/voice-and-tone.md. Data is illustrative, not real.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/luca.css">
+<style>
+  /* Typography tokens (mirrors DESIGN.md) */
+  .t-display      { font: 800 2.5rem/1.1 "Plus Jakarta Sans", sans-serif; letter-spacing: -0.02em; }
+  .t-headline-lg  { font: 700 2rem/1.2 "Plus Jakarta Sans", sans-serif; letter-spacing: -0.01em; }
+  .t-headline-md  { font: 700 1.5rem/1.25 "Plus Jakarta Sans", sans-serif; letter-spacing: -0.01em; }
+  .t-title        { font: 700 1.125rem/1.3 "Plus Jakarta Sans", sans-serif; }
+  .t-body-lg      { font: 400 1.0625rem/1.5 Inter, sans-serif; }
+  .t-body-md      { font: 400 1rem/1.5 Inter, sans-serif; }
+  .t-body-sm      { font: 400 0.875rem/1.45 Inter, sans-serif; }
+  .t-label-lg     { font: 600 1rem/1.25 Inter, sans-serif; }
+  .t-label-sm     { font: 600 0.875rem/1.2 Inter, sans-serif; letter-spacing: 0.01em; }
+  .t-caption      { font: 500 0.75rem/1.35 Inter, sans-serif; letter-spacing: 0.01em; }
+  .t-amount-display { font: 700 2.5rem/1.1 Inter, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .t-amount-md    { font: 600 1rem/1.25 Inter, sans-serif; font-variant-numeric: tabular-nums; }
+
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #E9ECEC; color: var(--color-ink); font-family: Inter, sans-serif; padding: 32px; display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; }
+  .phone { width: 390px; height: 844px; background: var(--color-surface-alt); border-radius: 44px; overflow: hidden; position: relative; box-shadow: 0 4px 16px rgba(27,32,34,.08); padding: 56px var(--spacing-screen-margin) 88px; }
+  .row { display: flex; align-items: center; gap: var(--spacing-sm); }
+  .between { justify-content: space-between; }
+  .stack > * + * { margin-top: var(--spacing-sm); }
+  section + section { margin-top: var(--spacing-lg); }
+
+  .card { background: var(--color-surface); border-radius: var(--rounded-lg); padding: var(--spacing-md); }
+  .card-balance { background: var(--color-primary); color: var(--color-on-primary); border-radius: var(--rounded-xl); padding: var(--spacing-lg); }
+  .card-balance .t-body-sm { opacity: .9; }
+  .insight-banner { background: var(--color-accent-soft); color: var(--color-accent-strong); border-radius: var(--rounded-md); padding: var(--spacing-md); display: flex; gap: var(--spacing-sm); align-items: flex-start; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--color-accent); flex: none; margin-top: 4px; }
+
+  .transaction-row { background: var(--color-surface); height: 64px; padding: 0 var(--spacing-sm); display: flex; align-items: center; gap: var(--spacing-sm); }
+  .transaction-row + .transaction-row { border-top: 1px solid var(--color-border); }
+  .list { border-radius: var(--rounded-lg); overflow: hidden; }
+  .cat { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--color-surface-alt); flex: none; }
+  .cat svg { width: 22px; height: 22px; stroke: var(--color-ink-muted); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .grow { flex: 1; min-width: 0; }
+  .meta { color: var(--color-ink-muted); }
+  .amount-income { color: var(--color-income); }
+  .amount-expense { color: var(--color-ink); }
+  .amount-transfer { color: var(--color-ink-muted); }
+  .badge-new { background: var(--color-accent); color: var(--color-ink); border-radius: var(--rounded-full); height: 20px; padding: 0 6px; display: inline-flex; align-items: center; }
+
+  .chips { display: flex; gap: var(--spacing-xs); overflow-x: auto; scrollbar-width: none; }
+  .chip { flex: none; }
+  .chip { background: var(--color-surface); color: var(--color-ink-muted); border-radius: var(--rounded-full); height: 32px; padding: 0 var(--spacing-sm); display: inline-flex; align-items: center; border: 0; }
+  .chip.selected { background: var(--color-ink); color: var(--color-surface); }
+
+  .btn { border: 0; height: 52px; padding: 0 var(--spacing-md); border-radius: var(--rounded-full); width: 100%; cursor: pointer; }
+  .btn-primary { background: var(--color-primary); color: var(--color-on-primary); }
+  .btn-primary:active { background: var(--color-primary-strong); }
+  .btn-primary:disabled { background: var(--color-surface); color: var(--color-ink-subtle); }
+  .btn-secondary { background: var(--color-primary-soft); color: var(--color-primary-strong); }
+  .btn-text { background: transparent; color: var(--color-primary-strong); height: 44px; }
+
+  .input { background: var(--color-surface); color: var(--color-ink); border-radius: var(--rounded-md); height: 52px; padding: 0 var(--spacing-md); border: 0; width: 100%; outline: none; }
+  .input::placeholder { color: var(--color-ink-subtle); }
+  .input:focus { box-shadow: 0 0 0 2px var(--color-primary); }
+
+  .alert { border-radius: var(--rounded-md); padding: var(--spacing-md); }
+  .alert-error { background: var(--color-error-soft); color: var(--color-error); }
+  .alert-warning { background: var(--color-warning-soft); color: var(--color-warning); }
+  .alert-info { background: var(--color-info-soft); color: var(--color-info); }
+
+  .tab-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: var(--color-surface); border-top: 1px solid var(--color-border); display: flex; justify-content: space-around; align-items: center; color: var(--color-ink-subtle); }
+  .tab { display: grid; justify-items: center; gap: 2px; }
+  .tab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tab.active { color: var(--color-primary-strong); }
+  .logo { height: 28px; }
+</style>
+</head>
+<body>
+
+<!-- Screen 1: Home (Inicio) -->
+<div class="phone" aria-label="Pantalla de inicio">
+  <div class="row between" style="margin-bottom:var(--spacing-lg)">
+    <img class="logo" src="../logos/luca-wordmark-transparent.svg" alt="Luca">
+    <span class="t-body-sm meta">Hola, Camilo</span>
+  </div>
+
+  <section>
+    <div class="card-balance">
+      <p class="t-body-sm">Saldo total · 5 cuentas</p>
+      <p class="t-amount-display">$2.845.300</p>
+      <p class="t-body-sm" style="margin-top:8px">Este mes: +$3.200.000 · −$1.954.700</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="insight-banner t-body-sm">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Esta semana gastaste <strong>$180.000</strong> en domicilios. ¿Quieres ponerte un límite?</span>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="row between"><h2 class="t-title">Movimientos recientes</h2><button class="btn btn-text t-label-lg" style="width:auto">Ver todo</button></div>
+    <div class="chips">
+      <button class="chip selected t-label-sm">Todos</button>
+      <button class="chip t-label-sm">Comida</button>
+      <button class="chip t-label-sm">Transporte</button>
+      <button class="chip t-label-sm">Suscripciones</button>
+    </div>
+    <div class="list">
+      <div class="transaction-row">
+        <div class="cat"><svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg></div>
+        <div class="grow"><p class="t-body-md">Rappi <span class="badge-new t-caption">Nuevo</span></p><p class="t-body-sm meta">Nequi · Hoy, 1:24 p. m.</p></div>
+        <p class="t-amount-md amount-expense">−$42.900</p>
+      </div>
+      <div class="transaction-row">
+        <div class="cat"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></div>
+        <div class="grow"><p class="t-body-md">Nómina Acme S.A.S.</p><p class="t-body-sm meta">Bancolombia · Ayer</p></div>
+        <p class="t-amount-md amount-income">+$3.200.000</p>
+      </div>
+      <div class="transaction-row">
+        <div class="cat"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
+        <div class="grow"><p class="t-body-md">A tu bolsillo Lulo</p><p class="t-body-sm meta">AV Villas → Lulo · Ayer</p></div>
+        <p class="t-amount-md amount-transfer">⇄ $500.000</p>
+      </div>
+      <div class="transaction-row">
+        <div class="cat"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l1.5-4M16 21l-1.5-4M8 11h.01M16 11h.01"/></svg></div>
+        <div class="grow"><p class="t-body-md">TransMilenio</p><p class="t-body-sm meta">Daviplata · 12 dic</p></div>
+        <p class="t-amount-md amount-expense">−$3.200</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tab-bar t-caption">
+    <div class="tab active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Inicio</div>
+    <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Movimientos</div>
+    <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg>Presupuestos</div>
+    <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</div>
+  </nav>
+</div>
+
+<!-- Screen 2: Component sheet -->
+<div class="phone" aria-label="Componentes" style="overflow-y:auto">
+  <h1 class="t-headline-lg">Conecta tus cuentas</h1>
+  <p class="t-body-lg meta" style="margin-top:8px">Luca lee solo las alertas de tus bancos. Nunca te pedimos contraseñas.</p>
+
+  <section class="stack">
+    <input class="input t-body-md" placeholder="tucorreo@gmail.com">
+    <button class="btn btn-primary t-label-lg">Conectar correo</button>
+    <button class="btn btn-secondary t-label-lg">Activar lectura de SMS</button>
+    <button class="btn btn-primary t-label-lg" disabled>Guardar</button>
+    <button class="btn btn-text t-label-lg">Ahora no</button>
+  </section>
+
+  <section class="stack">
+    <h2 class="t-title">Estados</h2>
+    <div class="alert alert-error t-body-sm"><strong>No pudimos sincronizar Gmail.</strong> Vuelve a conectar tu correo para seguir viendo tus movimientos.</div>
+    <div class="alert alert-warning t-body-sm"><strong>Falta un permiso.</strong> Activa las notificaciones para detectar pagos con Nequi.</div>
+    <div class="alert alert-info t-body-sm"><strong>Detectamos una cuenta nueva:</strong> Lulo Bank. ¿La agregamos?</div>
+  </section>
+
+  <section class="stack">
+    <h2 class="t-title">Tipografía</h2>
+    <div class="card stack">
+      <p class="t-display">Display</p>
+      <p class="t-headline-md">Headline · Plus Jakarta Sans</p>
+      <p class="t-body-md">Body · Inter. Tus gastos, claros.</p>
+      <p class="t-amount-md">Cifras tabulares: $1.111.111 / $8.888.888</p>
+      <p class="t-caption meta">Caption · 12 px mínimo</p>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>

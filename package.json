@@ -1,0 +1,11 @@
+{
+  "name": "luca-inventory",
+  "private": true,
+  "description": "Luca's identity: product docs, design system (DESIGN.md), design tokens and brand assets.",
+  "type": "module",
+  "scripts": {
+    "lint": "npx -y -p @google/design.md@0.5.0 designmd lint DESIGN.md",
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "check:tokens": "node scripts/build-tokens.mjs && git diff --exit-code -- tokens/"
+  }
+}

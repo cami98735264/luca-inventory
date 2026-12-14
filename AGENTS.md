@@ -1,0 +1,80 @@
+# AGENTS.md
+
+Instructions for AI agents (Claude Code, Codex, Cursor, Copilot, Gemini, etc.) working in this repository. Humans are welcome too.
+
+## What this repo is
+
+`luca-inventory` is the **single source of truth for Luca's identity**: product purpose, design system, design tokens, brand assets, voice and usage examples. Luca is a Colombian personal-finance mobile app that tracks money automatically by reading bank, neobank and wallet alerts from email, SMS and push notifications.
+
+There is no app code here. This repo is consumed *by* app/web repos and by agents that need to know how Luca looks, sounds and behaves.
+
+## Read in this order
+
+1. [`llms.txt`](llms.txt): index of every document, one line each.
+2. [`docs/product/description.md`](docs/product/description.md): what Luca is and why.
+3. [`DESIGN.md`](DESIGN.md): design system (tokens in YAML front matter + rationale).
+4. [`docs/brand/voice-and-tone.md`](docs/brand/voice-and-tone.md): how Luca writes (UI copy is es-CO).
+5. [`docs/brand/logo.md`](docs/brand/logo.md): logo files and rules.
+
+## Source-of-truth hierarchy
+
+When documents disagree, the higher one wins. Fix the lower one.
+
+1. `DESIGN.md` **front matter** (token values)
+2. `DESIGN.md` prose
+3. `docs/**`
+4. `examples/**` (illustrative only)
+5. `README.md` (summary only)
+
+`tokens/*` is **generated** from `DESIGN.md`. It is never a source and never hand-edited.
+
+## Repository map
+
+```
+AGENTS.md                  ← you are here (CLAUDE.md points here)
+llms.txt                   ← machine-readable index
+DESIGN.md                  ← design system, Google DESIGN.md spec (version: alpha)
+docs/product/description.md
+docs/brand/logo.md
+docs/brand/voice-and-tone.md
+logos/                     ← official SVGs (do not modify artwork)
+tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),
+                             tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3)
+examples/ui-preview.html   ← living component preview (+ ui-preview.png screenshot)
+scripts/build-tokens.mjs   ← lint DESIGN.md + regenerate tokens/
+package.json               ← npm scripts
+```
+
+## Commands
+
+Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.5.0`, pinned) runs via `npx`.
+
+| Task | Command |
+| --- | --- |
+| Lint DESIGN.md (structure, references, WCAG AA contrast) | `npm run lint` |
+| Regenerate `tokens/` after editing DESIGN.md | `npm run build:tokens` |
+| Verify `tokens/` is in sync (used in CI) | `npm run check:tokens` |
+
+## Rules for changing things
+
+- **Changing a colour, font, spacing or radius:** edit the `DESIGN.md` front matter → `npm run build:tokens` → commit `DESIGN.md` and `tokens/` together. Update prose in `DESIGN.md` if the meaning changed, and `examples/ui-preview.html` if a component's look changed.
+- **Lint must stay at 0 errors and 0 warnings.** Every component text/background pair must pass WCAG AA (4.5:1).
+- **Adding a component:** add it under `components:` using only the allowed properties (`backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`). Reference tokens (`"{colors.primary}"`); never hard-code hex. Variants are siblings (`button-primary-pressed`), not nested. Describe it in the `## Components` section.
+- **Keep the canonical section order in DESIGN.md:** Overview → Colors → Typography → Layout → Elevation & Depth → Shapes → Components → Do's and Don'ts. Put extra topics in `docs/`, not as new DESIGN.md sections.
+- **Never alter logo artwork** in `logos/`. New variants are new files, documented in `docs/brand/logo.md`.
+- **New documents:** add them under `docs/<area>/`, start them with a one-line `>` summary, link them from `llms.txt` and the README map.
+- **Language:** docs in English. Product/UI copy examples in Spanish (es-CO), following `voice-and-tone.md`.
+- **Don't invent facts:** no made-up metrics, users, partners or legal claims. Mark proposals as proposals, and gaps as "not defined yet".
+
+## Non-negotiable brand rules (quick reference)
+
+- Luca Green `#2E8657` = brand and primary action. Luca Coral `#F66F5E` = one point of attention per screen; fills only, never text on white.
+- **Expenses are Ink with `−`, never red or coral.** Income is green with `+`. `error` is only for real failures.
+- Money is `es-CO`: `$2.845.300`, tabular figures.
+- Fonts: Plus Jakarta Sans (headings) and Inter (body and all amounts).
+- Dark theme, reversed wordmark and monochrome logos are **not defined yet**. Don't improvise them.
+
+## Known tooling limitations
+
+- `fontFeature` (`"tnum" 1`) is in DESIGN.md but is **dropped by the CLI exports**. Consumers must apply tabular figures themselves (`font-variant-numeric: tabular-nums` / `fontVariant: ['tabular-nums']` in React Native).
+- `tokens/luca.css` (css-vars export) contains colours, spacing and radii only, without typography. Use `tokens/tokens.json` or `tokens/tailwind.theme.css` for type tokens.
