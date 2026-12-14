@@ -4,7 +4,7 @@ Instructions for AI agents (Claude Code, Codex, Cursor, Copilot, Gemini, etc.) w
 
 ## What this repo is
 
-`luca-inventory` is the **single source of truth for Luca's identity**: product purpose, design system, design tokens, brand assets, voice and usage examples. Luca is a Colombian personal-finance mobile app that tracks money automatically by reading bank, neobank and wallet alerts from email, SMS and push notifications.
+`luca-inventory` is the **single source of truth for Luca's identity**: product purpose, design system, design tokens, brand assets, voice and usage examples. Luca is a Colombian personal-finance mobile app that tracks money automatically by reading bank, neobank and wallet alerts from email, SMS and push notifications. Users can also describe movements by voice or text for an AI to turn into records, and explore them through advanced charts and statistics.
 
 There is no app code here. This repo is consumed *by* app/web repos and by agents that need to know how Luca looks, sounds and behaves.
 

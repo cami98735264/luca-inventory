@@ -55,6 +55,13 @@ Luca is a **smart, calm friend who's good with money**.
 | Budget near limit | Vas en el 80 % de tu presupuesto de transporte y faltan 9 días del mes. |
 | Sync error | No pudimos sincronizar Gmail. Vuelve a conectarlo para seguir viendo tus movimientos. |
 | Empty state | Aún no hay movimientos. Conecta tu primera cuenta y Luca hará el resto. |
+| Voice capture prompt | Cuéntame qué movimientos hiciste. |
+| Voice capture example hint | Ej.: "Pagué 25 mil de almuerzo con Nequi" |
+| AI review | Esto fue lo que entendí. Revísalo antes de guardar. |
+| AI unclear | ¿Con qué cuenta pagaste los 25.000? |
+| AI setup (local) | Usar la IA en mi celular: tus audios nunca salen del teléfono. |
+| AI setup (cloud consent) | Para entenderte, enviaremos tu mensaje a {proveedor}. ¿Continuamos? |
+| Chart empty state | Cuando tengas unos movimientos, aquí verás cómo se mueve tu plata. |
 | Delete data | Borrar todos mis datos |
 | Delete confirmation | Listo. Borramos todos tus datos de Luca. |
 

@@ -12,7 +12,7 @@ The single source of truth for **Luca's identity**: purpose, product description
 
 ## What is Luca?
 
-Luca is a Colombian personal-finance app that automatically tracks every peso you spend or receive across your banks, neobanks and digital wallets (Nequi, Lulo Bank, Bancolombia, AV Villas, Daviplata and more). It reads the transaction alerts you already receive by email, SMS and push notification, so you don't type expenses or share banking passwords.
+Luca is a Colombian personal-finance app that automatically tracks every peso you spend or receive across your banks, neobanks and digital wallets (Nequi, Lulo Bank, Bancolombia, AV Villas, Daviplata and more). It reads the transaction alerts you already receive by email, SMS and push notification, so you don't type expenses or share banking passwords. For anything without an alert, you can simply tell Luca by voice or text, and an AI (on your phone, a free service or your own key) turns it into records. Detailed charts show precise statistics over time.
 
 ➡️ Full description: [docs/product/description.md](docs/product/description.md)
 

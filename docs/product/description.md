@@ -4,7 +4,7 @@
 
 ## One-liner
 
-Luca is a Colombian personal finance app that automatically tracks every peso you spend or receive across your banks, neobanks and digital wallets — without manual entry and without ever asking for your banking passwords.
+Luca is a Colombian personal finance app that automatically tracks every peso you spend or receive across your banks, neobanks and digital wallets — without manual entry and without ever asking for your banking passwords. When something slips through, you just tell Luca what happened, by voice or text, and it turns that into records. Detailed charts then show exactly how your money moves over time.
 
 ### Tagline options
 
@@ -27,6 +27,8 @@ From there, Luca:
 - **Categorizes** every transaction (food, transport, subscriptions, transfers, savings) and learns from your corrections.
 - **Spots patterns**: your favourite places to spend, subscriptions you forgot about, the weeks your money runs low.
 - **Shows the real balance** across all your accounts at once.
+- **Listens when you talk**: describe a movement by voice or text (_"pagué 25 mil de almuerzo con Nequi"_) and Luca records it for you.
+- **Shows the details** with advanced charts and precise statistics about your money over time.
 - **Helps you plan** with budgets, savings goals and gentle alerts before you overspend.
 
 Luca is built for how money moves in Colombia: transfers between people, Bre-B key payments, PSE payments, QR payments at the corner shop, and the local alert format of every bank.
@@ -37,7 +39,60 @@ Luca is built for how money moves in Colombia: transfers between people, Bre-B k
 2. **SMS (Android)** — Luca reads transaction texts from banks and wallets that alert by SMS.
 3. **Push notifications (Android)** — Luca captures alerts from apps like Nequi or Daviplata the moment they arrive.
 4. **Smart parsing** — each alert becomes a structured record: amount, merchant, account, type and date. Luca removes duplicates when the same transaction arrives by both email and SMS, and matches transfers between your own accounts so they aren't counted as spending.
-5. **Manual and import options** — add cash expenses or upload a bank statement to fill any gaps.
+5. **Tell Luca (voice or text)** — for cash and anything without an alert, describe what you did in your own words and Luca turns it into records (see below).
+6. **Statement import** — upload a bank statement to fill older gaps.
+
+## Tell Luca: record movements by voice or text
+
+Not every peso leaves an alert. Cash, a loan between friends, or a payment from an app Luca can't read yet would otherwise need a form. Instead, you just tell Luca.
+
+**How it feels**
+
+1. Tap the microphone and speak, or type a message.
+   > _"Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 lucas a mi hermano en efectivo."_
+2. Luca understands it and shows the records it built: amount, type (income, expense or transfer), category, account and date. One message can contain several movements.
+3. You check them, fix anything with a tap, and confirm. **Nothing is saved without your confirmation.**
+
+**What Luca understands**
+
+- Everyday Colombian Spanish and slang: _"luca"_ / _"lucas"_ (thousands of pesos), _"un palo"_ (a million), _"mil quinientos"_, _"la mitad"_.
+- Relative dates: _"ayer"_, _"el viernes"_, _"anteayer en la noche"_.
+- Account and wallet names you already use: Nequi, Daviplata, Bancolombia, efectivo…
+- Several movements in one message, and corrections (_"no, eran 30 mil"_).
+
+When something is unclear (a missing amount or account), Luca asks one short question instead of guessing.
+
+**Choose your AI: simple by default, flexible for experts**
+
+The understanding is done by an AI model, and the user decides which one. Luca guides each option step by step, in plain language, so non-technical users never have to know what an "API key" is unless they want to.
+
+| Option | Who it's for | How it works |
+| --- | --- | --- |
+| **On your phone (local)** | Anyone who wants maximum privacy | A small AI model is downloaded once and runs on the device. Voice and text never leave the phone. Works offline. |
+| **Free AI services** | Anyone who wants it to "just work" | Luca walks the user through connecting a free AI option, with a guided setup and clear explanation of what is sent. |
+| **Your own key / model** | Technical users | Bring your own API key and choose provider and model (including self-hosted, OpenAI-compatible endpoints). Keys are stored encrypted on the device. |
+
+Principles for this feature:
+
+- **Guided, never technical by default.** The setup wizard recommends an option based on the user's phone and preferences; advanced settings stay one tap away for those who want them.
+- **Transparent.** Before using any cloud option, Luca says clearly which provider will receive the text or audio and what is sent.
+- **Always reviewable.** AI output is a draft. The user confirms or edits every record, and those corrections help Luca categorize better.
+- **Graceful fallback.** If no AI is configured or available, the user can still add a movement with a simple form.
+
+## Charts and statistics
+
+Luca doesn't stop at a list of transactions. A full set of **advanced, detailed charts** gives users precise statistics about their finances and how they change over time:
+
+- **Cash flow over time**: income vs. expenses by day, week, month or year, with the net result.
+- **Spending by category**, and how each category changes month to month.
+- **Balance history** per account and in total, across all connected banks and wallets.
+- **Merchants and places**: where the money goes most often and in the largest amounts.
+- **Subscriptions and recurring payments**: what repeats, how much it costs per month and per year.
+- **Budgets and goals**: progress, pace and projections ("at this rate, you'll reach your goal in March").
+- **Comparisons**: this month vs. last month, or the same month last year.
+- **Precise statistics**: totals, averages, medians, highest/lowest, percentage changes and trends.
+
+Every chart can be filtered by date range, account, category and movement type, and tapping any point goes straight to the movements behind it. Charts follow the same rules as the rest of the app: easy to read at a glance, detailed when you dig in, and never alarming.
 
 ## Privacy promise
 
@@ -48,6 +103,8 @@ Trust is the whole product, so it is part of the identity from day one:
 - It reads **financial alerts only**, never personal emails or chats.
 - Data is encrypted and handled under Colombia's data protection law (**Ley 1581 de 2012**).
 - You can disconnect any source and **delete all your data** at any time.
+- **Voice and text messages** are processed on the device with the local model whenever it's selected. With a cloud AI option, Luca tells the user which provider receives the content before anything is sent, and never sends it without consent.
+- **Your own API keys** stay encrypted on your device.
 
 ## Who it's for
 
@@ -74,4 +131,7 @@ Constraints to resolve early in the product roadmap:
 - **iOS limits** — iPhones don't let apps read SMS or other apps' notifications. On iOS, Luca works mainly through email (plus statement imports), so the email pipeline must be very strong.
 - **Google Play policy** — SMS access is restricted; apps that manage money from SMS can qualify for an exception, but the review process must be planned for.
 - **Gmail access** — reading users' mail requires Google's verification and an annual security assessment (CASA). Start early, or begin with users forwarding alerts to a Luca email address.
+- **On-device AI** — local models must be small enough for mid-range Android phones common in Colombia; download size, battery use and accuracy (speech recognition for Colombian accents and slang) need testing.
+- **Free AI options** — free tiers change limits and terms often; Luca needs a way to update the recommended options without an app release, and the onboarding must explain them honestly.
+- **Cloud AI and data law** — sending financial details to a third-party model counts as data transfer under Ley 1581; consent screens and the privacy policy must cover it.
 - **Changing alert formats** — banks change their alert templates. The parser needs a fallback (e.g. AI-based extraction for unknown formats) and easy corrections from users.

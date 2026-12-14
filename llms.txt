@@ -1,13 +1,13 @@
 # llms.txt — Luca Inventory
 
-> Single source of truth for the identity of Luca, a Colombian personal-finance mobile app that automatically tracks money across banks, neobanks and digital wallets (Nequi, Lulo Bank, Bancolombia, AV Villas, Daviplata…) by reading transaction alerts from email, SMS and push notifications. This repo holds product docs, the design system, design tokens, brand assets and examples. It contains no app code.
+> Single source of truth for the identity of Luca, a Colombian personal-finance mobile app that automatically tracks money across banks, neobanks and digital wallets (Nequi, Lulo Bank, Bancolombia, AV Villas, Daviplata…) by reading transaction alerts from email, SMS and push notifications, plus voice/text capture (AI turns spoken or typed descriptions into records; local model, free AI services or the user's own API key) and advanced charts and statistics. This repo holds product docs, the design system, design tokens, brand assets and examples. It contains no app code.
 
 Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md. Token values are normative only in the DESIGN.md front matter; tokens/ is generated from it.
 
 ## Start here
 
 - [AGENTS.md](AGENTS.md): rules for agents, repo map, commands, how to change tokens safely
-- [Product description](docs/product/description.md): what Luca is, problem, solution, how it works, privacy promise, audience, open considerations
+- [Product description](docs/product/description.md): what Luca is, problem, solution, how it works, voice/text capture and AI options, charts and statistics, privacy promise, audience, open considerations
 
 ## Design system
 
