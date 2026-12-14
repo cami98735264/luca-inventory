@@ -36,6 +36,8 @@ No blockers (severity 4) were found. Every fix is reflected in the mockups, the 
 1. **How to treat loans (#6).** Recommendation: add a movement type **Préstamo** that, like transfers, is **excluded from spending and budgets** and creates a "Te debe $50.000" item. When the money comes back, the repayment is matched to it. Alternative: keep loans as an expense category (simpler, but it distorts totals). This affects the data model, so decide before building.
 2. **Category list (#9).** Define the default categories before building (for example, whether Domicilios is its own category or part of Comida). Budgets, insights and charts depend on it.
 
+**Follow-up:** both are now written up as proposals for approval: [0001 Loans](../decisions/0001-loans-between-people.md) and [0002 Categories](../decisions/0002-default-categories.md).
+
 ## What still needs real people
 
 - Whether people truly understand the offline trade-off (Q2 in the test plan). This matters most, because a wrong guess means lost data.

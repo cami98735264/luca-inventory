@@ -1,0 +1,60 @@
+# 0001 · Loans between people
+
+- **Status:** Proposed, waiting for the owner's approval
+- **Raised by:** [expert review round 1](../research/expert-review-round-1.md), finding #6
+- **Affects:** data model, voice parsing, Inicio, Movimientos, Estadísticas, budgets
+
+## Problem
+
+"Le presté 50 lucas a mi hermano" is saved today as *Gasto · Préstamos*. That inflates spending, eats into budgets and makes the month look worse than it is, even though the money should come back. The reverse case ("mi mamá me prestó 200 mil", or "quedé debiendo en la tienda", which is buying on credit) is counted as income.
+
+## Proposal
+
+Add **Préstamo** as its own movement type, alongside *Gasto*, *Ingreso* and *Transferencia*.
+
+| | Gasto | Ingreso | Transferencia (own accounts) | **Préstamo** |
+| --- | --- | --- | --- | --- |
+| Changes account balance | yes | yes | no (moves between accounts) | **yes** (the money really left or arrived) |
+| Counts as spending or income | yes | yes | no | **no** |
+| Counts against budgets | yes | — | no | **no** |
+| Creates something to follow up | — | — | — | **a debt: "Te debe" or "Debes"** |
+
+**Directions**
+- *Prestaste* (money out): creates **"Te debe"**, for example "Juan te debe $50.000".
+- *Te prestaron* (money in, or something bought on credit at the tienda): creates **"Debes"**.
+
+**Lifecycle**
+1. **Created** by voice ("le presté…", "me prestó…", "quedé debiendo…"), manually, or by confirming a suggestion on an outgoing transfer to a person.
+2. **Repayments (abonos)** reduce what's outstanding, and partial payments are fine. When an incoming transfer looks like a repayment, Luca **suggests** the match ("¿Es un abono del préstamo a Juan?") and the user confirms. Nequi and DaviPlata alerts often include the sender's name, which makes this possible. Luca never matches without asking.
+3. **Closed** when the outstanding amount reaches $0.
+4. **Forgiven:** "Ya no me lo va a pagar" turns the outstanding amount into a *Gasto* (category *Otros*, note "Préstamo perdonado") dated that day. From then on it counts as spending, because it now is.
+
+**Out of scope**
+- Bank credit and credit-card debt. Those are products in *Bancos y créditos* (see [0002](0002-default-categories.md)).
+- Contacting the other person. Luca never messages anyone. An optional reminder notifies only the user.
+
+## Where it appears (design changes if approved)
+
+- **Revisión (voice):** the draft card shows type *Préstamo · Prestaste*, with the person's name as a required field.
+- **Inicio:** one quiet line under the balance card, only when not zero: "Te deben $50.000 · Debes $0".
+- **Movimientos:** a new type chip *Préstamos*, and loan movements carry a small "Te debe" or "Debes" tag.
+- **New screens:**
+  - `Préstamos`: a list grouped into *Te deben* and *Debes*, reached from the Inicio line and from Perfil.
+  - `Préstamo` detail: amount, abonos, outstanding, "Registrar abono", "Ya no me lo va a pagar".
+  - A bottom sheet suggesting a repayment match.
+- **Estadísticas and budgets:** loans are excluded, and a footnote says so ("No incluye préstamos").
+- **Voice and tone:** new strings ("Te debe", "Debes", "Registrar abono", "¿Es un abono…?").
+
+## Data model
+
+```
+loan(id, direction: lent|borrowed, counterparty_name, principal_cents,
+     opened_at, due_on?, status: open|closed|forgiven, note?)
+movement.type ∈ {expense, income, transfer, loan, loan_repayment}
+movement.loan_id → loan.id   (for type loan and loan_repayment)
+outstanding = principal − Σ repayments   (derived, never stored)
+```
+
+## Alternative considered
+
+Keep *Préstamos* as an expense category. It's simpler, but it distorts every total, budget and chart, and it's the main source of the finding. **Not recommended.**

@@ -1,0 +1,115 @@
+# Architecture
+
+- **Status:** Draft for discussion with the owner. Nothing here is final until each item in [the decision log](../decisions/README.md) is *Accepted*.
+- **Stack proposal and free-tier budget:** [`stack.md`](stack.md)
+- **Scope:** how the app described in [`docs/product/description.md`](../product/description.md) and drawn in [`screens/`](../../screens/) would be built. No code lives in this repo; the app will be a separate repository that consumes this one (tokens, screens, specs).
+
+## 1. Shape of the system: local-first
+
+The phone is the home of the user's money data. The cloud only does what a phone can't:
+
+| Lives on the phone (always) | Lives in the cloud (only with an account) |
+| --- | --- |
+| Every movement, account, category, budget, goal and loan, in an encrypted SQLite database | The account record: provider id, devices, public key |
+| Reading alerts: Gmail and Outlook through their APIs from the phone, SMS and notifications on Android, statement imports | An **encrypted backup and sync log** that the server can't read |
+| Parsing alerts into movements (shared parser package) | The **forwarding inbox** for alert emails (account-only feature) |
+| Local AI (speech-to-text and a small model), if chosen | A thin proxy for the free cloud AI option, which keeps Luca's provider key off the phone |
+
+**Offline mode** is simply the app with the right-hand column switched off: no account row, no backup, no forwarding, and no network calls except the cloud AI option if the user picks it (with its own consent screen).
+
+This shape follows from promises already in the design:
+- "Tus datos se guardan solo en este celular" (offline mode)
+- "Copia de seguridad cifrada… Luca can't read them" (account mode)
+- "Gmail is read on the phone only" ([alert-access](../product/alert-access.md)), which is what keeps Luca out of Google's yearly server audit.
+
+```mermaid
+flowchart LR
+  subgraph Phone["Phone (Expo / React Native)"]
+    SRC["Alert readers<br/>Gmail/Graph API · SMS · notifications · statements"] --> PAR["@luca/parsers"]
+    VOICE["Voice / text<br/>whisper.rn · llama.rn or cloud"] --> DRAFT["Draft review"]
+    PAR --> DRAFT --> DB[("SQLite + SQLCipher<br/>source of truth")]
+    DB --> UI["Screens"]
+    DB <--> SYNC["Sync engine<br/>encrypt → push / pull → decrypt"]
+  end
+  subgraph CF["Cloudflare (account mode only)"]
+    API["Worker API (Hono)<br/>auth · sync · account"]
+    D1[("D1<br/>accounts, devices")]
+    DO[("Durable Object per user<br/>encrypted change log")]
+    MAIL["Email Routing → Email Worker<br/>forwarded alerts"]
+    AIP["AI proxy<br/>free cloud AI"]
+  end
+  SYNC <-->|"ciphertext only"| API
+  API --- D1
+  API --- DO
+  MAIL -->|"parsed, sealed to device key,<br/>raw email dropped"| DO
+  VOICE -.->|"only if user picked cloud AI"| AIP
+```
+
+## 2. Components
+
+### Mobile app
+- **Alert readers** run in the background and feed raw text to the parsers:
+  - Gmail and Outlook are read through their APIs, with tokens kept in the secure store and calls made from the phone.
+  - Android SMS and notification listeners are custom native modules (Kotlin, Expo Modules API).
+  - Statement import (PDF, Excel, CSV) includes PDFs with passwords.
+- **Parsers (`@luca/parsers`)** are deterministic, one per sender format (Bancolombia email, Nequi push, DaviPlata SMS…), tested against a fixtures corpus. The same TypeScript package runs on the phone and in the Email Worker. AI is used only for voice input and for alerts no parser recognizes, and its output is always a draft.
+- **Dedupe and matching:**
+  - The same movement arriving by email and SMS is merged, using account, amount, time window and reference number.
+  - Transfers between your own accounts are paired.
+  - Loan repayments are suggested, never applied automatically ([0001](../decisions/0001-loans-between-people.md)).
+- **Database:** SQLite encrypted with SQLCipher, with the key in the Keychain or Keystore. Typed queries and migrations go through an ORM.
+- **Sync engine** (account mode): every change is written to a local outbox, encrypted on the phone and pushed. On pull, changes are decrypted and merged last-writer-wins per record, using a hybrid logical clock. Personal finance data is rarely edited on two phones at once, so this is enough. No CRDT library is needed.
+
+### Cloud (account mode only)
+- **Worker API:**
+  - Verifies Google, Apple and Microsoft ID tokens against each provider's published keys, then issues Luca's own short-lived session token.
+  - Endpoints: `POST /session`, `GET/POST /sync`, `GET /devices`, `DELETE /account`.
+- **D1:** small directory tables (`user`, `device`, `identity`, `forwarding_address`). No money data.
+- **Durable Object per user:** the encrypted change log (opaque blobs with sequence numbers) and the queue of forwarded alerts. One object per user also isolates users from each other and keeps every user's writes in order.
+- **Forwarding inbox:**
+  1. The user forwards bank emails to `<random>@alertas.<luca-domain>`.
+  2. Email Routing hands each message to an Email Worker. The Worker runs `@luca/parsers` and **seals the movement to the user's device public key**, so only the phone can open it. It stores the sealed movement in the user's Durable Object and **drops the raw email**.
+  3. This is the promise on the `reenvio-sin-cuenta` screen.
+- **AI proxy:** the free cloud AI option (the design names Groq) needs Luca's own provider key, which can't ship inside the app. The Worker forwards the request without storing it and rate-limits per device. "Tu propia clave" calls the provider straight from the phone with the user's key, so the Worker isn't involved.
+
+## 3. Data model (phone)
+
+Amounts are **integers in centavos** (`amount_cents`). Some bank alerts show `$50.000,00`, and integers avoid floating-point errors. The UI shows pesos without decimals, as in [voice-and-tone](../brand/voice-and-tone.md).
+
+```
+account(id, institution, kind: savings|checking|wallet|credit_card|cash, name, last4?, currency='COP', is_own)
+source(id, kind: gmail|outlook|sms|notification|statement|forwarding|voice|manual, status, last_seen_at)
+movement(id, type: expense|income|transfer|loan|loan_repayment, amount_cents, account_id,
+         counterparty?, merchant?, category_id?, occurred_at, source_id, source_ref_hash,
+         status: draft|confirmed, transfer_group_id?, loan_id?, note?, updated_at, hlc)
+category(…)  category_rule(…)          -- see decisions/0002
+loan(…)                                -- see decisions/0001
+budget(id, category_id, period: month, limit_cents)
+goal(id, name, target_cents, account_id?, due_on?)
+setting(key, value)                    -- appearance, scheme, AI choice, notifications
+outbox(seq, record_table, record_id, op, hlc)   -- account mode only
+```
+
+- `source_ref_hash` is a hash of the bank's own reference, or of sender + amount + time. It's how duplicates are spotted without storing raw alert text.
+- **Raw alert text is not stored by default.** It's kept for 7 days, encrypted, so the user can tap "¿Por qué este movimiento?" on a movement, then deleted. (Open question O4.)
+
+## 4. Security and privacy
+
+- **On the phone:** SQLCipher database, keys in the iOS Keychain or Android Keystore, optional app lock with fingerprint or face ("Bloquear con huella"), and no analytics on money data.
+- **In the cloud:** only ciphertext, plus the minimum metadata needed to route it (user id, device ids, sizes, timestamps).
+- **Key management for backups (decision A2):** proposed approach, which keeps "Luca can't read your backup" true:
+  1. A random **data key** is created when the first backup is made. It encrypts everything (XChaCha20-Poly1305, libsodium).
+  2. The data key is kept in the platform's end-to-end encrypted key sync: **iCloud Keychain** on iPhone, **Android Block Store** on Android. That way, signing in on a new phone **of the same platform** restores everything with no extra step, which matches the current `entrar` screen.
+  3. A **recovery code** shown once, when the backup is created, covers moving between iPhone and Android, or a phone without key sync. The server stores the data key encrypted with a key derived from that code (Argon2id, computed on the phone).
+  4. **Design impact:** one new screen, "Guarda tu código de recuperación", and a step in `entrar` that asks for the code when needed. The alternative is that **Luca holds the keys**, which is simpler and needs no code, but then the backup isn't end-to-end encrypted and the current copy must change.
+- **Ley 1581 (Colombian data protection law):** an explicit consent screen already exists for cloud AI. The privacy policy must list the cloud parts above, and "Eliminar mi cuenta" deletes the D1 rows and the user's Durable Object.
+
+## 5. Open questions
+
+| # | Question | Blocks |
+| --- | --- | --- |
+| O1 | Do iOS Shortcuts automations still pass bank SMS text to apps reliably? (half-day spike) | iPhone SMS screen |
+| O2 | Can a ~1B-parameter local model on a mid-range Android phone (4 GB RAM) parse Colombian voice notes in under 3 s? | "Local" AI option and its default |
+| O3 | Does a typical HTML bank email parse within the Workers Free plan's **10 ms CPU** limit? If not, forwarding needs Workers Paid (USD 5/month) | Free-only forwarding |
+| O4 | Keep raw alert text for 7 days ("¿Por qué este movimiento?") or never? | Privacy copy |
+| O5 | Groq's free tier is shared by every user of the free cloud AI option. At what usage does it run out, and what's the fallback? | "Gratis en la nube" |

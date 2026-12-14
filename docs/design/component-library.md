@@ -1,6 +1,6 @@
 # Component library (design-phase recommendation)
 
-> Which prebuilt component library Luca's components are modelled on, so that the future app can use accessible, tested components instead of custom ones. **Nothing here is implemented yet**: this is a design decision record. The final choice depends on the app's tech stack, which is not decided.
+> Which prebuilt component library Luca's components are modelled on, so that the future app can use accessible, tested components instead of custom ones. **Nothing here is implemented yet**: this is a design decision record. The final choice depends on the app's tech stack, which is now proposed (Expo/React Native, so the React Native column applies) in [`docs/architecture/stack.md`](../architecture/stack.md), pending the owner's decision.
 
 ## Recommendation
 
