@@ -7,11 +7,11 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 ## Start here
 
 - [AGENTS.md](AGENTS.md): rules for agents, repo map, commands, how to change tokens safely
-- [Product description](docs/product/description.md): what Luca is, problem, solution, how it works, voice/text capture and AI options, charts and statistics, privacy promise, audience, open considerations
+- [Product description](docs/product/description.md): what Luca is, problem, solution, how it works, voice/text capture and AI options, charts and statistics, accounts (OAuth sign-in vs. offline mode), privacy promise, audience, open considerations
 
 ## Design system
 
-- [DESIGN.md](DESIGN.md): design tokens (YAML front matter, Google DESIGN.md spec) plus rationale for colours, typography, layout, elevation, shapes, components, do's and don'ts
+- [DESIGN.md](DESIGN.md): design tokens (YAML front matter, Google DESIGN.md spec) plus rationale for colours, typography, layout (safe areas, bottom action bar), elevation, shapes, 89 components (controls, lists, sheets, empty states, sign-in buttons, bank icons, budget meter), account and offline-mode patterns, third-party logo rules, do's and don'ts
 - [Logo usage](docs/brand/logo.md): two-logo system (wordmark "luca." + icon, never joined), anatomy, clear space, minimum sizes, backgrounds, misuse
 - [Colour schemes](docs/design/color-schemes.md): 5 user-selectable light schemes (Bosque default, Café, Caribe, Orquídea, Páramo), which 9 tokens they may override, what never changes, settings UX, how to add one
 - [themes.yaml](themes.yaml): SOURCE of colour-scheme override values

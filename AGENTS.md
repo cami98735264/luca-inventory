@@ -45,6 +45,7 @@ tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.c
                              tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3),
                              themes.css ([data-theme] overrides), themes.json
 docs/design/               ← color-schemes.md, data-visualization.md, voice-and-ai-setup.md, component-library.md
+                             (account/offline patterns + third-party mark rules live in DESIGN.md → Components)
 screens/                   ← SCREEN TREE: folder = screen, sub-folder = screen opened by a CTA, states/ = renders.
                              screen.json (spec, source) + screen.html (mockup) + generated README.md;
                              index.json (machine-readable tree); _kit/ (shared mockup CSS/JS); _boards/ (overview PNGs)

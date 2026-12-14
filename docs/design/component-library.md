@@ -30,6 +30,18 @@ If the stack ends up being Flutter, the equivalent is Material 3 components them
 | `progress-track` / `progress-fill` | Progress |
 | Edit sheets, filters | Drawer / Sheet (bottom) |
 | Save confirmation with undo | Toast (Sonner) |
+| `switch` / `switch-on` | Switch |
+| `checkbox` / `checkbox-checked` | Checkbox |
+| `radio` / `radio-selected` | Radio Group |
+| `search-field` | Input (with leading icon) / Command for search suggestions |
+| `list-group`, `list-row` | Item / custom list built on Button (navigating rows) or Label + Switch (toggle rows) |
+| `bottom-sheet`, `scrim` | Drawer (Vaul) on web; Bottom Sheet (`@gorhom/bottom-sheet`) on React Native |
+| `spinner` | Spinner (or `ActivityIndicator` on React Native) |
+| `budget-meter-*`, `step-indicator` | Progress |
+| `empty-state` | Empty |
+| `alert-success` | Alert |
+| `sign-in-button` | Button (outline) + the provider's **official** mark; Apple: `AppleAuthenticationButton` (expo-apple-authentication) or Apple's JS button, never a restyled copy. Google on Android: Credential Manager / official button |
+| `brand-tile`, `bank-icon` | Avatar (square) showing an official file from `assets/third-party/` |
 | Charts | Chart (shadcn wrapper over Recharts) |
 
 ## Theming

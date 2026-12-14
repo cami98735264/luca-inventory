@@ -217,7 +217,7 @@
   .toggle::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,59,40,.25)}
   .toggle.on{background:var(--color-primary-strong);box-shadow:none}
   .toggle.on::after{left:auto;right:3px}
-  .check{width:24px;height:24px;border-radius:7px;border:2px solid var(--color-ink-subtle);display:grid;place-items:center;flex:none;background:var(--color-surface)}
+  .check{width:24px;height:24px;border-radius:var(--rounded-sm);border:2px solid var(--color-ink-subtle);display:grid;place-items:center;flex:none;background:var(--color-surface)}
   .check.on{background:var(--color-primary-strong);border-color:var(--color-primary-strong);color:#fff}
   .check svg.lucide{width:16px;height:16px;stroke-width:3}
   .btn-destructive{background:var(--color-error);color:#fff}
@@ -282,7 +282,6 @@
   .kbd i{height:42px;border-radius:6px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.25)}
   .textbox{background:rgba(255,255,255,.1);border-radius:var(--rounded-lg);padding:14px 16px;display:flex;gap:10px;align-items:flex-end;color:#fff;font:600 1.0625rem/1.45 var(--ff)}
   .sendbtn{width:44px;height:44px;border-radius:50%;background:var(--color-accent);color:var(--color-on-accent);display:grid;place-items:center;flex:none}
-  .acct-dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--ff);color:#fff;flex:none}
   .legal{font:500 .75rem/1.45 var(--ff);color:var(--color-ink-muted);text-align:center}
   .legal u{color:var(--color-primary-strong);font-weight:700;text-decoration:none}
   .or{display:flex;align-items:center;gap:12px;color:var(--color-ink-subtle);font:600 .8125rem var(--ff);margin:16px 0}
@@ -294,9 +293,9 @@
   .gmark img{position:absolute;width:44px;height:44px;left:-11px;top:-11px}   /* crops the official Google icon button to its G */
   .btn-img{padding:0;background:none;height:auto}
   .btn-img img{width:100%;display:block}
-  .brand-tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--color-surface-alt);color:var(--color-ink-muted);flex:none}
-  img.bank{width:40px;height:40px;border-radius:12px;flex:none;box-shadow:0 0 0 1px var(--color-border)}
+  .brand-tile{width:44px;height:44px;border-radius:var(--rounded-md);display:grid;place-items:center;background:var(--color-surface-alt);color:var(--color-ink-muted);flex:none}
+  img.bank{width:40px;height:40px;border-radius:var(--rounded-md);flex:none;box-shadow:0 0 0 1px var(--color-border)}
   img.app{width:36px;height:36px;border-radius:10px;flex:none}
-  .balance .dots img{width:22px;height:22px;border-radius:7px;border:2px solid var(--color-brand-deep);margin-left:-6px;display:block}
+  .balance .dots img{width:22px;height:22px;border-radius:var(--rounded-sm);border:2px solid var(--color-brand-deep);margin-left:-6px;display:block}
   .balance .dots img:first-child{margin-left:0}
   .input img{flex:none}

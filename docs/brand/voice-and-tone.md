@@ -62,6 +62,8 @@ Luca is a **smart, calm friend who's good with money**.
 | AI setup (local) | Usar la IA en mi celular: tus audios nunca salen del teléfono. |
 | AI setup (cloud consent) | Para entenderte, enviaremos tu mensaje a {proveedor}. ¿Continuamos? |
 | Chart empty state | Cuando tengas unos movimientos, aquí verás cómo se mueve tu plata. |
+| Search, no results | No encontramos movimientos con "{búsqueda}". Prueba con otra palabra. |
+| Budget over | Te pasaste por {monto} en {categoría}. Aún quedan {días} días del mes. |
 | Account choice title | ¿Cómo quieres usar Luca? |
 | Account option | Con una cuenta: copia de seguridad cifrada y úsala en otro celular. |
 | Offline option | Sin cuenta: todo se queda solo en este celular. |

@@ -314,6 +314,144 @@ components:
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
     padding: 16px
+  alert-success:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.brand-deep}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.md}"
+    padding: 14px
+  switch:
+    backgroundColor: "{colors.surface-sunken}"
+    rounded: "{rounded.full}"
+    height: 32px
+    width: 52px
+  switch-on:
+    backgroundColor: "{colors.primary-strong}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.full}"
+    height: 32px
+    width: 52px
+  checkbox:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    size: 24px
+  checkbox-checked:
+    backgroundColor: "{colors.primary-strong}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.sm}"
+    size: 24px
+  radio:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    size: 22px
+  radio-selected:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-strong}"
+    rounded: "{rounded.full}"
+    size: 22px
+  search-field:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.full}"
+    height: 48px
+    padding: 16px
+  list-group:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.lg}"
+  list-group-title:
+    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.label-sm}"
+  list-row:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label-lg}"
+    height: 64px
+    padding: 12px
+  list-row-icon:
+    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.brand-deep}"
+    rounded: "{rounded.md}"
+    size: 40px
+  list-row-trailing:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink-subtle}"
+    typography: "{typography.label-sm}"
+  sign-in-button:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.full}"
+    height: 54px
+    padding: 20px
+  brand-tile:
+    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.ink-muted}"
+    rounded: "{rounded.md}"
+    size: 44px
+  bank-icon:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.md}"
+    size: 40px
+  bank-icon-small:
+    backgroundColor: "{colors.brand-deep}"
+    rounded: "{rounded.sm}"
+    size: 22px
+  bottom-sheet:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 20px
+  bottom-sheet-handle:
+    backgroundColor: "{colors.border}"
+    rounded: "{rounded.full}"
+    height: 5px
+    width: 40px
+  scrim:
+    backgroundColor: "#0F3B2873"
+  bottom-action-bar:
+    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.ink}"
+    padding: 20px
+  empty-state:
+    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.body-md}"
+    padding: 40px
+  empty-state-icon:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.brand-deep}"
+    rounded: "{rounded.lg}"
+    size: 72px
+  budget-meter-track:
+    backgroundColor: "{colors.surface-sunken}"
+    rounded: "{rounded.full}"
+    height: 10px
+  budget-meter-fill:
+    backgroundColor: "{colors.primary}"
+    rounded: "{rounded.full}"
+    height: 10px
+  budget-meter-fill-over:
+    backgroundColor: "{colors.warning}"
+    rounded: "{rounded.full}"
+    height: 10px
+  spinner:
+    backgroundColor: "{colors.surface-sunken}"
+    textColor: "{colors.primary-strong}"
+    rounded: "{rounded.full}"
+    size: 44px
+  step-indicator:
+    backgroundColor: "{colors.surface-sunken}"
+    rounded: "{rounded.full}"
+    height: 6px
+  step-indicator-active:
+    backgroundColor: "{colors.primary}"
+    rounded: "{rounded.full}"
+    height: 6px
   tab-bar:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink-subtle}"
@@ -474,6 +612,8 @@ Scale: `display` 36 · `headline-lg` 28 · `headline-md` 22 · `title` 17 · `bo
 - **Vertical rhythm:** 24 px between sections and 12 px between items inside a section.
 - **Touch targets:** at least 44 × 44 pt (iOS) and 48 × 48 dp (Android).
 - **Safe areas:** fixed headers, tab bars and bottom CTA bars respect the status bar and home indicator; scroll content gets a bottom inset so the tab bar never hides it.
+- **Bottom action bar (`bottom-action-bar`):** screens whose main action sits at the bottom (onboarding, forms, confirmations) pin it in a bar: 16 px top, 20 px sides, **bottom = 34 px home-indicator inset** (`env(safe-area-inset-bottom)` in code), background `surface-alt` fading upward so content never ends under a hard edge. Primary action first, then at most one secondary or text action. The scroll area above gets a bottom padding equal to the bar's height, so the last item and the buttons are never covered or clipped.
+- **Long screens scroll; they never shrink or cut.** A mockup taller than 844 px declares its real height (`render.height` in its `screen.json`) and is shown at full length in boards and the PDF.
 - **Transaction list:** 64 px rows. Category icon (40 px circle) → merchant + meta → amount, right-aligned.
 - **Navigation:** bottom tab bar with Inicio, Movimientos, **the coral voice button in the centre**, Estadísticas and Perfil.
 - **Home order:** balance card → insight (optional, max one) → recent movements → accounts.
@@ -485,7 +625,7 @@ Luca is **mostly flat**. Depth comes from surface contrast (white cards on `surf
 - **Level 0:** screen background (`surface-alt`).
 - **Level 1:** cards and rows (`surface`), no shadow.
 - **Level 2:** bottom sheets, menus, tab bar and the voice button: `0 6px 20px rgba(15, 59, 40, 0.12)`.
-- **Scrim** behind modals: `rgba(15, 59, 40, 0.45)`.
+- **Scrim** behind modals and bottom sheets: `rgba(15, 59, 40, 0.45)` (`scrim`, stored as `#0F3B2873`).
 
 ## Shapes
 
@@ -495,7 +635,8 @@ Shapes are rounded and soft, matching the app icon's superellipse (squircle) and
 - `xl` (28 px): balance card and bottom-sheet top corners.
 - `lg` (20 px): cards, stat tiles, AI option cards, draft records.
 - `md` (12 px): inputs, alerts, questions inside drafts.
-- `sm` / `xs`: tooltips, checkboxes, progress bars.
+- `md` (12 px) also: list-row icon tiles, `brand-tile`, `bank-icon`.
+- `sm` / `xs`: tooltips, checkboxes, the small bank icons stacked on the balance card.
 - Icons: **Lucide** (rounded caps and joins, 2 px stroke at 24 px, matching the L). Category icons sit inside 40 px circles.
 
 ## Components
@@ -518,6 +659,39 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 - **`toast`**: short confirmation with an optional "Deshacer", 5 s.
 - **`tab-bar`** / **`tab-bar-active`**: 5 slots; the centre slot is the voice button.
 - **`progress-track`** / **`progress-fill`**, **`divider`**.
+- **`alert-success`**: a finished action that needs a lasting note (backup done, file ready). Transient confirmations use `toast` instead.
+
+**Forms and controls**
+- **`switch`** / **`switch-on`**: 52 × 32 pill, white 26 px thumb; off is `surface-sunken` with a `border` ring, on is `primary-strong`. For settings that apply immediately (Wi-Fi only, notification types). Always paired with a text label; the state is never shown by colour alone (thumb position + accessible "activado/desactivado").
+- **`checkbox`** / **`checkbox-checked`**: 24 px, `sm` corners, 2 px `ink-subtle` border; checked fills `primary-strong` with a white Lucide `check`. Used for explicit consent (the offline-mode acknowledgement, cloud-AI consent) and multi-select filters. Consent boxes start **unchecked** and gate the primary button.
+- **`radio`** / **`radio-selected`**: 22 px circle; selected shows a `primary-strong` ring and dot. Lists of exclusive options (colour scheme, account type in filters); for big choices use `ai-option-card`.
+- **`search-field`**: 48 px pill, white with a `border` outline, Lucide `search` on the left, clear button on the right when filled. Top of Movimientos.
+- **`step-indicator`** / **`-active`**: thin 6 px segments, one per onboarding step; done and current steps are `primary`. Always paired with text ("Paso 2 de 3") for screen readers.
+
+**Lists and navigation**
+- **`list-group`** (white, `lg` corners, 1 px `border` dividers between rows) with an optional **`list-group-title`** above it (`label-sm`, `ink-muted`).
+- **`list-row`**: min 64 px. **`list-row-icon`** (40 px `surface-alt` tile with a Forest Lucide icon, or a `bank-icon`) → title + optional meta → **`list-row-trailing`** (value, status badge, chevron, or a `switch`). A row with a switch has **no chevron**: the row toggles, it doesn't navigate. Menu rows in Perfil, sources, permissions and settings all use this one component.
+
+**Overlays and feedback**
+- **`bottom-sheet`** + **`bottom-sheet-handle`** over a **`scrim`**: filters, quick edits and every destructive confirmation. `xl` top corners, level-2 shadow, 34 px bottom inset. Dismiss by dragging, tapping the scrim or "Cancelar"; never the only way to reach important content.
+- **`empty-state`** + **`empty-state-icon`**: 72 px white tile with a Forest Lucide icon, a short title, one sentence on what will appear here and **one** action (e.g. "Conectar una fuente"). Copy in [`docs/brand/voice-and-tone.md`](docs/brand/voice-and-tone.md). Used instead of blank lists, empty charts and zero results.
+- **`spinner`**: 44 px ring, `surface-sunken` track with a `primary-strong` arc. Only for waits under ~10 s with no measurable progress (connecting an account); longer or measurable work (first scan, model download, backup upload) uses `progress-track` with a sentence saying what is happening.
+- **`budget-meter-track`** / **`-fill`**: 10 px pill. The fill is `primary`; when spending passes the budget it turns **`warning`** (`budget-meter-fill-over`), never `error` or coral: overspending is information, not a failure. The amount and "te pasaste por $X" are always written out.
+
+**Accounts and sign-in**: product rules in [`docs/product/description.md`](docs/product/description.md#accounts-with-an-account-or-fully-offline), screens in [`screens/01-bienvenida/elegir-cuenta/`](screens/01-bienvenida/elegir-cuenta/)
+- **Choosing an account (`elegir-cuenta`)**: the sign-in buttons stacked full-width, in this order: Google, Apple, Microsoft. Below a divider ("o"), **"Usar sin cuenta"** as a `button-text`, never hidden or styled as second-class beyond that. Legal links (`caption`) at the bottom. No Luca password field exists anywhere.
+- **`sign-in-button`**: 54 px pill, white with a 1 px `border` ring, `label-lg` Ink text "Continuar con …", the provider's **official** mark at 20–22 px on the left. Exception: Apple's button is the **complete official image** from Apple's button service ("Continuar con Apple", black, Spanish), shown unmodified at the same 54 px height and full width. Each provider's own guidelines win over this file (see the third-party rules below).
+- **Offline-mode confirmation (`sin-cuenta`)**: a plain list of what the user gives up (no backup, no other devices, data lost with the phone), one `alert-warning` with the loss sentence, and an unchecked `checkbox` **"Entiendo que mis datos solo estarán en este celular."** that enables `button-primary` "Continuar sin cuenta". A `button-text` "Mejor crear una cuenta" goes back. No dark patterns: equal honesty both ways, no countdowns, no guilt copy.
+- **Two variants for account-dependent screens.** Perfil, Tu cuenta and Privacidad y datos each have a `con-cuenta` and a `sin-cuenta` state:
+  - *Con cuenta:* account card with the provider mark, email and "Respaldado hoy"; actions Cerrar sesión and Eliminar mi cuenta (red text → confirmation sheet).
+  - *Sin cuenta:* the card reads "Modo sin cuenta · tus datos solo están en este celular" with `alert-warning`, and the single coral-free primary action **"Respaldar con una cuenta"**, which opens the same sign-in buttons and then a `progress-track` upload.
+  - Data rights (Descargar mis datos, Borrar todos mis datos) are identical in both modes.
+
+**Brand marks and money sources**
+- **`brand-tile`**: 44 px `surface-alt` tile, `md` corners, holding an official third-party mark (Gmail, Outlook) or a neutral Lucide icon for generic options ("Otro correo").
+- **`bank-icon`**: the bank's or wallet's **official app icon**, 40 px, `md` corners, 1 px `border` ring so white icons don't melt into white cards. Used as the row icon for accounts and movements' source.
+- **`bank-icon-small`**: 22 px, `sm` corners, a 2 px Forest ring, overlapping by 6 px, as the stack of connected accounts on the balance card (max 5, then "+N").
+- **Never** substitute a letter in a circle, an initial or a recoloured glyph for a real brand. If the official file is missing, use a neutral Lucide icon (`landmark` for banks, `wallet` for wallets, `mail` for mail) until it's added to [`assets/third-party/`](assets/third-party/).
 
 **Tell Luca (voice/text capture)**: flow in [`docs/design/voice-and-ai-setup.md`](docs/design/voice-and-ai-setup.md)
 - **`voice-button`**: the coral circle with an Ink microphone. It is the screen's coral point.
@@ -545,6 +719,8 @@ Every screen, its states and the CTAs between them: [`screens/`](screens/) (a fo
 - Use tabular figures for every amount.
 - Pair status and chart colours with icons, labels or patterns.
 - Show AI results as editable drafts and ask before saving.
+- Say plainly what offline mode gives up before the user commits to it, and offer "Respaldar con una cuenta" later.
+- Give every list, chart and search an `empty-state` with one useful action.
 - Reference tokens (`{colors.primary}`, `var(--color-primary)`) instead of hard-coding hex values.
 
 **Don't**
@@ -556,3 +732,6 @@ Every screen, its states and the CTAs between them: [`screens/`](screens/) (a fo
 - Add gradients, glassmorphism, heavy shadows or new brand colours without updating this file.
 - Let a colour scheme change coral, income, status or chart colours, or recolour the logos.
 - Recreate, recolour or distort the logo. Use the files in [`logos/`](logos/) and follow [`docs/brand/logo.md`](docs/brand/logo.md).
+- Draw, retype, trace or recolour **another company's** logo (Google, Apple, Microsoft, Gmail, Outlook, banks, wallets, AI providers). Use only the unmodified official files in [`assets/third-party/`](assets/third-party/), each listed with its source in its README; crop or size them in layout code only. Provider sign-in guidelines override Luca's styling.
+- Make "Usar sin cuenta" harder to find than the sign-in buttons, or pre-check any consent box.
+- Show a fixed bottom button over content without the bottom inset, or let a screen clip its last action.
