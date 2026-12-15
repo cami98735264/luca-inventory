@@ -118,7 +118,8 @@ for (const s of screens.values()) {
   };
   const file = join(s.dir, "screen.html");
   let html = readFileSync(file, "utf8").replace(/\n?<script type="application\/json" id="luca-proto">[\s\S]*?<\/script>/, "");
-  html = html.replace(/(<script src="[^"]*_kit\/kit\.js"><\/script>)/, `<script type="application/json" id="luca-proto">${JSON.stringify(data)}</script>\n$1`);
+  // Function replacement: the JSON holds amounts like "$180.000", which a string replacement would read as "$1" + "80.000".
+  html = html.replace(/(<script src="[^"]*_kit\/kit\.js"><\/script>)/, (kit) => `<script type="application/json" id="luca-proto">${JSON.stringify(data)}</script>\n${kit}`);
   writeFileSync(file, html);
 }
 
