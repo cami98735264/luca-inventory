@@ -16,6 +16,7 @@
 | `default` | Formulario vacío | <img src="states/default.png" width="160" alt="Agregar movimiento: Formulario vacío"> |
 | `prestamo` | Préstamo: presté | <img src="states/prestamo.png" width="160" alt="Agregar movimiento: Préstamo: presté"> |
 | `prestamo-me-prestaron` | Préstamo: me prestaron | <img src="states/prestamo-me-prestaron.png" width="160" alt="Agregar movimiento: Préstamo: me prestaron"> |
+| `prestamo-fiado` | Préstamo: fiado | <img src="states/prestamo-fiado.png" width="160" alt="Agregar movimiento: Préstamo: fiado"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Agregar movimiento, modo oscuro">
 
@@ -29,3 +30,4 @@
 | Presté | Changes state on this same screen | ↻ state | Shows prestamo. Saved as Te debe. |
 | Hablar (micrófono) | [Cuéntale a Luca](../../04-cuentale/) | ↪ link |  |
 | Cerrar | Back to the previous screen | ← back |  |
+| Algo fiado | Changes state on this same screen | ↻ state | Me prestaron → ¿Qué recibiste? Plata (asks the account it arrived in) or Algo fiado (no account; asks a category). Fiado saves an expense in that category today plus the debt; paying it later is an abono, not counted again (decision 0010, Fiado). |

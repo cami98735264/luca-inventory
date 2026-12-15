@@ -15,6 +15,11 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Mostrar otra vez",
+      "to": "self",
+      "note": "Brings back a tip type hidden with No mostrar este tipo on Inicio (decision 0010 §7); the row disappears when no type is hidden. The Consejos switch turns every tip off."
     }
   ],
   "render": {

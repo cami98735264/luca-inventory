@@ -32,7 +32,7 @@
 | RappiCard | [Tarjeta de crédito](../../02-inicio/tarjeta/) | ↪ link | Cards hold debt and are listed apart from the money you have (decision 0003). Official RappiCard icon from assets/third-party/banks. |
 | Deshacer (toast) | Changes state on this same screen | ↻ state | State cuenta-dejada: follows the account again; nothing was lost. |
 | Volver a seguir | Changes state on this same screen | ↻ state | Moves the account back to Cuentas detectadas; movements received meanwhile count again. |
-| Reenvío a Luca (fila de fuente) | [Detalle de fuente](detalle-fuente/) | ⤵ child | Shown as a source row only when the forwarding address was set up; opens detalle-fuente#reenvio (decision 0010 §15). Row not drawn yet. |
+| Reenvío a Luca | [Detalle de fuente](detalle-fuente/) | ⤵ child | Source row shown only when the forwarding address was set up; opens detalle-fuente (state reenvio) with the Dirección activa switch (decision 0010 §15). |
 
 ## Child screens
 

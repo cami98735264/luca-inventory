@@ -23,3 +23,4 @@
 | --- | --- | --- | --- |
 | Interruptores | Changes state on this same screen | ↻ state |  |
 | Volver | Back to the previous screen | ← back |  |
+| Mostrar otra vez | Changes state on this same screen | ↻ state | Brings back a tip type hidden with No mostrar este tipo on Inicio (decision 0010 §7); the row disappears when no type is hidden. The Consejos switch turns every tip off. |

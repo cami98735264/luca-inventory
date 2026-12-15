@@ -42,6 +42,11 @@
     {
       "label": "Tab bar",
       "to": "tabs"
+    },
+    {
+      "label": "Gasto diario promedio",
+      "to": "03-movimientos",
+      "note": "Opens Movimientos filtered to Gastos in the selected period (audit D-B-24)."
     }
   ],
   "render": {

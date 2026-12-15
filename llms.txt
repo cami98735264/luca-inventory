@@ -13,7 +13,7 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 ## Design system
 
 - [DESIGN.md](DESIGN.md): design tokens (YAML front matter, Google DESIGN.md spec) plus rationale for colours, typography, layout (safe areas, bottom action bar), elevation, shapes, 93 components (controls, lists, sheets, empty states, sign-in buttons, bank icons, budget meter), account and offline-mode patterns, third-party logo rules, do's and don'ts
-- [Logo usage](docs/brand/logo.md): two-logo system (wordmark "luca." + icon, never joined), anatomy, clear space, minimum sizes, backgrounds, misuse
+- [Logo usage](docs/brand/logo.md): two-logo system (wordmark "luca." + icon, never joined), anatomy, clear space, minimum sizes, backgrounds, misuse; app icon set in logos/app/ (icon, adaptive layers, monochrome, notification, splash, favicon, Play 512)
 - [Motion](docs/design/motion.md): duration/easing tokens, navigation, sheets, toasts, voice capture, charts, haptics, reduced motion; amounts never animate
 - [Large text](docs/design/text-scaling.md): font-scaling targets (Android 2.0, iOS AX3), no clipping, amounts never wrap, reflow at 130 %/160 %, how to test
 - [Dark mode](docs/design/dark-mode.md): dark variant of every scheme, principles (elevation = lighter, light buttons with dark labels, brand-ink), Bosque dark values, what the build checks

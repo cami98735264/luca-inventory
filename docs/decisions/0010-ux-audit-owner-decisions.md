@@ -41,8 +41,9 @@ Copy is es-CO, "tú". Every removal offers *Deshacer* or asks first (P2).
 ## Details settled while designing
 - **Deleting a loan** turns its own movement into a plain *Gasto · Otros* / *Ingreso · Otros ingresos* and each abono into the opposite plain type; the confirmation points "won't be paid back" to *Ya no me lo va a pagar*. A loan entered by mistake leaves its movement, deleted from Movimientos.
 - **Deshacer on "Luca recordará"** removes only the rule; the movement keeps the category you picked.
-- **Fiado** (*Me prestaron* with no account) isn't in the Préstamo form yet; open in the audit.
-- **Hidden tip types** come back from Perfil → Preferencias de notificaciones → *Consejos en Inicio* (open in the audit, not designed yet).
+- **Fiado:** *Me prestaron* asks *¿Qué recibiste?* — *Plata* (the account it arrived in) or *Algo fiado* (no account, a category). Fiado saves an expense in that category today plus the debt; paying it later is an abono and isn't counted again (`agregar-movimiento#prestamo-fiado`).
+- **Hidden tip types** come back from Perfil → Notificaciones → *En Inicio* → *Consejos que ocultaste* → *Mostrar otra vez*; the *Consejos* switch turns every tip off.
+- **Reenvío a Luca** appears as a source row in Cuentas y fuentes once the forwarding address exists, and opens its Detalle de fuente.
 - **Recuperar** sends a movement removed from Por revisar back to Por revisar; one left out of a scan is saved and counts.
 - **Senders** in Detalle de fuente are the ones the parsers really read (no Bancolombia or DaviPlata until real alerts exist); the importar-extracto example uses Davivienda for the same reason.
 - **Notificaciones:** no notice type was dropped; every type now has a screen (Suscripciones made the last one possible). New notice *Gmail se desconectó*.

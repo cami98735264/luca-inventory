@@ -1284,6 +1284,12 @@
           "to": "self",
           "note": "After No es un movimiento · Quitar or No, quitarlo: brings the movement back to the queue for 6 s (principle P2). State quitado.",
           "type": "self"
+        },
+        {
+          "label": "Sí, lo agrego",
+          "to": "03-movimientos/agregar-movimiento",
+          "note": "Unreadable alert (audit D-A-16): opens Agregar movimiento prefilled with the account and date; the original alert text is shown above the form. No es un movimiento dismisses it (Deshacer; recoverable in Movimientos que quitaste).",
+          "type": "link"
         }
       ],
       "children": []
@@ -1604,6 +1610,11 @@
           "id": "prestamo-me-prestaron",
           "label": "Préstamo: me prestaron",
           "png": "03-movimientos/agregar-movimiento/states/prestamo-me-prestaron.png"
+        },
+        {
+          "id": "prestamo-fiado",
+          "label": "Préstamo: fiado",
+          "png": "03-movimientos/agregar-movimiento/states/prestamo-fiado.png"
         }
       ],
       "ctas": [
@@ -1640,6 +1651,12 @@
           "label": "Cerrar",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Algo fiado",
+          "to": "self",
+          "note": "Me prestaron → ¿Qué recibiste? Plata (asks the account it arrived in) or Algo fiado (no account; asks a category). Fiado saves an expense in that category today plus the debt; paying it later is an abono, not counted again (decision 0010, Fiado).",
+          "type": "self"
         }
       ],
       "children": []
@@ -2003,6 +2020,12 @@
           "label": "Tab bar",
           "to": "tabs",
           "type": "tabs"
+        },
+        {
+          "label": "Gasto diario promedio",
+          "to": "03-movimientos",
+          "note": "Opens Movimientos filtered to Gastos in the selected period (audit D-B-24).",
+          "type": "link"
         }
       ],
       "children": [
@@ -2663,9 +2686,9 @@
           "type": "self"
         },
         {
-          "label": "Reenvío a Luca (fila de fuente)",
+          "label": "Reenvío a Luca",
           "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
-          "note": "Shown as a source row only when the forwarding address was set up; opens detalle-fuente#reenvio (decision 0010 §15). Row not drawn yet.",
+          "note": "Source row shown only when the forwarding address was set up; opens detalle-fuente (state reenvio) with the Dirección activa switch (decision 0010 §15).",
           "type": "child"
         }
       ],
@@ -3136,6 +3159,12 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Mostrar otra vez",
+          "to": "self",
+          "note": "Brings back a tip type hidden with No mostrar este tipo on Inicio (decision 0010 §7); the row disappears when no type is hidden. The Consejos switch turns every tip off.",
+          "type": "self"
         }
       ],
       "children": []

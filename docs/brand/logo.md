@@ -70,7 +70,24 @@ Both were tested at 16–64 px and in a blurred "far away" view; the coin and th
 - Don't stretch, skew, rotate or add effects (shadows, gradients, outlines, glows).
 - Don't use the v1 files in `logos/archive/`.
 
+## App icon set (`logos/app/`)
+
+Made from `logos/luca-icon.svg` by moving its exact L and coin (same paths, colours and proportions), never redrawn. SVG is the source; each PNG is rendered from it with `rsvg-convert`. The app (`luca-app/apps/mobile/app.json`) points at these files through the `design/` submodule, so the app never ships Expo's default icons.
+
+| File | Size | Use |
+| --- | --- | --- |
+| `icon-full-bleed.svg/.png` | 1024, no transparency | `expo.icon`: iOS and legacy Android (the platform applies its own mask) |
+| `play-store-512.png` | 512, no transparency | Google Play listing icon (Play rounds the corners) |
+| `android-foreground.svg/.png` | 1024 | Adaptive icon foreground: L and coin at 2/3 scale, inside the 66 dp safe zone |
+| `android-background.svg/.png` | 1024 | Adaptive icon background: Luca Green `#2E8657` |
+| `android-monochrome.svg/.png` | 1024 | Android 13+ themed icon: single colour, the system tints it |
+| `notification.svg/.png` | 96 | Status-bar notification icon: white, transparent, tinted Luca Green |
+| `splash.svg/.png` | 1024 | Splash screen mark, centred on Luca Green |
+| `favicon.png` | 48 | Web favicon (the squircle icon) |
+
+**Splash screen:** the icon mark on Luca Green, in light and dark mode. Android 12+ draws the splash image inside a circle, so a wide wordmark would be clipped there; the wordmark is used where there's room (web, store screenshots, marketing).
+
 ## Pending assets (roadmap)
 
-- Android adaptive-icon layers (foreground/background) and the iOS app-icon set
-- Monochrome versions (single colour, for stamps and embossing)
+- iOS app-icon dark and tinted variants (iOS 18), when iOS starts
+- Monochrome versions for print (stamps and embossing)

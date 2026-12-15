@@ -13,6 +13,10 @@
     {
       "id": "prestamo-me-prestaron",
       "label": "Préstamo: me prestaron"
+    },
+    {
+      "id": "prestamo-fiado",
+      "label": "Préstamo: fiado"
     }
   ],
   "ctas": [
@@ -43,6 +47,11 @@
     {
       "label": "Cerrar",
       "to": "back"
+    },
+    {
+      "label": "Algo fiado",
+      "to": "self",
+      "note": "Me prestaron → ¿Qué recibiste? Plata (asks the account it arrived in) or Algo fiado (no account; asks a category). Fiado saves an expense in that category today plus the debt; paying it later is an abono, not counted again (decision 0010, Fiado)."
     }
   ],
   "render": {

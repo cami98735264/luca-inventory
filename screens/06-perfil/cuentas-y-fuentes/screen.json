@@ -60,9 +60,9 @@
       "note": "Moves the account back to Cuentas detectadas; movements received meanwhile count again."
     },
     {
-      "label": "Reenvío a Luca (fila de fuente)",
+      "label": "Reenvío a Luca",
       "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
-      "note": "Shown as a source row only when the forwarding address was set up; opens detalle-fuente#reenvio (decision 0010 §15). Row not drawn yet."
+      "note": "Source row shown only when the forwarding address was set up; opens detalle-fuente (state reenvio) with the Dirección activa switch (decision 0010 §15)."
     }
   ],
   "render": {

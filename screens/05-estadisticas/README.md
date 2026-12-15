@@ -29,6 +29,7 @@
 | Filtros | [Filtros de movimientos](../03-movimientos/filtros/) | ↪ link |  |
 | Suscripciones | [Suscripciones](suscripciones/) | ⤵ child | The tile opens the list of detected subscriptions ($89.700 · 4 activas), each with No es una suscripción (decision 0010 §9, D-B-24). |
 | Tab bar | Bottom tab bar (Inicio, Movimientos, Estadísticas, Perfil) | ▦ tabs |  |
+| Gasto diario promedio | [Movimientos](../03-movimientos/) | ↪ link | Opens Movimientos filtered to Gastos in the selected period (audit D-B-24). |
 
 ## Child screens
 

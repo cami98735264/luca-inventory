@@ -38,3 +38,4 @@
 | Movimientos que quitaste | [Movimientos que quitaste](../../06-perfil/cuentas-y-fuentes/movimientos-quitados/) | ↪ link | Mentioned in the opciones sheet; where a removed draft can be recovered. |
 | Volver | Back to the previous screen | ← back |  |
 | Deshacer (toast) | Changes state on this same screen | ↻ state | After No es un movimiento · Quitar or No, quitarlo: brings the movement back to the queue for 6 s (principle P2). State quitado. |
+| Sí, lo agrego | [Agregar movimiento](../../03-movimientos/agregar-movimiento/) | ↪ link | Unreadable alert (audit D-A-16): opens Agregar movimiento prefilled with the account and date; the original alert text is shown above the form. No es un movimiento dismisses it (Deshacer; recoverable in Movimientos que quitaste). |
