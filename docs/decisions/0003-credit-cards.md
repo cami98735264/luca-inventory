@@ -84,3 +84,7 @@ card_debt = Σ purchases + charges − Σ card_payments − Σ refunds   (derive
 ## Needed from the owner for the parser spike
 
 One anonymized example each of: a RappiCard purchase alert (push, email or SMS, whichever you get), and a Lulo Bank payment to RappiCard. Remove names and the last digits.
+
+## Implementation status (luca-app, 2026-12-15, milestone 5)
+- **Built:** the Tarjeta screen: *Debes hoy* with its source (0005 anchor + movements after it), cupo meter, Próximo corte / Fecha límite de pago (amber when due soon) / Último pago, purchases since the last cut-off, Registrar pago (card_payment, never spending, Deshacer). Unknown dates and cupo show "—" with a way to add them (P7). Opened from Cuentas y fuentes and from Inicio's Tarjetas line when there is one card.
+- **Not built (no data yet):** installment plans (*Compras a cuotas*, "· 3 cuotas"), statement figures (pago total, pago mínimo) as their own table. Design gaps M5-6…M5-9 in the audit.

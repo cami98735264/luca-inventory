@@ -58,3 +58,7 @@ outstanding = principal − Σ repayments   (derived, never stored)
 ## Alternative considered
 
 Keep *Préstamos* as an expense category. It's simpler, but it distorts every total, budget and chart, and it's the main source of the finding. **Not recommended.**
+
+## Implementation status (luca-app, 2026-12-15, milestone 5)
+- **Built:** Préstamos list (Te deben / Debes, empty state, delete with Deshacer) and Detalle de préstamo (progress, Registrar abono with Deshacer, *Ya no me lo va a pagar* → expense in Otros for what's left, Editar, Eliminar with the consequences listed), repayment suggestions when an incoming movement names the person. Loan and abono rows in Movimientos open the loan. Tested on the emulator (lend $50.000, abono $20.000 → "Juan te debe $30.000", delete + undo).
+- **Not built:** *Recordarme · Poner fecha* (no date picker or reminders yet), Fiado. Design gaps M5-1…M5-5 in `docs/audits/2026-12-15-ux-audit.md`.

@@ -57,3 +57,7 @@ Copy is es-CO, "tú". Every removal offers *Deshacer* or asks first (P2).
 - Data model: `category.hidden`, custom categories (`category.custom`); `movement.status = 'dismissed'` kept instead of deleted; `subscription_dismissal`; `source_sender_setting` (per mailbox, per sender); settings `ui.hide_amounts`, `forward.active`.
 - Learned rules (`category_rule`, card-payment routes) get a list/delete API.
 - Design screens and states per item above; the audit marks each finding *Designed* then *Fixed*.
+
+## Implementation status update (luca-app, milestone 5, 2026-12-15)
+- **Now built:** Préstamos list and loan detail (§3: edit, delete, *Ya no me lo va a pagar*), Suscripciones list (§8: tile in Estadísticas, list with *No es una suscripción* + Deshacer; detection = same bank-alert merchant charged ≥3 times 24–38 days apart within ±15 %).
+- Still waiting: Inicio tips, Notificaciones, Apariencia, Importar extracto, forwarding address, account/backup, Borrar todos mis datos, Fiado, category learning.

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Component primitives | **shadcn/ui** patterns (built on Radix) for web; **React Native Reusables** (the shadcn/ui port for React Native) if the app is React Native | Unstyled, accessible primitives (focus, keyboard, screen readers, disabled states) that take Luca's tokens directly; widely known by developers and AI coding agents |
 | Icons | **Lucide** (`lucide`, `lucide-react`, `lucide-react-native`) | Rounded caps/joins at 2 px, matching the L in the icon; same set on every platform |
-| Charts | **Recharts** (web) or **Victory Native** (React Native) | Mature, support custom colours, tooltips, accessible labels; both cover every chart type in [`data-visualization.md`](data-visualization.md) |
+| Charts | **Recharts** (web) or **Victory Native** (React Native); luca-app draws them with plain `react-native-svg` (`ColumnChart`) | Mature, support custom colours, tooltips, accessible labels; both cover every chart type in [`data-visualization.md`](data-visualization.md) |
 | Font | Plus Jakarta Sans via Google Fonts / `@expo-google-fonts/plus-jakarta-sans` | Same family as the wordmark |
 
 If the stack ends up being Flutter, the equivalent is Material 3 components themed with Luca tokens and `fl_chart`.
