@@ -103,11 +103,11 @@ setting(key, value)                    -- appearance, scheme, AI choice, notific
 outbox(seq, record_table, record_id, op, hlc)   -- account mode only
 alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subject?, text, received_at,
             status: pending|saved|review|ignored|failed, reason?, parser_id?, parser_version?, processed_at?)
-                                       -- decision 0004; text deleted after 30 days; never synced
+                                       -- decision 0004; text deleted after 30 days; text never synced (only an encrypted processed-alert marker)
 ```
 
 - `source_ref_hash` is a hash of the bank's own reference, or of sender + amount + time. It's how duplicates are spotted without storing raw alert text.
-- **Raw alert text stays on the phone only:** kept encrypted in `alert_inbox` for **30 days** (for "¿Por qué este movimiento?" and re-reading after a parser fix), then deleted. It is never synced, backed up or sent to Luca or an AI provider ([0004](../decisions/0004-app-architecture.md)). Alerts from non-bank senders are never stored.
+- **Raw alert text stays on the phone only:** kept encrypted in `alert_inbox` for **30 days** (for "¿Por qué este movimiento?" and re-reading after a parser fix), then deleted. It is never synced, backed up or sent to Luca or an AI provider ([0004](../decisions/0004-app-architecture.md)). **Exception (sync, milestone 6):** a *processed-alert marker* (a keyed hash of the alert id plus its outcome: saved, paired, duplicate, dismissed) travels inside the end-to-end encrypted backup, with no text, sender or subject, so a second phone doesn't re-read alerts the first one already handled (luca-app `docs/architecture/sync-protocol.md`). Alerts from non-bank senders are never stored.
 
 ## 4. Security and privacy
 

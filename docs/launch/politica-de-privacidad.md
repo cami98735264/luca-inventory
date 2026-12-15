@@ -77,7 +77,7 @@ Te registras con Google o Microsoft (más adelante, Apple). Además de lo anteri
 | Dato | Para qué | Dónde queda |
 |---|---|---|
 | Identificador interno de usuario y el identificador que te da Google/Microsoft ("subject") | Saber que eres tú cuando entras y en tus otros dispositivos | Directorio de cuentas en Cloudflare (D1) |
-| Correo electrónico de la cuenta y nombre (si el proveedor los entrega) [CONFIRMAR SI SE GUARDAN] | Comunicarnos contigo sobre tu cuenta y atender tus solicitudes | Directorio de cuentas |
+| Un identificador de tu cuenta de Google o Microsoft (no guardamos tu correo ni tu nombre) | Saber que eres tú cuando entras desde otro celular | Directorio de cuentas |
 | Lista de tus dispositivos y la **llave pública** de cada uno | Sincronizar y sellar información para tus dispositivos | Directorio de cuentas |
 | **Copia de seguridad cifrada de extremo a extremo** (registro de cambios de tus movimientos) | Que no pierdas tus datos si cambias o pierdes el celular | Cloudflare (Durable Objects). **Luca no la puede leer** |
 | Registro de tu autorización (versión de esta política, fecha y hora) | Probar que nos diste autorización, como exige la ley | Directorio de cuentas |
@@ -194,7 +194,7 @@ Ningún sistema es 100 % seguro. Protege tu celular con bloqueo de pantalla y gu
 
 - **En tu celular:** hasta que los borres o desinstales la app.
 - **Texto original de las alertas de tu banco** (SMS, notificaciones, correos): se guarda cifrado **solo en tu celular durante 30 días**, para mostrarte de dónde salió cada movimiento, y luego se borra. Nunca se envía a Luca, no entra en la copia de seguridad y no se comparte con proveedores de IA. Los mensajes que no son de bancos o billeteras no se guardan.
-- **Directorio de cuentas y copia cifrada:** mientras tengas la cuenta. Al eliminarla, los borramos en un máximo de [30] días [CONFIRMAR], salvo que una ley nos obligue a conservar algo.
+- **Directorio de cuentas y copia cifrada:** mientras tengas la cuenta. Al eliminarla, los borramos de inmediato, salvo que una ley nos obligue a conservar algo.
 - **Alertas reenviadas:** el correo original se borra de inmediato. El movimiento cifrado se guarda hasta que tu dispositivo lo descargue, y luego [CONFIRMAR: se borra / se mantiene como parte de la copia].
 - **Registros técnicos de seguridad:** máximo [X] días [CONFIRMAR].
 - **Prueba de tu autorización y de tus solicitudes de habeas data:** el tiempo necesario para atender obligaciones legales [CONFIRMAR PLAZO].
