@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | `default` | Todo seleccionado | <img src="states/default.png" width="160" alt="Revisa lo que encontramos: Todo seleccionado"> |
 | `editando` | Editar un movimiento | <img src="states/editando.png" width="160" alt="Revisa lo que encontramos: Editar un movimiento"> |
+| `sin-nuevos` | Nada nuevo | <img src="states/sin-nuevos.png" width="160" alt="Revisa lo que encontramos: Nada nuevo"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Revisa lo que encontramos, modo oscuro">
 
@@ -31,3 +32,5 @@
 | Listo | Changes state on this same screen | ↻ state | Closes the sheet and keeps the edits. |
 | Guardar N movimientos | [Tus saldos de hoy](../saldos/) | ↪ link | Selected → confirmed (or draft if a question is unanswered); deselected → dismissed. |
 | Volver | Back to the previous screen | ← back |  |
+| Ir a mi inicio | [Inicio](../../../../02-inicio/) | ↪ link | State sin-nuevos: the scan found nothing that wasn't already saved (or no alerts at all). |
+| Elegir otras fechas | [¿Qué fechas leemos?](../rango-escaneo/) | ↪ link | State sin-nuevos. |

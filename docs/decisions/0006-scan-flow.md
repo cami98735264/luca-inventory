@@ -20,7 +20,7 @@
 - One card per connected source (Gmail, Outlook, SMS, notifications) with its own steps: *Conectado* → *Buscando correos de bancos* (with the count found) → *Leyendo {n} de {total}* (progress bar) → *Listo*. Sources run one after another; waiting ones say *En espera*.
 - An overall bar and a counter of movements found so far, plus the last few movements understood, appearing live (merchant, bank and amount), so the wait shows results as they arrive.
 - **Rate limits are shown, not hidden:** when Gmail asks Luca to slow down, the card says *Gmail nos pidió ir más despacio · seguimos en {s} s* (state `pausa`). The scan never fails on that.
-- *Seguir en segundo plano* lets the user leave; a notification says when it's ready. *Cancelar* keeps what was already read and goes to the review.
+- *Seguir en segundo plano* lets the user leave; a notification says when it's ready (and when the statements need the document number). *Cancelar* keeps what was already read and goes to the review. Built and tested on the emulator 2026-12-15. A scan that finds nothing new shows `revisar-escaneo#sin-nuevos`.
 - Statements found in the same mailbox are read too, for balances ([0008](0008-statements-in-the-scan.md)); a locked one asks once for the document number (state `clave-extractos`).
 - When everything is read, it goes straight to the review. The old `listo` summary is removed: its counts now head the review.
 

@@ -62,6 +62,7 @@ Luca is a **smart, calm friend who's good with money**.
 | AI setup (local) | Usar la IA en mi celular: tus audios nunca salen del teléfono. |
 | AI setup (cloud consent) | Para entenderte, enviaremos tu mensaje a {proveedor}. ¿Continuamos? |
 | Chart empty state | Cuando tengas unos movimientos, aquí verás cómo se mueve tu plata. |
+| Scan, nothing new | No hay movimientos nuevos. Entre el {desde} y el {hasta} no llegó nada que no tuvieras guardado. Lo de antes sigue en Movimientos. |
 | Search, no results | No encontramos movimientos con "{búsqueda}". Prueba con otra palabra. |
 | Budget over | Te pasaste por {monto} en {categoría}. Aún quedan {días} días del mes. |
 | Account choice title | ¿Cómo quieres usar Luca? |

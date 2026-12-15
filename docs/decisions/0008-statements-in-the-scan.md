@@ -16,7 +16,8 @@ Decision 0005 lets a bank statement set an account's balance. The owner's own ma
 
 ## Implementation notes (2026-12-16, luca-app)
 - Built for the web build and checked: pdf.js + `layoutText` gives the same balances as `pdftotext -layout` on all 37 readable statements in the owner's mailbox.
-- **Android:** Hermes can't run pdf.js; it will run in a hidden WebView. Until that adapter is tested on a device, Android scans skip statements (nothing is downloaded).
+- **Android (2026-12-15, emulator):** Hermes can't run pdf.js, so it runs in a hidden WebView loading pdf.js from the APK's assets (no network). Tested on the owner's mailbox: 9 statements found, a wrong number asks again, the right one opened all 9 and set 10 balances (AV Villas gives account and card).
+- **Accounts:** a statement's digits often differ from the alerts' (card vs account number), so when the institution has a single account of that kind the statement uses it instead of creating a second one.
 - **Card statements:** the balance read is what the statement bills ("Pago total", "Saldo total"), not installments still to be billed, so a card with cuotas can owe more than the anchor says. The user can correct it in Tus saldos de hoy.
 
 ## Consequences

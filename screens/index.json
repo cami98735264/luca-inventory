@@ -651,6 +651,11 @@
           "id": "editando",
           "label": "Editar un movimiento",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo/states/editando.png"
+        },
+        {
+          "id": "sin-nuevos",
+          "label": "Nada nuevo",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo/states/sin-nuevos.png"
         }
       ],
       "ctas": [
@@ -704,6 +709,18 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Ir a mi inicio",
+          "to": "02-inicio",
+          "note": "State sin-nuevos: the scan found nothing that wasn't already saved (or no alerts at all).",
+          "type": "link"
+        },
+        {
+          "label": "Elegir otras fechas",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
+          "note": "State sin-nuevos.",
+          "type": "link"
         }
       ],
       "children": []

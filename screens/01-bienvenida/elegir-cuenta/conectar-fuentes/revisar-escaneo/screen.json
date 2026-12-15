@@ -9,6 +9,10 @@
     {
       "id": "editando",
       "label": "Editar un movimiento"
+    },
+    {
+      "id": "sin-nuevos",
+      "label": "Nada nuevo"
     }
   ],
   "ctas": [
@@ -53,6 +57,16 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Ir a mi inicio",
+      "to": "02-inicio",
+      "note": "State sin-nuevos: the scan found nothing that wasn't already saved (or no alerts at all)."
+    },
+    {
+      "label": "Elegir otras fechas",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
+      "note": "State sin-nuevos."
     }
   ],
   "render": {
