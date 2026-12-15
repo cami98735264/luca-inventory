@@ -28,6 +28,8 @@
 | Borrar todos mis datos | [Borrar todos mis datos](borrar-datos/) | ⤵ child |  |
 | Política de privacidad | `system:web` | ⚙ system |  |
 | Volver | Back to the previous screen | ← back |  |
+| Reportes de fallos | Changes state on this same screen | ↻ state | Switch, on by default (decision 0007): crash reports to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data). |
+| Olvidar (clave de tus extractos) | Changes state on this same screen | ↻ state | Decision 0008: deletes the document number saved in the secure store; the next locked statement asks again. |
 
 ## Child screens
 

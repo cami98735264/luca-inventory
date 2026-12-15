@@ -1,6 +1,6 @@
 # Launch paperwork (drafts)
 
-Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing has been submitted.** Each file cites the official sources it was checked against and marks what is uncertain. Company details are placeholders (`[RAZÓN SOCIAL]`, `[NIT]`, `[CORREO DE PRIVACIDAD]`…).
+Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing has been submitted.** Each file cites the official sources it was checked against and marks what is uncertain. The responsable is the owner as a natural person (filled in 2026-12-16); address and phone are still placeholders.
 
 **Domain (owner, 2026-12-15): `web-projects.app`.** Luca's site is `https://luca.web-projects.app` (home, `/privacidad`, `/terminos`); `web-projects.app` is the domain verified with Google (authorized domain) and Microsoft (publisher domain); the forwarding inbox is `<random>@alertas.web-projects.app`. The domain is on the owner's Cloudflare account. **Live since 2026-12-15:** a "Muy pronto en Android" page at https://luca.web-projects.app (source `luca-app/apps/site`). The privacy policy and terms go up once the company details are filled in.
 
@@ -18,7 +18,7 @@ Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing ha
 - **International transfers:** the SIC lists the US as adequate (Circular Externa 005 de 2017); the policy also asks for express consent and relies on processor contracts.
 
 ## Open decisions for the owner
-1. Company legal name, NIT, address and privacy email (domain decided: `web-projects.app`).
-2. Retention periods and Cloudflare logs (change the Data safety answers). *Decided 2026-12-15 ([0007](../decisions/0007-crash-reports-and-backup-scope.md)):* a crash reporter ships; still open: its provider and whether it starts on.
+1. ~~Company legal name, NIT and privacy email~~ Given 2026-12-16: the responsable is the owner as a natural person (no company yet), NIT [NIT], privacy email [CORREO DE PRIVACIDAD]. **Still missing: address and phone** for the policy. Microsoft's partner programme still needs a legal entity.
+2. Retention periods and Cloudflare logs (change the Data safety answers). *Decided 2026-12-15/16 ([0007](../decisions/0007-crash-reports-and-backup-scope.md)):* a crash reporter ships: Sentry, on by default.
 3. ~~Whether movements read from Gmail go into the encrypted backup~~ Decided 2026-12-15: yes, end-to-end encrypted like any movement ([0007](../decisions/0007-crash-reports-and-backup-scope.md)).
 4. Budget for CASA; company documents for Microsoft's partner programme.

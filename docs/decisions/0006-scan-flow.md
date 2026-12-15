@@ -21,6 +21,7 @@
 - An overall bar and a counter of movements found so far, plus the last few movements understood, appearing live (merchant, bank and amount), so the wait shows results as they arrive.
 - **Rate limits are shown, not hidden:** when Gmail asks Luca to slow down, the card says *Gmail nos pidió ir más despacio · seguimos en {s} s* (state `pausa`). The scan never fails on that.
 - *Seguir en segundo plano* lets the user leave; a notification says when it's ready. *Cancelar* keeps what was already read and goes to the review.
+- Statements found in the same mailbox are read too, for balances ([0008](0008-statements-in-the-scan.md)); a locked one asks once for the document number (state `clave-extractos`).
 - When everything is read, it goes straight to the review. The old `listo` summary is removed: its counts now head the review.
 
 ### 3. Revisa lo que encontramos (`conectar-fuentes/revisar-escaneo`)

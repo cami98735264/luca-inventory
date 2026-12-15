@@ -37,6 +37,16 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Reportes de fallos",
+      "to": "self",
+      "note": "Switch, on by default (decision 0007): crash reports to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data)."
+    },
+    {
+      "label": "Olvidar (clave de tus extractos)",
+      "to": "self",
+      "note": "Decision 0008: deletes the document number saved in the secure store; the next locked statement asks again."
     }
   ],
   "render": {

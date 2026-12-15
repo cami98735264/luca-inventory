@@ -1,6 +1,6 @@
 {
   "title": "Primer escaneo",
-  "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done.",
+  "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos).",
   "states": [
     {
       "id": "escaneando",
@@ -9,6 +9,10 @@
     {
       "id": "pausa",
       "label": "Pausa de Gmail"
+    },
+    {
+      "id": "clave-extractos",
+      "label": "Clave de los extractos"
     }
   ],
   "ctas": [
@@ -26,6 +30,16 @@
       "label": "(automático al terminar)",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
       "note": "When every source is done."
+    },
+    {
+      "label": "Abrir extractos",
+      "to": "self",
+      "note": "Decision 0008: opens the statements with the document number, saved encrypted only on this phone (secure store), never synced; their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again."
+    },
+    {
+      "label": "Ahora no",
+      "to": "self",
+      "note": "Statements are skipped; the scan continues. They can be opened later from Tus saldos de hoy."
     }
   ],
   "render": {
@@ -33,6 +47,11 @@
     "schemes": false
   },
   "prototype": [
+    {
+      "state": "clave-extractos",
+      "match": "Abrir extractos",
+      "go": "state:escaneando"
+    },
     {
       "state": "escaneando",
       "after": 2500,

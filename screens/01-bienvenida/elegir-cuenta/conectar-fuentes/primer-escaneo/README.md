@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Primer escaneo**
 
-> Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done.
+> Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos).
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | `escaneando` | Leyendo | <img src="states/escaneando.png" width="160" alt="Primer escaneo: Leyendo"> |
 | `pausa` | Pausa de Gmail | <img src="states/pausa.png" width="160" alt="Primer escaneo: Pausa de Gmail"> |
+| `clave-extractos` | Clave de los extractos | <img src="states/clave-extractos.png" width="160" alt="Primer escaneo: Clave de los extractos"> |
 
 **Dark mode** (first state): <img src="states/escaneando@dark.png" width="160" alt="Primer escaneo, modo oscuro">
 
@@ -25,3 +26,5 @@
 | Seguir en segundo plano | [Inicio](../../../../02-inicio/) | ↪ link | The scan continues; a notification opens the review when it's ready. |
 | Cancelar y revisar lo leído | [Revisa lo que encontramos](../revisar-escaneo/) | ↪ link | Stops reading; what was read so far goes to the review. |
 | (automático al terminar) | [Revisa lo que encontramos](../revisar-escaneo/) | ↪ link | When every source is done. |
+| Abrir extractos | Changes state on this same screen | ↻ state | Decision 0008: opens the statements with the document number, saved encrypted only on this phone (secure store), never synced; their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again. |
+| Ahora no | Changes state on this same screen | ↻ state | Statements are skipped; the scan continues. They can be opened later from Tus saldos de hoy. |

@@ -534,7 +534,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Primer escaneo",
-      "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done.",
+      "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos).",
       "states": [
         {
           "id": "escaneando",
@@ -545,6 +545,11 @@
           "id": "pausa",
           "label": "Pausa de Gmail",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo/states/pausa.png"
+        },
+        {
+          "id": "clave-extractos",
+          "label": "Clave de los extractos",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo/states/clave-extractos.png"
         }
       ],
       "ctas": [
@@ -565,6 +570,18 @@
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
           "note": "When every source is done.",
           "type": "link"
+        },
+        {
+          "label": "Abrir extractos",
+          "to": "self",
+          "note": "Decision 0008: opens the statements with the document number, saved encrypted only on this phone (secure store), never synced; their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again.",
+          "type": "self"
+        },
+        {
+          "label": "Ahora no",
+          "to": "self",
+          "note": "Statements are skipped; the scan continues. They can be opened later from Tus saldos de hoy.",
+          "type": "self"
         }
       ],
       "children": []
@@ -941,6 +958,11 @@
           "png": "02-inicio/por-revisar/states/elegir-cuenta.png"
         },
         {
+          "id": "otra-cuenta",
+          "label": "Pagó desde otra cuenta",
+          "png": "02-inicio/por-revisar/states/otra-cuenta.png"
+        },
+        {
           "id": "vacio",
           "label": "Todo revisado",
           "png": "02-inicio/por-revisar/states/vacio.png"
@@ -968,7 +990,7 @@
         {
           "label": "A otra cuenta mía",
           "to": "system:sheet",
-          "note": "Opens the sheet \"¿A cuál de tus cuentas?\" (state elegir-cuenta; the source account is not listed); saved as a transfer between own accounts, or a card payment if a card is picked, and the route is learned.",
+          "note": "Opens the sheet \"¿A cuál de tus cuentas?\" (state elegir-cuenta; the source account is not listed); saved as a transfer between own accounts, or a card payment if a card is picked, and the route is learned. Accepted by the owner 2026-12-16.",
           "type": "system"
         },
         {
@@ -980,13 +1002,13 @@
         {
           "label": "Sí, guardarlo / No, quitarlo",
           "to": "self",
-          "note": "Only for a low-confidence reading outside the first scan: \"¿Está bien este movimiento?\" (added while building, decision 0005 implementation notes).",
+          "note": "Only for a low-confidence reading outside the first scan: \"¿Está bien este movimiento?\" (accepted by the owner 2026-12-16).",
           "type": "self"
         },
         {
           "label": "Desde qué cuenta pagaste (chips)",
           "to": "self",
-          "note": "Sets the source account of the card payment and learns the route. \"Otra\" waits for the owner (what it means is not decided); the app omits it for now.",
+          "note": "Sets the source account of the card payment and learns the route. \"Otra\" (owner, 2026-12-16) = an account Luca doesn't track: the payment is saved, the card debt goes down, no tracked account loses money (state otra-cuenta).",
           "type": "self"
         },
         {
@@ -2317,6 +2339,18 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Reportes de fallos",
+          "to": "self",
+          "note": "Switch, on by default (decision 0007): crash reports to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data).",
+          "type": "self"
+        },
+        {
+          "label": "Olvidar (clave de tus extractos)",
+          "to": "self",
+          "note": "Decision 0008: deletes the document number saved in the secure store; the next locked statement asks again.",
+          "type": "self"
         }
       ],
       "children": [

@@ -9,7 +9,8 @@ Points for the lawyer to review:
 4. International transfer/transmission basis. The US is on the SIC's adequacy list (Circular Externa 005/2017, num. 3.2). The draft also asks for express authorization (Ley 1581 art. 26(a)) and relies on processor contracts (Decreto 1377/2013 arts. 24-25; Decreto 1074/2015 art. 2.2.2.25.5.1 and following). Check (a) whether Circular 005/2017 is still the current list, (b) whether to adopt the RIPD model clauses under SIC Circular Externa 003 de 2025 (reported by Olarte Moure, https://olartemoure.com/transferencias-internacionales-datos/ — the circular itself was NOT verified from the SIC site), and (c) which compiled article of Decreto 1074 now carries art. 25 of Decreto 1377. The DIAN normograma marks art. 25 as "no compilado".
 5. Minimum age. The draft limits use to people 18+ (Ley 1581 art. 7; Decreto 1377 art. 12). Confirm this, or design a guardian-authorization flow instead.
 6. Retention periods. The values in §10 are proposals; the owner needs to confirm them.
-6b. Crash reports (decision 0007, 2026-12-15): scrubbed diagnostics, processor in the US; provider and on-by-default still open.
+6b. Crash reports (decision 0007, 2026-12-15): scrubbed diagnostics, Sentry (US) as processor, on by default with an in-app switch. Check that on-by-default diagnostics without financial data fit the authorization the user gives at onboarding.
+6c. The responsable is a natural person (the owner, no company yet). Address and phone are still missing (Ley 1581 / Decreto 1377 art. 13 asks for them in the policy).
 7. Cookies/website analytics are out of scope. Add a section if the website uses any.
 8. Consumer-law issues (Ley 1480/2011) and terms of service are out of scope.
 
@@ -40,21 +41,21 @@ Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca,
 
 | | |
 |---|---|
-| Razón social | [RAZÓN SOCIAL] |
+| Nombre (persona natural responsable de Luca) | Cristián Camilo Rodríguez Montealegre |
 | NIT | [NIT] |
 | Domicilio y dirección | [DIRECCIÓN], [CIUDAD], Colombia |
 | Correo para privacidad y habeas data | [CORREO DE PRIVACIDAD] |
 | Teléfono | [TELÉFONO] |
 | Sitio web | https://luca.web-projects.app |
-| Área que atiende tus solicitudes | [ÁREA/PERSONA RESPONSABLE DE PROTECCIÓN DE DATOS] |
+| Quién atiende tus solicitudes | Cristián Camilo Rodríguez Montealegre, directamente |
 
-En esta política, "Luca", "nosotros" o "nos" se refiere a [RAZÓN SOCIAL]. "Tú" eres la persona que usa la app, es decir, el **titular** de los datos.
+En esta política, "Luca", "nosotros" o "nos" se refiere a Cristián Camilo Rodríguez Montealegre, persona natural que desarrolla y opera Luca. "Tú" eres la persona que usa la app, es decir, el **titular** de los datos.
 
 ## 2. Cómo funciona Luca (y por qué importa para tu privacidad)
 
 Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan tus bancos y billeteras (Nequi, Bancolombia, DaviPlata, AV Villas, Lulo Bank, RappiCard y otros). Para eso puedes activar, **una por una y solo si quieres**, estas fuentes:
 
-1. **Tu correo (Gmail u Outlook/Hotmail).** La app, **desde tu celular**, se conecta a tu correo con permiso de solo lectura (Gmail: `gmail.readonly`; Microsoft: `Mail.Read`). Solo procesa los mensajes que vienen de remitentes financieros conocidos. Tus correos **no pasan por los servidores de Luca**. Los tokens de acceso se guardan en el almacén seguro de tu celular (Android Keystore).
+1. **Tu correo (Gmail u Outlook/Hotmail).** La app, **desde tu celular**, se conecta a tu correo con permiso de solo lectura (Gmail: `gmail.readonly`; Microsoft: `Mail.Read`). Solo procesa los mensajes que vienen de remitentes financieros conocidos, incluidos los **extractos en PDF** que tus bancos te envían: la app los abre en tu celular para leer tu saldo y no guarda ni el PDF ni su texto. Como los bancos les ponen de clave tu **número de documento**, la app te lo pide una vez y lo guarda **cifrado solo en tu celular** (puedes borrarlo en *Privacidad y datos*); nunca sale de ahí. Tus correos **no pasan por los servidores de Luca**. Los tokens de acceso se guardan en el almacén seguro de tu celular (Android Keystore).
 2. **Tus SMS bancarios.** Con tu permiso, la app lee los SMS que llegan de tus bancos para registrar cada movimiento. Esto pasa **solo en tu celular**.
 3. **Notificaciones de tus apps de billetera.** Con tu permiso de "acceso a notificaciones", la app lee las notificaciones de las apps financieras que reconoce (por ejemplo, Nequi o DaviPlata). Ignora las demás. Todo pasa **solo en tu celular**.
 4. **Extractos bancarios** que tú importas (PDF, Excel o CSV). Se leen **en tu celular**.
@@ -136,7 +137,7 @@ Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Ajustes*
 
 ### Reportes de fallos
 
-Cuando la app falla, envía un **reporte técnico** para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: nunca lleva montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Puedes apagarlos en *Ajustes > Privacidad*. [CONFIRMAR PROVEEDOR Y SI VIENEN ENCENDIDOS]
+Cuando la app falla, envía un **reporte técnico** a Sentry para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: nunca lleva montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Vienen **encendidos**; puedes apagarlos cuando quieras en *Ajustes > Privacidad y datos > Reportes de fallos*.
 
 ## 7. Datos de Google (Gmail) — uso limitado
 
@@ -166,7 +167,7 @@ Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso 
 | **Groq, Inc.** | Estados Unidos | **Encargado**, solo si eliges "Gratis en la nube" | El texto o audio que dictas |
 | **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo) y Android Block Store | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular. La llave de respaldo va cifrada de extremo a extremo cuando el celular lo permite |
 | **Microsoft Corporation** | Estados Unidos | Proveedor independiente: inicio de sesión con Microsoft y Outlook (tu propio correo) | Igual que Google, directamente desde tu celular |
-| [PROVEEDOR DE REPORTES DE FALLOS: Sentry o Google Firebase Crashlytics, por decidir] | Estados Unidos | **Encargado** | Reportes técnicos de fallos, sin datos financieros (ver *Reportes de fallos*) |
+| **Functional Software, Inc. (Sentry)** | Estados Unidos | **Encargado** | Reportes técnicos de fallos, sin datos financieros (ver *Reportes de fallos*) |
 | Autoridades competentes | Colombia | Solo por obligación legal u orden judicial | Solo lo que podamos entregar; la copia cifrada no la podemos descifrar |
 
 **Cómo aplica la ley colombiana a estos envíos a Estados Unidos:**

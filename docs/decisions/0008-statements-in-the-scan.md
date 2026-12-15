@@ -1,0 +1,25 @@
+# 0008. Statements read during the scan
+
+- **Status:** Accepted by the owner on 2026-12-16 ("Reading statements during the scan: yes").
+- **Affects:** `conectar-fuentes/primer-escaneo` (new state `clave-extractos`, a statement step in each source card), `conectar-fuentes/saldos` (balances prefilled from statements), Privacidad y datos, the Gmail/Outlook queries, `docs/launch/` (privacy policy, Gmail verification), `luca-app` (`@luca/parsers` statement readers, `@luca/app` sources, a PDF adapter).
+
+## Context
+Decision 0005 lets a bank statement set an account's balance. The owner's own mailbox showed that statements already arrive by email every month as password-protected PDFs (Nu, RappiCard, RappiCuenta, AV Villas, Davivienda, Global66), and that Colombian banks use the holder's document number as the password. Asking the user to download and upload them is friction the scan can remove.
+
+## Decision
+1. **What is read.** While scanning a mailbox (first scan and later syncs), each source also lists emails from known statement senders that have a PDF attachment, in the same date range. A statement for November usually arrives in early December, so the default range (1st of this month → today) already finds last month's statement.
+2. **Where.** On the phone, like alerts. The PDF is downloaded, opened with pdf.js and turned into text; the statement readers (`@luca/parsers`, written from real anonymized statements only) extract the balance and its date. **The PDF and its text are not stored**: only the resulting balance anchor and the issuer and date it came from.
+3. **Password.** The first locked statement opens the sheet *Tus extractos tienen clave* (state `clave-extractos`): it explains why, asks for the **número de documento**, and says where it is kept. It is saved **encrypted only on this phone** (Android Keystore through the secure store), never synced, never in the backup, never sent anywhere, and can be deleted in *Privacidad y datos*. *Ahora no* skips statements; the scan continues. A wrong number asks again.
+4. **Which balance wins.** A statement's balance becomes the account's anchor (source `statement`, true at the end of its last day, Bogotá time) **unless the account already has a newer anchor**. A balance the user typed after that date is never overwritten. Tus saldos de hoy then shows it prefilled: *Del extracto del 30 nov* (state `certificado`).
+5. **Progress.** Each source card shows the statements as a step (*2 extractos leídos: Nu y AV Villas*, or *3 extractos con clave* while waiting for the password).
+6. **Unknown documents.** A PDF no reader understands is ignored (not stored, not shown). Readers are added only from real, anonymized documents.
+
+## Implementation notes (2026-12-16, luca-app)
+- Built for the web build and checked: pdf.js + `layoutText` gives the same balances as `pdftotext -layout` on all 37 readable statements in the owner's mailbox.
+- **Android:** Hermes can't run pdf.js; it will run in a hidden WebView. Until that adapter is tested on a device, Android scans skip statements (nothing is downloaded).
+- **Card statements:** the balance read is what the statement bills ("Pago total", "Saldo total"), not installments still to be billed, so a card with cuotas can owe more than the anchor says. The user can correct it in Tus saldos de hoy.
+
+## Consequences
+- Gmail query and Outlook filter include statement senders (financial senders only, as today).
+- Privacy policy and Gmail verification text: statements' PDFs are read on the phone for the balance; the document number is stored encrypted on the phone only.
+- Open technical work: pdf.js runs directly on the web build; on Android it runs inside a hidden WebView (no network), so both platforms share one parser and one text-layout routine. The Android path needs a device test.
