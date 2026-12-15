@@ -191,7 +191,8 @@
         "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
         "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones",
         "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
-        "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo"
+        "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
+        "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos"
       ]
     },
     {
@@ -546,9 +547,60 @@
       ],
       "ctas": [
         {
-          "label": "Ir a mi inicio",
-          "to": "02-inicio",
+          "label": "Continuar",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+          "note": "Asks today's balances (decision 0005) before Inicio.",
           "type": "link"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "title": "Tus saldos de hoy",
+      "summary": "Balance anchors (decision 0005), shown after the first scan and from Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank certificate or statement PDF. Unknown balances are never invented.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Escribir saldos",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/default.png"
+        },
+        {
+          "id": "certificado",
+          "label": "Con un certificado",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/certificado.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Campo de saldo",
+          "to": "system:keyboard",
+          "note": "Numeric keyboard; amount in COP.",
+          "type": "system"
+        },
+        {
+          "label": "Usar un certificado o extracto",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
+          "note": "Same PDF import (password-protected included). The document's balance on its date becomes the anchor; later movements are added. A reader per bank document is written only from a real anonymized sample.",
+          "type": "link"
+        },
+        {
+          "label": "Guardar saldos",
+          "to": "02-inicio",
+          "note": "Saves the anchors; Inicio shows Saldo total from the accounts with a balance.",
+          "type": "link"
+        },
+        {
+          "label": "Ahora no",
+          "to": "02-inicio",
+          "note": "Inicio shows Saldo total as — with Agrega tus saldos.",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
         }
       ],
       "children": []
@@ -595,6 +647,11 @@
           "id": "default",
           "label": "Con movimientos",
           "png": "02-inicio/states/default.png"
+        },
+        {
+          "id": "recien-conectado",
+          "label": "Saldos incompletos y por revisar",
+          "png": "02-inicio/states/recien-conectado.png"
         },
         {
           "id": "vacio",
@@ -673,10 +730,23 @@
           "to": "02-inicio/prestamos",
           "note": "What others owe you and what you owe (decision 0001).",
           "type": "child"
+        },
+        {
+          "label": "N movimientos por revisar",
+          "to": "02-inicio/por-revisar",
+          "note": "Shown only when there are drafts (decision 0005).",
+          "type": "child"
+        },
+        {
+          "label": "Sin contar N cuentas · Agregar",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+          "note": "Saldo total adds only accounts with a known balance; never invents one (decision 0005). With no balance at all it shows — · Agrega tus saldos para ver tu total.",
+          "type": "link"
         }
       ],
       "children": [
         "02-inicio/notificaciones",
+        "02-inicio/por-revisar",
         "02-inicio/prestamos",
         "02-inicio/tarjeta"
       ]
@@ -709,6 +779,68 @@
           "label": "Ajustes (engranaje)",
           "to": "06-perfil/preferencias-notificaciones",
           "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "02-inicio/por-revisar",
+      "parent": "02-inicio",
+      "title": "Por revisar",
+      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Con pendientes",
+          "png": "02-inicio/por-revisar/states/default.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Todo revisado",
+          "png": "02-inicio/por-revisar/states/vacio.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Sí, es mi RappiCard",
+          "to": "self",
+          "note": "Confirms the card payment; the route Lulo → RappiCard is remembered and later payments are recorded automatically (decision 0003).",
+          "type": "self"
+        },
+        {
+          "label": "No, es un gasto",
+          "to": "self",
+          "note": "Saved as an expense; category asked inline.",
+          "type": "self"
+        },
+        {
+          "label": "A otra persona",
+          "to": "self",
+          "note": "Expense; category asked inline.",
+          "type": "self"
+        },
+        {
+          "label": "A otra cuenta mía",
+          "to": "system:sheet",
+          "note": "Account picker; saved as a transfer between own accounts.",
+          "type": "system"
+        },
+        {
+          "label": "Se la presté",
+          "to": "self",
+          "note": "Loan given (decision 0001).",
+          "type": "self"
+        },
+        {
+          "label": "Desde qué cuenta pagaste (chips)",
+          "to": "self",
+          "note": "Sets the source account of the card payment.",
+          "type": "self"
         },
         {
           "label": "Volver",

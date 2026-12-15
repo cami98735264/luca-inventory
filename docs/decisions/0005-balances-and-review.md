@@ -1,0 +1,40 @@
+# 0005. Real balances and the review queue
+
+- **Status:** Accepted by the owner on 2026-12-15 (balances, including certificates and statements); the review queue follows from 0004.
+- **Affects:** Inicio, first scan, new screens `02-inicio/por-revisar` and `01-bienvenida/elegir-cuenta/conectar-fuentes/saldos`, the data model (account balance anchor), `luca-app` (`@luca/db`, `@luca/app`).
+
+## Context
+
+The first real test (owner's phone, Gmail, 2026-12-15) showed two problems:
+
+1. **Saldo total was invented.** Bank alerts say what came in and what went out, almost never how much is in the account. Luca started every account at $0 and added 60 days of movements, so "Saldo total $5.496.319" and the card's "Debes $2.721.243" meant nothing.
+2. **Doubtful movements were invisible.** Movements saved as drafts (decision 0004: low confidence, a first card payment to confirm, a Bre-B transfer whose recipient may be the user) were excluded from every list and total, and no screen showed them. The two real Lulo → RappiCard payments and the user's outgoing Bre-B transfers disappeared, so "Debes" was too high and "Salió en diciembre" too low.
+
+## Decision
+
+### 1. Every balance has an anchor
+- Each account and card gets a **balance anchor**: an amount the user (or a document) confirmed, and the moment it was true. The balance shown = anchor + confirmed movements after that moment. Movements before the anchor stay in the history and the charts but don't change the balance.
+- **Where anchors come from:**
+  - **The user:** right after the first scan, the new screen **Tus saldos de hoy** asks once per account "¿Cuánto tienes hoy?" and once per card "¿Cuánto debes hoy?". Each can be skipped.
+  - **A bank certificate or statement** (owner's request): "Usar un certificado o extracto" imports a PDF (password-protected ones included, as in `importar-extracto`). Colombian bank certificates and statements state the balance on a date; Luca uses that as the anchor and adds the movements after it. As with alerts, a reader for each bank's document is written **only from a real, anonymized sample** of that document.
+  - Editing a balance later (account detail) sets a new anchor.
+- **Unknown balances are never invented:**
+  - No account has a balance yet → Saldo total shows **"—"** with "Agrega tus saldos para ver tu total".
+  - Some accounts have one → Saldo total adds only those, and the pill says **"Sin contar {n} cuentas · Agregar"**.
+  - A card with no known debt shows **"Agrega lo que debes"** instead of an amount.
+  - "Entró / Salió en {mes}" don't need balances and are always shown.
+
+### 2. Por revisar
+- New screen **Por revisar** (`02-inicio/por-revisar`) lists everything waiting on the user, each as a `draft-record` with one `draft-record-question` and quick answers (the pattern of Cuéntale's review):
+  - **First card payment of a route** (e.g. Lulo → RappiCard): "¿Este pago es de una tarjeta de crédito tuya?" → *Sí, es mi tarjeta* / *No, es un gasto*. Same wording as `detalle-movimiento#confirmar-pago-tarjeta`.
+  - **Money sent by transfer** (Bre-B, Transfiya, "Descuento Transferencia"): "¿A quién le enviaste esta plata?" → *A otra persona* (spending, category asked next) / *A otra cuenta mía* (transfer; picks the account) / *Se la presté* (loan, decision 0001).
+  - **A card payment whose source account is unknown** (RappiCard receipt with no matching bank alert): "¿Desde qué cuenta pagaste?" → account chips.
+  - **An alert no reader understood** that looks like money: shows the alert's first line, with *Agregar a mano* / *Ignorar*.
+- **Inicio** shows a quiet row above the cards line, "{n} movimientos por revisar", when there are any (state `recien-conectado`). Notifications can link to the same screen.
+- **Totals:** a draft still affects nothing until answered, but it is never hidden: Movimientos shows drafts with a "Por revisar" tag, and the totals' fine print says how many are pending.
+
+## Consequences
+- Data model: `account.balance_anchor_cents`, `account.balance_anchor_at`, `account.balance_source` (`user | certificate | statement`) replace the meaning of `opening_balance_cents` (kept for cash and manual accounts, where the anchor is the opening balance).
+- New screens: `02-inicio/por-revisar` (states `default`, `vacio`), `01-bienvenida/elegir-cuenta/conectar-fuentes/saldos` (states `default`, `certificado`); Inicio gains state `recien-conectado`; `primer-escaneo#listo` continues to Tus saldos de hoy.
+- The first scan reads 90 days, as `primer-escaneo` already says (the first app build read 60).
+- Certificate and statement readers wait for real samples, like alert readers.

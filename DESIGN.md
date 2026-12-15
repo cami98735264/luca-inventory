@@ -684,7 +684,7 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 - **`button-primary`**: one per screen, for the main action. Pill, `primary-strong`, 54 px. `-pressed` turns Forest; `-disabled` is sunken grey with an Ink-muted label and disabled semantics.
 - **`button-secondary`**, **`button-text`**: supporting and low-emphasis actions.
 - **`card`**, **`stat-tile`**: containers; stat tiles show one number (`amount-lg`), a label and a change indicator with an arrow icon (never colour alone).
-- **`card-balance`** + **`card-balance-meta`**: the Forest hero on Inicio. Total balance in `amount-display`, month income/expense below. With no source connected it shows "—" (never `$0`, which reads as "you have no money"), no bank icons, and "Conecta una fuente para ver tu saldo".
+- **`card-balance`** + **`card-balance-meta`**: the Forest hero on Inicio. Total balance in `amount-display`, month income/expense below. With no source connected it shows "—" (never `$0`, which reads as "you have no money"), no bank icons, and "Conecta una fuente para ver tu saldo". Decision 0005: it adds only accounts with a known balance (anchor). With none known it shows "—" and "Agrega tus saldos para ver tu total"; with some unknown, the pill reads "Sin contar {n} cuentas · Agregar". A card with unknown debt reads "Agrega lo que debes". Never an invented amount.
 - **`transaction-row`**, **`transaction-row-meta`**, **`amount-income`**, **`amount-expense`**: the core list item.
 - **`category-chip`** / **`-selected`**: filters. **`segmented-control`** / **`-active`**: period switches (Semana, Mes, Año).
 - **`insight-banner`** (+ **`insight-banner-action`**): one observation with a coral dot, Ink text and one action. Max one per screen.

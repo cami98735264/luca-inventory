@@ -13,8 +13,9 @@
   ],
   "ctas": [
     {
-      "label": "Ir a mi inicio",
-      "to": "02-inicio"
+      "label": "Continuar",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "Asks today's balances (decision 0005) before Inicio."
     }
   ],
   "render": {

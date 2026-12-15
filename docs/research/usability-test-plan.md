@@ -47,7 +47,7 @@ Expected: "se pierden" and "no". Record the exact words.
 **Tarea 2: conectar el correo (Q3)**
 > Te llegan los avisos de tu banco al correo de Gmail. Haz que Luca los lea.
 
-Success: Gmail connected, then Continuar, then the first scan reaches "Ir a mi inicio". **Ask:**
+Success: Gmail connected, then Continuar, then the first scan, its "Continuar", and Tus saldos de hoy. **Ask:**
 > ¿Qué crees que puede ver Luca de tu correo? · Del 1 al 5, ¿qué tan tranquilo te sientes dándole acceso?
 
 **Tarea 3: contar un gasto en efectivo (Q4)**

@@ -7,6 +7,10 @@
       "label": "Con movimientos"
     },
     {
+      "id": "recien-conectado",
+      "label": "Saldos incompletos y por revisar"
+    },
+    {
       "id": "vacio",
       "label": "Sin movimientos"
     },
@@ -69,10 +73,27 @@
       "label": "Préstamos",
       "to": "02-inicio/prestamos",
       "note": "What others owe you and what you owe (decision 0001)."
+    },
+    {
+      "label": "N movimientos por revisar",
+      "to": "02-inicio/por-revisar",
+      "note": "Shown only when there are drafts (decision 0005)."
+    },
+    {
+      "label": "Sin contar N cuentas · Agregar",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "Saldo total adds only accounts with a known balance; never invents one (decision 0005). With no balance at all it shows — · Agrega tus saldos para ver tu total."
     }
   ],
   "render": {
     "height": 1120,
     "schemes": true
-  }
+  },
+  "prototype": [
+    {
+      "state": "recien-conectado",
+      "match": "3 movimientos por revisar",
+      "go": "02-inicio/por-revisar#default"
+    }
+  ]
 }

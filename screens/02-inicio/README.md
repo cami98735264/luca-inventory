@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Con movimientos | <img src="states/default.png" width="160" alt="Inicio: Con movimientos"> |
+| `recien-conectado` | Saldos incompletos y por revisar | <img src="states/recien-conectado.png" width="160" alt="Inicio: Saldos incompletos y por revisar"> |
 | `vacio` | Sin movimientos | <img src="states/vacio.png" width="160" alt="Inicio: Sin movimientos"> |
 | `error-sincronizacion` | Fuente con error | <img src="states/error-sincronizacion.png" width="160" alt="Inicio: Fuente con error"> |
 | `texto-grande` | Texto grande (200 %) | <img src="states/texto-grande.png" width="160" alt="Inicio: Texto grande (200 %)"> |
@@ -35,9 +36,12 @@
 | Tab bar | Bottom tab bar (Inicio, Movimientos, Estadísticas, Perfil) | ▦ tabs | Movimientos, Estadísticas, Perfil. |
 | Tarjetas | [Tarjeta de crédito](tarjeta/) | ⤵ child | Card debt and due date, apart from the balance (decision 0003). |
 | Préstamos | [Préstamos](prestamos/) | ⤵ child | What others owe you and what you owe (decision 0001). |
+| N movimientos por revisar | [Por revisar](por-revisar/) | ⤵ child | Shown only when there are drafts (decision 0005). |
+| Sin contar N cuentas · Agregar | [Tus saldos de hoy](../01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/) | ↪ link | Saldo total adds only accounts with a known balance; never invents one (decision 0005). With no balance at all it shows — · Agrega tus saldos para ver tu total. |
 
 ## Child screens
 
 - [Notificaciones](notificaciones/): Inbox of in-app notices: new income, budget warnings, renewals, weekly summary, sync problems.
+- [Por revisar](por-revisar/): Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered.
 - [Préstamos](prestamos/): Loans between people (decision 0001), grouped into Te deben and Debes with totals. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.
 - [Tarjeta de crédito](tarjeta/): One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).

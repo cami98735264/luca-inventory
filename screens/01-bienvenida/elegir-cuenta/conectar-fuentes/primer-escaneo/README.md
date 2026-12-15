@@ -22,4 +22,4 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Ir a mi inicio | [Inicio](../../../../02-inicio/) | ↪ link |  |
+| Continuar | [Tus saldos de hoy](../saldos/) | ↪ link | Asks today's balances (decision 0005) before Inicio. |

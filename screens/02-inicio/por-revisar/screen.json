@@ -1,0 +1,61 @@
+{
+  "title": "Por revisar",
+  "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Con pendientes"
+    },
+    {
+      "id": "vacio",
+      "label": "Todo revisado"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Sí, es mi RappiCard",
+      "to": "self",
+      "note": "Confirms the card payment; the route Lulo → RappiCard is remembered and later payments are recorded automatically (decision 0003)."
+    },
+    {
+      "label": "No, es un gasto",
+      "to": "self",
+      "note": "Saved as an expense; category asked inline."
+    },
+    {
+      "label": "A otra persona",
+      "to": "self",
+      "note": "Expense; category asked inline."
+    },
+    {
+      "label": "A otra cuenta mía",
+      "to": "system:sheet",
+      "note": "Account picker; saved as a transfer between own accounts."
+    },
+    {
+      "label": "Se la presté",
+      "to": "self",
+      "note": "Loan given (decision 0001)."
+    },
+    {
+      "label": "Desde qué cuenta pagaste (chips)",
+      "to": "self",
+      "note": "Sets the source account of the card payment."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "selector": ".question .chip",
+      "go": "state:vacio"
+    }
+  ]
+}

@@ -75,6 +75,14 @@ Luca is a **smart, calm friend who's good with money**.
 | Before Google's permission | Google te va a pedir permiso. Verás un aviso que dice que Luca podrá “ver tus mensajes de correo electrónico”. Es el permiso de solo lectura más pequeño que ofrece Google. |
 | Voice capture, finish | Terminar |
 | Balance with nothing connected | — · Conecta una fuente para ver tu saldo |
+| Balance, no balance known yet | — · Agrega tus saldos para ver tu total |
+| Balance, some accounts unknown | Sin contar 2 cuentas · Agregar |
+| Ask for balances (title) | Tus saldos de hoy. Las alertas dicen qué entra y qué sale, pero casi nunca cuánto tienes. Dinos tu saldo una vez y Luca lo mantiene al día. |
+| Ask a balance / a card debt | ¿Cuánto tienes hoy? · ¿Cuánto debes hoy? |
+| Card with unknown debt | RappiCard · Agrega lo que debes |
+| Review queue row (Inicio) | 3 movimientos por revisar · No cuentan en tus totales hasta que respondas |
+| Review: money sent | ¿A quién le enviaste esta plata? A otra persona · A otra cuenta mía · Se la presté |
+| Review: all done | Todo al día. No hay movimientos por revisar. |
 | Inicio, card line | Tarjetas · Debes $1.230.000 · paga antes del 5 de enero |
 | Inicio, loans line | Préstamos · Te deben $50.000 · debes $38.000 |
 | Loan tags | Te debe · Debes |

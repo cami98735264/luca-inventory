@@ -39,3 +39,4 @@
 - [Permiso de notificaciones](permiso-notificaciones/): Android pre-permission explainer for notification access, with an example Nequi notification. Android only.
 - [Permiso de SMS](permiso-sms/): Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only.
 - [Primer escaneo](primer-escaneo/): First import after connecting sources: progress while reading the last 90 days, then a summary of detected accounts.
+- [Tus saldos de hoy](saldos/): Balance anchors (decision 0005), shown after the first scan and from Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank certificate or statement PDF. Unknown balances are never invented.

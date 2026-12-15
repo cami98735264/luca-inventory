@@ -1,0 +1,51 @@
+{
+  "title": "Tus saldos de hoy",
+  "summary": "Balance anchors (decision 0005), shown after the first scan and from Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank certificate or statement PDF. Unknown balances are never invented.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Escribir saldos"
+    },
+    {
+      "id": "certificado",
+      "label": "Con un certificado"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Campo de saldo",
+      "to": "system:keyboard",
+      "note": "Numeric keyboard; amount in COP."
+    },
+    {
+      "label": "Usar un certificado o extracto",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
+      "note": "Same PDF import (password-protected included). The document's balance on its date becomes the anchor; later movements are added. A reader per bank document is written only from a real anonymized sample."
+    },
+    {
+      "label": "Guardar saldos",
+      "to": "02-inicio",
+      "note": "Saves the anchors; Inicio shows Saldo total from the accounts with a balance."
+    },
+    {
+      "label": "Ahora no",
+      "to": "02-inicio",
+      "note": "Inicio shows Saldo total as — with Agrega tus saldos."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Usar un certificado o extracto",
+      "go": "state:certificado"
+    }
+  ]
+}
