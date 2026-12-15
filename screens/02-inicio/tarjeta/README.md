@@ -26,4 +26,5 @@
 | Guardar pago | Changes state on this same screen | ↻ state | Saves a card payment (transfer) and returns to default. |
 | Fila de movimiento | [Detalle de movimiento](../../03-movimientos/detalle-movimiento/) | ↪ link |  |
 | Ver las 18 compras | [Movimientos](../../03-movimientos/) | ↪ link | Filtered to this card since the last cut-off. |
+| Organizar esta tarjeta | [Detalle de cuenta](../../06-perfil/cuentas-y-fuentes/detalle-cuenta/) | ↪ link | Same Organizar options as any account (decision 0009). |
 | Volver | Back to the previous screen | ← back |  |

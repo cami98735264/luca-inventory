@@ -13,6 +13,14 @@
     {
       "id": "sin-nuevos",
       "label": "Nada nuevo"
+    },
+    {
+      "id": "confirmar-quitar",
+      "label": "Confirmar quitar"
+    },
+    {
+      "id": "salir",
+      "label": "Salir sin guardar"
     }
   ],
   "ctas": [
@@ -52,7 +60,7 @@
     {
       "label": "Guardar N movimientos",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
-      "note": "Selected → confirmed (or draft if a question is unanswered); deselected → dismissed."
+      "note": "Selected → confirmed (or draft if a question is unanswered); deselected → dismissed. If some are left out, opens confirmar-quitar first (principle P2)."
     },
     {
       "label": "Volver",
@@ -67,6 +75,16 @@
       "label": "Elegir otras fechas",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
       "note": "State sin-nuevos."
+    },
+    {
+      "label": "Quitar y guardar",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "State confirmar-quitar: dismisses the unticked ones for good and saves the rest."
+    },
+    {
+      "label": "Volver (con cambios)",
+      "to": "self",
+      "note": "Back with edits, answers or unticked rows opens salir (principle P6); Salir leaves, the movements wait for the next review."
     }
   ],
   "render": {

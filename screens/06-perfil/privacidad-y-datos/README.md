@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | `con-cuenta` | Con cuenta | <img src="states/con-cuenta.png" width="160" alt="Privacidad y datos: Con cuenta"> |
 | `sin-cuenta` | Sin cuenta | <img src="states/sin-cuenta.png" width="160" alt="Privacidad y datos: Sin cuenta"> |
+| `olvidar-clave` | Olvidar la clave | <img src="states/olvidar-clave.png" width="160" alt="Privacidad y datos: Olvidar la clave"> |
 
 **Dark mode** (first state): <img src="states/con-cuenta@dark.png" width="160" alt="Privacidad y datos, modo oscuro">
 
@@ -29,7 +30,7 @@
 | Política de privacidad | `system:web` | ⚙ system |  |
 | Volver | Back to the previous screen | ← back |  |
 | Reportes de fallos | Changes state on this same screen | ↻ state | Switch, on by default (decision 0007): crash reports to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data). |
-| Olvidar (clave de tus extractos) | Changes state on this same screen | ↻ state | Decision 0008: deletes the document number saved in the secure store; the next locked statement asks again. |
+| Olvidar (clave de tus extractos) | Changes state on this same screen | ↻ state | Decision 0008: deletes the document number saved in the secure store; the next locked statement asks again. Opens olvidar-clave first (principle P2). |
 
 ## Child screens
 

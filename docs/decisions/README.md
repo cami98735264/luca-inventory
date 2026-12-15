@@ -17,8 +17,9 @@ Decisions that change the product, the data model or the architecture. Each has 
 | 0006 | Scan flow: choose dates (default 1st of this month → today), live per-source progress (rate-limit pauses shown), review every found movement before saving (all selected, editable; deselected ones dismissed for good) | Accepted | [0006-scan-flow.md](0006-scan-flow.md) |
 | 0007 | Crash reports ship (Sentry, on by default, scrubbed on the phone: no amounts, names, alert text or Gmail data); Gmail-derived movements go into the end-to-end encrypted backup like any other | Accepted | [0007-crash-reports-and-backup-scope.md](0007-crash-reports-and-backup-scope.md) |
 | 0008 | Statements read during the scan: statement PDFs from known senders are opened on the phone (document number asked once, stored encrypted only on the phone) and their balances become anchors unless a newer one exists | Accepted | [0008-statements-in-the-scan.md](0008-statements-in-the-scan.md) |
+| 0009 | Organizing detected accounts: every detected account/card opens Detalle de cuenta with Cambiar nombre, Unir con otra cuenta (confirmed) and Dejar de seguir (undoable; hidden from totals, future alerts ignored, never recreated) | Accepted | [0009-organizing-detected-accounts.md](0009-organizing-detected-accounts.md) |
 | A3 | Android first. iPhone later (Apple developer programme, Sign in with Apple, iPhone alert workarounds) | Accepted | [../architecture/stack.md](../architecture/stack.md#decisions) |
 
-0001–0003 and A1–A3 were accepted by the owner on 2026-12-14, 0004, 0005, 0006 and 0007 on 2026-12-15, 0008 on 2026-12-16.
+0001–0003 and A1–A3 were accepted by the owner on 2026-12-14, 0004, 0005, 0006 and 0007 on 2026-12-15, 0008 on 2026-12-16, 0009 on 2026-12-15 (owner's reply dated by the server clock).
 
 When a decision is accepted, change its status here and in its file, then update every screen, doc and index it affects in the same commit.

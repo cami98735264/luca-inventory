@@ -85,7 +85,8 @@ Amounts are **integers in centavos** (`amount_cents`). Some bank alerts show `$5
 ```
 account(id, institution, kind: savings|checking|wallet|credit_card|cash, name, last4?, currency='COP',
         opening_balance_cents, archived,       -- for a credit_card the balance is debt, never added to Saldo total
-        balance_anchor_cents, balance_anchor_at, balance_source)  -- decision 0005: user | certificate | statement; null = unknown, never invented
+        balance_anchor_cents, balance_anchor_at, balance_source,  -- decision 0005: user | certificate | statement; null = unknown, never invented
+        merged_into_id, unfollowed_at)  -- decision 0009: merged alias (alerts with its digits land in the target) / stopped following (hidden, never recreated)
 credit_card(account_id, cutoff_day, due_day, limit_cents?)   -- see decisions/0003
 statement(…)  installment_plan(…)                              -- see decisions/0003
 source(id, kind: gmail|outlook|sms|notification|statement|forwarding|voice|manual, status, last_seen_at)

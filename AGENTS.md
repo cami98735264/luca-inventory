@@ -42,14 +42,15 @@ docs/brand/voice-and-tone.md
 logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg, luca-icon.svg
 logos/archive/             ← retired v1 logos (never use)
 docs/architecture/          ← system shape (local-first), components, data model, security, open questions; stack.md = accepted stack + free-tier budget
-docs/decisions/             ← decision log (README.md) + records: 0001 loans, 0002 categories, 0003 credit cards, 0004 app architecture, 0005 balances and review queue, 0006 scan flow, 0007 crash reports and backup scope, 0008 statements in the scan; A1 stack, A2 backup keys, A3 Android first (all accepted)
+docs/decisions/             ← decision log (README.md) + records: 0001 loans, 0002 categories, 0003 credit cards, 0004 app architecture, 0005 balances and review queue, 0006 scan flow, 0007 crash reports and backup scope, 0008 statements in the scan, 0009 organizing detected accounts; A1 stack, A2 backup keys, A3 Android first (all accepted)
 docs/launch/                ← launch paperwork drafts (privacy policy, Play SMS, Gmail, Microsoft); not submitted
+docs/audits/                ← dated UX audits against P1–P12 (finding IDs, status); update a status when you fix one
 docs/research/              ← expert review (findings, open decisions), usability test plan (postponed) + results template
 assets/third-party/        ← official third-party logos used in mockups + README with the source of each file
 tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),
                              tailwind.theme.css (Tailwind v4), tailwind.theme.json (Tailwind v3),
                              themes.css ([data-theme] overrides), themes.json
-docs/design/               ← color-schemes.md, dark-mode.md, motion.md, text-scaling.md, data-visualization.md,
+docs/design/               ← ux-principles.md (P1–P12, check every screen), color-schemes.md, dark-mode.md, motion.md, text-scaling.md, data-visualization.md,
                              voice-and-ai-setup.md, component-library.md
                              (account/offline patterns + third-party mark rules live in DESIGN.md → Components)
 screens/                   ← SCREEN TREE: folder = screen, sub-folder = screen opened by a CTA, states/ = renders.
@@ -78,7 +79,8 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 
 **Every change must be reflected everywhere it appears in the repository, in the same commit.** A change is not done until every item that mentions, shows or depends on it matches. Before committing, go through this checklist:
 
-0. **Remember the app consumes this repo.** Changes to `tokens/`, logos, `assets/third-party/` or screen specs reach luca-app when its `design/` submodule is bumped and `pnpm tokens` runs there. Keep file names and token names stable, or say in the commit message what was renamed.
+0. **Check the UX principles.** Every new or changed screen, state or flow passes [`docs/design/ux-principles.md`](docs/design/ux-principles.md) P1–P12 (control over what Luca creates, undo/confirm, a way into every number, all states, back behaviour, honest data…). Record any gap you leave open in the newest [`docs/audits/`](docs/audits/) file, and mark findings you fix.
+0b. **Remember the app consumes this repo.** Changes to `tokens/`, logos, `assets/third-party/` or screen specs reach luca-app when its `design/` submodule is bumped and `pnpm tokens` runs there. Keep file names and token names stable, or say in the commit message what was renamed.
 1. **Search the whole repo** for the old wording, names, values, file names and behaviour (`grep -rn`), including Spanish UI copy. Update or remove every hit except historical records (`docs/research/*` findings, `logos/archive/`).
 2. **Design system:** `DESIGN.md` (tokens and rationale), `themes.yaml`, then `npm run build:tokens`.
 3. **Screens:** the affected `screens/**/screen.html` + `screen.json` (states, CTAs, `prototype` hotspots), then `npm run build:screens`, `npm run render:screens` and `npm run pdf:screens`.

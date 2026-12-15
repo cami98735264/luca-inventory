@@ -17,6 +17,7 @@
 | `elegir-cuenta` | A otra cuenta mía | <img src="states/elegir-cuenta.png" width="160" alt="Por revisar: A otra cuenta mía"> |
 | `otra-cuenta` | Pagó desde otra cuenta | <img src="states/otra-cuenta.png" width="160" alt="Por revisar: Pagó desde otra cuenta"> |
 | `vacio` | Todo revisado | <img src="states/vacio.png" width="160" alt="Por revisar: Todo revisado"> |
+| `quitado` | Movimiento quitado | <img src="states/quitado.png" width="160" alt="Por revisar: Movimiento quitado"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Por revisar, modo oscuro">
 
@@ -32,3 +33,4 @@
 | Sí, guardarlo / No, quitarlo | Changes state on this same screen | ↻ state | Only for a low-confidence reading outside the first scan: "¿Está bien este movimiento?" (accepted by the owner 2026-12-16). |
 | Desde qué cuenta pagaste (chips) | Changes state on this same screen | ↻ state | Sets the source account of the card payment and learns the route. "Otra" (owner, 2026-12-16) = an account Luca doesn't track: the payment is saved, the card debt goes down, no tracked account loses money (state otra-cuenta). |
 | Volver | Back to the previous screen | ← back |  |
+| Deshacer (toast) | Changes state on this same screen | ↻ state | After "No, quitarlo": brings the movement back to the queue for 6 s (principle P2). |

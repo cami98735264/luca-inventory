@@ -38,7 +38,7 @@
 
 - [Apariencia](apariencia/): Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md.
 - [Tu cuenta](cuenta/): Account details. Signed-in: provider, backup status, devices, sign out, delete account. Offline: what is stored and the risk, with a backup CTA.
-- [Cuentas y fuentes](cuentas-y-fuentes/): Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances.
+- [Cuentas y fuentes](cuentas-y-fuentes/): Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again.
 - [Inteligencia artificial](inteligencia-artificial/): Choose the AI engine that turns voice/text into records: on the phone, free cloud, or the user's own key. Opened as a 2-step wizard the first time the voice button is used, and as a setting from Perfil.
 - [Notificaciones](preferencias-notificaciones/): Which notices Luca sends. Sync problems are always on because they affect data completeness.
 - [Presupuestos y metas](presupuestos-y-metas/): Budgets per category with pace and overspend (warning, never error), and savings goals with projections.

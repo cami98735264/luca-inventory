@@ -9,6 +9,10 @@
     {
       "id": "sin-cuenta",
       "label": "Sin cuenta"
+    },
+    {
+      "id": "olvidar-clave",
+      "label": "Olvidar la clave"
     }
   ],
   "ctas": [
@@ -46,7 +50,7 @@
     {
       "label": "Olvidar (clave de tus extractos)",
       "to": "self",
-      "note": "Decision 0008: deletes the document number saved in the secure store; the next locked statement asks again."
+      "note": "Decision 0008: deletes the document number saved in the secure store; the next locked statement asks again. Opens olvidar-clave first (principle P2)."
     }
   ],
   "render": {

@@ -1,6 +1,6 @@
 {
   "title": "Cuentas y fuentes",
-  "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances.",
+  "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again.",
   "states": [
     {
       "id": "default",
@@ -9,6 +9,10 @@
     {
       "id": "fuente-con-error",
       "label": "Fuente desconectada"
+    },
+    {
+      "id": "cuenta-dejada",
+      "label": "Dejaste de seguir una cuenta"
     }
   ],
   "ctas": [
@@ -17,14 +21,19 @@
       "to": "06-perfil/cuentas-y-fuentes/detalle-fuente"
     },
     {
+      "label": "Buscar movimientos nuevos",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
+      "note": "Reads new alerts from every connected source after onboarding (audit A-08)."
+    },
+    {
       "label": "Agregar fuente",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "note": "Same hub as onboarding, opened from settings."
     },
     {
       "label": "Cuenta detectada",
-      "to": "03-movimientos",
-      "note": "Movements filtered to that account."
+      "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
+      "note": "Rename, merge, stop following, fix the balance, see its movements (decision 0009)."
     },
     {
       "label": "Volver",
@@ -34,6 +43,16 @@
       "label": "RappiCard",
       "to": "02-inicio/tarjeta",
       "note": "Cards hold debt and are listed apart from the money you have (decision 0003). Official RappiCard icon from assets/third-party/banks."
+    },
+    {
+      "label": "Deshacer (toast)",
+      "to": "self",
+      "note": "State cuenta-dejada: follows the account again; nothing was lost."
+    },
+    {
+      "label": "Volver a seguir",
+      "to": "self",
+      "note": "Moves the account back to Cuentas detectadas; movements received meanwhile count again."
     }
   ],
   "render": {
@@ -47,7 +66,7 @@
     },
     {
       "selector": "button + p.group-title + .menu .mi",
-      "go": "03-movimientos"
+      "go": "06-perfil/cuentas-y-fuentes/detalle-cuenta"
     }
   ]
 }

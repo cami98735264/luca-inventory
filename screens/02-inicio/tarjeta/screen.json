@@ -32,6 +32,11 @@
       "note": "Filtered to this card since the last cut-off."
     },
     {
+      "label": "Organizar esta tarjeta",
+      "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
+      "note": "Same Organizar options as any account (decision 0009)."
+    },
+    {
       "label": "Volver",
       "to": "back"
     }

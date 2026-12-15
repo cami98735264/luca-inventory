@@ -19,13 +19,15 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 - [Dark mode](docs/design/dark-mode.md): dark variant of every scheme, principles (elevation = lighter, light buttons with dark labels, brand-ink), Bosque dark values, what the build checks
 - [Colour schemes](docs/design/color-schemes.md): 5 user-selectable schemes (Bosque default, Café, Caribe, Orquídea, Páramo), which 10 tokens they may override, what never changes, settings UX, how to add one
 - [themes.yaml](themes.yaml): SOURCE of colour-scheme override values
+- [UX principles](docs/design/ux-principles.md): P1–P12, the rules every screen is checked against (control over what Luca creates, undo/confirm, a way into every number, full states, predictable back, honest data, consistency, accessibility, forms, privacy controls, overridable automation)
+- [UX audit 2026-12-15](docs/audits/2026-12-15-ux-audit.md): 170 findings across design and app, each with principle, severity, proposed fix and status; 18 need an owner decision
 - [Data visualization](docs/design/data-visualization.md): chart types per question, colour-blind-safe chart palette, formatting, accessibility
 - [Voice capture and AI setup](docs/design/voice-and-ai-setup.md): screen-by-screen UX flows for "Cuéntale a Luca" and the AI setup wizard, states and errors
 - [Architecture](docs/architecture/README.md): local-first system shape, components (phone vs Cloudflare), data model, sync and backup encryption, open questions
 - App code: [luca-app](https://github.com/cami98735264/luca-app) (private) mounts this repo as `design/` and generates its tokens from `tokens/`
 - [Stack](docs/architecture/stack.md): Expo/React Native + Cloudflare Workers/D1/Durable Objects/Email Workers, free-tier budget, non-free costs, alternatives
 - [Launch paperwork](docs/launch/README.md): drafts of the privacy policy (Spanish, Ley 1581), Play SMS permissions declaration, Gmail OAuth verification (CASA analysis), Microsoft publisher verification; not submitted
-- [Decision log](docs/decisions/README.md): product and architecture decisions with status (0001 loans, 0002 categories, 0003 credit cards, 0005 balances and review queue, 0006 scan flow (dates, progress, review before saving), 0007 crash reports and backup scope, 0008 statements read during the scan, 0004 app architecture (layers, alert pipeline, 30-day raw alert text on the phone), A1 stack, A2 backup keys, A3 Android first — all accepted 2026-12-14)
+- [Decision log](docs/decisions/README.md): product and architecture decisions with status (0001 loans, 0002 categories, 0003 credit cards, 0005 balances and review queue, 0006 scan flow (dates, progress, review before saving), 0007 crash reports and backup scope, 0008 statements read during the scan, 0009 organizing detected accounts (rename, merge, stop following), 0004 app architecture (layers, alert pipeline, 30-day raw alert text on the phone), A1 stack, A2 backup keys, A3 Android first — all accepted 2026-12-14)
 - [Component library](docs/design/component-library.md): design-phase recommendation (shadcn/ui or React Native Reusables, Lucide, Recharts/Victory Native) and component mapping; not implemented
 - [Voice and tone](docs/brand/voice-and-tone.md): personality, es-CO copy rules, money/date formatting, microcopy library
 

@@ -1,0 +1,77 @@
+{
+  "title": "Detalle de cuenta",
+  "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Cuenta"
+    },
+    {
+      "id": "cambiar-nombre",
+      "label": "Cambiar nombre"
+    },
+    {
+      "id": "unir",
+      "label": "Elegir con cuál unir"
+    },
+    {
+      "id": "confirmar-unir",
+      "label": "Confirmar unión"
+    },
+    {
+      "id": "dejar-de-seguir",
+      "label": "Confirmar dejar de seguir"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Ver movimientos",
+      "to": "03-movimientos",
+      "note": "Movements filtered to this account."
+    },
+    {
+      "label": "Corregir saldo",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "Tus saldos de hoy, focused on this account; the new value becomes the anchor (decision 0005)."
+    },
+    {
+      "label": "Cambiar nombre",
+      "to": "self",
+      "note": "Opens cambiar-nombre. Name only; institution and digits stay."
+    },
+    {
+      "label": "Unir con otra cuenta",
+      "to": "self",
+      "note": "Opens unir: only accounts of the same institution and kind. Hidden when there is none."
+    },
+    {
+      "label": "Continuar (unir)",
+      "to": "self",
+      "note": "Opens confirmar-unir."
+    },
+    {
+      "label": "Unir cuentas",
+      "to": "06-perfil/cuentas-y-fuentes",
+      "note": "Moves every movement into the chosen account, keeps the newest known balance, remembers both numbers so future alerts land in one account. Irreversible (confirmed), so no undo toast."
+    },
+    {
+      "label": "Dejar de seguir esta cuenta",
+      "to": "self",
+      "note": "Opens dejar-de-seguir."
+    },
+    {
+      "label": "Dejar de seguir (confirmación)",
+      "to": "06-perfil/cuentas-y-fuentes",
+      "note": "Back to Cuentas y fuentes, state cuenta-dejada, with a Deshacer toast."
+    },
+    {
+      "label": "Volver",
+      "to": "back",
+      "note": "Android back closes an open sheet first."
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

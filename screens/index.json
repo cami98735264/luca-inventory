@@ -656,6 +656,16 @@
           "id": "sin-nuevos",
           "label": "Nada nuevo",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo/states/sin-nuevos.png"
+        },
+        {
+          "id": "confirmar-quitar",
+          "label": "Confirmar quitar",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo/states/confirmar-quitar.png"
+        },
+        {
+          "id": "salir",
+          "label": "Salir sin guardar",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo/states/salir.png"
         }
       ],
       "ctas": [
@@ -702,7 +712,7 @@
         {
           "label": "Guardar N movimientos",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
-          "note": "Selected → confirmed (or draft if a question is unanswered); deselected → dismissed.",
+          "note": "Selected → confirmed (or draft if a question is unanswered); deselected → dismissed. If some are left out, opens confirmar-quitar first (principle P2).",
           "type": "link"
         },
         {
@@ -721,6 +731,18 @@
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
           "note": "State sin-nuevos.",
           "type": "link"
+        },
+        {
+          "label": "Quitar y guardar",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+          "note": "State confirmar-quitar: dismisses the unticked ones for good and saves the rest.",
+          "type": "link"
+        },
+        {
+          "label": "Volver (con cambios)",
+          "to": "self",
+          "note": "Back with edits, answers or unticked rows opens salir (principle P6); Salir leaves, the movements wait for the next review.",
+          "type": "self"
         }
       ],
       "children": []
@@ -983,6 +1005,11 @@
           "id": "vacio",
           "label": "Todo revisado",
           "png": "02-inicio/por-revisar/states/vacio.png"
+        },
+        {
+          "id": "quitado",
+          "label": "Movimiento quitado",
+          "png": "02-inicio/por-revisar/states/quitado.png"
         }
       ],
       "ctas": [
@@ -1032,6 +1059,12 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Deshacer (toast)",
+          "to": "self",
+          "note": "After \"No, quitarlo\": brings the movement back to the queue for 6 s (principle P2).",
+          "type": "self"
         }
       ],
       "children": []
@@ -1188,6 +1221,12 @@
           "label": "Ver las 18 compras",
           "to": "03-movimientos",
           "note": "Filtered to this card since the last cut-off.",
+          "type": "link"
+        },
+        {
+          "label": "Organizar esta tarjeta",
+          "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
+          "note": "Same Organizar options as any account (decision 0009).",
           "type": "link"
         },
         {
@@ -1931,7 +1970,7 @@
       "id": "06-perfil/cuentas-y-fuentes",
       "parent": "06-perfil",
       "title": "Cuentas y fuentes",
-      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances.",
+      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again.",
       "states": [
         {
           "id": "default",
@@ -1942,6 +1981,11 @@
           "id": "fuente-con-error",
           "label": "Fuente desconectada",
           "png": "06-perfil/cuentas-y-fuentes/states/fuente-con-error.png"
+        },
+        {
+          "id": "cuenta-dejada",
+          "label": "Dejaste de seguir una cuenta",
+          "png": "06-perfil/cuentas-y-fuentes/states/cuenta-dejada.png"
         }
       ],
       "ctas": [
@@ -1951,6 +1995,12 @@
           "type": "child"
         },
         {
+          "label": "Buscar movimientos nuevos",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
+          "note": "Reads new alerts from every connected source after onboarding (audit A-08).",
+          "type": "link"
+        },
+        {
           "label": "Agregar fuente",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
           "note": "Same hub as onboarding, opened from settings.",
@@ -1958,9 +2008,9 @@
         },
         {
           "label": "Cuenta detectada",
-          "to": "03-movimientos",
-          "note": "Movements filtered to that account.",
-          "type": "link"
+          "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
+          "note": "Rename, merge, stop following, fix the balance, see its movements (decision 0009).",
+          "type": "child"
         },
         {
           "label": "Volver",
@@ -1972,11 +2022,114 @@
           "to": "02-inicio/tarjeta",
           "note": "Cards hold debt and are listed apart from the money you have (decision 0003). Official RappiCard icon from assets/third-party/banks.",
           "type": "link"
+        },
+        {
+          "label": "Deshacer (toast)",
+          "to": "self",
+          "note": "State cuenta-dejada: follows the account again; nothing was lost.",
+          "type": "self"
+        },
+        {
+          "label": "Volver a seguir",
+          "to": "self",
+          "note": "Moves the account back to Cuentas detectadas; movements received meanwhile count again.",
+          "type": "self"
         }
       ],
       "children": [
+        "06-perfil/cuentas-y-fuentes/detalle-cuenta",
         "06-perfil/cuentas-y-fuentes/detalle-fuente"
       ]
+    },
+    {
+      "id": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
+      "parent": "06-perfil/cuentas-y-fuentes",
+      "title": "Detalle de cuenta",
+      "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Cuenta",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/default.png"
+        },
+        {
+          "id": "cambiar-nombre",
+          "label": "Cambiar nombre",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/cambiar-nombre.png"
+        },
+        {
+          "id": "unir",
+          "label": "Elegir con cuál unir",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/unir.png"
+        },
+        {
+          "id": "confirmar-unir",
+          "label": "Confirmar unión",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/confirmar-unir.png"
+        },
+        {
+          "id": "dejar-de-seguir",
+          "label": "Confirmar dejar de seguir",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/dejar-de-seguir.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Ver movimientos",
+          "to": "03-movimientos",
+          "note": "Movements filtered to this account.",
+          "type": "link"
+        },
+        {
+          "label": "Corregir saldo",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+          "note": "Tus saldos de hoy, focused on this account; the new value becomes the anchor (decision 0005).",
+          "type": "link"
+        },
+        {
+          "label": "Cambiar nombre",
+          "to": "self",
+          "note": "Opens cambiar-nombre. Name only; institution and digits stay.",
+          "type": "self"
+        },
+        {
+          "label": "Unir con otra cuenta",
+          "to": "self",
+          "note": "Opens unir: only accounts of the same institution and kind. Hidden when there is none.",
+          "type": "self"
+        },
+        {
+          "label": "Continuar (unir)",
+          "to": "self",
+          "note": "Opens confirmar-unir.",
+          "type": "self"
+        },
+        {
+          "label": "Unir cuentas",
+          "to": "06-perfil/cuentas-y-fuentes",
+          "note": "Moves every movement into the chosen account, keeps the newest known balance, remembers both numbers so future alerts land in one account. Irreversible (confirmed), so no undo toast.",
+          "type": "link"
+        },
+        {
+          "label": "Dejar de seguir esta cuenta",
+          "to": "self",
+          "note": "Opens dejar-de-seguir.",
+          "type": "self"
+        },
+        {
+          "label": "Dejar de seguir (confirmación)",
+          "to": "06-perfil/cuentas-y-fuentes",
+          "note": "Back to Cuentas y fuentes, state cuenta-dejada, with a Deshacer toast.",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "note": "Android back closes an open sheet first.",
+          "type": "back"
+        }
+      ],
+      "children": []
     },
     {
       "id": "06-perfil/cuentas-y-fuentes/detalle-fuente",
@@ -2322,6 +2475,11 @@
           "id": "sin-cuenta",
           "label": "Sin cuenta",
           "png": "06-perfil/privacidad-y-datos/states/sin-cuenta.png"
+        },
+        {
+          "id": "olvidar-clave",
+          "label": "Olvidar la clave",
+          "png": "06-perfil/privacidad-y-datos/states/olvidar-clave.png"
         }
       ],
       "ctas": [
@@ -2366,7 +2524,7 @@
         {
           "label": "Olvidar (clave de tus extractos)",
           "to": "self",
-          "note": "Decision 0008: deletes the document number saved in the secure store; the next locked statement asks again.",
+          "note": "Decision 0008: deletes the document number saved in the secure store; the next locked statement asks again. Opens olvidar-clave first (principle P2).",
           "type": "self"
         }
       ],

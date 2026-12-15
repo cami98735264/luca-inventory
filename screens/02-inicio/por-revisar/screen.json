@@ -17,6 +17,10 @@
     {
       "id": "vacio",
       "label": "Todo revisado"
+    },
+    {
+      "id": "quitado",
+      "label": "Movimiento quitado"
     }
   ],
   "ctas": [
@@ -58,6 +62,11 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Deshacer (toast)",
+      "to": "self",
+      "note": "After \"No, quitarlo\": brings the movement back to the queue for 6 s (principle P2)."
     }
   ],
   "render": {
