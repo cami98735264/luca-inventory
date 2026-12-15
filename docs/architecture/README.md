@@ -74,16 +74,20 @@ flowchart LR
 
 ## 3. Data model (phone)
 
+**Implemented** in luca-app `packages/db/src/schema.ts` (milestone 1: account, credit_card, category, loan, movement, setting). The other tables arrive with their milestones. If this sketch and the schema disagree, update both in the same change.
+
 Amounts are **integers in centavos** (`amount_cents`). Some bank alerts show `$50.000,00`, and integers avoid floating-point errors. The UI shows pesos without decimals, as in [voice-and-tone](../brand/voice-and-tone.md).
 
 ```
-account(id, institution, kind: savings|checking|wallet|credit_card|cash, name, last4?, currency='COP', is_own)
+account(id, institution, kind: savings|checking|wallet|credit_card|cash, name, last4?, currency='COP',
+        opening_balance_cents, archived)       -- for a credit_card the balance is debt, never added to Saldo total
 credit_card(account_id, cutoff_day, due_day, limit_cents?)   -- see decisions/0003
 statement(…)  installment_plan(…)                              -- see decisions/0003
 source(id, kind: gmail|outlook|sms|notification|statement|forwarding|voice|manual, status, last_seen_at)
-movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amount_cents, account_id,
-         counterparty?, merchant?, category_id?, occurred_at, source_id, source_ref_hash,
-         status: draft|confirmed, transfer_group_id?, loan_id?, note?, updated_at, hlc)
+movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amount_cents (> 0), account_id,
+         to_account_id? (transfer, card_payment), title, counterparty?, merchant?, category_id?, refund_of_category_id?,
+         occurred_at, source: manual|voice|email|sms|notification|statement|forwarding, source_ref_hash?,
+         status: draft|confirmed, loan_id?, note?, created_at, updated_at, hlc)
 category(…)  category_rule(…)          -- see decisions/0002
 loan(…)                                -- see decisions/0001
 budget(id, category_id, period: month, limit_cents)
