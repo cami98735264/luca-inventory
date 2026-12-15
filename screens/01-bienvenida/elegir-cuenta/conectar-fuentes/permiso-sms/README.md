@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Permiso de SMS**
 
-> Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only.
+> Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only. The example is a real Davivienda SMS format Luca reads (anonymized); Bancolombia SMS have no parser yet. Granting asks READ_SMS + RECEIVE_SMS; only short-code senders are read (people's numbers never), one-time codes and sign-in messages are dropped before anything is stored, and telco promotions that mention wallets are skipped.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)

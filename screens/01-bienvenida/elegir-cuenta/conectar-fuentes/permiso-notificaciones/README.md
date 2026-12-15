@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Permiso de notificaciones**
 
-> Android pre-permission explainer for notification access, with an example Nequi notification. Android only.
+> Android pre-permission explainer for notification access, with an example Nequi notification. Android only. Only bank and wallet apps are read (Nequi, DaviPlata, Davivienda, Bancolombia, Lulo, Nu, Rappi, AV Villas, Global66). Until Luca has a parser for an app's wording, its money notifications go to Por revisar (unreadable-alert card) instead of being saved automatically; promotions are dropped.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -22,6 +22,6 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Permitir | `system:permission-dialog` | ⚙ system | Opens the Android permission dialog; on success returns to Conectar fuentes, on refusal shows denegado. |
+| Permitir | `system:permission-dialog` | ⚙ system | Opens Android's notification-access settings (special access, no dialog); when the user returns with access granted the source is on and the screen closes, otherwise denegado. |
 | Ahora no | Back to the previous screen | ← back |  |
 | Abrir ajustes | `system:android-settings` | ⚙ system | From the denegado state. |

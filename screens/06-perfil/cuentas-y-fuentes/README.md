@@ -33,6 +33,7 @@
 | Deshacer (toast) | Changes state on this same screen | ↻ state | State cuenta-dejada: follows the account again; nothing was lost. |
 | Volver a seguir | Changes state on this same screen | ↻ state | Moves the account back to Cuentas detectadas; movements received meanwhile count again. |
 | Reenvío a Luca | [Detalle de fuente](detalle-fuente/) | ⤵ child | Source row shown only when the forwarding address was set up; opens detalle-fuente (state reenvio) with the Dirección activa switch (decision 0010 §15). |
+| SMS / Notificaciones (fila de fuente) | Changes state on this same screen | ↻ state | Android only. Not connected: opens permiso-sms / permiso-notificaciones. Active: a sheet ¿Dejar de leer tus SMS? / ¿…notificaciones? with Dejar de leer (stops reading new alerts; saved movements stay), Abrir ajustes (to revoke the permission) and Cancelar (principle P11). Buscar movimientos nuevos also re-reads bank SMS in the chosen range. |
 
 ## Child screens
 

@@ -544,7 +544,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Permiso de notificaciones",
-      "summary": "Android pre-permission explainer for notification access, with an example Nequi notification. Android only.",
+      "summary": "Android pre-permission explainer for notification access, with an example Nequi notification. Android only. Only bank and wallet apps are read (Nequi, DaviPlata, Davivienda, Bancolombia, Lulo, Nu, Rappi, AV Villas, Global66). Until Luca has a parser for an app's wording, its money notifications go to Por revisar (unreadable-alert card) instead of being saved automatically; promotions are dropped.",
       "states": [
         {
           "id": "default",
@@ -561,7 +561,7 @@
         {
           "label": "Permitir",
           "to": "system:permission-dialog",
-          "note": "Opens the Android permission dialog; on success returns to Conectar fuentes, on refusal shows denegado.",
+          "note": "Opens Android's notification-access settings (special access, no dialog); when the user returns with access granted the source is on and the screen closes, otherwise denegado.",
           "type": "system"
         },
         {
@@ -582,7 +582,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Permiso de SMS",
-      "summary": "Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only.",
+      "summary": "Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only. The example is a real Davivienda SMS format Luca reads (anonymized); Bancolombia SMS have no parser yet. Granting asks READ_SMS + RECEIVE_SMS; only short-code senders are read (people's numbers never), one-time codes and sign-in messages are dropped before anything is stored, and telco promotions that mention wallets are skipped.",
       "states": [
         {
           "id": "default",
@@ -620,7 +620,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Primer escaneo",
-      "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13).",
+      "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13). With SMS connected (Android), an SMS card reads the bank messages already on the phone in the range (\"Buscando mensajes de bancos…\", \"{n} mensajes de bancos encontrados\"), after the mailboxes.",
       "states": [
         {
           "id": "escaneando",
@@ -2690,6 +2690,12 @@
           "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
           "note": "Source row shown only when the forwarding address was set up; opens detalle-fuente (state reenvio) with the Dirección activa switch (decision 0010 §15).",
           "type": "child"
+        },
+        {
+          "label": "SMS / Notificaciones (fila de fuente)",
+          "to": "self",
+          "note": "Android only. Not connected: opens permiso-sms / permiso-notificaciones. Active: a sheet ¿Dejar de leer tus SMS? / ¿…notificaciones? with Dejar de leer (stops reading new alerts; saved movements stay), Abrir ajustes (to revoke the permission) and Cancelar (principle P11). Buscar movimientos nuevos also re-reads bank SMS in the chosen range.",
+          "type": "self"
         }
       ],
       "children": [

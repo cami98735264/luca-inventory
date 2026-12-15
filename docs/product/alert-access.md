@@ -44,6 +44,8 @@
 ## 4. Android notifications
 
 - Notification access (`NotificationListenerService`) is a special access the user grants in system settings. It isn't a Play-restricted permission like SMS, but it still needs the same prominent disclosure, and Luca must only process notifications from financial apps. Screen: [`permiso-notificaciones`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones/).
+- **Built (2026-12-15, luca-app `apps/mobile/modules/luca-alerts`):** a Kotlin `NotificationListenerService` limited to a package allowlist of bank and wallet apps, and an `SMS_RECEIVED` receiver plus an inbox reader for the scan range. Both drop people's numbers (7+ digits) before storing; the JS side drops one-time codes, sign-in messages and promotions before the inbox (`@luca/app` `isBankSms` / `isBankNotification`). Captured alerts wait in an app-private queue until Luca drains them into the encrypted inbox.
+- **On the owner's phone (2026-12-15):** 1 213 non-personal SMS → 221 kept as bank messages, 102 understood by the current parsers; the rest are declined/pending/credit offers that the pipeline ignores. The notifications in the bar were all promotions, so **no notification parser exists yet**: money notifications go to Por revisar until real samples are collected.
 - **Risk:** wallets (Nequi, DaviPlata) change their notification text. Parsers need versioned templates per sender and a "Para revisar" path when parsing fails, never silent guesses.
 
 ## 5. iPhone: email first, then Shortcuts and import

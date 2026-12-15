@@ -63,6 +63,11 @@
       "label": "Reenvío a Luca",
       "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
       "note": "Source row shown only when the forwarding address was set up; opens detalle-fuente (state reenvio) with the Dirección activa switch (decision 0010 §15)."
+    },
+    {
+      "label": "SMS / Notificaciones (fila de fuente)",
+      "to": "self",
+      "note": "Android only. Not connected: opens permiso-sms / permiso-notificaciones. Active: a sheet ¿Dejar de leer tus SMS? / ¿…notificaciones? with Dejar de leer (stops reading new alerts; saved movements stay), Abrir ajustes (to revoke the permission) and Cancelar (principle P11). Buscar movimientos nuevos also re-reads bank SMS in the chosen range."
     }
   ],
   "render": {
