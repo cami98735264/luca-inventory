@@ -28,7 +28,7 @@
 | Notificaciones · Conectar | [Permiso de notificaciones](permiso-notificaciones/) | ⤵ child | Android only. |
 | Importar extracto | [Importar extracto](importar-extracto/) | ⤵ child | iOS row; Android text link. |
 | SMS del banco con Atajos | [SMS en iPhone (Atajos)](atajo-iphone/) | ⤵ child | iPhone only. |
-| Continuar | [Primer escaneo](primer-escaneo/) | ⤵ child |  |
+| Continuar | [¿Qué fechas leemos?](rango-escaneo/) | ⤵ child |  |
 | Hacerlo después | [Inicio](../../../02-inicio/) | ↪ link | Lands on Inicio in its empty state. |
 
 ## Child screens
@@ -38,5 +38,7 @@
 - [Importar extracto](importar-extracto/): Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. Handles password-protected PDFs, de-duplicates against alerts, and rejects scans/photos.
 - [Permiso de notificaciones](permiso-notificaciones/): Android pre-permission explainer for notification access, with an example Nequi notification. Android only.
 - [Permiso de SMS](permiso-sms/): Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only.
-- [Primer escaneo](primer-escaneo/): First import after connecting sources: progress while reading the last 90 days, then a summary of detected accounts.
+- [Primer escaneo](primer-escaneo/): Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done.
+- [¿Qué fechas leemos?](rango-escaneo/): Scan range before the first scan (decision 0006): default from the 1st of the current month to today; quick options Este mes, Desde el mes pasado, Últimos 3 meses, Personalizado (calendar sheet, Desde/Hasta, max 12 months back, no future dates). Each option shows an honest time estimate.
+- [Revisa lo que encontramos](revisar-escaneo/): Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, account, note, Es un préstamo, Dividir). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported.
 - [Tus saldos de hoy](saldos/): Balance anchors (decision 0005), shown after the first scan and from Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank certificate or statement PDF. Unknown balances are never invented.

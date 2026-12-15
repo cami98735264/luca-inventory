@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Primer escaneo**
 
-> First import after connecting sources: progress while reading the last 90 days, then a summary of detected accounts.
+> Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -13,8 +13,8 @@
 
 | State | What it shows | Render |
 | --- | --- | --- |
-| `escaneando` | Leyendo alertas | <img src="states/escaneando.png" width="160" alt="Primer escaneo: Leyendo alertas"> |
-| `listo` | Resultado | <img src="states/listo.png" width="160" alt="Primer escaneo: Resultado"> |
+| `escaneando` | Leyendo | <img src="states/escaneando.png" width="160" alt="Primer escaneo: Leyendo"> |
+| `pausa` | Pausa de Gmail | <img src="states/pausa.png" width="160" alt="Primer escaneo: Pausa de Gmail"> |
 
 **Dark mode** (first state): <img src="states/escaneando@dark.png" width="160" alt="Primer escaneo, modo oscuro">
 
@@ -22,4 +22,6 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Continuar | [Tus saldos de hoy](../saldos/) | ↪ link | Asks today's balances (decision 0005) before Inicio. |
+| Seguir en segundo plano | [Inicio](../../../../02-inicio/) | ↪ link | The scan continues; a notification opens the review when it's ready. |
+| Cancelar y revisar lo leído | [Revisa lo que encontramos](../revisar-escaneo/) | ↪ link | Stops reading; what was read so far goes to the review. |
+| (automático al terminar) | [Revisa lo que encontramos](../revisar-escaneo/) | ↪ link | When every source is done. |

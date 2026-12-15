@@ -83,6 +83,12 @@ Luca is a **smart, calm friend who's good with money**.
 | Review queue row (Inicio) | 3 movimientos por revisar · No cuentan en tus totales hasta que respondas |
 | Review: money sent | ¿A quién le enviaste esta plata? A otra persona · A otra cuenta mía · Se la presté |
 | Review: all done | Todo al día. No hay movimientos por revisar. |
+| Scan range (title) | ¿Qué fechas leemos? Empezamos el 1 del mes porque ahí suelen llegar el sueldo y los pagos. Puedes traer más meses cuando quieras. |
+| Scan range options | Este mes · Desde el mes pasado · Últimos 3 meses · Personalizado |
+| Scan progress | Leyendo tus alertas · 23 movimientos encontrados · Leyendo 31 de 48 |
+| Rate-limit pause | Gmail nos pidió ir más despacio · seguimos en 12 s. Es normal: no tienes que hacer nada. |
+| Scan review (title) | Revisa lo que encontramos. Quita los que no quieras guardar. |
+| Scan review (save) | Guardar 45 movimientos · Los que quites no se cuentan ni vuelven a aparecer. |
 | Inicio, card line | Tarjetas · Debes $1.230.000 · paga antes del 5 de enero |
 | Inicio, loans line | Préstamos · Te deben $50.000 · debes $38.000 |
 | Loan tags | Te debe · Debes |

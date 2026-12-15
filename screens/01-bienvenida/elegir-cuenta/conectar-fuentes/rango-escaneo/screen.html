@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · ¿Qué fechas leemos?</title>
+<meta name="luca-screen-height" content="844">
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../../../tokens/themes.css">
+<link rel="stylesheet" href="../../../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>.opt{display:flex;align-items:center;gap:12px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--rounded-lg);padding:14px 16px}
+.opt+.opt{margin-top:10px}
+.opt.on{border:2px solid var(--color-primary-strong);padding:13px 15px}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--color-ink-subtle);flex:none;display:grid;place-items:center}
+.opt.on .radio{border-color:var(--color-primary-strong)}
+.opt.on .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--color-primary-strong)}
+.est{display:inline-flex;align-items:center;gap:4px;font:600 calc(.75rem*var(--ts,1)) var(--ff);color:var(--color-ink-subtle);white-space:nowrap}
+.est svg.lucide{width:13px;height:13px}
+.badge{font:700 calc(.6875rem*var(--ts,1)) var(--ff);color:var(--color-primary-strong);background:var(--color-primary-soft);border-radius:var(--rounded-full);padding:2px 8px;margin-left:6px}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dbox{border:1px solid var(--color-border);border-radius:var(--rounded-md);padding:8px 12px}
+.dbox.on{border:2px solid var(--color-primary-strong);padding:7px 11px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:4px;margin-top:12px}
+.cal span{height:38px;display:grid;place-items:center;font:600 calc(.8125rem*var(--ts,1)) var(--ff);color:var(--color-ink)}
+.cal .h{height:24px;font-weight:700;font-size:calc(.6875rem*var(--ts,1));color:var(--color-ink-subtle)}
+.cal .in{background:var(--color-primary-soft)}
+.cal .s,.cal .e{background:var(--color-primary-strong);color:var(--color-on-primary);border-radius:50%}
+.cal .f{color:var(--color-ink-subtle);opacity:.5}</style>
+</head>
+<body>
+<section class="screen " data-state="default" aria-label="Este mes"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:150px;padding-top:8px"><div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
+  <p class="t-label-md muted">Paso 3 de 3</p>
+  <h1 class="t-headline-lg" style="margin-top:4px">¿Qué fechas leemos?</h1>
+  <p class="t-body-md muted" style="margin-top:6px">Empezamos el 1 del mes porque ahí suelen llegar el sueldo y los pagos. Puedes traer más meses cuando quieras.</p>
+  <div class="section"><div class="opt on" role="radio" aria-checked="true"><span class="radio"></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Este mes<span class="badge">Recomendado</span></p><p class="t-body-sm muted">1 dic – hoy</p></div><span class="est"><i data-lucide="clock"></i>~1 min</span></div><div class="opt" role="radio" aria-checked="false"><span class="radio"></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Desde el mes pasado</p><p class="t-body-sm muted">1 nov – hoy</p></div><span class="est"><i data-lucide="clock"></i>~2 min</span></div><div class="opt" role="radio" aria-checked="false"><span class="radio"></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Últimos 3 meses</p><p class="t-body-sm muted">15 sep – hoy</p></div><span class="est"><i data-lucide="clock"></i>~5 min</span></div><div class="opt" role="radio" aria-checked="false"><span class="radio"></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Personalizado</p><p class="t-body-sm muted">Elige desde y hasta</p></div><span class="est"><i data-lucide="clock"></i></span></div></div>
+  <div class="alert alert-info mt16" role="note"><i data-lucide="info"></i><p class="t-body-sm">Antes de guardar, te mostramos todo lo que encontremos para que lo revises.</p></div>
+  <p class="t-body-sm muted mt16">Después puedes leer más meses en Perfil → Cuentas y fuentes.</p></div><div class="bottom-bar"><button class="btn btn-primary">Leer mis alertas</button></div></section><section class="screen " data-state="personalizado" aria-label="Personalizado"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:150px;padding-top:8px"><div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
+  <p class="t-label-md muted">Paso 3 de 3</p>
+  <h1 class="t-headline-lg" style="margin-top:4px">¿Qué fechas leemos?</h1>
+  <p class="t-body-md muted" style="margin-top:6px">Empezamos el 1 del mes porque ahí suelen llegar el sueldo y los pagos. Puedes traer más meses cuando quieras.</p>
+  <div class="section"><div class="opt" role="radio" aria-checked="false"><span class="radio"></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Este mes<span class="badge">Recomendado</span></p><p class="t-body-sm muted">1 dic – hoy</p></div><span class="est"><i data-lucide="clock"></i>~1 min</span></div><div class="opt" role="radio" aria-checked="false"><span class="radio"></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Desde el mes pasado</p><p class="t-body-sm muted">1 nov – hoy</p></div><span class="est"><i data-lucide="clock"></i>~2 min</span></div><div class="opt" role="radio" aria-checked="false"><span class="radio"></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Últimos 3 meses</p><p class="t-body-sm muted">15 sep – hoy</p></div><span class="est"><i data-lucide="clock"></i>~5 min</span></div><div class="opt on" role="radio" aria-checked="true"><span class="radio"></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Personalizado</p><p class="t-body-sm muted">1 oct – 15 dic</p></div><span class="est"><i data-lucide="clock"></i>~4 min</span></div></div></div>
+  <div class="scrim"></div><div class="sheet" role="dialog" aria-label="Elegir fechas"><div class="grab"></div>
+  <p class="t-title">Elige las fechas</p>
+  <div class="dates mt16"><div class="dbox on"><p class="t-label-md muted">Desde</p><p class="t-label-lg" style="font-weight:700">1 oct 2026</p></div><div class="dbox"><p class="t-label-md muted">Hasta</p><p class="t-label-lg" style="font-weight:700">Hoy, 15 dic</p></div></div>
+  <div class="row mt16" style="justify-content:space-between"><button class="icon-btn" aria-label="Mes anterior"><i data-lucide="chevron-left"></i></button><p class="t-label-lg" style="font-weight:700">Octubre 2026</p><button class="icon-btn" aria-label="Mes siguiente"><i data-lucide="chevron-right"></i></button></div>
+  <div class="cal"><span class="h">L</span><span class="h">M</span><span class="h">M</span><span class="h">J</span><span class="h">V</span><span class="h">S</span><span class="h">D</span><span></span><span></span><span></span><span class="s">1</span><span class="in">2</span><span class="in">3</span><span class="in">4</span><span class="in">5</span><span class="in">6</span><span class="in">7</span><span class="in">8</span><span class="in">9</span><span class="in">10</span><span class="in">11</span><span class="in">12</span><span class="in">13</span><span class="in">14</span><span class="in">15</span><span class="in">16</span><span class="in">17</span><span class="in">18</span><span class="in">19</span><span class="in">20</span><span class="in">21</span><span class="in">22</span><span class="in">23</span><span class="in">24</span><span class="in">25</span><span class="in">26</span><span class="in">27</span><span class="in">28</span><span class="in">29</span><span class="in">30</span><span class="in">31</span></div>
+  <p class="t-body-sm muted mt8">Hasta 12 meses atrás. Toma cerca de 4 minutos.</p>
+  <button class="btn btn-primary" style="margin-top:12px">Usar estas fechas</button></div></section>
+<script type="application/json" id="luca-proto">{"id":"01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo","states":["default","personalizado"],"tabs":{"Inicio":"../../../../02-inicio/screen.html?proto#default","Movimientos":"../../../../03-movimientos/screen.html?proto#default","Estadísticas":"../../../../05-estadisticas/screen.html?proto#default","Perfil":"../../../../06-perfil/screen.html?proto#con-cuenta","Cuéntale a Luca":"../../../../04-cuentale/screen.html?proto#escuchando"},"ctas":[{"label":"Opciones de rango","to":"self","note":"Single choice; Este mes is preselected.","href":null},{"label":"Personalizado","to":"self","note":"Opens the calendar sheet (state personalizado).","href":null},{"label":"Usar estas fechas","to":"self","note":"Closes the sheet; the option shows the chosen dates and estimate.","href":null},{"label":"Leer mis alertas","to":"01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo","note":"Starts the scan for the chosen range.","href":"../primer-escaneo/screen.html?proto#escaneando"},{"label":"Volver","to":"back","note":"","href":null}],"hotspots":[{"state":"default","match":"Personalizado","go":"state:personalizado","href":null},{"state":"personalizado","match":"Usar estas fechas","go":"state:default","href":null}]}</script>
+<script src="../../../../_kit/kit.js"></script>
+</body>
+</html>

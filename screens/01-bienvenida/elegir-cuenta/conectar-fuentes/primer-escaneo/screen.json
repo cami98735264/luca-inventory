@@ -1,21 +1,31 @@
 {
   "title": "Primer escaneo",
-  "summary": "First import after connecting sources: progress while reading the last 90 days, then a summary of detected accounts.",
+  "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done.",
   "states": [
     {
       "id": "escaneando",
-      "label": "Leyendo alertas"
+      "label": "Leyendo"
     },
     {
-      "id": "listo",
-      "label": "Resultado"
+      "id": "pausa",
+      "label": "Pausa de Gmail"
     }
   ],
   "ctas": [
     {
-      "label": "Continuar",
-      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
-      "note": "Asks today's balances (decision 0005) before Inicio."
+      "label": "Seguir en segundo plano",
+      "to": "02-inicio",
+      "note": "The scan continues; a notification opens the review when it's ready."
+    },
+    {
+      "label": "Cancelar y revisar lo leído",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
+      "note": "Stops reading; what was read so far goes to the review."
+    },
+    {
+      "label": "(automático al terminar)",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
+      "note": "When every source is done."
     }
   ],
   "render": {
@@ -26,7 +36,12 @@
     {
       "state": "escaneando",
       "after": 2500,
-      "go": "state:listo"
+      "go": "state:pausa"
+    },
+    {
+      "state": "pausa",
+      "after": 2500,
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo#default"
     }
   ]
 }

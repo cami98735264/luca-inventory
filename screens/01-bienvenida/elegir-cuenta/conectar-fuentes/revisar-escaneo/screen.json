@@ -1,0 +1,74 @@
+{
+  "title": "Revisa lo que encontramos",
+  "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, account, note, Es un préstamo, Dividir). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Todo seleccionado"
+    },
+    {
+      "id": "editando",
+      "label": "Editar un movimiento"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Casilla de cada movimiento",
+      "to": "self",
+      "note": "Include or leave out; the header count and the Guardar button update."
+    },
+    {
+      "label": "Seleccionar todo / Quitar todos",
+      "to": "self"
+    },
+    {
+      "label": "Chips de cuenta",
+      "to": "self",
+      "note": "Filter the list; selection is kept."
+    },
+    {
+      "label": "Fila (fuera de la casilla)",
+      "to": "self",
+      "note": "Opens the edit sheet (state editando)."
+    },
+    {
+      "label": "Respuestas rápidas",
+      "to": "self",
+      "note": "Optional; unanswered doubtful movements go to Por revisar after saving."
+    },
+    {
+      "label": "Agregar un movimiento que falta",
+      "to": "03-movimientos/agregar-movimiento"
+    },
+    {
+      "label": "Listo",
+      "to": "self",
+      "note": "Closes the sheet and keeps the edits."
+    },
+    {
+      "label": "Guardar N movimientos",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "Selected → confirmed (or draft if a question is unanswered); deselected → dismissed."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "EDS A LA SOMBRA",
+      "go": "state:editando"
+    },
+    {
+      "state": "editando",
+      "match": "Listo",
+      "go": "state:default"
+    }
+  ]
+}

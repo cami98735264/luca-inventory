@@ -745,6 +745,11 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 - **`draft-record`**: one card per understood movement (amount, type, category, account, date), editable before confirming.
 - **`draft-record-question`**: one short clarification inside the draft, when something is missing.
 
+**First scan** ([0006](docs/decisions/0006-scan-flow.md))
+- **Range options**: radio cards (2 px `primary-strong` border when selected) with the dates and an honest time estimate; *Personalizado* opens a calendar sheet (Monday first, range filled `primary-soft`, ends `primary-strong` circles, future and >12 months disabled).
+- **Scan source card**: one `surface` card per source: official mark, name, a status pill (`primary-soft` working, `warning-soft` paused, `surface-sunken` waiting) and its steps (check = done, loader = now in bold, timer in `warning` for a provider's rate-limit pause with a countdown). An overall `progress` bar and a running count sit above; the latest understood movements appear below. Never a bare spinner for minutes.
+- **Scan review row**: checkbox (all ticked by default) + bank icon + title, bank · time, tags (`warning-soft` "Por responder", category, note) + amount. Tapping the row (not the box) opens the edit sheet; a left-out row drops to 45 % opacity with a struck title. Header: select-all box (mixed state), "{m} de {n} seleccionados", account chips. The primary button counts what will be saved.
+
 **Settings**
 - **Apariencia**: live preview, scheme radio list with 3-stripe swatches and the coral dot, and a separate Modo control. See [`docs/design/color-schemes.md`](docs/design/color-schemes.md).
 

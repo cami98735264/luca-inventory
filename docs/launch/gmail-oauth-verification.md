@@ -101,7 +101,7 @@ Requirements come from the restricted-scope-verification page and the "Verificat
 | 3 | 0:20 | In-app disclosure screen (Spanish, English captions) → "Aceptar y continuar con Google" | "We explain: read-only, financial senders only, processed on the phone." |
 | 4 | 0:35 | Google account chooser → **consent screen in English** | Zoom on "Luca" app name and the requested permission "Read all your email…"/`gmail.readonly`. |
 | 5 | 0:45 | Show the **URL / client_id** (Custom Tab address bar or expanded URL) | "The client ID matches the project submitted for verification." *If the Android Credential Manager/AuthorizationClient flow hides the URL, record via a Custom Tab flow, or show the client ID in Cloud Console side by side.* |
-| 6 | 0:55 | User taps Allow → back in app → sync progress | "The phone calls the Gmail API directly; no Luca server is involved." |
+| 6 | 0:55 | User taps Allow → back in app → picks dates (Este mes) → live scan progress → review of what was found | "The phone calls the Gmail API directly; no Luca server is involved. The user approves every movement before it's saved." |
 | 7 | 1:10 | Inbox (in Gmail app) shows a Bancolombia alert → Luca shows the same movement with amount/merchant/category | "Each bank alert becomes a movement in the budget." |
 | 8 | 1:30 | Show a non-financial email that does NOT appear in Luca | "Only known financial senders are read." |
 | 9 | 1:40 | Budget / reports screen using these movements | "This is the user-facing feature the scope enables." |

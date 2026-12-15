@@ -43,6 +43,8 @@ Luca is built for how money moves in Colombia: transfers between people, Bre-B k
 4. **Smart parsing** — each alert becomes a structured record: amount, merchant, account, type and date. Luca removes duplicates when the same transaction arrives by both email and SMS, and matches transfers between your own accounts so they aren't counted as spending.
 5. **Tell Luca (voice or text)** — for cash and anything without an alert, describe what you did in your own words and Luca turns it into records (see below).
 6. **Statement import** — upload a bank statement to fill older gaps.
+7. **First scan you can see and approve** — when you connect your email, you choose which dates to read (this month by default), watch each source being read live, and approve every movement found before it's saved: all selected, easy to edit, leave out or complete ([0006](../decisions/0006-scan-flow.md)).
+8. **Real balances** — alerts say what moves, not how much you have, so Luca asks your balance once per account (or reads it from a bank certificate) and never invents one ([0005](../decisions/0005-balances-and-review.md)).
 
 ## Tell Luca: record movements by voice or text
 

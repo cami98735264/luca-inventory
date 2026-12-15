@@ -14,8 +14,9 @@ Decisions that change the product, the data model or the architecture. Each has 
 | A2 | Backup keys: end-to-end. The data key syncs through the platform (Android Block Store, later iCloud Keychain) and a one-time recovery code covers other platforms; Luca never holds keys | Accepted | [../architecture/README.md](../architecture/README.md#4-security-and-privacy) |
 | 0004 | App architecture: domain rules → use cases → ports/adapters; alert pipeline (inbox first, idempotent, parse, dedupe, pair, review); raw alert text encrypted on the phone for 30 days, never synced | Accepted | [0004-app-architecture.md](0004-app-architecture.md) |
 | 0005 | Real balances and the review queue: each account/card has a balance anchor (typed by the user, or read from a bank certificate/statement); unknown balances show "—", never invented; drafts listed in Por revisar with one question each and never hidden | Accepted | [0005-balances-and-review.md](0005-balances-and-review.md) |
+| 0006 | Scan flow: choose dates (default 1st of this month → today), live per-source progress (rate-limit pauses shown), review every found movement before saving (all selected, editable; deselected ones dismissed for good) | Accepted | [0006-scan-flow.md](0006-scan-flow.md) |
 | A3 | Android first. iPhone later (Apple developer programme, Sign in with Apple, iPhone alert workarounds) | Accepted | [../architecture/stack.md](../architecture/stack.md#decisions) |
 
-0001–0003 and A1–A3 were accepted by the owner on 2026-12-14, 0004 and 0005 on 2026-12-15.
+0001–0003 and A1–A3 were accepted by the owner on 2026-12-14, 0004, 0005 and 0006 on 2026-12-15.
 
 When a decision is accepted, change its status here and in its file, then update every screen, doc and index it affects in the same commit.

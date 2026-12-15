@@ -53,6 +53,7 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
 ### Mobile app
 - **Alert readers** run in the background and write every bank alert to the **inbox** first (idempotent, retried after a crash), then the pipeline parses it ([0004](../decisions/0004-app-architecture.md)):
   - Gmail and Outlook are read through their APIs, with tokens kept in the secure store and calls made from the phone.
+  - **First scan ([0006](../decisions/0006-scan-flow.md)):** the user picks the dates (default: the 1st of this month to today); sources report progress, wait out provider rate limits (Gmail's per-user quota, Graph 429) instead of failing, and save everything as `pending_review` under one `scan_id` until the user approves it in Revisa lo que encontramos. Later reads of new alerts are saved directly, with doubtful ones in Por revisar ([0005](../decisions/0005-balances-and-review.md)).
   - Android SMS and notification listeners are custom native modules (Kotlin, Expo Modules API).
   - Statement import (PDF, Excel, CSV) includes PDFs with passwords.
 - **Parsers (`@luca/parsers`)** are deterministic, one per sender format (Bancolombia email, Nequi push, DaviPlata SMS…), tested against a fixtures corpus. The same TypeScript package runs on the phone and in the Email Worker. AI is used only for voice input and for alerts no parser recognizes, and its output is always a draft.
@@ -91,7 +92,8 @@ source(id, kind: gmail|outlook|sms|notification|statement|forwarding|voice|manua
 movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amount_cents (> 0), account_id,
          to_account_id? (transfer, card_payment), title, counterparty?, merchant?, category_id?, refund_of_category_id?,
          occurred_at, source: manual|voice|email|sms|notification|statement|forwarding, source_ref_hash?,
-         status: draft|confirmed, loan_id?, note?, alert_id?, parser_id?, parser_version?, created_at, updated_at, hlc)
+         status: draft|confirmed|pending_review|dismissed, scan_id?, loan_id?, note?, alert_id?, parser_id?, parser_version?, created_at, updated_at, hlc)
+                                       -- pending_review/scan_id: first-scan review, dismissed = left out, never re-imported (decisions/0006)
 category(…)  category_rule(…)          -- see decisions/0002
 loan(…)                                -- see decisions/0001
 budget(id, category_id, period: month, limit_cents)

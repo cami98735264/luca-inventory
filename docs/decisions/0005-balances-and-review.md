@@ -35,6 +35,6 @@ The first real test (owner's phone, Gmail, 2026-12-15) showed two problems:
 
 ## Consequences
 - Data model: `account.balance_anchor_cents`, `account.balance_anchor_at`, `account.balance_source` (`user | certificate | statement`) replace the meaning of `opening_balance_cents` (kept for cash and manual accounts, where the anchor is the opening balance).
-- New screens: `02-inicio/por-revisar` (states `default`, `vacio`), `01-bienvenida/elegir-cuenta/conectar-fuentes/saldos` (states `default`, `certificado`); Inicio gains state `recien-conectado`; `primer-escaneo#listo` continues to Tus saldos de hoy.
-- The first scan reads 90 days, as `primer-escaneo` already says (the first app build read 60).
+- New screens: `02-inicio/por-revisar` (states `default`, `vacio`), `01-bienvenida/elegir-cuenta/conectar-fuentes/saldos` (states `default`, `certificado`); Inicio gains state `recien-conectado`; the first scan continues to Tus saldos de hoy (after the review added by [0006](0006-scan-flow.md)).
+- ~~The first scan reads 90 days~~ Superseded by [0006](0006-scan-flow.md): the user picks the range (default from the 1st of the current month), and the first scan is reviewed before saving.
 - Certificate and statement readers wait for real samples, like alert readers.

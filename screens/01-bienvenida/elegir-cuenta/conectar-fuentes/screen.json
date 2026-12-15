@@ -42,7 +42,7 @@
     },
     {
       "label": "Continuar",
-      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo"
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo"
     },
     {
       "label": "Hacerlo después",
