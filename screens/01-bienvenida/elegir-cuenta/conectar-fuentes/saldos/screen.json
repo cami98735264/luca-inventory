@@ -25,7 +25,7 @@
     {
       "label": "Guardar saldos",
       "to": "02-inicio",
-      "note": "Saves the anchors; Inicio shows Saldo total from the accounts with a balance."
+      "note": "Saves the anchors; Inicio shows Saldo total from the accounts with a balance. Saves only the amounts the user typed or changed, as \"Lo que dijiste\" dated today. Prefilled amounts (from a statement or computed from movements) are not re-saved: they keep their source and date, so movements dated after them that are confirmed later (e.g. a card payment answered in Por revisar) still count."
     },
     {
       "label": "Ahora no",
