@@ -40,4 +40,4 @@
 
 - [Notificaciones](notificaciones/): Inbox of in-app notices: new income, budget warnings, renewals, weekly summary, sync problems.
 - [Préstamos](prestamos/): Loans between people (decision 0001), grouped into Te deben and Debes with totals. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.
-- [Tarjeta de crédito](tarjeta/): One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Third-party mark: neutral icon until the official RappiCard file is added.
+- [Tarjeta de crédito](tarjeta/): One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).

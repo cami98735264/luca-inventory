@@ -1,0 +1,265 @@
+<!--
+REVIEW NOTE (English, internal — remove before publishing)
+Drafted 2026-12-15 from official sources (checked that day). This is a draft, not legal advice. Have a Colombian data-protection lawyer review it before publishing.
+
+Points for the lawyer to review:
+1. Who the controller is in offline mode. Ley 1581/2012 art. 2(a) excludes "bases de datos o archivos mantenidos en un ámbito exclusivamente personal o doméstico". The draft says that in offline mode the database on the user's phone is the user's own personal/household file, so Luca is not the responsable for those movements. Luca is the responsable only for the data it actually receives (account mode, forwarding inbox, cloud AI proxy). The lawyer should confirm this position.
+2. Whether end-to-end-encrypted blobs that Luca cannot read are still "datos personales" in Luca's hands. The draft takes the conservative view and treats them as personal data.
+3. Third parties' data inside bank alerts (for example, the name of someone who sent the user a Nequi transfer). Luca processes these on the phone only. Check whether the user's household-use exception covers them, or whether an extra notice is needed.
+4. International transfer/transmission basis. The US is on the SIC's adequacy list (Circular Externa 005/2017, num. 3.2). The draft also asks for express authorization (Ley 1581 art. 26(a)) and relies on processor contracts (Decreto 1377/2013 arts. 24-25; Decreto 1074/2015 art. 2.2.2.25.5.1 and following). Check (a) whether Circular 005/2017 is still the current list, (b) whether to adopt the RIPD model clauses under SIC Circular Externa 003 de 2025 (reported by Olarte Moure, https://olartemoure.com/transferencias-internacionales-datos/ — the circular itself was NOT verified from the SIC site), and (c) which compiled article of Decreto 1074 now carries art. 25 of Decreto 1377. The DIAN normograma marks art. 25 as "no compilado".
+5. Minimum age. The draft limits use to people 18+ (Ley 1581 art. 7; Decreto 1377 art. 12). Confirm this, or design a guardian-authorization flow instead.
+6. Retention periods. The values in §10 are proposals; the owner needs to confirm them.
+7. Cookies/website analytics are out of scope. Add a section if the website uses any.
+8. Consumer-law issues (Ley 1480/2011) and terms of service are out of scope.
+
+RNBD (SIC National Database Registry) — does it apply?
+- Since Decreto 090 de 2018, only these must register: (i) sociedades and (ii) non-profit entities with total assets above 100.000 UVT, and (iii) public-law legal entities.
+  Source: SIC concept https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/cuales-personas-estan-obligadas-realizar-el-registro-de-bases-de-datos-personales-en-el-rnbd ; Decreto 090/2018 https://sedeelectronica.sic.gov.co/sites/default/files/normatividad/112018/DECRETO_90_DEL_18_ENERO_DE_2018.pdf
+- 2026 threshold: UVT 2026 = COP 52.374 (DIAN Res. 238 of 2025-12-15, per https://actualidadjuridicaempresarial.com/noticia/su-empresa-debe-registrar-sus-bases-de-datos-ante-la-sic-conozca-el-umbral-aplic), so 100.000 UVT = COP 5.237.400.000 in total assets.
+- 2027: the DIAN has published only a DRAFT resolution setting UVT 2027 at COP 55.673, which would put the threshold at about COP 5.567.300.000 (https://www.dian.gov.co/Prensa/Paginas/NN-Proyecto-de-Resolucion-25-11-2026.aspx). Not final — confirm once it is issued.
+- Conclusion: an early-stage SAS below that asset level is NOT required to register in the RNBD. A natural person is not required either. All other Ley 1581 duties still apply: this policy, autorización, consultas/reclamos channel, security, and accountability (SIC concept above). Re-check every year against the company's total assets.
+-->
+
+# Política de Tratamiento de Datos Personales y Privacidad de Luca
+
+**Versión:** 1.0 · **Vigente desde:** [FECHA] · **Última actualización:** [FECHA]
+
+Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca, para qué, dónde quedan y qué derechos tienes. Cumple la Ley Estatutaria 1581 de 2012 y su reglamentación (Decreto 1377 de 2013, compilado en el Decreto Único 1074 de 2015).
+
+**Lo más importante, en corto:**
+
+- Tus movimientos de plata viven **en tu celular**, en una base de datos cifrada. Si usas Luca sin cuenta, **nada sale de tu celular**. La única excepción es que tú elijas la IA en la nube.
+- Luca **nunca** te pide la clave de tu banco, **nunca** mueve tu plata, **no** tiene publicidad, **no** vende datos y **no** hace analítica sobre tu información financiera.
+- Si creas una cuenta, tu copia de seguridad va **cifrada de extremo a extremo**: nosotros no la podemos leer y no tenemos tus llaves.
+- Puedes exportar tus datos y borrarlo todo cuando quieras.
+
+---
+
+## 1. Quién es el responsable de tus datos
+
+| | |
+|---|---|
+| Razón social | [RAZÓN SOCIAL] |
+| NIT | [NIT] |
+| Domicilio y dirección | [DIRECCIÓN], [CIUDAD], Colombia |
+| Correo para privacidad y habeas data | [CORREO DE PRIVACIDAD] |
+| Teléfono | [TELÉFONO] |
+| Sitio web | [https://DOMINIO] |
+| Área que atiende tus solicitudes | [ÁREA/PERSONA RESPONSABLE DE PROTECCIÓN DE DATOS] |
+
+En esta política, "Luca", "nosotros" o "nos" se refiere a [RAZÓN SOCIAL]. "Tú" eres la persona que usa la app, es decir, el **titular** de los datos.
+
+## 2. Cómo funciona Luca (y por qué importa para tu privacidad)
+
+Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan tus bancos y billeteras (Nequi, Bancolombia, DaviPlata, AV Villas, Lulo Bank, RappiCard y otros). Para eso puedes activar, **una por una y solo si quieres**, estas fuentes:
+
+1. **Tu correo (Gmail u Outlook/Hotmail).** La app, **desde tu celular**, se conecta a tu correo con permiso de solo lectura (Gmail: `gmail.readonly`; Microsoft: `Mail.Read`). Solo procesa los mensajes que vienen de remitentes financieros conocidos. Tus correos **no pasan por los servidores de Luca**. Los tokens de acceso se guardan en el almacén seguro de tu celular (Android Keystore).
+2. **Tus SMS bancarios.** Con tu permiso, la app lee los SMS que llegan de tus bancos para registrar cada movimiento. Esto pasa **solo en tu celular**.
+3. **Notificaciones de tus apps de billetera.** Con tu permiso de "acceso a notificaciones", la app lee las notificaciones de las apps financieras que reconoce (por ejemplo, Nequi o DaviPlata). Ignora las demás. Todo pasa **solo en tu celular**.
+4. **Extractos bancarios** que tú importas (PDF, Excel o CSV). Se leen **en tu celular**.
+5. **Lo que tú le digas o escribas** ("gasté 20 mil en el almuerzo"). Una IA lo convierte en un movimiento. Tú eliges dónde corre esa IA (sección 6).
+
+## 3. Los dos modos de uso y qué datos se tratan en cada uno
+
+### 3.1 Modo sin cuenta (offline)
+
+- No necesitas registrarte.
+- Todo queda en tu celular, en una base de datos SQLite cifrada (SQLCipher): tus movimientos, categorías, presupuestos, cuentas y la configuración.
+- **Luca no recibe ninguno de esos datos.** Para nosotros esa información es tuya y está en tu ámbito personal. No la tenemos, no la vemos y no la podemos entregar a nadie.
+- **Única excepción:** si eliges la opción de IA "Gratis en la nube", el texto o audio de lo que dictas sale del celular para ser procesado (sección 6). Ese envío solo pasa después de que lo aceptes en una pantalla de consentimiento.
+
+### 3.2 Modo con cuenta
+
+Te registras con Google o Microsoft (más adelante, Apple). Además de lo anterior, tratamos:
+
+| Dato | Para qué | Dónde queda |
+|---|---|---|
+| Identificador interno de usuario y el identificador que te da Google/Microsoft ("subject") | Saber que eres tú cuando entras y en tus otros dispositivos | Directorio de cuentas en Cloudflare (D1) |
+| Correo electrónico de la cuenta y nombre (si el proveedor los entrega) [CONFIRMAR SI SE GUARDAN] | Comunicarnos contigo sobre tu cuenta y atender tus solicitudes | Directorio de cuentas |
+| Lista de tus dispositivos y la **llave pública** de cada uno | Sincronizar y sellar información para tus dispositivos | Directorio de cuentas |
+| **Copia de seguridad cifrada de extremo a extremo** (registro de cambios de tus movimientos) | Que no pierdas tus datos si cambias o pierdes el celular | Cloudflare (Durable Objects). **Luca no la puede leer** |
+| Registro de tu autorización (versión de esta política, fecha y hora) | Probar que nos diste autorización, como exige la ley | Directorio de cuentas |
+| Datos técnicos mínimos de seguridad (por ejemplo, la dirección IP de la conexión, en registros de corta duración) [CONFIRMAR CONFIGURACIÓN DE LOGS] | Proteger el servicio contra abuso y ataques | Cloudflare |
+
+**Llaves:** la llave que abre tu copia de seguridad se guarda en tu celular. Además se respalda en tu cuenta de Google mediante Android Block Store, cifrada de extremo a extremo cuando tu celular tiene bloqueo de pantalla. Para otras plataformas te damos un **código de recuperación de un solo uso**. Guárdalo bien: **Luca no tiene tus llaves**. Si pierdes el código y tus dispositivos, no podemos recuperar tu copia.
+
+### 3.3 Buzón de reenvío (opcional, solo con cuenta)
+
+Si lo activas, te damos una dirección de correo personal para que **reenvíes** alertas bancarias, por ejemplo desde un correo que la app no lee directamente. Así funciona:
+
+1. El correo reenviado llega a un servicio de Luca en Cloudflare (Email Worker).
+2. Ese servicio extrae el movimiento (monto, comercio, fecha, banco), lo **sella con la llave pública de tu dispositivo** y guarda solo ese movimiento cifrado.
+3. **El correo original se borra de inmediato.** No lo guardamos.
+
+Mientras se procesa, el servicio ve el contenido del correo reenviado durante el tiempo mínimo necesario. Solo reenvía alertas bancarias, no correos personales.
+
+### 3.4 Datos que **no** tratamos
+
+- Claves, PIN, tokens o usuarios de tu banco. **Nunca los pedimos.** Si alguien te los pide a nombre de Luca, es un fraude.
+- Datos para publicidad, perfiles comerciales o venta a terceros.
+- Analítica o métricas de uso construidas con tu información financiera.
+- Datos sensibles en el sentido del artículo 5 de la Ley 1581 (salud, orientación política, biométricos, etc.). Luca no los pide. Si tú escribes algo así en una nota, queda en tu celular (o cifrado en tu copia de seguridad) y no lo usamos para nada distinto de mostrártelo.
+
+## 4. Para qué usamos tus datos (finalidades)
+
+1. Registrar y clasificar tus movimientos de dinero y mostrarte resúmenes, presupuestos y alertas **dentro de la app**.
+2. Crear y administrar tu cuenta e identificarte en tus dispositivos (solo con cuenta).
+3. Guardar y restaurar tu copia de seguridad cifrada (solo con cuenta).
+4. Procesar las alertas que reenvías al buzón de reenvío (solo si lo activas).
+5. Convertir lo que dictas o escribes en movimientos, con la opción de IA que elijas.
+6. Atender tus consultas, reclamos y solicitudes de soporte.
+7. Mantener la seguridad del servicio, prevenir fraude y abuso, y cumplir obligaciones legales u órdenes de autoridad competente.
+8. Enviarte avisos importantes sobre tu cuenta o sobre cambios en esta política. **No enviamos publicidad.**
+
+No usamos tus datos para ninguna otra finalidad sin pedirte antes una nueva autorización.
+
+## 5. Tu autorización
+
+Antes de tratar tus datos te pedimos tu **autorización previa, expresa e informada** (Ley 1581, arts. 3 y 9; Decreto 1377, art. 7). En la app la das así:
+
+- **Al crear tu cuenta:** marcas una casilla aceptando esta política. Guardamos la versión aceptada, la fecha y la hora como prueba.
+- **Al activar cada fuente** (correo, SMS, notificaciones, buzón de reenvío, IA en la nube): te mostramos una pantalla que explica qué datos se leen, para qué y dónde quedan. Tú tocas "Aceptar" o "Ahora no". Además, Android o tu proveedor de correo te piden su propio permiso.
+- **Tu silencio nunca cuenta como autorización.** Si sales de la pantalla sin aceptar, la fuente queda apagada.
+
+Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Ajustes*, quita el permiso en Android o en tu cuenta de Google/Microsoft, o elimina tu cuenta.
+
+## 6. Inteligencia artificial: tú eliges
+
+| Opción | Qué pasa con lo que dices |
+|---|---|
+| **En el celular** (predeterminada cuando el equipo lo permite) | El audio se transcribe y se interpreta **dentro de tu celular** (whisper.rn y un modelo pequeño con llama.rn). No sale nada. |
+| **"Gratis en la nube"** | Antes de activarla te mostramos una pantalla que nombra al proveedor (**Groq, Inc., Estados Unidos**) y explica qué se envía: **solo el texto o audio de lo que dices** para crear el movimiento. **Nunca** se envían tus correos, tus SMS, tus extractos ni claves. La solicitud pasa por un servidor de Luca en Cloudflare que **no la guarda** y la reenvía a Groq. Según la documentación pública de Groq, por defecto no retiene los datos de las solicitudes de inferencia, salvo casos limitados (ver https://console.groq.com/docs/your-data). |
+| **Tu propia llave de API** (OpenRouter, Groq u otro compatible con OpenAI) | La app llama **directamente desde tu celular** al proveedor que elegiste, con tu llave. Luca no ve esa comunicación. En ese caso aplican los términos y la política de privacidad de ese proveedor, con quien tú tienes la relación. |
+
+**Importante:** el contenido de tus correos de Gmail u Outlook **nunca** se envía a ningún servicio de IA en la nube. Se procesa solo en tu celular.
+
+## 7. Datos de Google (Gmail) — uso limitado
+
+El uso y la transferencia que hace Luca de la información recibida de las API de Google cumplen la [Política de Datos de Usuario de los Servicios de API de Google](https://developers.google.com/terms/api-services-user-data-policy), incluidos los requisitos de **Uso Limitado** (*Limited Use*).
+
+> *The use of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.* (Texto de referencia de Google: https://developers.google.com/workspace/workspace-api-user-data-developer-policy)
+
+En concreto:
+
+- **Qué leemos:** con el permiso `gmail.readonly`, la app lee en tu celular solo los mensajes de remitentes financieros conocidos, para extraer monto, comercio, fecha, banco y tipo de movimiento. No modifica, envía ni borra correos.
+- **Para qué:** únicamente para mostrarte y organizar tus movimientos dentro de Luca, que es la función principal y visible de la app.
+- **Dónde:** el procesamiento ocurre **solo en tu celular**. Los correos no se envían a servidores de Luca ni de terceros. Si tienes cuenta, los movimientos que salen de esos correos se incluyen en tu copia de seguridad **cifrada de extremo a extremo**, que Luca no puede leer.
+- **No transferimos** datos de Gmail ni datos derivados de ellos a terceros. Las únicas excepciones son las que permite esa política: con tu consentimiento para una función visible de la app, por seguridad, para cumplir la ley, o en una fusión o adquisición con tu consentimiento previo y explícito.
+- **No usamos** esos datos para publicidad, para venderlos, para evaluar tu capacidad de crédito ni para préstamos. Tampoco para entrenar modelos de IA generales.
+- **Ninguna persona lee tus correos**, salvo que nos des tu acuerdo expreso para ver mensajes específicos (por ejemplo, para resolver un error que nos reportas), o cuando sea necesario por seguridad o para cumplir la ley.
+- Puedes quitar el acceso en cualquier momento desde Luca (*Ajustes > Fuentes > Gmail > Desconectar*) o desde https://myaccount.google.com/permissions.
+
+Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso `Mail.Read`. Puedes quitar el acceso en https://account.live.com/consent/Manage (cuentas personales) [VERIFICAR URL].
+
+## 8. Con quién compartimos datos y transferencias internacionales
+
+**No vendemos ni alquilamos tus datos.** Solo intervienen estos terceros:
+
+| Tercero | País | Papel | Qué recibe |
+|---|---|---|---|
+| **Cloudflare, Inc.** | Estados Unidos (red global) | **Encargado** (procesa por cuenta de Luca) | Directorio de cuentas, copia de seguridad cifrada que no puede leer, alertas reenviadas mientras se procesan y solicitudes de IA en tránsito (sin guardarlas) |
+| **Groq, Inc.** | Estados Unidos | **Encargado**, solo si eliges "Gratis en la nube" | El texto o audio que dictas |
+| **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo) y Android Block Store | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular. La llave de respaldo va cifrada de extremo a extremo cuando el celular lo permite |
+| **Microsoft Corporation** | Estados Unidos | Proveedor independiente: inicio de sesión con Microsoft y Outlook (tu propio correo) | Igual que Google, directamente desde tu celular |
+| Autoridades competentes | Colombia | Solo por obligación legal u orden judicial | Solo lo que podamos entregar; la copia cifrada no la podemos descifrar |
+
+**Cómo aplica la ley colombiana a estos envíos a Estados Unidos:**
+
+- La Ley 1581 (art. 26) prohíbe transferir datos a países sin un nivel adecuado de protección. La Superintendencia de Industria y Comercio (SIC) incluyó a **Estados Unidos de América** en la lista de países con nivel adecuado (Circular Externa 005 de 2017, num. 3.2).
+- Cuando un proveedor procesa datos **por cuenta de Luca** (Cloudflare, Groq), se trata de una **transmisión** a un encargado. Por eso firmamos o aceptamos contratos de tratamiento de datos que los obligan a tratar tus datos solo según nuestras instrucciones y esta política, a protegerlos y a guardar confidencialidad (Decreto 1377 de 2013, arts. 24 y 25).
+- Además, al aceptar esta política **nos das tu autorización expresa** para estos envíos internacionales, con las finalidades descritas aquí (Ley 1581, art. 26, literal a).
+- Google y Microsoft actúan bajo sus propias políticas de privacidad, en la relación que tú ya tienes con ellos.
+
+## 9. Seguridad
+
+- Base de datos local cifrada (SQLCipher). Tokens y llaves en Android Keystore.
+- Copia de seguridad **cifrada de extremo a extremo**: Luca no tiene las llaves.
+- Conexiones cifradas (HTTPS/TLS).
+- Buzón de reenvío: el correo original se borra apenas se procesa. Solo se guarda el movimiento, sellado para tu dispositivo.
+- Proxy de IA: no guarda el contenido de las solicitudes.
+- Acceso interno mínimo y registrado a los sistemas de Luca.
+- Si ocurre un incidente de seguridad que afecte tus datos, lo informaremos a la SIC y a ti según lo exige la ley (Ley 1581, art. 17, lit. n).
+
+Ningún sistema es 100 % seguro. Protege tu celular con bloqueo de pantalla y guarda tu código de recuperación en un lugar seguro.
+
+## 10. Cuánto tiempo guardamos los datos
+
+- **En tu celular:** hasta que los borres o desinstales la app.
+- **Directorio de cuentas y copia cifrada:** mientras tengas la cuenta. Al eliminarla, los borramos en un máximo de [30] días [CONFIRMAR], salvo que una ley nos obligue a conservar algo.
+- **Alertas reenviadas:** el correo original se borra de inmediato. El movimiento cifrado se guarda hasta que tu dispositivo lo descargue, y luego [CONFIRMAR: se borra / se mantiene como parte de la copia].
+- **Registros técnicos de seguridad:** máximo [X] días [CONFIRMAR].
+- **Prueba de tu autorización y de tus solicitudes de habeas data:** el tiempo necesario para atender obligaciones legales [CONFIRMAR PLAZO].
+
+## 11. Tus derechos como titular
+
+Según el artículo 8 de la Ley 1581 de 2012, tienes derecho a:
+
+1. **Conocer, actualizar y rectificar** tus datos.
+2. **Pedir prueba** de la autorización que nos diste.
+3. **Saber cómo hemos usado** tus datos, si lo pides.
+4. **Presentar quejas ante la SIC** por infracciones, después de agotar el trámite de consulta o reclamo ante nosotros (art. 16).
+5. **Revocar la autorización y/o pedir que borremos** tus datos cuando no se respeten los principios, derechos y garantías legales. También puedes hacerlo en cualquier momento siempre que no tengas un deber legal o contractual de permanecer en la base de datos (Decreto 1377, art. 9).
+6. **Acceder gratis** a tus datos.
+
+**En la app puedes hacerlo tú mismo:** *Ajustes > Mis datos > Exportar* (descarga tus movimientos) y *Ajustes > Mis datos > Borrar todo* (borra los datos del celular, tu copia de seguridad y tu cuenta). También puedes pedir que borremos tu cuenta desde [URL DE ELIMINACIÓN DE CUENTA].
+
+Ten en cuenta que no podemos ver ni corregir datos que solo existen en tu celular o que están cifrados en tu copia de seguridad. Esos los controlas tú directamente desde la app.
+
+## 12. Cómo presentar consultas y reclamos
+
+**Canales:**
+- Correo: [CORREO DE PRIVACIDAD]
+- En la app: *Ajustes > Ayuda > Privacidad*
+- Dirección física: [DIRECCIÓN]
+
+Pueden presentarlos tú, tus causahabientes o tu representante o apoderado debidamente acreditado.
+
+### 12.1 Consultas (para saber qué datos tenemos y cómo los usamos)
+
+- Escríbenos indicando tu nombre, el correo de tu cuenta y qué quieres saber.
+- Te respondemos en un **máximo de 10 días hábiles** desde que recibimos la consulta.
+- Si no alcanzamos, antes de que se cumpla ese plazo te contamos por qué y en qué fecha te responderemos. Esa nueva fecha **no puede superar 5 días hábiles más** (Ley 1581, art. 14).
+
+### 12.2 Reclamos (para corregir, actualizar o borrar datos, o si crees que incumplimos la ley)
+
+Tu reclamo debe incluir:
+- tu identificación (nombre y correo de la cuenta),
+- la descripción de los hechos,
+- tu dirección o correo de respuesta,
+- los documentos que quieras aportar.
+
+Así lo tramitamos (Ley 1581, art. 15):
+1. Si el reclamo está incompleto, te pedimos que lo completes **dentro de los 5 días** siguientes a recibirlo. Si pasan **2 meses** desde ese requerimiento sin que nos envíes lo que falta, entendemos que desististe.
+2. Si el reclamo no nos corresponde, lo trasladamos a quien corresponda en un máximo de **2 días hábiles** y te avisamos.
+3. Cuando el reclamo está completo, marcamos tus datos con la leyenda **"reclamo en trámite"** y el motivo, en un máximo de **2 días hábiles**. La leyenda se mantiene hasta que lo decidamos.
+4. Lo resolvemos en un **máximo de 15 días hábiles** contados desde el día siguiente a la fecha de recibo.
+5. Si no alcanzamos, antes del vencimiento te informamos el motivo y la nueva fecha, que **no puede superar 8 días hábiles más**.
+
+Si no estás conforme con la respuesta, puedes acudir a la **Superintendencia de Industria y Comercio** (www.sic.gov.co).
+
+## 13. Niñas, niños y adolescentes
+
+Luca es para **personas mayores de 18 años**. No recolectamos a sabiendas datos de menores de edad. Si eres padre, madre o representante y crees que un menor nos dio datos, escríbenos a [CORREO DE PRIVACIDAD] y los borraremos.
+
+## 14. Cambios a esta política
+
+Si hacemos cambios sustanciales (por ejemplo, nuevas finalidades, nuevos proveedores o nuevas transferencias), te avisaremos **en la app y/o por correo antes de aplicarlos**. Cuando la ley lo exija, te pediremos una nueva autorización. Las versiones anteriores estarán disponibles en [URL HISTORIAL].
+
+## 15. Vigencia
+
+Esta política rige desde el [FECHA]. Las bases de datos estarán vigentes mientras Luca preste el servicio o mientras sea necesario para las finalidades descritas, sin perjuicio de tu derecho a pedir su supresión.
+
+---
+
+### Fuentes oficiales consultadas (15 de diciembre de 2026)
+
+- Ley 1581 de 2012 (texto vigente, Secretaría del Senado): http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html — arts. 2, 3, 5, 7, 8, 9, 12, 14, 15, 16, 17, 25, 26.
+- Decreto 1377 de 2013 con notas de compilación en el Decreto 1074 de 2015 (Normograma DIAN): https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1377_2013.htm — arts. 3, 7, 9, 12, 13, 15, 24, 25.
+- Decreto 1377 de 2013 (Función Pública): https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53646
+- SIC, Circular Externa 005 de 2017 (países con nivel adecuado): https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=70498 (copia consultada en https://normograma.com/keralty/compilacion/docs/circular_superindustria_0005_2017.htm)
+- SIC, concepto sobre obligados al RNBD: https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/cuales-personas-estan-obligadas-realizar-el-registro-de-bases-de-datos-personales-en-el-rnbd
+- Google API Services User Data Policy: https://developers.google.com/terms/api-services-user-data-policy
+- Google Workspace User Data and Developer Policy: https://developers.google.com/workspace/workspace-api-user-data-developer-policy
+- Microsoft Graph, permiso Mail.Read: https://learn.microsoft.com/en-us/graph/permissions-reference
+- Android Block Store (cifrado de extremo a extremo): https://developer.android.com/identity/block-store
+- Groq, "Your Data in GroqCloud": https://console.groq.com/docs/your-data

@@ -20,7 +20,7 @@ The phone is the home of the user's money data. The cloud only does what a phone
 This shape follows from promises already in the design:
 - "Tus datos se guardan solo en este celular" (offline mode)
 - "Copia de seguridad cifrada… Luca can't read them" (account mode)
-- "Gmail is read on the phone only" ([alert-access](../product/alert-access.md)), which is what keeps Luca out of Google's yearly server audit.
+- "Gmail is read on the phone only" ([alert-access](../product/alert-access.md)), which is Luca's best case against Google's yearly security audit (CASA). Google's pages disagree on whether CASA applies anyway, so it is budgeted ([launch drafts](../launch/README.md)).
 
 ```mermaid
 flowchart LR

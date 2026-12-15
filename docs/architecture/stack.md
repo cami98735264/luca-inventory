@@ -51,7 +51,7 @@ To be honest about "all free": these are needed regardless of the stack.
 | Apple Developer Program | USD 99 / year, **deferred** (Android first) | Publishing on the App Store, and Sign in with Apple |
 | Google Play developer account | USD 25 once | Publishing on Google Play |
 | A domain (for example `luca.app` or a `.co`) | about USD 10–40 / year | Sign-in redirect URLs, the privacy policy and the forwarding address `@alertas.…` |
-| Gmail restricted-scope security assessment (CASA) | lab fees, typically hundreds to a few thousand USD per year, **only if Google requires it** | Gmail reading ([alert-access](../product/alert-access.md)) |
+| Gmail restricted-scope security assessment (CASA) | lab fees, typically hundreds to a few thousand USD per year. **Budget for it**: Google's pages disagree on whether on-phone reading avoids it ([draft](../launch/gmail-oauth-verification.md)) | Gmail reading ([alert-access](../product/alert-access.md)) |
 
 ## Alternatives considered
 

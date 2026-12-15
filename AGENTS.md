@@ -43,6 +43,7 @@ logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg
 logos/archive/             ← retired v1 logos (never use)
 docs/architecture/          ← system shape (local-first), components, data model, security, open questions; stack.md = accepted stack + free-tier budget
 docs/decisions/             ← decision log (README.md) + records: 0001 loans, 0002 categories, 0003 credit cards; A1 stack, A2 backup keys, A3 Android first (all accepted)
+docs/launch/                ← launch paperwork drafts (privacy policy, Play SMS, Gmail, Microsoft); not submitted
 docs/research/              ← expert review (findings, open decisions), usability test plan (postponed) + results template
 assets/third-party/        ← official third-party logos used in mockups + README with the source of each file
 tokens/                    ← GENERATED exports: tokens.json (W3C DTCG), luca.css (CSS vars),
@@ -81,7 +82,7 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 1. **Search the whole repo** for the old wording, names, values, file names and behaviour (`grep -rn`), including Spanish UI copy. Update or remove every hit except historical records (`docs/research/*` findings, `logos/archive/`).
 2. **Design system:** `DESIGN.md` (tokens and rationale), `themes.yaml`, then `npm run build:tokens`.
 3. **Screens:** the affected `screens/**/screen.html` + `screen.json` (states, CTAs, `prototype` hotspots), then `npm run build:screens`, `npm run render:screens` and `npm run pdf:screens`.
-4. **Docs that describe it:** `docs/product/*`, `docs/design/*`, `docs/architecture/*` (data model, flows), `docs/decisions/*` (status and log), `docs/brand/voice-and-tone.md` (Spanish copy), `docs/research/usability-test-plan.md` (tasks and expected paths), `assets/third-party/README.md` (logo files).
+4. **Docs that describe it:** `docs/product/*`, `docs/launch/*` (privacy policy and store/OAuth declarations must describe what the app really does), `docs/design/*`, `docs/architecture/*` (data model, flows), `docs/decisions/*` (status and log), `docs/brand/voice-and-tone.md` (Spanish copy), `docs/research/usability-test-plan.md` (tasks and expected paths), `assets/third-party/README.md` (logo files).
 5. **Indexes:** `README.md`, `AGENTS.md`, `llms.txt` (counts, file lists, descriptions).
 6. **Verify:**
    - `npm run check:tokens`

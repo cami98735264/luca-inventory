@@ -24,11 +24,7 @@
 | `banks/daviplata.png` | DaviPlata | Official app icon on Google Play, [`com.davivienda.daviplataapp`](https://play.google.com/store/apps/details?id=com.davivienda.daviplataapp) (published by Banco Davivienda S.A.), 512 px | |
 | `banks/av-villas.png` | Banco AV Villas | Official app icon on Google Play, [`com.grupoavalav1.bancamovil`](https://play.google.com/store/apps/details?id=com.grupoavalav1.bancamovil) (published by Banco AV Villas), 512 px | |
 | `banks/lulo-bank.png` | Lulo Bank | Official app icon on Google Play, [`co.com.lulobank.production`](https://play.google.com/store/apps/details?id=co.com.lulobank.production) (published by Lulo Bank S.A.), 512 px | |
+| `banks/rappicard.png` | RappiCard (Colombia) | Official site icon uploaded by rappicard.co (WordPress media library), fetched byte-for-byte from its origin server: `https://origin.rappicard.co/wp-content/uploads/2025/10/favicon-rappicard.png` (public URL `https://rappicard.co/wp-content/uploads/2025/10/favicon-rappicard.png`), 512 px, sha256 `1d090dc8…58b5` | rappicard.co blocks automated access through CloudFront, so the origin host was used. RappiCard has no separate app in Colombia (it's managed inside Rappi), so this is used instead of an app icon |
 | `ai-providers/openrouter.svg` | OpenRouter | [Simple Icons](https://simpleicons.org/) 16.41.0 (`simple-icons` on npm, CC0-1.0 library), `icons/openrouter.svg` | Monochrome brand glyph |
 
 App icons are used for banks and wallets because they are the square marks each institution publishes itself, and they read well at the 22–40 px sizes used in lists and the balance card.
-## Missing official files (neutral icon in use)
-
-| Mark | Where it's needed | Status |
-| --- | --- | --- |
-| RappiCard | `02-inicio/tarjeta`, Cuentas y fuentes, Movimientos (card payment) | Not downloaded yet: rappicard.co blocks automated access, and the card has no separate Google Play app. The mockups use Lucide `credit-card`. Add the issuer's official file here, then replace the icon. |

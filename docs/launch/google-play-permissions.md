@@ -1,0 +1,250 @@
+# Google Play: Permissions Declaration (SMS), Notification access, and Data safety
+
+**Status:** DRAFT for the owner to review. Nothing has been submitted. Sources were checked on 2026-12-15.
+
+---
+
+## 1. Current policy text (quoted)
+
+Source: *Use of SMS or Call Log permission groups* — https://support.google.com/googleplay/android-developer/answer/10208820
+
+> "Google Play may provide a **temporary exception** to apps that aren't Default SMS, Phone, or Assistant handlers when:
+> Use of the permission enables the core app functionality listed in the following table and
+> there's currently no alternative method to provide the core functionality."
+
+Row of the exceptions table that applies to Luca:
+
+> | Use | Eligible permissions |
+> |---|---|
+> | **SMS-based money management** — *For example, apps that track and manage budget* | READ_SMS, RECEIVE_MMS, RECEIVE_SMS, RECEIVE_WAP_PUSH |
+>
+> "1 Subject to Google Play review and approval."
+
+Other conditions on the same page that Luca must meet:
+
+> "Only access Call Log or SMS permissions when your app falls within permitted uses and only to enable your app's critical core functionality. Think of core functionality as the main purpose of your app … Without which, the app is broken or rendered unusable. Make sure that your app's description prominently documents and promotes its core feature(s)."
+
+> "Spyware Policy – … For example, **personal loans or budgeting apps may not exfiltrate or share non-financial or personal SMS history of a user.**"
+
+> "If you change the way your app uses these restricted permissions, you must submit the Permissions Declaration Form again …"
+
+Also on that page:
+- An "Upcoming policy" banner announces changes **effective January 27, 2027**. The preview is at https://support.google.com/googleplay/android-developer/answer/17225965.
+- In the preview, the *SMS-based money management* row is **unchanged** (same permissions, same example). The announced change concerns READ_CALL_LOG for call-based account verification, which does not affect Luca.
+- "SMS translation", "SMS and contacts management" and "SMS or phone notification enhancement and alerts" are listed as **invalid** use cases when the app is not the default handler. Do not describe Luca's SMS feature in those terms.
+
+How to declare: *Declare permissions for your app* — https://support.google.com/googleplay/android-developer/answer/9214102
+
+### Which permissions to request
+
+- Request only **RECEIVE_SMS** (real-time alerts) and **READ_SMS** (one-time back-fill of past bank SMS when the user turns the source on).
+- Do **not** request SEND_SMS, WRITE_SMS, RECEIVE_MMS or RECEIVE_WAP_PUSH. Bank alerts are plain SMS. Leave out anything Luca does not use.
+- Make sure no SDK merges extra SMS permissions into the final manifest (`tools:node="remove"`).
+
+---
+
+## 2. Draft answers for the Permissions Declaration Form
+
+> Play Console → App content → Sensitive app permissions → SMS and Call Log permissions. Field labels may vary slightly in the console.
+
+**Core functionality (select):** *SMS-based money management*
+
+**Describe your app's core functionality (English draft):**
+
+> Luca is a personal-finance and budgeting app for users in Colombia. Its core feature is automatic expense and income tracking. Colombian banks and wallets (Bancolombia, Nequi, DaviPlata, AV Villas, Lulo Bank, RappiCard, etc.) notify every card purchase, transfer and deposit by SMS. Luca reads those transaction SMS on the device, extracts amount, merchant, date, account and type, and records the movement in the user's budget automatically. Without SMS access, users of banks that send alerts only by SMS would have to type every movement by hand, and the app's main promise (automatic budget tracking) would not work for them.
+
+**Why do you need READ_SMS / RECEIVE_SMS?**
+
+> - RECEIVE_SMS: to detect a new bank transaction SMS the moment it arrives and add it to the user's budget in real time.
+> - READ_SMS: to import past bank transaction SMS once, when the user enables the "Bank SMS" source, so their budget starts with their recent history.
+> - Messages are filtered on the device against a list of known bank/wallet sender IDs and short codes. All other SMS (personal, OTP, promotional) are ignored and never stored.
+> - Parsing happens entirely on the device. SMS content is never sent to Luca's servers or to any third party. The extracted movement is stored in an encrypted local database (SQLCipher). If the user creates an account, movements are included only in an end-to-end encrypted backup that Luca cannot read.
+> - Luca never sends SMS, never reads or stores OTP codes, never moves money, and has no ads or analytics on financial data.
+
+**Is there an alternative?**
+
+> The SMS Retriever and SMS User Consent APIs only cover one-time verification codes for the app's own messages. They cannot receive third-party bank transaction alerts. Colombian banks do not offer a public consumer API for transaction history, and Luca never asks for bank credentials. SMS is the only way many users receive these alerts, so there is no alternative method to provide this core feature. Luca also offers email reading and wallet-notification reading as separate, optional sources. However, many banks (for example, for prepaid or debit products) alert only by SMS.
+
+**User-facing feature location:**
+
+> Onboarding → "Conecta tus fuentes" → "SMS de tu banco". Also: Ajustes → Fuentes → SMS. Users can turn it off at any time, and the app keeps working with the other sources and manual/voice entry.
+
+**Video link:** [UNLISTED YOUTUBE URL] (see §4)
+
+**APK exceptions field:** leave empty. That exception covers only APKs published before 2019-01-01.
+
+**Store listing:** the short and full description must **prominently** say that Luca tracks spending automatically from bank SMS/email/notification alerts. This is required by the "prominently documents and promotes" text above.
+
+---
+
+## 3. In-app prominent disclosure (Spanish)
+
+Requirements: *User Data* policy → "Prominent Disclosure & Consent Requirement" (https://support.google.com/googleplay/android-developer/answer/10144311) and *Best practices for prominent disclosure* (https://support.google.com/googleplay/android-developer/answer/11150561). In summary:
+
+- Show it in-app, during normal use, **immediately before** the runtime permission request.
+- Describe what data is accessed and how it is used or shared.
+- Require an affirmative action (not back/tap-away), with no auto-dismiss.
+- Keep it separate from unrelated disclosures.
+- Write at a 13-year-old reading level.
+- Offer at least two options (accept / decline). Prefer the label "Aceptar" to "Permitir acceso" or "Entendido".
+- Use the app's own colors and styling, not something that looks like a system dialog.
+
+### 3.1 SMS screen (shown just before the Android READ_SMS/RECEIVE_SMS dialog)
+
+> **Registra tus gastos con los SMS de tu banco**
+>
+> Luca lee los **SMS que te mandan tus bancos y billeteras** (por ejemplo Bancolombia, Nequi o DaviPlata) para **anotar automáticamente tus compras, pagos y transferencias** en tu presupuesto, incluso cuando no tienes la app abierta. Cuando lo activas, también revisa una sola vez los SMS bancarios que ya tienes, para que empieces con tu historial reciente.
+>
+> - Solo procesamos mensajes de **remitentes bancarios conocidos**. Tus SMS personales, códigos de verificación y publicidad **se ignoran y no se guardan**.
+> - De cada alerta tomamos el **monto, comercio, fecha, cuenta y tipo de movimiento**.
+> - Todo pasa **dentro de tu celular**. Tus SMS **no se envían** a Luca ni a nadie más.
+> - Luca **nunca** envía SMS, **nunca** te pide claves del banco y **nunca** mueve tu plata.
+>
+> Puedes apagarlo cuando quieras en *Ajustes > Fuentes*.
+>
+> [ **Aceptar** ]  [ Ahora no ]
+>
+> <small>Más detalles en nuestra Política de privacidad.</small>
+
+### 3.2 Notification-access screen (shown before sending the user to the system "Acceso a notificaciones" settings)
+
+> **Registra tus pagos con las notificaciones de tus billeteras**
+>
+> Luca lee las **notificaciones de las apps financieras** que tienes instaladas (por ejemplo Nequi, DaviPlata o la app de tu banco) para **anotar automáticamente tus movimientos** en tu presupuesto, incluso cuando no tienes Luca abierta.
+>
+> - Android le dará a Luca acceso a tus notificaciones. Luca **solo procesa las de apps financieras** que reconoce. Las demás (chats, redes sociales, correos, códigos) **se ignoran de inmediato y no se guardan**.
+> - De cada notificación tomamos el **monto, comercio, fecha y tipo de movimiento**.
+> - Todo pasa **dentro de tu celular**. Nada se envía a Luca ni a nadie más.
+> - Luca no responde, no borra y no modifica tus notificaciones.
+>
+> En la siguiente pantalla busca **Luca** y activa el permiso. Puedes quitarlo cuando quieras.
+>
+> [ **Aceptar e ir a Ajustes** ]  [ Ahora no ]
+
+### 3.3 Email connection screen (before the Google/Microsoft OAuth screen)
+
+> **Conecta tu correo para leer las alertas de tu banco**
+>
+> Luca se conecta a tu correo **en modo solo lectura** para encontrar las **alertas de tus bancos y billeteras** y anotar tus movimientos automáticamente.
+>
+> - Solo procesamos correos de **remitentes financieros conocidos**. El resto no se abre ni se guarda.
+> - La conexión se hace **desde tu celular**. Tus correos **no pasan por los servidores de Luca** y nunca se envían a una IA en la nube.
+> - Luca no envía, no borra y no modifica correos.
+>
+> Puedes desconectarlo cuando quieras.
+>
+> [ **Aceptar y continuar con Google** ]  [ Ahora no ]
+
+### 3.4 "Gratis en la nube" AI consent (only shown when the user picks this option)
+
+> **IA gratis en la nube**
+>
+> Para entender lo que dices o escribes ("gasté 20 mil en almuerzo"), Luca enviará **solo ese texto o audio** a **Groq, Inc. (Estados Unidos)**, a través de un servidor de Luca que **no guarda** la solicitud.
+>
+> **Nunca** se envían tus correos, tus SMS, tus extractos ni claves.
+>
+> Si prefieres que nada salga de tu celular, elige "En el celular".
+>
+> [ **Aceptar** ]  [ Elegir otra opción ]
+
+### Behavior when the user declines
+
+- Declining hides the source, and the app keeps working with the other sources and manual/voice entry.
+- The user can re-open the screen from *Ajustes > Fuentes*.
+- If the user declines several times, don't ask again (avoid "consent fatigue").
+
+---
+
+## 4. Video demo checklist (Permissions Declaration Form)
+
+Video requirements come from https://support.google.com/googleplay/android-developer/answer/11150561. Host it as an unlisted YouTube video, or on Google Drive as MP4.
+
+- [ ] Real device, current release build, the same package name as the submission.
+- [ ] Open the app from the launcher.
+- [ ] Walk through onboarding to "Conecta tus fuentes" → "SMS de tu banco".
+- [ ] Show the **full** prominent disclosure. Scroll slowly if needed, and add English captions translating the Spanish text.
+- [ ] **Decline path:** tap "Ahora no", show the app still works (manual entry), then re-open the disclosure from *Ajustes > Fuentes*.
+- [ ] **Accept path:** tap "Aceptar", then the Android system permission dialog, then "Allow".
+- [ ] Send a test bank SMS from a known bank sender (or show one arriving). The movement appears in the budget within seconds. Narrate or caption: "parsed on device; SMS content never leaves the phone".
+- [ ] Show the one-time import of past bank SMS.
+- [ ] Show that a personal SMS and an OTP SMS are **ignored**: they do not appear anywhere in Luca.
+- [ ] Show *Ajustes > Fuentes > SMS → Desactivar*.
+- [ ] Repeat a short version for notification access: disclosure, system settings toggle, a Nequi notification creating a movement, and a WhatsApp notification being ignored.
+- [ ] Keep it to about 2–4 minutes, with English captions or voice-over.
+
+---
+
+## 5. NotificationListenerService — policy notes
+
+- **No dedicated Play declaration form exists** for `BIND_NOTIFICATION_LISTENER_SERVICE`. As of 2026-12-15, the *Permissions and APIs that Access Sensitive Information* policy (https://support.google.com/googleplay/android-developer/answer/9888170) has specific sections for SMS/Call Log, Accessibility, All-files, Exact alarm, Full-screen intent, etc., but not for notification listeners. *Uncertain:* reviewers can still ask about it. Treat it as restricted-in-practice.
+- The rules that apply are general:
+  - **User Data policy:** prominent disclosure and affirmative consent, because data is accessed in the background (https://support.google.com/googleplay/android-developer/answer/10144311).
+  - **Spyware / Stalkerware:** no exfiltration of non-financial notifications.
+  - The data must be used only for the disclosed feature.
+- Implementation rules that support compliance:
+  - Filter by package name against an allowlist of financial apps as the first step in `onNotificationPosted`. Drop everything else without logging it.
+  - Never cancel, snooze or reply to notifications.
+  - Do not persist raw notification text. Store only the parsed movement.
+- **Android 15+ OTP redaction:** notifications that contain OTPs are redacted for "untrusted" notification listeners (https://developer.android.com/about/versions/15/behavior-changes-all). This is fine for Luca, which doesn't need OTPs. Say so in reviews.
+- **Restricted settings:** for sideloaded APKs, Android blocks enabling notification access until the user allows "restricted settings". Play-installed apps are not affected. This only matters for beta testers who get a sideloaded APK.
+- Declare in the Data safety form that the app accesses notification content **only on device** (see §6).
+
+---
+
+## 6. Draft Data safety form answers
+
+Rules come from *Provide information for Google Play's Data safety section* — https://support.google.com/googleplay/android-developer/answer/10787469. Key exemptions, quoted:
+
+> "User data accessed by your app that is only processed locally on the user's device and not sent off device does not need to be disclosed."
+> "User data that is sent off device, but that is unreadable by you or anyone other than the sender and recipient as a result of end-to-end encryption does not need to be disclosed. The encrypted data must not be readable by any intermediary entity, including the developer, and only sender and recipient may have necessary keys."
+> Ephemeral processing: data "only stored in memory and retained for no longer than necessary to service the specific request in real-time" must be included in the form response, but if it meets that standard it is not shown in the Data safety section on Google Play.
+> Transfers to a "service provider" that processes data on the developer's behalf are not "sharing".
+
+### 6.1 Top-level questions
+
+| Question | Draft answer | Reason |
+|---|---|---|
+| Does your app collect or share any of the required user data types? | **Yes** | Account mode collects email/user IDs. The forwarding inbox and cloud AI send data off device. |
+| Is all user data collected by your app encrypted in transit? | **Yes** | HTTPS/TLS everywhere. |
+| Do you provide a way for users to request that their data is deleted? | **Yes** — in-app "Borrar todo" + web URL [URL ELIMINACIÓN] | Required because the app allows account creation (https://support.google.com/googleplay/android-developer/answer/13327111). |
+| Independent security review (MASA) badge | Optional — **No** for now | |
+
+### 6.2 Data types — what to declare
+
+| Data type (Play category) | Declare? | Collected / Shared | Purpose | Optional? | Notes |
+|---|---|---|---|---|---|
+| **Personal info → Email address** | Yes | Collected, not shared | Account management | Optional (only account mode) | From Google/Microsoft sign-in, stored in the D1 directory. |
+| **Personal info → User IDs** | Yes | Collected, not shared | Account management | Optional | Internal user ID + provider subject. Device public keys can also be listed here. *Uncertain:* is "Device or other IDs" a better fit? Decide with the engineer. |
+| **Personal info → Name** | Only if stored | Collected | Account management | Optional | [CONFIRM whether the name is stored] |
+| **Financial info → Purchase history / Other financial info** | **Yes** for the **forwarding inbox** | Collected, not shared | App functionality | Optional | The Email Worker reads the forwarded email server-side, then seals the movement to the device key. The server sees plaintext briefly, so the E2EE exemption probably does **not** apply. Ephemeral for the raw email, but the parsed movement is sealed and stored. Declare it. *Uncertain.* |
+| Financial info from SMS / email / notifications / statements | **No** (on-device only) | — | — | — | Processed locally. The backup is E2EE (Luca has no keys), so it is exempt. |
+| **Messages → Emails** | **Yes** (forwarding inbox only) | Collected (ephemeral) | App functionality | Optional | Raw forwarded emails are processed in memory and deleted immediately. Mark "processed ephemerally = Yes". Gmail/Outlook reading on the phone is not declared because it never leaves the device. |
+| Messages → SMS or MMS | **No** | — | — | — | On-device only. |
+| **Audio → Voice or sound recordings** | **Yes** (only if "Gratis en la nube" is chosen) | Collected (ephemeral); transferred to Groq as a **service provider** → not "shared" | App functionality | Optional | Proxied, not stored. Mark ephemeral. On-device and own-key options are not declared (BYO key goes directly from phone to a provider the user chose: user-initiated). *Uncertain:* the reviewer may treat Groq as a third party. If in doubt, also tick "Shared". |
+| **App activity → Other user-generated content** | **Yes** (cloud AI, text input) | Same as audio | App functionality | Optional | The typed sentence sent for parsing. |
+| Device or other IDs | Probably yes (device ID/public key in directory) | Collected | Account management | Optional | See User IDs row. |
+| App info and performance → Crash logs / Diagnostics | **Only if** a crash reporter is shipped | | | | [CONFIRM — the facts say "no analytics on financial data"; if Crashlytics/Sentry is used, declare it and make sure no financial data goes into crash logs] |
+| Location, Contacts, Photos, Health, Web history, Installed apps | No | | | | Notification listener filtering by package name is on-device, so "Installed apps" is not collected. |
+
+### 6.3 Security practices section
+
+- Data is encrypted in transit: **Yes**.
+- Users can request data deletion: **Yes**.
+- Follows the Families Policy: **N/A** (not directed at children; 18+).
+
+### 6.4 Financial features declaration (also on the App content page)
+
+Source: https://support.google.com/googleplay/android-developer/answer/13849271. All apps must complete it.
+
+- Luca offers budgeting/expense tracking only: no loans, payments, transfers, trading or credit reports.
+- Options are Banking and loans / Payments and transfers / Purchase agreements / Trading and funds / Support services (Credit monitoring, Financial advice, Insurance, **Other**).
+- Draft answer: **Support services → Other**, described as "Personal budgeting / expense tracking; no money movement". *Uncertain:* some budgeting apps declare "My app doesn't provide any financial features". "Other" is the more transparent choice. Owner to decide.
+
+---
+
+## 7. Open points
+
+1. Make sure the forwarding inbox, cloud AI and any crash reporting match the Data safety answers **exactly** before submitting. Mismatches cause rejection.
+2. A sender allowlist (bank short codes and sender IDs) must exist and be shown in the video.
+3. The store listing copy must lead with automatic tracking from bank alerts.
+4. The SMS exception is "temporary" and "subject to Google Play review and approval". Plan for possible rejection: the app must still work using email, notifications, statements and voice.

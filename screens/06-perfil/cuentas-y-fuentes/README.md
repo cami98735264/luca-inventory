@@ -26,7 +26,7 @@
 | Agregar fuente | [Conectar fuentes](../../01-bienvenida/elegir-cuenta/conectar-fuentes/) | ↪ link | Same hub as onboarding, opened from settings. |
 | Cuenta detectada | [Movimientos](../../03-movimientos/) | ↪ link | Movements filtered to that account. |
 | Volver | Back to the previous screen | ← back |  |
-| RappiCard | [Tarjeta de crédito](../../02-inicio/tarjeta/) | ↪ link | Cards hold debt and are listed apart from the money you have (decision 0003). Neutral icon until the official RappiCard file is added. |
+| RappiCard | [Tarjeta de crédito](../../02-inicio/tarjeta/) | ↪ link | Cards hold debt and are listed apart from the money you have (decision 0003). Official RappiCard icon from assets/third-party/banks. |
 
 ## Child screens
 

@@ -61,7 +61,7 @@ Colombian cards ask "¿a cuántas cuotas?" at checkout.
 - **Estadísticas:** spending includes card purchases. "Pagos de tarjeta" are excluded, with a footnote.
 - **Notifications** (Preferencias): "Recordarme pagar la tarjeta" 3 days before the due date. On by default once a card exists.
 - **Statement import:** a card statement (*extracto*) fills in cut-off, due date, payment total and *cuotas*, and reconciles any purchases Luca missed.
-- **Third-party logos:** the RappiCard and other issuers' marks are added from official sources to `assets/third-party/banks/`, never drawn. RappiCard's official file couldn't be downloaded yet (its site blocks automated access), so the mockups use the neutral `credit-card` icon until it's added.
+- **Third-party logos:** the RappiCard and other issuers' marks are added from official sources to `assets/third-party/banks/`, never drawn. RappiCard's official icon is in `assets/third-party/banks/rappicard.png` (source in that folder's README).
 
 ### 5. What Luca does not do
 

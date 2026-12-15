@@ -1,0 +1,22 @@
+# Launch paperwork (drafts)
+
+Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing has been submitted.** Each file cites the official sources it was checked against and marks what is uncertain. Company details are placeholders (`[RAZÓN SOCIAL]`, `[NIT]`, `[CORREO DE PRIVACIDAD]`…).
+
+| File | What it is | Needs |
+| --- | --- | --- |
+| [`politica-de-privacidad.md`](politica-de-privacidad.md) | Privacy policy in Spanish under Ley 1581 de 2012 and Decreto 1377 de 2013, including Google's "Limited Use" disclosure for Gmail data | Company details, a lawyer's review (points listed at the top), an English version for Google's reviewers |
+| [`google-play-permissions.md`](google-play-permissions.md) | Play Permissions Declaration for `READ_SMS`/`RECEIVE_SMS` under the "SMS-based money management" exception, in-app disclosure text, demo video checklist, notification-listener notes, Data safety answers | Retention and logging decisions; accepting that the SMS exception can be refused |
+| [`gmail-oauth-verification.md`](gmail-oauth-verification.md) | Google OAuth restricted-scope verification for `gmail.readonly`: justification, consent-screen fields, demo video script, CASA analysis, timeline (about 6 weeks plus CASA) | Verified domain, budget for CASA Tier 2 |
+| [`microsoft-publisher-verification.md`](microsoft-publisher-verification.md) | Microsoft Entra publisher verification checklist and why `Mail.Read` (not `Mail.ReadBasic`) | AI Cloud Partner Program account, work account, DNS-verified domain |
+
+## Key findings
+- **CASA is not settled.** Google's developer docs tie the annual assessment to third-party servers, but the Cloud Help Center says restricted scopes "must undergo an annual security assessment". Plan for it.
+- **Play SMS exception:** "SMS-based money management" is a listed temporary exception, subject to review; it is unchanged by the policy update of 27 Jan 2027. The app must keep working without SMS.
+- **RNBD (SIC database registry):** only required above 100,000 UVT in total assets (Decreto 090 de 2018). Not required for now; re-check yearly. Every other Ley 1581 duty applies.
+- **International transfers:** the SIC lists the US as adequate (Circular Externa 005 de 2017); the policy also asks for express consent and relies on processor contracts.
+
+## Open decisions for the owner
+1. Company legal name, NIT, address, privacy email and domain.
+2. Retention periods, Cloudflare logs, and whether a crash reporter ships (all change the Data safety answers).
+3. Whether movements read from Gmail go into the encrypted backup before Google's verification is settled.
+4. Budget for CASA; company documents for Microsoft's partner programme.
