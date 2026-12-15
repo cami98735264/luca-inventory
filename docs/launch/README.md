@@ -2,7 +2,7 @@
 
 Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing has been submitted.** Each file cites the official sources it was checked against and marks what is uncertain. Company details are placeholders (`[RAZÓN SOCIAL]`, `[NIT]`, `[CORREO DE PRIVACIDAD]`…).
 
-**Domain (owner, 2026-12-15): `web-projects.app`.** Luca's site is `https://luca.web-projects.app` (home, `/privacidad`, `/terminos`); `web-projects.app` is the domain verified with Google (authorized domain) and Microsoft (publisher domain); the forwarding inbox is `<random>@alertas.web-projects.app`. The domain is on the owner's Cloudflare account.
+**Domain (owner, 2026-12-15): `web-projects.app`.** Luca's site is `https://luca.web-projects.app` (home, `/privacidad`, `/terminos`); `web-projects.app` is the domain verified with Google (authorized domain) and Microsoft (publisher domain); the forwarding inbox is `<random>@alertas.web-projects.app`. The domain is on the owner's Cloudflare account. **Live since 2026-12-15:** a "Muy pronto en Android" page at https://luca.web-projects.app (source `luca-app/apps/site`). The privacy policy and terms go up once the company details are filled in.
 
 | File | What it is | Needs |
 | --- | --- | --- |
