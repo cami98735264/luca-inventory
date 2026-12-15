@@ -59,6 +59,16 @@
 - Colombia made open finance **mandatory** with **Decreto 0368 of 7 April 2026**, replacing the voluntary scheme of Decreto 1297 of 2022. Supervised entities must share customer data with authorised third-party receivers within **12 months** (extendable by 6) after the Superintendencia Financiera publishes the technical standards. Consent is two-layer: the receiver asks the user, and the bank confirms with the user ([Forbes Colombia, 10 Apr 2026](https://forbes.co/2026/04/10/economia-y-finanzas/colombia-obligara-a-todos-los-bancos-a-compartir-datos-de-clientes)).
 - **Not designed yet, on purpose.** The standards and the requirements to become a receiver (including whether a non-supervised app can be one) aren't settled. When they are, it becomes a new source row ("Conectar con tu banco") that needs an account, since it goes through a server. Re-check in 2027.
 
+## 7. What real alerts showed (2026-12-15)
+
+From the owner's own phone (SMS) and Gmail, read once with consent and anonymized into the app's parser fixtures (`luca-app/packages/parsers/fixtures`):
+
+- **RappiCard sends purchases only by email** ("RappiCard - Resumen de transacción", `noreply@rappicard.co`); its SMS are promotions. Without the email source Luca can't see RappiCard purchases, which confirms email as the recommended first source.
+- **Paying RappiCard from Lulo** arrives as two emails seconds apart: Lulo's "Pago PSE exitoso" to **"Banco Davivienda Sa"** (RappiCard's issuer, not "RappiCard") and RappiCard's "Comprobante de pago". Only the pair (same amount, minutes apart) shows it's a card payment, so Luca must match them, never categorize the PSE line on its own (decision 0003).
+- **Lulo, Nequi and Davivienda send most movements by email too**, Davivienda by SMS as well (same fields). AV Villas and Lulo card purchases come by SMS.
+- Alerts that move no money are common and must be ignored: declined or rejected purchases, failed PSE and Bre-B, failed automatic debits, zero-amount card holds, and Transfiya transfers still waiting to be accepted.
+- A purchase and an unrelated deposit can share the same amount minutes apart, so card purchases are never matched as transfers.
+
 ## Open items (owner: product)
 
 - [ ] Google OAuth verification for `gmail.readonly` with on-device processing; get a written answer on CASA.
