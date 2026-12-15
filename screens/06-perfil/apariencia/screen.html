@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luca · Apariencia</title>
-<meta name="luca-screen-height" content="1000">
+<meta name="luca-screen-height" content="1120">
 <!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
      #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +36,10 @@
       <h2 class="t-title" style="margin-bottom:12px">Modo</h2>
       <div class="seg"><button class="on">Claro</button><button>Oscuro</button><button>Automático</button></div>
     </div>
+    <div class="section">
+      <h2 class="t-title" style="margin-bottom:12px">Privacidad en pantalla</h2>
+      <div class="menu"><div class="mi"><span class="mic"><i data-lucide="eye"></i></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Ocultar montos</p><p class="t-body-sm muted">Muestra $ ••••• en vez de tus cifras en toda la app. También con el ojo de Inicio.</p></div><span class="end"><span class="toggle" role="switch" aria-checked="false" aria-label="Ocultar montos"></span></span></div></div>
+    </div>
   </div>
 </section><section class="screen mode-dark" data-theme="caribe" data-state="oscuro" aria-label="Caribe, oscuro">
   <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
@@ -57,6 +61,35 @@
       <h2 class="t-title" style="margin-bottom:12px">Modo</h2>
       <div class="seg"><button>Claro</button><button class="on">Oscuro</button><button>Automático</button></div>
     </div>
+    <div class="section">
+      <h2 class="t-title" style="margin-bottom:12px">Privacidad en pantalla</h2>
+      <div class="menu"><div class="mi"><span class="mic"><i data-lucide="eye"></i></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Ocultar montos</p><p class="t-body-sm muted">Muestra $ ••••• en vez de tus cifras en toda la app. También con el ojo de Inicio.</p></div><span class="end"><span class="toggle" role="switch" aria-checked="false" aria-label="Ocultar montos"></span></span></div></div>
+    </div>
+  </div>
+</section><section class="screen" data-theme="caribe" data-state="montos-ocultos" aria-label="Montos ocultos">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:40px">
+    <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><h1 class="t-title">Apariencia</h1></div>
+
+    <div class="preview" aria-label="Vista previa">
+      <div class="mini-balance"><p class="t-caption">Saldo total</p><p class="t-amount-lg">$&nbsp;<span class="mask">•••••</span></p></div>
+      <div class="mini-row"><span class="mini-btn">Guardar</span><span class="mini-mic"><i data-lucide="mic"></i></span></div>
+    </div>
+
+    <div class="section">
+      <h2 class="t-title">Esquema de color</h2>
+      <p class="t-body-sm muted" style="margin:4px 0 12px">Cambia los colores de Luca. Tus cifras, categorías y alertas se ven igual en todos.</p>
+      <div role="radiogroup" aria-label="Esquema de color" class="schemes"></div>
+    </div>
+
+    <div class="section">
+      <h2 class="t-title" style="margin-bottom:12px">Modo</h2>
+      <div class="seg"><button class="on">Claro</button><button>Oscuro</button><button>Automático</button></div>
+    </div>
+    <div class="section">
+      <h2 class="t-title" style="margin-bottom:12px">Privacidad en pantalla</h2>
+      <div class="menu"><div class="mi"><span class="mic"><i data-lucide="eye-off"></i></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Ocultar montos</p><p class="t-body-sm muted">Muestra $ ••••• en vez de tus cifras en toda la app. También con el ojo de Inicio.</p></div><span class="end"><span class="toggle on" role="switch" aria-checked="true" aria-label="Ocultar montos"></span></span></div></div>
+    </div>
   </div>
 </section>
 <script>// Scheme picker rows: each swatch renders its own scheme via data-theme (same tokens/themes.css)
@@ -66,7 +99,7 @@
     const html_=sc.map(([id,n,d])=>`<div class="scheme${id===cur?' on':''}" role="radio" aria-checked="${id===cur}"><span class="sw3" data-theme="${id}" aria-hidden="true"><i></i><i></i><i></i><b></b></span><div class="grow"><p class="t-label-lg">${n}</p><p class="t-body-sm muted">${d}</p></div>${id===cur?'<i data-lucide="circle-check" style="color:var(--color-primary-strong)"></i>':''}</div>`).join('');document.querySelectorAll('.schemes').forEach(e=>e.innerHTML=html_);
   })();
   </script>
-<script type="application/json" id="luca-proto">{"id":"06-perfil/apariencia","states":["default","oscuro"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../04-cuentale/screen.html?proto#escuchando"},"ctas":[{"label":"Esquema (fila)","to":"self","note":"Applies the scheme instantly, no save button.","href":null},{"label":"Claro / Oscuro / Automático","to":"self","note":"Applies instantly; Automático follows the system setting.","href":null},{"label":"Volver","to":"back","note":"","href":null}],"hotspots":[]}</script>
+<script type="application/json" id="luca-proto">{"id":"06-perfil/apariencia","states":["default","oscuro","montos-ocultos"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../04-cuentale/screen.html?proto#escuchando"},"ctas":[{"label":"Esquema (fila)","to":"self","note":"Applies the scheme instantly, no save button.","href":null},{"label":"Claro / Oscuro / Automático","to":"self","note":"Applies instantly; Automático follows the system setting.","href":null},{"label":"Ocultar montos","to":"self","note":"Switch, applies at once and persists (setting ui.hide_amounts). Same setting as the eye on Inicio (02-inicio#montos-ocultos); the preview shows $ ••••• when on. State montos-ocultos.","href":null},{"label":"Volver","to":"back","note":"","href":null}],"hotspots":[{"state":"default","selector":"[aria-label=\"Ocultar montos\"]","go":"state:montos-ocultos","href":null},{"state":"montos-ocultos","selector":"[aria-label=\"Ocultar montos\"]","go":"state:default","href":null}]}</script>
 <script src="../../_kit/kit.js"></script>
 </body>
 </html>

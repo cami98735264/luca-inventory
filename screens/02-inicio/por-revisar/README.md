@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Inicio](../) › **Por revisar**
 
-> Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered.
+> Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5).
 
 - **Screen id:** `02-inicio/por-revisar`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,7 @@
 | `default` | Con pendientes | <img src="states/default.png" width="160" alt="Por revisar: Con pendientes"> |
 | `elegir-cuenta` | A otra cuenta mía | <img src="states/elegir-cuenta.png" width="160" alt="Por revisar: A otra cuenta mía"> |
 | `otra-cuenta` | Pagó desde otra cuenta | <img src="states/otra-cuenta.png" width="160" alt="Por revisar: Pagó desde otra cuenta"> |
+| `opciones` | Opciones de un movimiento | <img src="states/opciones.png" width="160" alt="Por revisar: Opciones de un movimiento"> |
 | `vacio` | Todo revisado | <img src="states/vacio.png" width="160" alt="Por revisar: Todo revisado"> |
 | `quitado` | Movimiento quitado | <img src="states/quitado.png" width="160" alt="Por revisar: Movimiento quitado"> |
 
@@ -30,7 +31,10 @@
 | A otra persona | Changes state on this same screen | ↻ state | Expense; category asked inline. |
 | A otra cuenta mía | `system:sheet` | ⚙ system | Opens the sheet "¿A cuál de tus cuentas?" (state elegir-cuenta; the source account is not listed); saved as a transfer between own accounts, or a card payment if a card is picked, and the route is learned. Accepted by the owner 2026-12-16. |
 | Se la presté | Changes state on this same screen | ↻ state | Loan given (decision 0001), counterpart = the name in the alert; not spending. |
-| Sí, guardarlo / No, quitarlo | Changes state on this same screen | ↻ state | Only for a low-confidence reading outside the first scan: "¿Está bien este movimiento?" (accepted by the owner 2026-12-16). |
+| Sí, guardarlo / No, quitarlo | Changes state on this same screen | ↻ state | Only for a low-confidence reading outside the first scan: "¿Está bien este movimiento?" (accepted by the owner 2026-12-16). No, quitarlo does the same as No es un movimiento · Quitar (dismissed, recoverable). |
 | Desde qué cuenta pagaste (chips) | Changes state on this same screen | ↻ state | Sets the source account of the card payment and learns the route. "Otra" (owner, 2026-12-16) = an account Luca doesn't track: the payment is saved, the card debt goes down, no tracked account loses money (state otra-cuenta). |
+| Más opciones (⋮) | `system:sheet` | ⚙ system | On every draft, of every type. Opens the sheet (state opciones) with No es un movimiento · Quitar. Back or Cancelar closes it. |
+| No es un movimiento · Quitar | Changes state on this same screen | ↻ state | For duplicates and junk. The draft is kept as dismissed (status dismissed: hidden, not counted, never recreated on re-import or the next scan) and listed in Movimientos que quitaste with Recuperar. Toast "Quitamos {nombre} · Deshacer" (state quitado). Decision 0010 §4–5, D-A-15. |
+| Movimientos que quitaste | [Movimientos que quitaste](../../06-perfil/cuentas-y-fuentes/movimientos-quitados/) | ↪ link | Mentioned in the opciones sheet; where a removed draft can be recovered. |
 | Volver | Back to the previous screen | ← back |  |
-| Deshacer (toast) | Changes state on this same screen | ↻ state | After "No, quitarlo": brings the movement back to the queue for 6 s (principle P2). |
+| Deshacer (toast) | Changes state on this same screen | ↻ state | After No es un movimiento · Quitar or No, quitarlo: brings the movement back to the queue for 6 s (principle P2). State quitado. |

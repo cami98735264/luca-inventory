@@ -1,6 +1,6 @@
 {
   "title": "Cuentas y fuentes",
-  "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again.",
+  "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4).",
   "states": [
     {
       "id": "default",
@@ -36,6 +36,11 @@
       "note": "Rename, merge, stop following, fix the balance, see its movements (decision 0009)."
     },
     {
+      "label": "Movimientos que quitaste",
+      "to": "06-perfil/cuentas-y-fuentes/movimientos-quitados",
+      "note": "Movements left out of a scan or removed in Por revisar, each with Recuperar (decision 0010 §4, D-A-32). The row shows how many; with none it reads \"Ninguno\"."
+    },
+    {
       "label": "Volver",
       "to": "back"
     },
@@ -53,10 +58,15 @@
       "label": "Volver a seguir",
       "to": "self",
       "note": "Moves the account back to Cuentas detectadas; movements received meanwhile count again."
+    },
+    {
+      "label": "Reenvío a Luca (fila de fuente)",
+      "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
+      "note": "Shown as a source row only when the forwarding address was set up; opens detalle-fuente#reenvio (decision 0010 §15). Row not drawn yet."
     }
   ],
   "render": {
-    "height": 1000,
+    "height": 1220,
     "schemes": false
   },
   "prototype": [

@@ -1,16 +1,40 @@
 {
   "title": "Agregar movimiento",
-  "summary": "Manual entry (always available, also the fallback when no AI is configured): type, amount, description, category, account, date. Suggests voice as the easier path.",
+  "summary": "Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path.",
   "states": [
     {
       "id": "default",
       "label": "Formulario vacío"
+    },
+    {
+      "id": "prestamo",
+      "label": "Préstamo: presté"
+    },
+    {
+      "id": "prestamo-me-prestaron",
+      "label": "Préstamo: me prestaron"
     }
   ],
   "ctas": [
     {
       "label": "Guardar",
-      "to": "back"
+      "to": "back",
+      "note": "Back to where the form was opened. A Préstamo also creates the loan in 02-inicio/prestamos (Te debe / Debes). Disabled until amount (and person for a Préstamo) are filled."
+    },
+    {
+      "label": "Préstamo",
+      "to": "self",
+      "note": "Type control. Shows prestamo. Default direction Presté; the form drops Descripción and Categoría and asks for the person (required)."
+    },
+    {
+      "label": "Me prestaron",
+      "to": "self",
+      "note": "Shows prestamo-me-prestaron: \"¿Quién te prestó?\" and the account the money arrived to. Saved as Debes."
+    },
+    {
+      "label": "Presté",
+      "to": "self",
+      "note": "Shows prestamo. Saved as Te debe."
     },
     {
       "label": "Hablar (micrófono)",
@@ -24,5 +48,32 @@
   "render": {
     "height": 900,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Préstamo",
+      "go": "state:prestamo"
+    },
+    {
+      "state": "prestamo",
+      "match": "Me prestaron",
+      "go": "state:prestamo-me-prestaron"
+    },
+    {
+      "state": "prestamo-me-prestaron",
+      "match": "Presté",
+      "go": "state:prestamo"
+    },
+    {
+      "state": "prestamo",
+      "match": "Gasto",
+      "go": "state:default"
+    },
+    {
+      "state": "prestamo",
+      "match": "Guardar",
+      "go": "02-inicio/prestamos#default"
+    }
+  ]
 }

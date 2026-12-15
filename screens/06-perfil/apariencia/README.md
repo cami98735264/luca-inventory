@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Apariencia**
 
-> Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md.
+> Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md. Ocultar montos (decision 0010 §6) shows every amount as "$ •••••"; it is the same setting as the eye on Inicio.
 
 - **Screen id:** `06-perfil/apariencia`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | `default` | Caribe, claro | <img src="states/default.png" width="160" alt="Apariencia: Caribe, claro"> |
 | `oscuro` | Caribe, oscuro | <img src="states/oscuro.png" width="160" alt="Apariencia: Caribe, oscuro"> |
+| `montos-ocultos` | Montos ocultos | <img src="states/montos-ocultos.png" width="160" alt="Apariencia: Montos ocultos"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Apariencia, modo oscuro">
 
@@ -24,4 +25,5 @@
 | --- | --- | --- | --- |
 | Esquema (fila) | Changes state on this same screen | ↻ state | Applies the scheme instantly, no save button. |
 | Claro / Oscuro / Automático | Changes state on this same screen | ↻ state | Applies instantly; Automático follows the system setting. |
+| Ocultar montos | Changes state on this same screen | ↻ state | Switch, applies at once and persists (setting ui.hide_amounts). Same setting as the eye on Inicio (02-inicio#montos-ocultos); the preview shows $ ••••• when on. State montos-ocultos. |
 | Volver | Back to the previous screen | ← back |  |

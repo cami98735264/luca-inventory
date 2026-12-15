@@ -14,6 +14,8 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Lista | <img src="states/default.png" width="160" alt="Préstamos: Lista"> |
+| `eliminado` | Préstamo eliminado (Deshacer) | <img src="states/eliminado.png" width="160" alt="Préstamos: Préstamo eliminado (Deshacer)"> |
+| `vacio` | Sin préstamos | <img src="states/vacio.png" width="160" alt="Préstamos: Sin préstamos"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Préstamos, modo oscuro">
 
@@ -23,9 +25,10 @@
 | --- | --- | --- | --- |
 | Tu hermano | [Detalle de préstamo](detalle-prestamo/) | ⤵ child | Each row opens its loan. |
 | Tienda Don José | [Detalle de préstamo](detalle-prestamo/) | ⤵ child | Same screen, direction Debes. |
-| Agregar préstamo | [Agregar movimiento](../../03-movimientos/agregar-movimiento/) | ↪ link | Manual entry with type Préstamo; voice also works ("le presté…", "me prestó…", "quedé debiendo…"). |
+| Agregar préstamo | [Agregar movimiento](../../03-movimientos/agregar-movimiento/) | ↪ link | Opens Agregar movimiento with type Préstamo selected (state prestamo); voice also works ("le presté…", "me prestó…", "quedé debiendo…"). |
+| Deshacer | Changes state on this same screen | ↻ state | From eliminado (after Eliminar préstamo in the loan detail): restores the loan, its movement and its abonos as they were. Shows default. |
 | Volver | Back to the previous screen | ← back |  |
 
 ## Child screens
 
-- [Detalle de préstamo](detalle-prestamo/): One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. "Ya no me lo va a pagar" turns what is left into an expense.
+- [Detalle de préstamo](detalle-prestamo/): One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. "Ya no me lo va a pagar" turns what is left into an expense. The user can edit it (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).

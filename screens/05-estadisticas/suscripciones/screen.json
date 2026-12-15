@@ -1,0 +1,55 @@
+{
+  "title": "Suscripciones",
+  "summary": "Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Con suscripciones"
+    },
+    {
+      "id": "quitada",
+      "label": "No era una suscripción"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin suscripciones"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Fila de suscripción",
+      "to": "03-movimientos/detalle-movimiento",
+      "note": "Opens the last charge of that subscription."
+    },
+    {
+      "label": "No es una suscripción",
+      "to": "self",
+      "note": "Acts at once: the row leaves the list, the total and the Estadísticas tile drop by its amount, and the toast says \"{nombre} ya no cuenta como suscripción · Deshacer\" (state quitada). Stored as subscription_dismissal so the same charge is not detected again; past charges stay as movements in their category."
+    },
+    {
+      "label": "Deshacer (toast)",
+      "to": "self",
+      "note": "Brings the subscription back for 6 s (principle P2)."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 880,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "selector": "[aria-label=\"Spotify: no es una suscripción\"]",
+      "go": "state:quitada"
+    },
+    {
+      "state": "quitada",
+      "match": "Deshacer",
+      "go": "state:default"
+    }
+  ]
+}

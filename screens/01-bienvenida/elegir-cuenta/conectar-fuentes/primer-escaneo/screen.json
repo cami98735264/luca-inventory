@@ -1,6 +1,6 @@
 {
   "title": "Primer escaneo",
-  "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos).",
+  "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13).",
   "states": [
     {
       "id": "escaneando",
@@ -32,9 +32,14 @@
       "note": "When every source is done."
     },
     {
+      "label": "Recordarlo en este celular",
+      "to": "self",
+      "note": "Checkbox, ticked by default in the scan (unticked in Importar extracto). Forgetting it later: Privacidad y datos → Clave de tus extractos."
+    },
+    {
       "label": "Abrir extractos",
       "to": "self",
-      "note": "Decision 0008: opens the statements with the document number, saved encrypted only on this phone (secure store), never synced; their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again."
+      "note": "Decisions 0008 and 0010 item 13: opens the statements with the document number. Recordarlo en este celular is ticked by default here: the number is saved encrypted only on this phone (secure store), never synced; unticked, it is used once and forgotten. Their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again. Same sheet as Importar extracto."
     },
     {
       "label": "Ahora no",

@@ -1,6 +1,6 @@
 {
   "title": "Código de recuperación",
-  "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees it; the acknowledgement starts unticked.",
+  "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working and the backup is re-encrypted; the new code is shown once (mostrar). The acknowledgement starts unticked.",
   "states": [
     {
       "id": "mostrar",
@@ -9,6 +9,14 @@
     {
       "id": "confirmado",
       "label": "Confirmado"
+    },
+    {
+      "id": "ya-guardado",
+      "label": "Ya guardado"
+    },
+    {
+      "id": "confirmar-nuevo",
+      "label": "Confirmar código nuevo"
     }
   ],
   "ctas": [
@@ -32,6 +40,21 @@
       "note": "Enabled only after ticking the acknowledgement."
     },
     {
+      "label": "Crear un código nuevo",
+      "to": "self",
+      "note": "From ya-guardado → confirmar-nuevo."
+    },
+    {
+      "label": "Crear código nuevo",
+      "to": "self",
+      "note": "Invalidates the old code, re-encrypts the backup with a new one → mostrar (acknowledgement unticked)."
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "Closes the sheet → ya-guardado."
+    },
+    {
       "label": "Volver",
       "to": "back"
     }
@@ -45,6 +68,21 @@
       "state": "mostrar",
       "selector": ".check, .check + span",
       "go": "state:confirmado"
+    },
+    {
+      "state": "ya-guardado",
+      "match": "Crear un código nuevo",
+      "go": "state:confirmar-nuevo"
+    },
+    {
+      "state": "confirmar-nuevo",
+      "match": "Crear código nuevo",
+      "go": "state:mostrar"
+    },
+    {
+      "state": "confirmar-nuevo",
+      "match": "Cancelar",
+      "go": "state:ya-guardado"
     }
   ]
 }

@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Importar extracto**
 
-> Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. Handles password-protected PDFs, de-duplicates against alerts, and rejects scans/photos.
+> Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. A password-protected PDF asks with the same sheet as the scan (decision 0010 item 13; Recordarlo en este celular unticked here; a number already saved is tried first). After reading, the same review list as revisar-escaneo (item 14): all new movements ticked, editable, untick to leave out, with the leave-out confirmation; movements already saved are matched, not duplicated, and listed under Ya los tenías. Rejects scans/photos.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,7 +16,9 @@
 | `elegir` | Elegir archivo | <img src="states/elegir.png" width="160" alt="Importar extracto: Elegir archivo"> |
 | `clave-pdf` | PDF con clave | <img src="states/clave-pdf.png" width="160" alt="Importar extracto: PDF con clave"> |
 | `procesando` | Leyendo | <img src="states/procesando.png" width="160" alt="Importar extracto: Leyendo"> |
-| `revision` | Resultado | <img src="states/revision.png" width="160" alt="Importar extracto: Resultado"> |
+| `revision` | Revisar y agregar | <img src="states/revision.png" width="160" alt="Importar extracto: Revisar y agregar"> |
+| `confirmar-quitar` | Confirmar quitar | <img src="states/confirmar-quitar.png" width="160" alt="Importar extracto: Confirmar quitar"> |
+| `ya-los-tenias` | Ya los tenías | <img src="states/ya-los-tenias.png" width="160" alt="Importar extracto: Ya los tenías"> |
 | `error` | Archivo no válido | <img src="states/error.png" width="160" alt="Importar extracto: Archivo no válido"> |
 
 **Dark mode** (first state): <img src="states/elegir@dark.png" width="160" alt="Importar extracto, modo oscuro">
@@ -25,9 +27,17 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Elegir archivo | `system:file-picker` | ⚙ system | Document picker filtered to PDF, XLSX, CSV. Opens clave-pdf if the PDF is encrypted, else procesando. |
-| Abrir extracto | Changes state on this same screen | ↻ state | clave-pdf → procesando. |
-| Agregar 46 movimientos | [Inicio](../../../../02-inicio/) | ↪ link | Saves and returns to where the import started (Conectar fuentes or Cuentas y fuentes). |
-| Revisar los 4 primero | [Editar movimiento](../../../../03-movimientos/detalle-movimiento/editar-movimiento/) | ↪ link | Opens the first uncategorized movement. |
+| Elegir archivo | `system:file-picker` | ⚙ system | Document picker filtered to PDF, XLSX, CSV. Opens clave-pdf if the PDF is encrypted and no saved number opens it, else procesando. |
+| Recordarlo en este celular | Changes state on this same screen | ↻ state | Checkbox, unticked by default in the import (ticked in the scan). Ticked: the number is saved encrypted only on this phone, never synced; forget it in Privacidad y datos. |
+| Abrir extracto | Changes state on this same screen | ↻ state | clave-pdf → procesando. A wrong number asks again. |
+| Ya los tenías · 31 | Changes state on this same screen | ↻ state | → ya-los-tenias: the matched pairs. |
+| No es el mismo | Changes state on this same screen | ↻ state | In ya-los-tenias: moves that statement line into the review list as a new movement (ticked). |
+| Entendido | Changes state on this same screen | ↻ state | Closes the sheet → revision. |
+| Casilla de cada movimiento | Changes state on this same screen | ↻ state | Include or leave out; the header count and the Guardar button update. |
+| Seleccionar todo / Quitar todos | Changes state on this same screen | ↻ state |  |
+| Fila (fuera de la casilla) | Changes state on this same screen | ↻ state | Opens the same edit sheet as revisar-escaneo (amount, description, category, account, note). |
+| Guardar N movimientos | [Inicio](../../../../02-inicio/) | ↪ link | Saves the ticked ones and returns to where the import started (Conectar fuentes, Tus saldos de hoy or Cuentas y fuentes). If some are unticked, opens confirmar-quitar first (principle P2). |
+| Quitar y guardar | [Inicio](../../../../02-inicio/) | ↪ link | State confirmar-quitar: dismisses the unticked ones for good (also on re-import) and saves the rest. |
+| Revisar otra vez | Changes state on this same screen | ↻ state | → revision. |
 | Elegir otro archivo | `system:file-picker` | ⚙ system |  |
 | Cancelar | Back to the previous screen | ← back |  |

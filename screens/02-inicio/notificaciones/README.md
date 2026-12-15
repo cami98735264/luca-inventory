@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Inicio](../) › **Notificaciones**
 
-> Inbox of in-app notices: new income, budget warnings, renewals, weekly summary, sync problems.
+> Inbox of in-app notices. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget warning → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment due → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notice types without a screen are not sent; with Suscripciones designed, every type in Perfil → Notificaciones now has one.
 
 - **Screen id:** `02-inicio/notificaciones`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -22,6 +22,12 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Aviso | Depends on the item tapped | … context | Each notice opens what it is about (movement, budget, summary). |
+| ¡Te llegó plata! | [Detalle de movimiento](../../03-movimientos/detalle-movimiento/) | ↪ link | Income and new-movement notices open that movement. |
+| Vas en el 80 % de tu presupuesto | [Presupuestos y metas](../../06-perfil/presupuestos-y-metas/) | ↪ link | Budget notices (80 % and over) open Presupuestos y metas on that budget. |
+| Spotify se renueva mañana | [Suscripciones](../../05-estadisticas/suscripciones/) | ↪ link | Renewal notices open the list of detected subscriptions. |
+| Tu resumen semanal está listo | [Estadísticas](../../05-estadisticas/) | ↪ link | Opens Estadísticas with the period Semana selected (last full week). |
+| Gmail se desconectó | [Cuentas y fuentes](../../06-perfil/cuentas-y-fuentes/) | ↪ link | Sync problems open Cuentas y fuentes in its fuente-con-error state, with Reconectar Gmail. |
+| Paga tu RappiCard (aviso) | [Tarjeta de crédito](../tarjeta/) | ↪ link | Card-payment notices (3 days before the due date) open the card. Not in this mockup. |
+| Préstamo con fecha (aviso) | [Detalle de préstamo](../prestamos/detalle-prestamo/) | ↪ link | Loan reminders (only for loans with a date) open that loan. Not in this mockup. |
 | Ajustes (engranaje) | [Notificaciones](../../06-perfil/preferencias-notificaciones/) | ↪ link |  |
 | Volver | Back to the previous screen | ← back |  |

@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Inicio**
 
-> Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight, recent movements.
+> Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7).
 
 - **Screen id:** `02-inicio`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -17,6 +17,9 @@
 | `recien-conectado` | Saldos incompletos y por revisar | <img src="states/recien-conectado.png" width="160" alt="Inicio: Saldos incompletos y por revisar"> |
 | `vacio` | Sin movimientos | <img src="states/vacio.png" width="160" alt="Inicio: Sin movimientos"> |
 | `error-sincronizacion` | Fuente con error | <img src="states/error-sincronizacion.png" width="160" alt="Inicio: Fuente con error"> |
+| `montos-ocultos` | Montos ocultos | <img src="states/montos-ocultos.png" width="160" alt="Inicio: Montos ocultos"> |
+| `consejo-opciones` | Opciones del consejo | <img src="states/consejo-opciones.png" width="160" alt="Inicio: Opciones del consejo"> |
+| `consejo-oculto` | Consejo oculto | <img src="states/consejo-oculto.png" width="160" alt="Inicio: Consejo oculto"> |
 | `texto-grande` | Texto grande (200 %) | <img src="states/texto-grande.png" width="160" alt="Inicio: Texto grande (200 %)"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Inicio, modo oscuro">
@@ -28,6 +31,12 @@
 | Campana | [Notificaciones](notificaciones/) | ⤵ child |  |
 | Avatar | [Perfil](../06-perfil/) | ↪ link |  |
 | Ponerme un límite | [Nuevo presupuesto](../06-perfil/presupuestos-y-metas/nuevo-presupuesto/) | ↪ link | Prefilled with the insight category. |
+| Ver movimientos | [Movimientos](../03-movimientos/) | ↪ link | Tapping the tip (its text or this action) opens Movimientos filtered to the movements behind it: Domicilios · esta semana, which add up to the $180.000 in the tip (decision 0010 §7, D-A-07). |
+| Opciones del consejo (⋮) | `system:sheet` | ⚙ system | Sheet (state consejo-opciones) with Ocultar este consejo and No mostrar este tipo. Back or Cancelar closes it without changes. |
+| Ocultar este consejo | Changes state on this same screen | ↻ state | Hides only this tip; toast "Ocultamos el consejo · Deshacer" (state consejo-oculto). Other tips keep appearing. |
+| No mostrar este tipo | Changes state on this same screen | ↻ state | Stops this kind of tip (spending that went up against last week); toast "No te mostraremos más consejos como este · Deshacer". Where to turn a tip type back on is not defined yet (proposal: Perfil → Notificaciones → Consejos en Inicio). |
+| Deshacer (toast) | Changes state on this same screen | ↻ state | Brings the tip (or the tip type) back for 6 s (principle P2). |
+| Ojo (Ocultar montos / Mostrar montos) | Changes state on this same screen | ↻ state | Toggle button (aria-pressed). Hides every amount in the app as "$ •••••" (sign kept: +, −, ⇄) until tapped again; the choice persists (setting ui.hide_amounts) and is the same switch as Perfil → Apariencia → Ocultar montos (decision 0010 §6, D-A-02). State montos-ocultos. |
 | Ver todo | [Movimientos](../03-movimientos/) | ↪ link |  |
 | Fila de movimiento | [Detalle de movimiento](../03-movimientos/detalle-movimiento/) | ↪ link |  |
 | Reconectar | [Detalle de fuente](../06-perfil/cuentas-y-fuentes/detalle-fuente/) | ↪ link | From the error state. |
@@ -41,7 +50,7 @@
 
 ## Child screens
 
-- [Notificaciones](notificaciones/): Inbox of in-app notices: new income, budget warnings, renewals, weekly summary, sync problems.
-- [Por revisar](por-revisar/): Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered.
+- [Notificaciones](notificaciones/): Inbox of in-app notices. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget warning → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment due → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notice types without a screen are not sent; with Suscripciones designed, every type in Perfil → Notificaciones now has one.
+- [Por revisar](por-revisar/): Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5).
 - [Préstamos](prestamos/): Loans between people (decision 0001), grouped into Te deben and Debes with totals. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.
 - [Tarjeta de crédito](tarjeta/): One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).

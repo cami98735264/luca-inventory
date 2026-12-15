@@ -1,6 +1,6 @@
 {
   "title": "Detalle de préstamo",
-  "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense.",
+  "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. The user can edit it (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
   "states": [
     {
       "id": "abierto",
@@ -17,6 +17,18 @@
     {
       "id": "perdonar",
       "label": "Pasar a gasto"
+    },
+    {
+      "id": "editar",
+      "label": "Editar préstamo"
+    },
+    {
+      "id": "editado",
+      "label": "Cambios guardados"
+    },
+    {
+      "id": "eliminar",
+      "label": "Confirmar eliminar"
     }
   ],
   "ctas": [
@@ -49,6 +61,31 @@
       "label": "Poner fecha",
       "to": "system:date-picker",
       "note": "Optional reminder; Luca only notifies the user, never the other person."
+    },
+    {
+      "label": "Editar",
+      "to": "self",
+      "note": "Pencil in the top bar. Shows editar: direction (Presté / Me prestaron), person, amount, date, account. Changing the amount or account also changes the loan movement and that account's balance; abonos stay."
+    },
+    {
+      "label": "Guardar cambios",
+      "to": "self",
+      "note": "Shows editado with a confirmation toast. Disabled while person or amount is empty; an amount below the abonos already received shows an error next to the field."
+    },
+    {
+      "label": "Eliminar préstamo",
+      "to": "self",
+      "note": "Shows eliminar (confirm sheet). For a mistake, not for a debt that won't be paid (that is Ya no me lo va a pagar)."
+    },
+    {
+      "label": "Eliminar préstamo (confirmación)",
+      "to": "02-inicio/prestamos",
+      "note": "Deletes the loan; its own movement becomes a plain Gasto · Otros (lent) or Ingreso · Otros ingresos (borrowed) and each abono the opposite plain type. Lands on Préstamos, state eliminado, with a Deshacer toast."
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "Closes the open sheet without changes; Android back does the same."
     },
     {
       "label": "Volver",
@@ -84,6 +121,36 @@
       "state": "perdonar",
       "match": "Cancelar",
       "go": "state:con-abono"
+    },
+    {
+      "state": "abierto",
+      "match": "Editar",
+      "go": "state:editar"
+    },
+    {
+      "state": "editar",
+      "match": "Guardar cambios",
+      "go": "state:editado"
+    },
+    {
+      "state": "editar",
+      "match": "Cancelar",
+      "go": "state:abierto"
+    },
+    {
+      "state": "con-abono",
+      "match": "Eliminar préstamo",
+      "go": "state:eliminar"
+    },
+    {
+      "state": "eliminar",
+      "match": "Cancelar",
+      "go": "state:con-abono"
+    },
+    {
+      "state": "eliminar",
+      "selector": ".sheet .btn-destructive",
+      "go": "02-inicio/prestamos#eliminado"
     }
   ]
 }

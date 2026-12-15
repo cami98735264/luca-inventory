@@ -32,4 +32,4 @@
 
 ## Child screens
 
-- [Otro correo](otro-correo/): Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed).
+- [Otro correo](otro-correo/): Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed). After copying the address the screen waits (esperando, with what to check) and confirms the first mail (recibido); a Dirección activa switch turns the address off later (decision 0010 item 15; incoming mail is then rejected; also in Detalle de fuente → Reenvío a Luca).

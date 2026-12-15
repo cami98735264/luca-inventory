@@ -1,6 +1,6 @@
 {
   "title": "Por revisar",
-  "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered.",
+  "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5).",
   "states": [
     {
       "id": "default",
@@ -13,6 +13,10 @@
     {
       "id": "otra-cuenta",
       "label": "Pagó desde otra cuenta"
+    },
+    {
+      "id": "opciones",
+      "label": "Opciones de un movimiento"
     },
     {
       "id": "vacio",
@@ -52,12 +56,27 @@
     {
       "label": "Sí, guardarlo / No, quitarlo",
       "to": "self",
-      "note": "Only for a low-confidence reading outside the first scan: \"¿Está bien este movimiento?\" (accepted by the owner 2026-12-16)."
+      "note": "Only for a low-confidence reading outside the first scan: \"¿Está bien este movimiento?\" (accepted by the owner 2026-12-16). No, quitarlo does the same as No es un movimiento · Quitar (dismissed, recoverable)."
     },
     {
       "label": "Desde qué cuenta pagaste (chips)",
       "to": "self",
       "note": "Sets the source account of the card payment and learns the route. \"Otra\" (owner, 2026-12-16) = an account Luca doesn't track: the payment is saved, the card debt goes down, no tracked account loses money (state otra-cuenta)."
+    },
+    {
+      "label": "Más opciones (⋮)",
+      "to": "system:sheet",
+      "note": "On every draft, of every type. Opens the sheet (state opciones) with No es un movimiento · Quitar. Back or Cancelar closes it."
+    },
+    {
+      "label": "No es un movimiento · Quitar",
+      "to": "self",
+      "note": "For duplicates and junk. The draft is kept as dismissed (status dismissed: hidden, not counted, never recreated on re-import or the next scan) and listed in Movimientos que quitaste with Recuperar. Toast \"Quitamos {nombre} · Deshacer\" (state quitado). Decision 0010 §4–5, D-A-15."
+    },
+    {
+      "label": "Movimientos que quitaste",
+      "to": "06-perfil/cuentas-y-fuentes/movimientos-quitados",
+      "note": "Mentioned in the opciones sheet; where a removed draft can be recovered."
     },
     {
       "label": "Volver",
@@ -66,7 +85,7 @@
     {
       "label": "Deshacer (toast)",
       "to": "self",
-      "note": "After \"No, quitarlo\": brings the movement back to the queue for 6 s (principle P2)."
+      "note": "After No es un movimiento · Quitar or No, quitarlo: brings the movement back to the queue for 6 s (principle P2). State quitado."
     }
   ],
   "render": {
@@ -93,6 +112,26 @@
       "state": "default",
       "match": "Otra",
       "go": "state:otra-cuenta"
+    },
+    {
+      "state": "default",
+      "selector": ".draft .icon-btn",
+      "go": "state:opciones"
+    },
+    {
+      "state": "opciones",
+      "match": "No es un movimiento · Quitar",
+      "go": "state:quitado"
+    },
+    {
+      "state": "opciones",
+      "match": "Cancelar",
+      "go": "state:default"
+    },
+    {
+      "state": "quitado",
+      "match": "Deshacer",
+      "go": "state:default"
     }
   ]
 }

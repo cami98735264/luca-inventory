@@ -17,6 +17,14 @@
     {
       "id": "confirmar-pago-tarjeta",
       "label": "Primer pago: ¿es tu tarjeta?"
+    },
+    {
+      "id": "elegir-categoria",
+      "label": "Elegir categoría"
+    },
+    {
+      "id": "categoria-cambiada",
+      "label": "Categoría cambiada: Luca recordará"
     }
   ],
   "ctas": [
@@ -26,13 +34,33 @@
     },
     {
       "label": "Categoría (chip)",
-      "to": "system:sheet",
-      "note": "Category picker sheet."
+      "to": "self",
+      "note": "Shows elegir-categoria: the category picker sheet (visible categories of the movement's type; hidden ones don't appear). Picking one applies it at once and closes the sheet."
     },
     {
       "label": "No es mía: marcar como gasto",
       "to": "self",
       "note": "Turns the transfer into an expense."
+    },
+    {
+      "label": "Domicilios (elegir)",
+      "to": "self",
+      "note": "Applies the category and creates or updates the rule merchant → category (decision 0002, category_rule origin=user). Shows categoria-cambiada with the toast \"Luca recordará: Rappi → Domicilios · Deshacer\" (8 s). The same toast appears wherever a category is changed (Editar movimiento, Por revisar)."
+    },
+    {
+      "label": "Deshacer",
+      "to": "self",
+      "note": "From categoria-cambiada: removes only the new rule (or restores the previous one); this movement keeps Domicilios. Shows gasto."
+    },
+    {
+      "label": "Ver todas",
+      "to": "self",
+      "note": "Expands the sheet to every visible category of this type."
+    },
+    {
+      "label": "Administrar categorías",
+      "to": "06-perfil/categorias",
+      "note": "Rename, hide or add categories."
     },
     {
       "label": "Volver",
@@ -73,6 +101,31 @@
       "state": "pago-tarjeta",
       "match": "Ver mi tarjeta",
       "go": "02-inicio/tarjeta#default"
+    },
+    {
+      "state": "gasto",
+      "match": "Domicilios",
+      "go": "state:elegir-categoria"
+    },
+    {
+      "state": "elegir-categoria",
+      "selector": ".sheet [role=radio][aria-checked=true]",
+      "go": "state:categoria-cambiada"
+    },
+    {
+      "state": "categoria-cambiada",
+      "match": "Deshacer",
+      "go": "state:gasto"
+    },
+    {
+      "state": "elegir-categoria",
+      "match": "Administrar categorías",
+      "go": "06-perfil/categorias#gastos"
+    },
+    {
+      "state": "categoria-cambiada",
+      "match": "Domicilios",
+      "go": "state:elegir-categoria"
     }
   ]
 }

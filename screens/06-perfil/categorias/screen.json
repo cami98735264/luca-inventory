@@ -1,0 +1,151 @@
+{
+  "title": "Categorías",
+  "summary": "Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden.",
+  "states": [
+    {
+      "id": "gastos",
+      "label": "Gastos"
+    },
+    {
+      "id": "ingresos",
+      "label": "Ingresos (sin categorías propias)"
+    },
+    {
+      "id": "editar",
+      "label": "Editar una de Luca"
+    },
+    {
+      "id": "oculta",
+      "label": "Categoría oculta (Deshacer)"
+    },
+    {
+      "id": "editar-tuya",
+      "label": "Editar una tuya con movimientos"
+    },
+    {
+      "id": "nueva",
+      "label": "Nueva categoría"
+    },
+    {
+      "id": "borrar-tuya",
+      "label": "Confirmar borrar una tuya sin movimientos"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Gastos",
+      "to": "self",
+      "note": "Segmented control. Shows gastos."
+    },
+    {
+      "label": "Ingresos",
+      "to": "self",
+      "note": "Segmented control. Shows ingresos."
+    },
+    {
+      "label": "Educación",
+      "to": "self",
+      "note": "Any category row opens its edit sheet. Shows editar."
+    },
+    {
+      "label": "Guardar",
+      "to": "self",
+      "note": "Saves name and icon everywhere the category appears (movements, budgets, Estadísticas); the id stays (decision 0002). Shows gastos."
+    },
+    {
+      "label": "Ocultar categoría",
+      "to": "self",
+      "note": "Hides at once with a Deshacer toast (8 s). Shows oculta. The category leaves the pickers and the suggested-category step; its movements, budgets and rules keep it. A hidden row opens the same sheet with Mostrar otra vez."
+    },
+    {
+      "label": "Deshacer",
+      "to": "self",
+      "note": "Shows the category again. Shows gastos."
+    },
+    {
+      "label": "Gimnasio",
+      "to": "self",
+      "note": "Custom category with movements: no delete, only hide. Shows editar-tuya."
+    },
+    {
+      "label": "Nueva categoría",
+      "to": "self",
+      "note": "Shows nueva. Type, name (required, unique within the type) and icon."
+    },
+    {
+      "label": "Crear categoría",
+      "to": "self",
+      "note": "Adds it under Tuyas. Shows gastos."
+    },
+    {
+      "label": "Agregar (sugerida)",
+      "to": "self",
+      "note": "Suggested extras from decision 0002 (Mascotas, Cuidado personal, Familia, Regalos, Hijos): one tap adds it under Tuyas with its icon, with a Deshacer toast."
+    },
+    {
+      "label": "Borrar categoría",
+      "to": "self",
+      "note": "Only for a custom category with no movements; its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya), then removes it. Shows gastos."
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "Closes the sheet without changes; Android back does the same. Shows gastos."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 1580,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "gastos",
+      "match": "Educación",
+      "go": "state:editar"
+    },
+    {
+      "state": "gastos",
+      "match": "Gimnasio",
+      "go": "state:editar-tuya"
+    },
+    {
+      "state": "gastos",
+      "match": "Nueva categoría",
+      "go": "state:nueva"
+    },
+    {
+      "state": "gastos",
+      "match": "Ingresos",
+      "go": "state:ingresos"
+    },
+    {
+      "state": "ingresos",
+      "match": "Gastos",
+      "go": "state:gastos"
+    },
+    {
+      "state": "editar",
+      "match": "Ocultar categoría",
+      "go": "state:oculta"
+    },
+    {
+      "state": "oculta",
+      "match": "Deshacer",
+      "go": "state:gastos"
+    },
+    {
+      "state": "nueva",
+      "match": "Crear categoría",
+      "go": "state:borrar-tuya"
+    },
+    {
+      "state": "borrar-tuya",
+      "match": "Borrar categoría",
+      "go": "state:gastos"
+    }
+  ]
+}

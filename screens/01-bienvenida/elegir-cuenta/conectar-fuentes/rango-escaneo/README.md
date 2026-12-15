@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **¿Qué fechas leemos?**
 
-> Scan range before the first scan (decision 0006): default from the 1st of the current month to today; quick options Este mes, Desde el mes pasado, Últimos 3 meses, Personalizado (calendar sheet, Desde/Hasta, max 12 months back, no future dates). Each option shows an honest time estimate.
+> Scan range before the first scan (decision 0006): default from the 1st of the current month to today; quick options Este mes, Desde el mes pasado, Últimos 3 meses, Personalizado (calendar sheet, Desde/Hasta, max 12 months back, no future dates) and Desde hoy, sin traer nada de antes (decision 0010 item 10: no scan; Luca only reads alerts that arrive from now on). Each option shows an honest time estimate.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | `default` | Este mes | <img src="states/default.png" width="160" alt="¿Qué fechas leemos?: Este mes"> |
 | `personalizado` | Personalizado | <img src="states/personalizado.png" width="160" alt="¿Qué fechas leemos?: Personalizado"> |
+| `desde-hoy` | Desde hoy | <img src="states/desde-hoy.png" width="160" alt="¿Qué fechas leemos?: Desde hoy"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="¿Qué fechas leemos?, modo oscuro">
 
@@ -25,5 +26,7 @@
 | Opciones de rango | Changes state on this same screen | ↻ state | Single choice; Este mes is preselected. |
 | Personalizado | Changes state on this same screen | ↻ state | Opens the calendar sheet (state personalizado). |
 | Usar estas fechas | Changes state on this same screen | ↻ state | Closes the sheet; the option shows the chosen dates and estimate. |
+| Desde hoy, sin traer nada de antes | Changes state on this same screen | ↻ state | Selects the no-scan option (state desde-hoy); the main button becomes Empezar desde hoy. |
 | Leer mis alertas | [Primer escaneo](../primer-escaneo/) | ↪ link | Starts the scan for the chosen range. |
+| Empezar desde hoy | [Inicio](../../../../02-inicio/) | ↪ link | State desde-hoy: no scan and no review; Luca starts reading alerts that arrive from now on. Older months can be read later from Perfil → Cuentas y fuentes. Opens state vacio. |
 | Volver | Back to the previous screen | ← back |  |

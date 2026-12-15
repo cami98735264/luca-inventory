@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Cuentas y fuentes](../) › **Detalle de fuente**
 
-> One source (example: Gmail): status, exactly which senders are read, activity, manual sync, disconnect behind a confirmation.
+> One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15).
 
 - **Screen id:** `06-perfil/cuentas-y-fuentes/detalle-fuente`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,10 @@
 | --- | --- | --- |
 | `default` | Conectada | <img src="states/default.png" width="160" alt="Detalle de fuente: Conectada"> |
 | `confirmar-desconexion` | Confirmar desconexión | <img src="states/confirmar-desconexion.png" width="160" alt="Detalle de fuente: Confirmar desconexión"> |
+| `desconectar-y-borrar` | Desconectar y borrar movimientos | <img src="states/desconectar-y-borrar.png" width="160" alt="Detalle de fuente: Desconectar y borrar movimientos"> |
+| `remitente-apagado` | Un remitente apagado | <img src="states/remitente-apagado.png" width="160" alt="Detalle de fuente: Un remitente apagado"> |
+| `reenvio` | Reenvío activo | <img src="states/reenvio.png" width="160" alt="Detalle de fuente: Reenvío activo"> |
+| `reenvio-desactivada` | Reenvío desactivado | <img src="states/reenvio-desactivada.png" width="160" alt="Detalle de fuente: Reenvío desactivado"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Detalle de fuente, modo oscuro">
 
@@ -22,6 +26,12 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
+| Leer correos de Nequi | Changes state on this same screen | ↻ state | One switch per sender, aria-label Leer correos de {banco} (source_sender_setting, per mailbox). Off: the next scans and syncs skip that sender; saved movements stay. Snackbar with Deshacer (state remitente-apagado). |
 | Sincronizar ahora | Changes state on this same screen | ↻ state |  |
-| Desconectar Gmail | Changes state on this same screen | ↻ state | Opens confirmar-desconexion; on confirm returns to Cuentas y fuentes. |
+| Desconectar Gmail | Changes state on this same screen | ↻ state | → confirmar-desconexion. |
+| También borrar los 71 movimientos que vinieron de Gmail | Changes state on this same screen | ↻ state | Checkbox, unticked by default (state desconectar-y-borrar when ticked). Ticked: those movements and their alert text are deleted; learned rules stay; balances are recalculated. |
+| Desconectar | [Cuentas y fuentes](../) | ↪ link | Revokes Luca's Google permission and stops reading; with the box ticked the button reads Desconectar y borrar 71. |
+| Cancelar | Changes state on this same screen | ↻ state | Closes the sheet → default. |
+| Dirección activa | Changes state on this same screen | ↻ state | Forwarding source (forward.active). Off: mail arriving at the address is rejected; saved movements stay; snackbar with Deshacer (state reenvio-desactivada). On again reactivates the same address. |
+| Copiar dirección | `system:clipboard` | ⚙ system | Forwarding source. |
 | Volver | Back to the previous screen | ← back |  |

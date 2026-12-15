@@ -30,8 +30,18 @@
       "to": "06-perfil/presupuestos-y-metas"
     },
     {
+      "label": "Categorías",
+      "to": "06-perfil/categorias",
+      "note": "Rename, change icon, hide or add categories (decision 0010)."
+    },
+    {
       "label": "Inteligencia artificial",
       "to": "06-perfil/inteligencia-artificial"
+    },
+    {
+      "label": "Lo que Luca aprendió",
+      "to": "06-perfil/lo-que-luca-aprendio",
+      "note": "Rules learned from your corrections; each can be deleted (decision 0010)."
     },
     {
       "label": "Apariencia",
@@ -60,7 +70,7 @@
     }
   ],
   "render": {
-    "height": 1000,
+    "height": 1140,
     "schemes": false
   }
 }

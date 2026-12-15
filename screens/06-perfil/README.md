@@ -26,7 +26,9 @@
 | Respaldar con una cuenta | [Respaldar con una cuenta](cuenta/respaldar/) | ↪ link | From sin-cuenta. |
 | Cuentas y fuentes | [Cuentas y fuentes](cuentas-y-fuentes/) | ⤵ child |  |
 | Presupuestos y metas | [Presupuestos y metas](presupuestos-y-metas/) | ⤵ child |  |
+| Categorías | [Categorías](categorias/) | ⤵ child | Rename, change icon, hide or add categories (decision 0010). |
 | Inteligencia artificial | [Inteligencia artificial](inteligencia-artificial/) | ⤵ child |  |
+| Lo que Luca aprendió | [Lo que Luca aprendió](lo-que-luca-aprendio/) | ⤵ child | Rules learned from your corrections; each can be deleted (decision 0010). |
 | Apariencia | [Apariencia](apariencia/) | ⤵ child |  |
 | Notificaciones | [Notificaciones](preferencias-notificaciones/) | ⤵ child |  |
 | Privacidad y datos | [Privacidad y datos](privacidad-y-datos/) | ⤵ child |  |
@@ -36,10 +38,12 @@
 
 ## Child screens
 
-- [Apariencia](apariencia/): Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md.
-- [Tu cuenta](cuenta/): Account details. Signed-in: provider, backup status, devices, sign out, delete account. Offline: what is stored and the risk, with a backup CTA.
-- [Cuentas y fuentes](cuentas-y-fuentes/): Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again.
+- [Apariencia](apariencia/): Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md. Ocultar montos (decision 0010 §6) shows every amount as "$ •••••"; it is the same setting as the eye on Inicio.
+- [Categorías](categorias/): Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden.
+- [Tu cuenta](cuenta/): Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA.
+- [Cuentas y fuentes](cuentas-y-fuentes/): Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4).
 - [Inteligencia artificial](inteligencia-artificial/): Choose the AI engine that turns voice/text into records: on the phone, free cloud, or the user's own key. Opened as a 2-step wizard the first time the voice button is used, and as a setting from Perfil.
+- [Lo que Luca aprendió](lo-que-luca-aprendio/): Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules ("Rappi → Domicilios") and card-payment routes ("Lulo ahorros → RappiCard", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use.
 - [Notificaciones](preferencias-notificaciones/): Which notices Luca sends. Sync problems are always on because they affect data completeness.
 - [Presupuestos y metas](presupuestos-y-metas/): Budgets per category with pace and overspend (warning, never error), and savings goals with projections.
 - [Privacidad y datos](privacidad-y-datos/): The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion.

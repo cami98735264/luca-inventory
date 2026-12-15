@@ -34,5 +34,5 @@
 
 ## Child screens
 
-- [Borrar todos mis datos](borrar-datos/): Full deletion (local, backup and account) with an explicit list of what is deleted, an export reminder, an acknowledgement and a final confirmation.
+- [Borrar todos mis datos](borrar-datos/): Full deletion (this phone, backup and account; reached from Privacidad y datos or Eliminar mi cuenta → Todo) with the complete list of what is deleted (decision 0010 item 18: movements with their alert text, accounts, learned rules, budgets and goals, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions revoked, backup and account), a note that crash reports already sent stay at Sentry until its retention period deletes them, an export reminder, an acknowledgement and a final confirmation.
 - [Descargar mis datos](exportar-datos/): Data portability: choose format and period, then share or save the file.

@@ -27,8 +27,10 @@
 | Columna de un mes | [Movimientos](../03-movimientos/) | ↪ link | Movements filtered to that month. |
 | Ver como tabla | Changes state on this same screen | ↻ state | Shows tabla. |
 | Filtros | [Filtros de movimientos](../03-movimientos/filtros/) | ↪ link |  |
+| Suscripciones | [Suscripciones](suscripciones/) | ⤵ child | The tile opens the list of detected subscriptions ($89.700 · 4 activas), each with No es una suscripción (decision 0010 §9, D-B-24). |
 | Tab bar | Bottom tab bar (Inicio, Movimientos, Estadísticas, Perfil) | ▦ tabs |  |
 
 ## Child screens
 
 - [Detalle de categoría](detalle-categoria/): One category over time (6 months, average line, current month in coral), key stats, top places and its movements.
+- [Suscripciones](suscripciones/): Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24.

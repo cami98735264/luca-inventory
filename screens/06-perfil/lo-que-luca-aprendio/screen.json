@@ -1,0 +1,55 @@
+{
+  "title": "Lo que Luca aprendió",
+  "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Reglas"
+    },
+    {
+      "id": "regla-borrada",
+      "label": "Regla borrada (Deshacer)"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin reglas"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Fila de una regla",
+      "to": "03-movimientos",
+      "note": "Tapping a rule opens Movimientos filtered to the movements it applied to (Rappi → Domicilios: 12; Lulo ahorros → RappiCard: its 2 card payments)."
+    },
+    {
+      "label": "Borrar regla",
+      "to": "self",
+      "note": "Trash button on each row. Deletes at once. Shows regla-borrada with a Deshacer toast (8 s). Saved movements keep their category; future movements from that merchant fall back to Luca's defaults. Deleting a card-payment route makes the next matching payment ask again (03-movimientos/detalle-movimiento, state confirmar-pago-tarjeta)."
+    },
+    {
+      "label": "Deshacer",
+      "to": "self",
+      "note": "Restores the rule with its count. Shows default."
+    },
+    {
+      "label": "Ver movimientos",
+      "to": "03-movimientos",
+      "note": "From vacio: rules are created by changing a movement's category chip."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "selector": ".menu .mi:first-child .grow",
+      "go": "03-movimientos#default"
+    }
+  ]
+}

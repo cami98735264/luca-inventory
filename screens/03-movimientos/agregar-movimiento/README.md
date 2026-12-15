@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Movimientos](../) › **Agregar movimiento**
 
-> Manual entry (always available, also the fallback when no AI is configured): type, amount, description, category, account, date. Suggests voice as the easier path.
+> Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path.
 
 - **Screen id:** `03-movimientos/agregar-movimiento`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,8 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Formulario vacío | <img src="states/default.png" width="160" alt="Agregar movimiento: Formulario vacío"> |
+| `prestamo` | Préstamo: presté | <img src="states/prestamo.png" width="160" alt="Agregar movimiento: Préstamo: presté"> |
+| `prestamo-me-prestaron` | Préstamo: me prestaron | <img src="states/prestamo-me-prestaron.png" width="160" alt="Agregar movimiento: Préstamo: me prestaron"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Agregar movimiento, modo oscuro">
 
@@ -21,6 +23,9 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Guardar | Back to the previous screen | ← back |  |
+| Guardar | Back to the previous screen | ← back | Back to where the form was opened. A Préstamo also creates the loan in 02-inicio/prestamos (Te debe / Debes). Disabled until amount (and person for a Préstamo) are filled. |
+| Préstamo | Changes state on this same screen | ↻ state | Type control. Shows prestamo. Default direction Presté; the form drops Descripción and Categoría and asks for the person (required). |
+| Me prestaron | Changes state on this same screen | ↻ state | Shows prestamo-me-prestaron: "¿Quién te prestó?" and the account the money arrived to. Saved as Debes. |
+| Presté | Changes state on this same screen | ↻ state | Shows prestamo. Saved as Te debe. |
 | Hablar (micrófono) | [Cuéntale a Luca](../../04-cuentale/) | ↪ link |  |
 | Cerrar | Back to the previous screen | ← back |  |

@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../../) › [Bienvenida](../../../../) › [Elegir cuenta](../../../) › [Conectar fuentes](../../) › [Conectar correo](../) › **Otro correo**
 
-> Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed).
+> Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed). After copying the address the screen waits (esperando, with what to check) and confirms the first mail (recibido); a Dirección activa switch turns the address off later (decision 0010 item 15; incoming mail is then rejected; also in Detalle de fuente → Reenvío a Luca).
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,8 @@
 | `opciones` | Elegir cómo | <img src="states/opciones.png" width="160" alt="Otro correo: Elegir cómo"> |
 | `desde-celular` | Desde el celular (IMAP) | <img src="states/desde-celular.png" width="160" alt="Otro correo: Desde el celular (IMAP)"> |
 | `reenvio` | Reenvío (con cuenta) | <img src="states/reenvio.png" width="160" alt="Otro correo: Reenvío (con cuenta)"> |
+| `esperando` | Esperando tu primer correo | <img src="states/esperando.png" width="160" alt="Otro correo: Esperando tu primer correo"> |
+| `recibido` | Recibido | <img src="states/recibido.png" width="160" alt="Otro correo: Recibido"> |
 | `reenvio-sin-cuenta` | Reenvío en modo sin cuenta | <img src="states/reenvio-sin-cuenta.png" width="160" alt="Otro correo: Reenvío en modo sin cuenta"> |
 
 **Dark mode** (first state): <img src="states/opciones@dark.png" width="160" alt="Otro correo, modo oscuro">
@@ -27,7 +29,10 @@
 | Conectar desde este celular | Changes state on this same screen | ↻ state | opciones → desde-celular. |
 | Reenviar tus alertas a Luca | Changes state on this same screen | ↻ state | opciones → reenvio (with account) or reenvio-sin-cuenta (offline). |
 | Conectar | Back to the previous screen | ← back | Tests the IMAP login, then returns to Conectar correo in its conectado state. |
-| Copiar dirección | `system:clipboard` | ⚙ system |  |
+| Copiar dirección | `system:clipboard` | ⚙ system | Copies the address, then reenvio → esperando. |
+| (automático al llegar el primer correo) | Changes state on this same screen | ↻ state | esperando → recibido; also a push notification if the app is closed. |
+| Dirección activa | Changes state on this same screen | ↻ state | Switch (forward.active), on by default. Off: mail arriving at the address is rejected; saved movements stay. Same switch in Detalle de fuente (state reenvio). |
+| Listo | [Conectar correo](../) | ↪ link | From esperando (Luca keeps waiting in the background) or recibido. |
 | Ver guía para Yahoo, iCloud y otros | `system:browser` | ⚙ system | Help article per provider. |
 | Respaldar con una cuenta | [Respaldar con una cuenta](../../../../../06-perfil/cuenta/respaldar/) | ↪ link |  |
 | Cancelar | Back to the previous screen | ← back |  |

@@ -1,6 +1,6 @@
 {
   "title": "Apariencia",
-  "summary": "Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md.",
+  "summary": "Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md. Ocultar montos (decision 0010 §6) shows every amount as \"$ •••••\"; it is the same setting as the eye on Inicio.",
   "states": [
     {
       "id": "default",
@@ -9,6 +9,10 @@
     {
       "id": "oscuro",
       "label": "Caribe, oscuro"
+    },
+    {
+      "id": "montos-ocultos",
+      "label": "Montos ocultos"
     }
   ],
   "ctas": [
@@ -23,12 +27,29 @@
       "note": "Applies instantly; Automático follows the system setting."
     },
     {
+      "label": "Ocultar montos",
+      "to": "self",
+      "note": "Switch, applies at once and persists (setting ui.hide_amounts). Same setting as the eye on Inicio (02-inicio#montos-ocultos); the preview shows $ ••••• when on. State montos-ocultos."
+    },
+    {
       "label": "Volver",
       "to": "back"
     }
   ],
   "render": {
-    "height": 1000,
+    "height": 1120,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "selector": "[aria-label=\"Ocultar montos\"]",
+      "go": "state:montos-ocultos"
+    },
+    {
+      "state": "montos-ocultos",
+      "selector": "[aria-label=\"Ocultar montos\"]",
+      "go": "state:default"
+    }
+  ]
 }

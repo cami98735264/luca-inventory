@@ -1,6 +1,6 @@
 {
   "title": "Borrar todos mis datos",
-  "summary": "Full deletion (local, backup and account) with an explicit list of what is deleted, an export reminder, an acknowledgement and a final confirmation.",
+  "summary": "Full deletion (this phone, backup and account; reached from Privacidad y datos or Eliminar mi cuenta → Todo) with the complete list of what is deleted (decision 0010 item 18: movements with their alert text, accounts, learned rules, budgets and goals, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions revoked, backup and account), a note that crash reports already sent stay at Sentry until its retention period deletes them, an export reminder, an acknowledgement and a final confirmation.",
   "states": [
     {
       "id": "confirmar",
@@ -32,7 +32,7 @@
     }
   ],
   "render": {
-    "height": 900,
+    "height": 1120,
     "schemes": false
   }
 }

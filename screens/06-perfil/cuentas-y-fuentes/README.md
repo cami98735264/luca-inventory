@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Cuentas y fuentes**
 
-> Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again.
+> Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4).
 
 - **Screen id:** `06-perfil/cuentas-y-fuentes`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -27,12 +27,15 @@
 | Buscar movimientos nuevos | [¿Qué fechas leemos?](../../01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo/) | ↪ link | Reads new alerts from every connected source after onboarding (audit A-08). |
 | Agregar fuente | [Conectar fuentes](../../01-bienvenida/elegir-cuenta/conectar-fuentes/) | ↪ link | Same hub as onboarding, opened from settings. |
 | Cuenta detectada | [Detalle de cuenta](detalle-cuenta/) | ⤵ child | Rename, merge, stop following, fix the balance, see its movements (decision 0009). |
+| Movimientos que quitaste | [Movimientos que quitaste](movimientos-quitados/) | ⤵ child | Movements left out of a scan or removed in Por revisar, each with Recuperar (decision 0010 §4, D-A-32). The row shows how many; with none it reads "Ninguno". |
 | Volver | Back to the previous screen | ← back |  |
 | RappiCard | [Tarjeta de crédito](../../02-inicio/tarjeta/) | ↪ link | Cards hold debt and are listed apart from the money you have (decision 0003). Official RappiCard icon from assets/third-party/banks. |
 | Deshacer (toast) | Changes state on this same screen | ↻ state | State cuenta-dejada: follows the account again; nothing was lost. |
 | Volver a seguir | Changes state on this same screen | ↻ state | Moves the account back to Cuentas detectadas; movements received meanwhile count again. |
+| Reenvío a Luca (fila de fuente) | [Detalle de fuente](detalle-fuente/) | ⤵ child | Shown as a source row only when the forwarding address was set up; opens detalle-fuente#reenvio (decision 0010 §15). Row not drawn yet. |
 
 ## Child screens
 
 - [Detalle de cuenta](detalle-cuenta/): One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove.
-- [Detalle de fuente](detalle-fuente/): One source (example: Gmail): status, exactly which senders are read, activity, manual sync, disconnect behind a confirmation.
+- [Detalle de fuente](detalle-fuente/): One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15).
+- [Movimientos que quitaste](movimientos-quitados/): Movements you left out of a scan or removed in Por revisar (No es un movimiento · Quitar, No, quitarlo). They are kept as dismissed: hidden, not counted, never recreated by the next alert or scan. Each has Recuperar: a removed draft goes back to Por revisar; a movement left out of a scan is saved and counts. The 30-day alert-text rule (decision 0004) still applies; the row stays. Decision 0010 §4, D-A-32.

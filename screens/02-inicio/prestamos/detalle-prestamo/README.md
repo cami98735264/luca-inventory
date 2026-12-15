@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Inicio](../../) › [Préstamos](../) › **Detalle de préstamo**
 
-> One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. "Ya no me lo va a pagar" turns what is left into an expense.
+> One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. "Ya no me lo va a pagar" turns what is left into an expense. The user can edit it (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).
 
 - **Screen id:** `02-inicio/prestamos/detalle-prestamo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -17,6 +17,9 @@
 | `sugerencia-abono` | Sugerencia de abono | <img src="states/sugerencia-abono.png" width="160" alt="Detalle de préstamo: Sugerencia de abono"> |
 | `con-abono` | Con un abono | <img src="states/con-abono.png" width="160" alt="Detalle de préstamo: Con un abono"> |
 | `perdonar` | Pasar a gasto | <img src="states/perdonar.png" width="160" alt="Detalle de préstamo: Pasar a gasto"> |
+| `editar` | Editar préstamo | <img src="states/editar.png" width="160" alt="Detalle de préstamo: Editar préstamo"> |
+| `editado` | Cambios guardados | <img src="states/editado.png" width="160" alt="Detalle de préstamo: Cambios guardados"> |
+| `eliminar` | Confirmar eliminar | <img src="states/eliminar.png" width="160" alt="Detalle de préstamo: Confirmar eliminar"> |
 
 **Dark mode** (first state): <img src="states/abierto@dark.png" width="160" alt="Detalle de préstamo, modo oscuro">
 
@@ -30,4 +33,9 @@
 | Ya no me lo va a pagar | Changes state on this same screen | ↻ state | Shows perdonar. |
 | Pasar a gasto | [Préstamos](../) | ↪ link | Closes the loan; the rest becomes a Gasto · Otros dated today. |
 | Poner fecha | `system:date-picker` | ⚙ system | Optional reminder; Luca only notifies the user, never the other person. |
+| Editar | Changes state on this same screen | ↻ state | Pencil in the top bar. Shows editar: direction (Presté / Me prestaron), person, amount, date, account. Changing the amount or account also changes the loan movement and that account's balance; abonos stay. |
+| Guardar cambios | Changes state on this same screen | ↻ state | Shows editado with a confirmation toast. Disabled while person or amount is empty; an amount below the abonos already received shows an error next to the field. |
+| Eliminar préstamo | Changes state on this same screen | ↻ state | Shows eliminar (confirm sheet). For a mistake, not for a debt that won't be paid (that is Ya no me lo va a pagar). |
+| Eliminar préstamo (confirmación) | [Préstamos](../) | ↪ link | Deletes the loan; its own movement becomes a plain Gasto · Otros (lent) or Ingreso · Otros ingresos (borrowed) and each abono the opposite plain type. Lands on Préstamos, state eliminado, with a Deshacer toast. |
+| Cancelar | Changes state on this same screen | ↻ state | Closes the open sheet without changes; Android back does the same. |
 | Volver | Back to the previous screen | ← back |  |

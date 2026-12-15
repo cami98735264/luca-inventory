@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Privacidad y datos](../) › **Borrar todos mis datos**
 
-> Full deletion (local, backup and account) with an explicit list of what is deleted, an export reminder, an acknowledgement and a final confirmation.
+> Full deletion (this phone, backup and account; reached from Privacidad y datos or Eliminar mi cuenta → Todo) with the complete list of what is deleted (decision 0010 item 18: movements with their alert text, accounts, learned rules, budgets and goals, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions revoked, backup and account), a note that crash reports already sent stay at Sentry until its retention period deletes them, an export reminder, an acknowledgement and a final confirmation.
 
 - **Screen id:** `06-perfil/privacidad-y-datos/borrar-datos`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)

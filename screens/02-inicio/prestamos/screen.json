@@ -5,6 +5,14 @@
     {
       "id": "default",
       "label": "Lista"
+    },
+    {
+      "id": "eliminado",
+      "label": "Préstamo eliminado (Deshacer)"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin préstamos"
     }
   ],
   "ctas": [
@@ -21,7 +29,12 @@
     {
       "label": "Agregar préstamo",
       "to": "03-movimientos/agregar-movimiento",
-      "note": "Manual entry with type Préstamo; voice also works (\"le presté…\", \"me prestó…\", \"quedé debiendo…\")."
+      "note": "Opens Agregar movimiento with type Préstamo selected (state prestamo); voice also works (\"le presté…\", \"me prestó…\", \"quedé debiendo…\")."
+    },
+    {
+      "label": "Deshacer",
+      "to": "self",
+      "note": "From eliminado (after Eliminar préstamo in the loan detail): restores the loan, its movement and its abonos as they were. Shows default."
     },
     {
       "label": "Volver",
@@ -37,6 +50,21 @@
       "state": "default",
       "match": "Tu hermano",
       "go": "02-inicio/prestamos/detalle-prestamo#abierto"
+    },
+    {
+      "state": "default",
+      "match": "Agregar préstamo",
+      "go": "03-movimientos/agregar-movimiento#prestamo"
+    },
+    {
+      "state": "vacio",
+      "match": "Agregar préstamo",
+      "go": "03-movimientos/agregar-movimiento#prestamo"
+    },
+    {
+      "state": "eliminado",
+      "match": "Deshacer",
+      "go": "state:default"
     }
   ]
 }

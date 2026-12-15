@@ -35,6 +35,11 @@
       "to": "03-movimientos/filtros"
     },
     {
+      "label": "Suscripciones",
+      "to": "05-estadisticas/suscripciones",
+      "note": "The tile opens the list of detected subscriptions ($89.700 · 4 activas), each with No es una suscripción (decision 0010 §9, D-B-24)."
+    },
+    {
       "label": "Tab bar",
       "to": "tabs"
     }
@@ -42,5 +47,12 @@
   "render": {
     "height": 1250,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "selector": ".tiles .card:last-child",
+      "go": "05-estadisticas/suscripciones#default"
+    }
+  ]
 }

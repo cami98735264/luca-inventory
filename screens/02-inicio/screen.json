@@ -1,6 +1,6 @@
 {
   "title": "Inicio",
-  "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight, recent movements.",
+  "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7).",
   "states": [
     {
       "id": "default",
@@ -17,6 +17,18 @@
     {
       "id": "error-sincronizacion",
       "label": "Fuente con error"
+    },
+    {
+      "id": "montos-ocultos",
+      "label": "Montos ocultos"
+    },
+    {
+      "id": "consejo-opciones",
+      "label": "Opciones del consejo"
+    },
+    {
+      "id": "consejo-oculto",
+      "label": "Consejo oculto"
     },
     {
       "id": "texto-grande",
@@ -36,6 +48,36 @@
       "label": "Ponerme un límite",
       "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
       "note": "Prefilled with the insight category."
+    },
+    {
+      "label": "Ver movimientos",
+      "to": "03-movimientos",
+      "note": "Tapping the tip (its text or this action) opens Movimientos filtered to the movements behind it: Domicilios · esta semana, which add up to the $180.000 in the tip (decision 0010 §7, D-A-07)."
+    },
+    {
+      "label": "Opciones del consejo (⋮)",
+      "to": "system:sheet",
+      "note": "Sheet (state consejo-opciones) with Ocultar este consejo and No mostrar este tipo. Back or Cancelar closes it without changes."
+    },
+    {
+      "label": "Ocultar este consejo",
+      "to": "self",
+      "note": "Hides only this tip; toast \"Ocultamos el consejo · Deshacer\" (state consejo-oculto). Other tips keep appearing."
+    },
+    {
+      "label": "No mostrar este tipo",
+      "to": "self",
+      "note": "Stops this kind of tip (spending that went up against last week); toast \"No te mostraremos más consejos como este · Deshacer\". Where to turn a tip type back on is not defined yet (proposal: Perfil → Notificaciones → Consejos en Inicio)."
+    },
+    {
+      "label": "Deshacer (toast)",
+      "to": "self",
+      "note": "Brings the tip (or the tip type) back for 6 s (principle P2)."
+    },
+    {
+      "label": "Ojo (Ocultar montos / Mostrar montos)",
+      "to": "self",
+      "note": "Toggle button (aria-pressed). Hides every amount in the app as \"$ •••••\" (sign kept: +, −, ⇄) until tapped again; the choice persists (setting ui.hide_amounts) and is the same switch as Perfil → Apariencia → Ocultar montos (decision 0010 §6, D-A-02). State montos-ocultos."
     },
     {
       "label": "Ver todo",
@@ -86,7 +128,7 @@
     }
   ],
   "render": {
-    "height": 1120,
+    "height": 1180,
     "schemes": true
   },
   "prototype": [
@@ -94,6 +136,41 @@
       "state": "recien-conectado",
       "match": "3 movimientos por revisar",
       "go": "02-inicio/por-revisar#default"
+    },
+    {
+      "state": "default",
+      "selector": "[aria-label=\"Ocultar montos\"]",
+      "go": "state:montos-ocultos"
+    },
+    {
+      "state": "montos-ocultos",
+      "selector": "[aria-label=\"Mostrar montos\"]",
+      "go": "state:default"
+    },
+    {
+      "state": "default",
+      "selector": "[aria-label=\"Opciones del consejo\"]",
+      "go": "state:consejo-opciones"
+    },
+    {
+      "state": "consejo-opciones",
+      "match": "Ocultar este consejo",
+      "go": "state:consejo-oculto"
+    },
+    {
+      "state": "consejo-opciones",
+      "match": "No mostrar este tipo",
+      "go": "state:consejo-oculto"
+    },
+    {
+      "state": "consejo-opciones",
+      "match": "Cancelar",
+      "go": "state:default"
+    },
+    {
+      "state": "consejo-oculto",
+      "match": "Deshacer",
+      "go": "state:default"
     }
   ]
 }

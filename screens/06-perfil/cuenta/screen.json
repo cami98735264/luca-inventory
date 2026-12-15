@@ -1,6 +1,6 @@
 {
   "title": "Tu cuenta",
-  "summary": "Account details. Signed-in: provider, backup status, devices, sign out, delete account. Offline: what is stored and the risk, with a backup CTA.",
+  "summary": "Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA.",
   "states": [
     {
       "id": "con-cuenta",
@@ -11,8 +11,20 @@
       "label": "Confirmar cierre de sesión"
     },
     {
+      "id": "eliminar-cuenta",
+      "label": "Eliminar: solo la cuenta"
+    },
+    {
+      "id": "eliminar-todo",
+      "label": "Eliminar: todo"
+    },
+    {
       "id": "sin-cuenta",
       "label": "Sin cuenta"
+    },
+    {
+      "id": "cuenta-eliminada",
+      "label": "Cuenta eliminada"
     }
   ],
   "ctas": [
@@ -28,7 +40,33 @@
     },
     {
       "label": "Eliminar mi cuenta",
-      "to": "06-perfil/privacidad-y-datos/borrar-datos"
+      "to": "self",
+      "note": "→ eliminar-cuenta: a sheet with two choices; Solo la cuenta y el respaldo en la nube is preselected."
+    },
+    {
+      "label": "Solo la cuenta y el respaldo en la nube",
+      "to": "self",
+      "note": "→ eliminar-cuenta."
+    },
+    {
+      "label": "Todo",
+      "to": "self",
+      "note": "→ eliminar-todo."
+    },
+    {
+      "label": "Eliminar cuenta y respaldo",
+      "to": "self",
+      "note": "Deletes the Luca account and the cloud backup, revokes other devices and the forwarding address; local data and on-phone connections stay. → cuenta-eliminada (the sin-cuenta screen with a confirmation toast)."
+    },
+    {
+      "label": "Continuar",
+      "to": "06-perfil/privacidad-y-datos/borrar-datos",
+      "note": "From eliminar-todo; the full list and final confirmation live there."
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "Closes the sheet → con-cuenta."
     },
     {
       "label": "Volver",
@@ -37,11 +75,38 @@
     {
       "label": "Código de recuperación",
       "to": "06-perfil/cuenta/codigo-recuperacion",
-      "note": "Decision A2: shows or regenerates the recovery code."
+      "note": "Decision A2 and 0010 item 17: Luca never stores the code, so it shows when it was saved and offers Crear un código nuevo. Opens state ya-guardado."
     }
   ],
   "render": {
     "height": 900,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "con-cuenta",
+      "match": "Eliminar mi cuenta",
+      "go": "state:eliminar-cuenta"
+    },
+    {
+      "state": "eliminar-cuenta",
+      "selector": ".sheet .opt:nth-child(2)",
+      "go": "state:eliminar-todo"
+    },
+    {
+      "state": "eliminar-todo",
+      "selector": ".sheet .opt:first-child",
+      "go": "state:eliminar-cuenta"
+    },
+    {
+      "state": "eliminar-cuenta",
+      "match": "Eliminar cuenta y respaldo",
+      "go": "state:cuenta-eliminada"
+    },
+    {
+      "state": "con-cuenta",
+      "match": "Cerrar sesión",
+      "go": "state:cerrar-sesion"
+    }
+  ]
 }

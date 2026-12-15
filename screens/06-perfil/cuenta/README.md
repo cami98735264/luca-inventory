@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Tu cuenta**
 
-> Account details. Signed-in: provider, backup status, devices, sign out, delete account. Offline: what is stored and the risk, with a backup CTA.
+> Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA.
 
 - **Screen id:** `06-perfil/cuenta`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,7 +15,10 @@
 | --- | --- | --- |
 | `con-cuenta` | Con cuenta | <img src="states/con-cuenta.png" width="160" alt="Tu cuenta: Con cuenta"> |
 | `cerrar-sesion` | Confirmar cierre de sesión | <img src="states/cerrar-sesion.png" width="160" alt="Tu cuenta: Confirmar cierre de sesión"> |
+| `eliminar-cuenta` | Eliminar: solo la cuenta | <img src="states/eliminar-cuenta.png" width="160" alt="Tu cuenta: Eliminar: solo la cuenta"> |
+| `eliminar-todo` | Eliminar: todo | <img src="states/eliminar-todo.png" width="160" alt="Tu cuenta: Eliminar: todo"> |
 | `sin-cuenta` | Sin cuenta | <img src="states/sin-cuenta.png" width="160" alt="Tu cuenta: Sin cuenta"> |
+| `cuenta-eliminada` | Cuenta eliminada | <img src="states/cuenta-eliminada.png" width="160" alt="Tu cuenta: Cuenta eliminada"> |
 
 **Dark mode** (first state): <img src="states/con-cuenta@dark.png" width="160" alt="Tu cuenta, modo oscuro">
 
@@ -25,11 +28,16 @@
 | --- | --- | --- | --- |
 | Respaldar con una cuenta | [Respaldar con una cuenta](respaldar/) | ⤵ child | From sin-cuenta. |
 | Cerrar sesión | [Bienvenida](../../01-bienvenida/) | ↪ link | After confirming; local data is removed from this phone, the backup stays. |
-| Eliminar mi cuenta | [Borrar todos mis datos](../privacidad-y-datos/borrar-datos/) | ↪ link |  |
+| Eliminar mi cuenta | Changes state on this same screen | ↻ state | → eliminar-cuenta: a sheet with two choices; Solo la cuenta y el respaldo en la nube is preselected. |
+| Solo la cuenta y el respaldo en la nube | Changes state on this same screen | ↻ state | → eliminar-cuenta. |
+| Todo | Changes state on this same screen | ↻ state | → eliminar-todo. |
+| Eliminar cuenta y respaldo | Changes state on this same screen | ↻ state | Deletes the Luca account and the cloud backup, revokes other devices and the forwarding address; local data and on-phone connections stay. → cuenta-eliminada (the sin-cuenta screen with a confirmation toast). |
+| Continuar | [Borrar todos mis datos](../privacidad-y-datos/borrar-datos/) | ↪ link | From eliminar-todo; the full list and final confirmation live there. |
+| Cancelar | Changes state on this same screen | ↻ state | Closes the sheet → con-cuenta. |
 | Volver | Back to the previous screen | ← back |  |
-| Código de recuperación | [Código de recuperación](codigo-recuperacion/) | ⤵ child | Decision A2: shows or regenerates the recovery code. |
+| Código de recuperación | [Código de recuperación](codigo-recuperacion/) | ⤵ child | Decision A2 and 0010 item 17: Luca never stores the code, so it shows when it was saved and offers Crear un código nuevo. Opens state ya-guardado. |
 
 ## Child screens
 
-- [Código de recuperación](codigo-recuperacion/): Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees it; the acknowledgement starts unticked.
+- [Código de recuperación](codigo-recuperacion/): Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working and the backup is re-encrypted; the new code is shown once (mostrar). The acknowledgement starts unticked.
 - [Respaldar con una cuenta](respaldar/): Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2).

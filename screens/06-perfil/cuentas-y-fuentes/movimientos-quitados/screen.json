@@ -1,0 +1,50 @@
+{
+  "title": "Movimientos que quitaste",
+  "summary": "Movements you left out of a scan or removed in Por revisar (No es un movimiento · Quitar, No, quitarlo). They are kept as dismissed: hidden, not counted, never recreated by the next alert or scan. Each has Recuperar: a removed draft goes back to Por revisar; a movement left out of a scan is saved and counts. The 30-day alert-text rule (decision 0004) still applies; the row stays. Decision 0010 §4, D-A-32.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Con movimientos quitados"
+    },
+    {
+      "id": "recuperado",
+      "label": "Movimiento recuperado"
+    },
+    {
+      "id": "vacio",
+      "label": "Nada quitado"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Recuperar",
+      "to": "self",
+      "note": "Acts at once: the row leaves the list and toast \"{nombre} volvió a tus movimientos · Deshacer\" (or \"volvió a Por revisar\" for a removed draft). State recuperado. Rows have no other tap target (a dismissed movement has no detail)."
+    },
+    {
+      "label": "Deshacer (toast)",
+      "to": "self",
+      "note": "Puts the movement back in this list as dismissed for 6 s (principle P2)."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Recuperar",
+      "go": "state:recuperado"
+    },
+    {
+      "state": "recuperado",
+      "match": "Deshacer",
+      "go": "state:default"
+    }
+  ]
+}

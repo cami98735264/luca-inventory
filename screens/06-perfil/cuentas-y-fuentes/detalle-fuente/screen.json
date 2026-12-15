@@ -1,6 +1,6 @@
 {
   "title": "Detalle de fuente",
-  "summary": "One source (example: Gmail): status, exactly which senders are read, activity, manual sync, disconnect behind a confirmation.",
+  "summary": "One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15).",
   "states": [
     {
       "id": "default",
@@ -9,9 +9,30 @@
     {
       "id": "confirmar-desconexion",
       "label": "Confirmar desconexión"
+    },
+    {
+      "id": "desconectar-y-borrar",
+      "label": "Desconectar y borrar movimientos"
+    },
+    {
+      "id": "remitente-apagado",
+      "label": "Un remitente apagado"
+    },
+    {
+      "id": "reenvio",
+      "label": "Reenvío activo"
+    },
+    {
+      "id": "reenvio-desactivada",
+      "label": "Reenvío desactivado"
     }
   ],
   "ctas": [
+    {
+      "label": "Leer correos de Nequi",
+      "to": "self",
+      "note": "One switch per sender, aria-label Leer correos de {banco} (source_sender_setting, per mailbox). Off: the next scans and syncs skip that sender; saved movements stay. Snackbar with Deshacer (state remitente-apagado)."
+    },
     {
       "label": "Sincronizar ahora",
       "to": "self"
@@ -19,7 +40,32 @@
     {
       "label": "Desconectar Gmail",
       "to": "self",
-      "note": "Opens confirmar-desconexion; on confirm returns to Cuentas y fuentes."
+      "note": "→ confirmar-desconexion."
+    },
+    {
+      "label": "También borrar los 71 movimientos que vinieron de Gmail",
+      "to": "self",
+      "note": "Checkbox, unticked by default (state desconectar-y-borrar when ticked). Ticked: those movements and their alert text are deleted; learned rules stay; balances are recalculated."
+    },
+    {
+      "label": "Desconectar",
+      "to": "06-perfil/cuentas-y-fuentes",
+      "note": "Revokes Luca's Google permission and stops reading; with the box ticked the button reads Desconectar y borrar 71."
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "Closes the sheet → default."
+    },
+    {
+      "label": "Dirección activa",
+      "to": "self",
+      "note": "Forwarding source (forward.active). Off: mail arriving at the address is rejected; saved movements stay; snackbar with Deshacer (state reenvio-desactivada). On again reactivates the same address."
+    },
+    {
+      "label": "Copiar dirección",
+      "to": "system:clipboard",
+      "note": "Forwarding source."
     },
     {
       "label": "Volver",
@@ -27,7 +73,74 @@
     }
   ],
   "render": {
-    "height": 900,
+    "height": 1280,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Desconectar Gmail",
+      "go": "state:confirmar-desconexion"
+    },
+    {
+      "state": "confirmar-desconexion",
+      "selector": ".cbx",
+      "go": "state:desconectar-y-borrar"
+    },
+    {
+      "state": "desconectar-y-borrar",
+      "selector": ".cbx",
+      "go": "state:confirmar-desconexion"
+    },
+    {
+      "state": "confirmar-desconexion",
+      "match": "Cancelar",
+      "go": "state:default"
+    },
+    {
+      "state": "desconectar-y-borrar",
+      "match": "Cancelar",
+      "go": "state:default"
+    },
+    {
+      "state": "confirmar-desconexion",
+      "selector": ".sheet .btn-destructive",
+      "go": "06-perfil/cuentas-y-fuentes"
+    },
+    {
+      "state": "desconectar-y-borrar",
+      "selector": ".sheet .btn-destructive",
+      "go": "06-perfil/cuentas-y-fuentes"
+    },
+    {
+      "state": "default",
+      "selector": ".menu .toggle",
+      "go": "state:remitente-apagado"
+    },
+    {
+      "state": "remitente-apagado",
+      "match": "Deshacer",
+      "go": "state:default"
+    },
+    {
+      "state": "default",
+      "match": "Sincronizar ahora",
+      "go": "toast:Leyendo tus correos nuevos…"
+    },
+    {
+      "state": "reenvio",
+      "selector": ".toggle",
+      "go": "state:reenvio-desactivada"
+    },
+    {
+      "state": "reenvio-desactivada",
+      "selector": ".toggle",
+      "go": "state:reenvio"
+    },
+    {
+      "state": "reenvio-desactivada",
+      "match": "Deshacer",
+      "go": "state:reenvio"
+    }
+  ]
 }

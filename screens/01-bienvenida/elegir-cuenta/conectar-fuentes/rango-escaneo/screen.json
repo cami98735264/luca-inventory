@@ -1,6 +1,6 @@
 {
   "title": "¿Qué fechas leemos?",
-  "summary": "Scan range before the first scan (decision 0006): default from the 1st of the current month to today; quick options Este mes, Desde el mes pasado, Últimos 3 meses, Personalizado (calendar sheet, Desde/Hasta, max 12 months back, no future dates). Each option shows an honest time estimate.",
+  "summary": "Scan range before the first scan (decision 0006): default from the 1st of the current month to today; quick options Este mes, Desde el mes pasado, Últimos 3 meses, Personalizado (calendar sheet, Desde/Hasta, max 12 months back, no future dates) and Desde hoy, sin traer nada de antes (decision 0010 item 10: no scan; Luca only reads alerts that arrive from now on). Each option shows an honest time estimate.",
   "states": [
     {
       "id": "default",
@@ -9,6 +9,10 @@
     {
       "id": "personalizado",
       "label": "Personalizado"
+    },
+    {
+      "id": "desde-hoy",
+      "label": "Desde hoy"
     }
   ],
   "ctas": [
@@ -28,9 +32,19 @@
       "note": "Closes the sheet; the option shows the chosen dates and estimate."
     },
     {
+      "label": "Desde hoy, sin traer nada de antes",
+      "to": "self",
+      "note": "Selects the no-scan option (state desde-hoy); the main button becomes Empezar desde hoy."
+    },
+    {
       "label": "Leer mis alertas",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
       "note": "Starts the scan for the chosen range."
+    },
+    {
+      "label": "Empezar desde hoy",
+      "to": "02-inicio",
+      "note": "State desde-hoy: no scan and no review; Luca starts reading alerts that arrive from now on. Older months can be read later from Perfil → Cuentas y fuentes. Opens state vacio."
     },
     {
       "label": "Volver",
@@ -38,7 +52,7 @@
     }
   ],
   "render": {
-    "height": 844,
+    "height": 960,
     "schemes": false
   },
   "prototype": [
@@ -50,6 +64,16 @@
     {
       "state": "personalizado",
       "match": "Usar estas fechas",
+      "go": "state:default"
+    },
+    {
+      "state": "default",
+      "match": "Desde hoy, sin traer nada de antes",
+      "go": "state:desde-hoy"
+    },
+    {
+      "state": "desde-hoy",
+      "match": "Este mes",
       "go": "state:default"
     }
   ]

@@ -17,6 +17,8 @@
 | `transferencia` | Transferencia propia | <img src="states/transferencia.png" width="160" alt="Detalle de movimiento: Transferencia propia"> |
 | `pago-tarjeta` | Pago de tarjeta | <img src="states/pago-tarjeta.png" width="160" alt="Detalle de movimiento: Pago de tarjeta"> |
 | `confirmar-pago-tarjeta` | Primer pago: ¿es tu tarjeta? | <img src="states/confirmar-pago-tarjeta.png" width="160" alt="Detalle de movimiento: Primer pago: ¿es tu tarjeta?"> |
+| `elegir-categoria` | Elegir categoría | <img src="states/elegir-categoria.png" width="160" alt="Detalle de movimiento: Elegir categoría"> |
+| `categoria-cambiada` | Categoría cambiada: Luca recordará | <img src="states/categoria-cambiada.png" width="160" alt="Detalle de movimiento: Categoría cambiada: Luca recordará"> |
 
 **Dark mode** (first state): <img src="states/gasto@dark.png" width="160" alt="Detalle de movimiento, modo oscuro">
 
@@ -25,8 +27,12 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Editar | [Editar movimiento](editar-movimiento/) | ⤵ child |  |
-| Categoría (chip) | `system:sheet` | ⚙ system | Category picker sheet. |
+| Categoría (chip) | Changes state on this same screen | ↻ state | Shows elegir-categoria: the category picker sheet (visible categories of the movement's type; hidden ones don't appear). Picking one applies it at once and closes the sheet. |
 | No es mía: marcar como gasto | Changes state on this same screen | ↻ state | Turns the transfer into an expense. |
+| Domicilios (elegir) | Changes state on this same screen | ↻ state | Applies the category and creates or updates the rule merchant → category (decision 0002, category_rule origin=user). Shows categoria-cambiada with the toast "Luca recordará: Rappi → Domicilios · Deshacer" (8 s). The same toast appears wherever a category is changed (Editar movimiento, Por revisar). |
+| Deshacer | Changes state on this same screen | ↻ state | From categoria-cambiada: removes only the new rule (or restores the previous one); this movement keeps Domicilios. Shows gasto. |
+| Ver todas | Changes state on this same screen | ↻ state | Expands the sheet to every visible category of this type. |
+| Administrar categorías | [Categorías](../../06-perfil/categorias/) | ↪ link | Rename, hide or add categories. |
 | Volver | Back to the previous screen | ← back |  |
 | Ver mi tarjeta | [Tarjeta de crédito](../../02-inicio/tarjeta/) | ↪ link | From pago-tarjeta. |
 | Sí, es mi tarjeta | Changes state on this same screen | ↻ state | Shows pago-tarjeta. Creates the card account; later payments to the same payee match automatically (undo from the movement). |

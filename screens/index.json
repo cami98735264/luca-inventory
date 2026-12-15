@@ -318,7 +318,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
       "title": "Otro correo",
-      "summary": "Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed).",
+      "summary": "Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed). After copying the address the screen waits (esperando, with what to check) and confirms the first mail (recibido); a Dirección activa switch turns the address off later (decision 0010 item 15; incoming mail is then rejected; also in Detalle de fuente → Reenvío a Luca).",
       "states": [
         {
           "id": "opciones",
@@ -334,6 +334,16 @@
           "id": "reenvio",
           "label": "Reenvío (con cuenta)",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo/states/reenvio.png"
+        },
+        {
+          "id": "esperando",
+          "label": "Esperando tu primer correo",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo/states/esperando.png"
+        },
+        {
+          "id": "recibido",
+          "label": "Recibido",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo/states/recibido.png"
         },
         {
           "id": "reenvio-sin-cuenta",
@@ -363,7 +373,26 @@
         {
           "label": "Copiar dirección",
           "to": "system:clipboard",
+          "note": "Copies the address, then reenvio → esperando.",
           "type": "system"
+        },
+        {
+          "label": "(automático al llegar el primer correo)",
+          "to": "self",
+          "note": "esperando → recibido; also a push notification if the app is closed.",
+          "type": "self"
+        },
+        {
+          "label": "Dirección activa",
+          "to": "self",
+          "note": "Switch (forward.active), on by default. Off: mail arriving at the address is rejected; saved movements stay. Same switch in Detalle de fuente (state reenvio).",
+          "type": "self"
+        },
+        {
+          "label": "Listo",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+          "note": "From esperando (Luca keeps waiting in the background) or recibido.",
+          "type": "link"
         },
         {
           "label": "Ver guía para Yahoo, iCloud y otros",
@@ -388,7 +417,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Importar extracto",
-      "summary": "Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. Handles password-protected PDFs, de-duplicates against alerts, and rejects scans/photos.",
+      "summary": "Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. A password-protected PDF asks with the same sheet as the scan (decision 0010 item 13; Recordarlo en este celular unticked here; a number already saved is tried first). After reading, the same review list as revisar-escaneo (item 14): all new movements ticked, editable, untick to leave out, with the leave-out confirmation; movements already saved are matched, not duplicated, and listed under Ya los tenías. Rejects scans/photos.",
       "states": [
         {
           "id": "elegir",
@@ -407,8 +436,18 @@
         },
         {
           "id": "revision",
-          "label": "Resultado",
+          "label": "Revisar y agregar",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/states/revision.png"
+        },
+        {
+          "id": "confirmar-quitar",
+          "label": "Confirmar quitar",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/states/confirmar-quitar.png"
+        },
+        {
+          "id": "ya-los-tenias",
+          "label": "Ya los tenías",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/states/ya-los-tenias.png"
         },
         {
           "id": "error",
@@ -420,26 +459,73 @@
         {
           "label": "Elegir archivo",
           "to": "system:file-picker",
-          "note": "Document picker filtered to PDF, XLSX, CSV. Opens clave-pdf if the PDF is encrypted, else procesando.",
+          "note": "Document picker filtered to PDF, XLSX, CSV. Opens clave-pdf if the PDF is encrypted and no saved number opens it, else procesando.",
           "type": "system"
+        },
+        {
+          "label": "Recordarlo en este celular",
+          "to": "self",
+          "note": "Checkbox, unticked by default in the import (ticked in the scan). Ticked: the number is saved encrypted only on this phone, never synced; forget it in Privacidad y datos.",
+          "type": "self"
         },
         {
           "label": "Abrir extracto",
           "to": "self",
-          "note": "clave-pdf → procesando.",
+          "note": "clave-pdf → procesando. A wrong number asks again.",
           "type": "self"
         },
         {
-          "label": "Agregar 46 movimientos",
+          "label": "Ya los tenías · 31",
+          "to": "self",
+          "note": "→ ya-los-tenias: the matched pairs.",
+          "type": "self"
+        },
+        {
+          "label": "No es el mismo",
+          "to": "self",
+          "note": "In ya-los-tenias: moves that statement line into the review list as a new movement (ticked).",
+          "type": "self"
+        },
+        {
+          "label": "Entendido",
+          "to": "self",
+          "note": "Closes the sheet → revision.",
+          "type": "self"
+        },
+        {
+          "label": "Casilla de cada movimiento",
+          "to": "self",
+          "note": "Include or leave out; the header count and the Guardar button update.",
+          "type": "self"
+        },
+        {
+          "label": "Seleccionar todo / Quitar todos",
+          "to": "self",
+          "type": "self"
+        },
+        {
+          "label": "Fila (fuera de la casilla)",
+          "to": "self",
+          "note": "Opens the same edit sheet as revisar-escaneo (amount, description, category, account, note).",
+          "type": "self"
+        },
+        {
+          "label": "Guardar N movimientos",
           "to": "02-inicio",
-          "note": "Saves and returns to where the import started (Conectar fuentes or Cuentas y fuentes).",
+          "note": "Saves the ticked ones and returns to where the import started (Conectar fuentes, Tus saldos de hoy or Cuentas y fuentes). If some are unticked, opens confirmar-quitar first (principle P2).",
           "type": "link"
         },
         {
-          "label": "Revisar los 4 primero",
-          "to": "03-movimientos/detalle-movimiento/editar-movimiento",
-          "note": "Opens the first uncategorized movement.",
+          "label": "Quitar y guardar",
+          "to": "02-inicio",
+          "note": "State confirmar-quitar: dismisses the unticked ones for good (also on re-import) and saves the rest.",
           "type": "link"
+        },
+        {
+          "label": "Revisar otra vez",
+          "to": "self",
+          "note": "→ revision.",
+          "type": "self"
         },
         {
           "label": "Elegir otro archivo",
@@ -534,7 +620,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Primer escaneo",
-      "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos).",
+      "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13).",
       "states": [
         {
           "id": "escaneando",
@@ -572,9 +658,15 @@
           "type": "link"
         },
         {
+          "label": "Recordarlo en este celular",
+          "to": "self",
+          "note": "Checkbox, ticked by default in the scan (unticked in Importar extracto). Forgetting it later: Privacidad y datos → Clave de tus extractos.",
+          "type": "self"
+        },
+        {
           "label": "Abrir extractos",
           "to": "self",
-          "note": "Decision 0008: opens the statements with the document number, saved encrypted only on this phone (secure store), never synced; their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again.",
+          "note": "Decisions 0008 and 0010 item 13: opens the statements with the document number. Recordarlo en este celular is ticked by default here: the number is saved encrypted only on this phone (secure store), never synced; unticked, it is used once and forgotten. Their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again. Same sheet as Importar extracto.",
           "type": "self"
         },
         {
@@ -590,7 +682,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "¿Qué fechas leemos?",
-      "summary": "Scan range before the first scan (decision 0006): default from the 1st of the current month to today; quick options Este mes, Desde el mes pasado, Últimos 3 meses, Personalizado (calendar sheet, Desde/Hasta, max 12 months back, no future dates). Each option shows an honest time estimate.",
+      "summary": "Scan range before the first scan (decision 0006): default from the 1st of the current month to today; quick options Este mes, Desde el mes pasado, Últimos 3 meses, Personalizado (calendar sheet, Desde/Hasta, max 12 months back, no future dates) and Desde hoy, sin traer nada de antes (decision 0010 item 10: no scan; Luca only reads alerts that arrive from now on). Each option shows an honest time estimate.",
       "states": [
         {
           "id": "default",
@@ -601,6 +693,11 @@
           "id": "personalizado",
           "label": "Personalizado",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo/states/personalizado.png"
+        },
+        {
+          "id": "desde-hoy",
+          "label": "Desde hoy",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo/states/desde-hoy.png"
         }
       ],
       "ctas": [
@@ -623,9 +720,21 @@
           "type": "self"
         },
         {
+          "label": "Desde hoy, sin traer nada de antes",
+          "to": "self",
+          "note": "Selects the no-scan option (state desde-hoy); the main button becomes Empezar desde hoy.",
+          "type": "self"
+        },
+        {
           "label": "Leer mis alertas",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
           "note": "Starts the scan for the chosen range.",
+          "type": "link"
+        },
+        {
+          "label": "Empezar desde hoy",
+          "to": "02-inicio",
+          "note": "State desde-hoy: no scan and no review; Luca starts reading alerts that arrive from now on. Older months can be read later from Perfil → Cuentas y fuentes. Opens state vacio.",
           "type": "link"
         },
         {
@@ -833,7 +942,7 @@
       "id": "02-inicio",
       "parent": null,
       "title": "Inicio",
-      "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight, recent movements.",
+      "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7).",
       "states": [
         {
           "id": "default",
@@ -854,6 +963,21 @@
           "id": "error-sincronizacion",
           "label": "Fuente con error",
           "png": "02-inicio/states/error-sincronizacion.png"
+        },
+        {
+          "id": "montos-ocultos",
+          "label": "Montos ocultos",
+          "png": "02-inicio/states/montos-ocultos.png"
+        },
+        {
+          "id": "consejo-opciones",
+          "label": "Opciones del consejo",
+          "png": "02-inicio/states/consejo-opciones.png"
+        },
+        {
+          "id": "consejo-oculto",
+          "label": "Consejo oculto",
+          "png": "02-inicio/states/consejo-oculto.png"
         },
         {
           "id": "texto-grande",
@@ -877,6 +1001,42 @@
           "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
           "note": "Prefilled with the insight category.",
           "type": "link"
+        },
+        {
+          "label": "Ver movimientos",
+          "to": "03-movimientos",
+          "note": "Tapping the tip (its text or this action) opens Movimientos filtered to the movements behind it: Domicilios · esta semana, which add up to the $180.000 in the tip (decision 0010 §7, D-A-07).",
+          "type": "link"
+        },
+        {
+          "label": "Opciones del consejo (⋮)",
+          "to": "system:sheet",
+          "note": "Sheet (state consejo-opciones) with Ocultar este consejo and No mostrar este tipo. Back or Cancelar closes it without changes.",
+          "type": "system"
+        },
+        {
+          "label": "Ocultar este consejo",
+          "to": "self",
+          "note": "Hides only this tip; toast \"Ocultamos el consejo · Deshacer\" (state consejo-oculto). Other tips keep appearing.",
+          "type": "self"
+        },
+        {
+          "label": "No mostrar este tipo",
+          "to": "self",
+          "note": "Stops this kind of tip (spending that went up against last week); toast \"No te mostraremos más consejos como este · Deshacer\". Where to turn a tip type back on is not defined yet (proposal: Perfil → Notificaciones → Consejos en Inicio).",
+          "type": "self"
+        },
+        {
+          "label": "Deshacer (toast)",
+          "to": "self",
+          "note": "Brings the tip (or the tip type) back for 6 s (principle P2).",
+          "type": "self"
+        },
+        {
+          "label": "Ojo (Ocultar montos / Mostrar montos)",
+          "to": "self",
+          "note": "Toggle button (aria-pressed). Hides every amount in the app as \"$ •••••\" (sign kept: +, −, ⇄) until tapped again; the choice persists (setting ui.hide_amounts) and is the same switch as Perfil → Apariencia → Ocultar montos (decision 0010 §6, D-A-02). State montos-ocultos.",
+          "type": "self"
         },
         {
           "label": "Ver todo",
@@ -947,7 +1107,7 @@
       "id": "02-inicio/notificaciones",
       "parent": "02-inicio",
       "title": "Notificaciones",
-      "summary": "Inbox of in-app notices: new income, budget warnings, renewals, weekly summary, sync problems.",
+      "summary": "Inbox of in-app notices. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget warning → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment due → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notice types without a screen are not sent; with Suscripciones designed, every type in Perfil → Notificaciones now has one.",
       "states": [
         {
           "id": "default",
@@ -962,10 +1122,46 @@
       ],
       "ctas": [
         {
-          "label": "Aviso",
-          "to": "context",
-          "note": "Each notice opens what it is about (movement, budget, summary).",
-          "type": "context"
+          "label": "¡Te llegó plata!",
+          "to": "03-movimientos/detalle-movimiento",
+          "note": "Income and new-movement notices open that movement.",
+          "type": "link"
+        },
+        {
+          "label": "Vas en el 80 % de tu presupuesto",
+          "to": "06-perfil/presupuestos-y-metas",
+          "note": "Budget notices (80 % and over) open Presupuestos y metas on that budget.",
+          "type": "link"
+        },
+        {
+          "label": "Spotify se renueva mañana",
+          "to": "05-estadisticas/suscripciones",
+          "note": "Renewal notices open the list of detected subscriptions.",
+          "type": "link"
+        },
+        {
+          "label": "Tu resumen semanal está listo",
+          "to": "05-estadisticas",
+          "note": "Opens Estadísticas with the period Semana selected (last full week).",
+          "type": "link"
+        },
+        {
+          "label": "Gmail se desconectó",
+          "to": "06-perfil/cuentas-y-fuentes",
+          "note": "Sync problems open Cuentas y fuentes in its fuente-con-error state, with Reconectar Gmail.",
+          "type": "link"
+        },
+        {
+          "label": "Paga tu RappiCard (aviso)",
+          "to": "02-inicio/tarjeta",
+          "note": "Card-payment notices (3 days before the due date) open the card. Not in this mockup.",
+          "type": "link"
+        },
+        {
+          "label": "Préstamo con fecha (aviso)",
+          "to": "02-inicio/prestamos/detalle-prestamo",
+          "note": "Loan reminders (only for loans with a date) open that loan. Not in this mockup.",
+          "type": "link"
         },
         {
           "label": "Ajustes (engranaje)",
@@ -984,7 +1180,7 @@
       "id": "02-inicio/por-revisar",
       "parent": "02-inicio",
       "title": "Por revisar",
-      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered.",
+      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5).",
       "states": [
         {
           "id": "default",
@@ -1000,6 +1196,11 @@
           "id": "otra-cuenta",
           "label": "Pagó desde otra cuenta",
           "png": "02-inicio/por-revisar/states/otra-cuenta.png"
+        },
+        {
+          "id": "opciones",
+          "label": "Opciones de un movimiento",
+          "png": "02-inicio/por-revisar/states/opciones.png"
         },
         {
           "id": "vacio",
@@ -1046,7 +1247,7 @@
         {
           "label": "Sí, guardarlo / No, quitarlo",
           "to": "self",
-          "note": "Only for a low-confidence reading outside the first scan: \"¿Está bien este movimiento?\" (accepted by the owner 2026-12-16).",
+          "note": "Only for a low-confidence reading outside the first scan: \"¿Está bien este movimiento?\" (accepted by the owner 2026-12-16). No, quitarlo does the same as No es un movimiento · Quitar (dismissed, recoverable).",
           "type": "self"
         },
         {
@@ -1056,6 +1257,24 @@
           "type": "self"
         },
         {
+          "label": "Más opciones (⋮)",
+          "to": "system:sheet",
+          "note": "On every draft, of every type. Opens the sheet (state opciones) with No es un movimiento · Quitar. Back or Cancelar closes it.",
+          "type": "system"
+        },
+        {
+          "label": "No es un movimiento · Quitar",
+          "to": "self",
+          "note": "For duplicates and junk. The draft is kept as dismissed (status dismissed: hidden, not counted, never recreated on re-import or the next scan) and listed in Movimientos que quitaste with Recuperar. Toast \"Quitamos {nombre} · Deshacer\" (state quitado). Decision 0010 §4–5, D-A-15.",
+          "type": "self"
+        },
+        {
+          "label": "Movimientos que quitaste",
+          "to": "06-perfil/cuentas-y-fuentes/movimientos-quitados",
+          "note": "Mentioned in the opciones sheet; where a removed draft can be recovered.",
+          "type": "link"
+        },
+        {
           "label": "Volver",
           "to": "back",
           "type": "back"
@@ -1063,7 +1282,7 @@
         {
           "label": "Deshacer (toast)",
           "to": "self",
-          "note": "After \"No, quitarlo\": brings the movement back to the queue for 6 s (principle P2).",
+          "note": "After No es un movimiento · Quitar or No, quitarlo: brings the movement back to the queue for 6 s (principle P2). State quitado.",
           "type": "self"
         }
       ],
@@ -1079,6 +1298,16 @@
           "id": "default",
           "label": "Lista",
           "png": "02-inicio/prestamos/states/default.png"
+        },
+        {
+          "id": "eliminado",
+          "label": "Préstamo eliminado (Deshacer)",
+          "png": "02-inicio/prestamos/states/eliminado.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin préstamos",
+          "png": "02-inicio/prestamos/states/vacio.png"
         }
       ],
       "ctas": [
@@ -1097,8 +1326,14 @@
         {
           "label": "Agregar préstamo",
           "to": "03-movimientos/agregar-movimiento",
-          "note": "Manual entry with type Préstamo; voice also works (\"le presté…\", \"me prestó…\", \"quedé debiendo…\").",
+          "note": "Opens Agregar movimiento with type Préstamo selected (state prestamo); voice also works (\"le presté…\", \"me prestó…\", \"quedé debiendo…\").",
           "type": "link"
+        },
+        {
+          "label": "Deshacer",
+          "to": "self",
+          "note": "From eliminado (after Eliminar préstamo in the loan detail): restores the loan, its movement and its abonos as they were. Shows default.",
+          "type": "self"
         },
         {
           "label": "Volver",
@@ -1114,7 +1349,7 @@
       "id": "02-inicio/prestamos/detalle-prestamo",
       "parent": "02-inicio/prestamos",
       "title": "Detalle de préstamo",
-      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense.",
+      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. The user can edit it (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
       "states": [
         {
           "id": "abierto",
@@ -1135,6 +1370,21 @@
           "id": "perdonar",
           "label": "Pasar a gasto",
           "png": "02-inicio/prestamos/detalle-prestamo/states/perdonar.png"
+        },
+        {
+          "id": "editar",
+          "label": "Editar préstamo",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/editar.png"
+        },
+        {
+          "id": "editado",
+          "label": "Cambios guardados",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/editado.png"
+        },
+        {
+          "id": "eliminar",
+          "label": "Confirmar eliminar",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/eliminar.png"
         }
       ],
       "ctas": [
@@ -1173,6 +1423,36 @@
           "to": "system:date-picker",
           "note": "Optional reminder; Luca only notifies the user, never the other person.",
           "type": "system"
+        },
+        {
+          "label": "Editar",
+          "to": "self",
+          "note": "Pencil in the top bar. Shows editar: direction (Presté / Me prestaron), person, amount, date, account. Changing the amount or account also changes the loan movement and that account's balance; abonos stay.",
+          "type": "self"
+        },
+        {
+          "label": "Guardar cambios",
+          "to": "self",
+          "note": "Shows editado with a confirmation toast. Disabled while person or amount is empty; an amount below the abonos already received shows an error next to the field.",
+          "type": "self"
+        },
+        {
+          "label": "Eliminar préstamo",
+          "to": "self",
+          "note": "Shows eliminar (confirm sheet). For a mistake, not for a debt that won't be paid (that is Ya no me lo va a pagar).",
+          "type": "self"
+        },
+        {
+          "label": "Eliminar préstamo (confirmación)",
+          "to": "02-inicio/prestamos",
+          "note": "Deletes the loan; its own movement becomes a plain Gasto · Otros (lent) or Ingreso · Otros ingresos (borrowed) and each abono the opposite plain type. Lands on Préstamos, state eliminado, with a Deshacer toast.",
+          "type": "link"
+        },
+        {
+          "label": "Cancelar",
+          "to": "self",
+          "note": "Closes the open sheet without changes; Android back does the same.",
+          "type": "self"
         },
         {
           "label": "Volver",
@@ -1308,19 +1588,48 @@
       "id": "03-movimientos/agregar-movimiento",
       "parent": "03-movimientos",
       "title": "Agregar movimiento",
-      "summary": "Manual entry (always available, also the fallback when no AI is configured): type, amount, description, category, account, date. Suggests voice as the easier path.",
+      "summary": "Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path.",
       "states": [
         {
           "id": "default",
           "label": "Formulario vacío",
           "png": "03-movimientos/agregar-movimiento/states/default.png"
+        },
+        {
+          "id": "prestamo",
+          "label": "Préstamo: presté",
+          "png": "03-movimientos/agregar-movimiento/states/prestamo.png"
+        },
+        {
+          "id": "prestamo-me-prestaron",
+          "label": "Préstamo: me prestaron",
+          "png": "03-movimientos/agregar-movimiento/states/prestamo-me-prestaron.png"
         }
       ],
       "ctas": [
         {
           "label": "Guardar",
           "to": "back",
+          "note": "Back to where the form was opened. A Préstamo also creates the loan in 02-inicio/prestamos (Te debe / Debes). Disabled until amount (and person for a Préstamo) are filled.",
           "type": "back"
+        },
+        {
+          "label": "Préstamo",
+          "to": "self",
+          "note": "Type control. Shows prestamo. Default direction Presté; the form drops Descripción and Categoría and asks for the person (required).",
+          "type": "self"
+        },
+        {
+          "label": "Me prestaron",
+          "to": "self",
+          "note": "Shows prestamo-me-prestaron: \"¿Quién te prestó?\" and the account the money arrived to. Saved as Debes.",
+          "type": "self"
+        },
+        {
+          "label": "Presté",
+          "to": "self",
+          "note": "Shows prestamo. Saved as Te debe.",
+          "type": "self"
         },
         {
           "label": "Hablar (micrófono)",
@@ -1360,6 +1669,16 @@
           "id": "confirmar-pago-tarjeta",
           "label": "Primer pago: ¿es tu tarjeta?",
           "png": "03-movimientos/detalle-movimiento/states/confirmar-pago-tarjeta.png"
+        },
+        {
+          "id": "elegir-categoria",
+          "label": "Elegir categoría",
+          "png": "03-movimientos/detalle-movimiento/states/elegir-categoria.png"
+        },
+        {
+          "id": "categoria-cambiada",
+          "label": "Categoría cambiada: Luca recordará",
+          "png": "03-movimientos/detalle-movimiento/states/categoria-cambiada.png"
         }
       ],
       "ctas": [
@@ -1370,15 +1689,39 @@
         },
         {
           "label": "Categoría (chip)",
-          "to": "system:sheet",
-          "note": "Category picker sheet.",
-          "type": "system"
+          "to": "self",
+          "note": "Shows elegir-categoria: the category picker sheet (visible categories of the movement's type; hidden ones don't appear). Picking one applies it at once and closes the sheet.",
+          "type": "self"
         },
         {
           "label": "No es mía: marcar como gasto",
           "to": "self",
           "note": "Turns the transfer into an expense.",
           "type": "self"
+        },
+        {
+          "label": "Domicilios (elegir)",
+          "to": "self",
+          "note": "Applies the category and creates or updates the rule merchant → category (decision 0002, category_rule origin=user). Shows categoria-cambiada with the toast \"Luca recordará: Rappi → Domicilios · Deshacer\" (8 s). The same toast appears wherever a category is changed (Editar movimiento, Por revisar).",
+          "type": "self"
+        },
+        {
+          "label": "Deshacer",
+          "to": "self",
+          "note": "From categoria-cambiada: removes only the new rule (or restores the previous one); this movement keeps Domicilios. Shows gasto.",
+          "type": "self"
+        },
+        {
+          "label": "Ver todas",
+          "to": "self",
+          "note": "Expands the sheet to every visible category of this type.",
+          "type": "self"
+        },
+        {
+          "label": "Administrar categorías",
+          "to": "06-perfil/categorias",
+          "note": "Rename, hide or add categories.",
+          "type": "link"
         },
         {
           "label": "Volver",
@@ -1651,13 +1994,20 @@
           "type": "link"
         },
         {
+          "label": "Suscripciones",
+          "to": "05-estadisticas/suscripciones",
+          "note": "The tile opens the list of detected subscriptions ($89.700 · 4 activas), each with No es una suscripción (decision 0010 §9, D-B-24).",
+          "type": "child"
+        },
+        {
           "label": "Tab bar",
           "to": "tabs",
           "type": "tabs"
         }
       ],
       "children": [
-        "05-estadisticas/detalle-categoria"
+        "05-estadisticas/detalle-categoria",
+        "05-estadisticas/suscripciones"
       ]
     },
     {
@@ -1678,6 +2028,55 @@
           "to": "03-movimientos",
           "note": "Filtered to that place and category.",
           "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "05-estadisticas/suscripciones",
+      "parent": "05-estadisticas",
+      "title": "Suscripciones",
+      "summary": "Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Con suscripciones",
+          "png": "05-estadisticas/suscripciones/states/default.png"
+        },
+        {
+          "id": "quitada",
+          "label": "No era una suscripción",
+          "png": "05-estadisticas/suscripciones/states/quitada.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin suscripciones",
+          "png": "05-estadisticas/suscripciones/states/vacio.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Fila de suscripción",
+          "to": "03-movimientos/detalle-movimiento",
+          "note": "Opens the last charge of that subscription.",
+          "type": "link"
+        },
+        {
+          "label": "No es una suscripción",
+          "to": "self",
+          "note": "Acts at once: the row leaves the list, the total and the Estadísticas tile drop by its amount, and the toast says \"{nombre} ya no cuenta como suscripción · Deshacer\" (state quitada). Stored as subscription_dismissal so the same charge is not detected again; past charges stay as movements in their category.",
+          "type": "self"
+        },
+        {
+          "label": "Deshacer (toast)",
+          "to": "self",
+          "note": "Brings the subscription back for 6 s (principle P2).",
+          "type": "self"
         },
         {
           "label": "Volver",
@@ -1727,8 +2126,20 @@
           "type": "child"
         },
         {
+          "label": "Categorías",
+          "to": "06-perfil/categorias",
+          "note": "Rename, change icon, hide or add categories (decision 0010).",
+          "type": "child"
+        },
+        {
           "label": "Inteligencia artificial",
           "to": "06-perfil/inteligencia-artificial",
+          "type": "child"
+        },
+        {
+          "label": "Lo que Luca aprendió",
+          "to": "06-perfil/lo-que-luca-aprendio",
+          "note": "Rules learned from your corrections; each can be deleted (decision 0010).",
           "type": "child"
         },
         {
@@ -1765,9 +2176,11 @@
       ],
       "children": [
         "06-perfil/apariencia",
+        "06-perfil/categorias",
         "06-perfil/cuenta",
         "06-perfil/cuentas-y-fuentes",
         "06-perfil/inteligencia-artificial",
+        "06-perfil/lo-que-luca-aprendio",
         "06-perfil/preferencias-notificaciones",
         "06-perfil/presupuestos-y-metas",
         "06-perfil/privacidad-y-datos"
@@ -1777,7 +2190,7 @@
       "id": "06-perfil/apariencia",
       "parent": "06-perfil",
       "title": "Apariencia",
-      "summary": "Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md.",
+      "summary": "Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md. Ocultar montos (decision 0010 §6) shows every amount as \"$ •••••\"; it is the same setting as the eye on Inicio.",
       "states": [
         {
           "id": "default",
@@ -1788,6 +2201,11 @@
           "id": "oscuro",
           "label": "Caribe, oscuro",
           "png": "06-perfil/apariencia/states/oscuro.png"
+        },
+        {
+          "id": "montos-ocultos",
+          "label": "Montos ocultos",
+          "png": "06-perfil/apariencia/states/montos-ocultos.png"
         }
       ],
       "ctas": [
@@ -1804,6 +2222,135 @@
           "type": "self"
         },
         {
+          "label": "Ocultar montos",
+          "to": "self",
+          "note": "Switch, applies at once and persists (setting ui.hide_amounts). Same setting as the eye on Inicio (02-inicio#montos-ocultos); the preview shows $ ••••• when on. State montos-ocultos.",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/categorias",
+      "parent": "06-perfil",
+      "title": "Categorías",
+      "summary": "Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden.",
+      "states": [
+        {
+          "id": "gastos",
+          "label": "Gastos",
+          "png": "06-perfil/categorias/states/gastos.png"
+        },
+        {
+          "id": "ingresos",
+          "label": "Ingresos (sin categorías propias)",
+          "png": "06-perfil/categorias/states/ingresos.png"
+        },
+        {
+          "id": "editar",
+          "label": "Editar una de Luca",
+          "png": "06-perfil/categorias/states/editar.png"
+        },
+        {
+          "id": "oculta",
+          "label": "Categoría oculta (Deshacer)",
+          "png": "06-perfil/categorias/states/oculta.png"
+        },
+        {
+          "id": "editar-tuya",
+          "label": "Editar una tuya con movimientos",
+          "png": "06-perfil/categorias/states/editar-tuya.png"
+        },
+        {
+          "id": "nueva",
+          "label": "Nueva categoría",
+          "png": "06-perfil/categorias/states/nueva.png"
+        },
+        {
+          "id": "borrar-tuya",
+          "label": "Confirmar borrar una tuya sin movimientos",
+          "png": "06-perfil/categorias/states/borrar-tuya.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Gastos",
+          "to": "self",
+          "note": "Segmented control. Shows gastos.",
+          "type": "self"
+        },
+        {
+          "label": "Ingresos",
+          "to": "self",
+          "note": "Segmented control. Shows ingresos.",
+          "type": "self"
+        },
+        {
+          "label": "Educación",
+          "to": "self",
+          "note": "Any category row opens its edit sheet. Shows editar.",
+          "type": "self"
+        },
+        {
+          "label": "Guardar",
+          "to": "self",
+          "note": "Saves name and icon everywhere the category appears (movements, budgets, Estadísticas); the id stays (decision 0002). Shows gastos.",
+          "type": "self"
+        },
+        {
+          "label": "Ocultar categoría",
+          "to": "self",
+          "note": "Hides at once with a Deshacer toast (8 s). Shows oculta. The category leaves the pickers and the suggested-category step; its movements, budgets and rules keep it. A hidden row opens the same sheet with Mostrar otra vez.",
+          "type": "self"
+        },
+        {
+          "label": "Deshacer",
+          "to": "self",
+          "note": "Shows the category again. Shows gastos.",
+          "type": "self"
+        },
+        {
+          "label": "Gimnasio",
+          "to": "self",
+          "note": "Custom category with movements: no delete, only hide. Shows editar-tuya.",
+          "type": "self"
+        },
+        {
+          "label": "Nueva categoría",
+          "to": "self",
+          "note": "Shows nueva. Type, name (required, unique within the type) and icon.",
+          "type": "self"
+        },
+        {
+          "label": "Crear categoría",
+          "to": "self",
+          "note": "Adds it under Tuyas. Shows gastos.",
+          "type": "self"
+        },
+        {
+          "label": "Agregar (sugerida)",
+          "to": "self",
+          "note": "Suggested extras from decision 0002 (Mascotas, Cuidado personal, Familia, Regalos, Hijos): one tap adds it under Tuyas with its icon, with a Deshacer toast.",
+          "type": "self"
+        },
+        {
+          "label": "Borrar categoría",
+          "to": "self",
+          "note": "Only for a custom category with no movements; its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya), then removes it. Shows gastos.",
+          "type": "self"
+        },
+        {
+          "label": "Cancelar",
+          "to": "self",
+          "note": "Closes the sheet without changes; Android back does the same. Shows gastos.",
+          "type": "self"
+        },
+        {
           "label": "Volver",
           "to": "back",
           "type": "back"
@@ -1815,7 +2362,7 @@
       "id": "06-perfil/cuenta",
       "parent": "06-perfil",
       "title": "Tu cuenta",
-      "summary": "Account details. Signed-in: provider, backup status, devices, sign out, delete account. Offline: what is stored and the risk, with a backup CTA.",
+      "summary": "Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA.",
       "states": [
         {
           "id": "con-cuenta",
@@ -1828,9 +2375,24 @@
           "png": "06-perfil/cuenta/states/cerrar-sesion.png"
         },
         {
+          "id": "eliminar-cuenta",
+          "label": "Eliminar: solo la cuenta",
+          "png": "06-perfil/cuenta/states/eliminar-cuenta.png"
+        },
+        {
+          "id": "eliminar-todo",
+          "label": "Eliminar: todo",
+          "png": "06-perfil/cuenta/states/eliminar-todo.png"
+        },
+        {
           "id": "sin-cuenta",
           "label": "Sin cuenta",
           "png": "06-perfil/cuenta/states/sin-cuenta.png"
+        },
+        {
+          "id": "cuenta-eliminada",
+          "label": "Cuenta eliminada",
+          "png": "06-perfil/cuenta/states/cuenta-eliminada.png"
         }
       ],
       "ctas": [
@@ -1848,8 +2410,39 @@
         },
         {
           "label": "Eliminar mi cuenta",
+          "to": "self",
+          "note": "→ eliminar-cuenta: a sheet with two choices; Solo la cuenta y el respaldo en la nube is preselected.",
+          "type": "self"
+        },
+        {
+          "label": "Solo la cuenta y el respaldo en la nube",
+          "to": "self",
+          "note": "→ eliminar-cuenta.",
+          "type": "self"
+        },
+        {
+          "label": "Todo",
+          "to": "self",
+          "note": "→ eliminar-todo.",
+          "type": "self"
+        },
+        {
+          "label": "Eliminar cuenta y respaldo",
+          "to": "self",
+          "note": "Deletes the Luca account and the cloud backup, revokes other devices and the forwarding address; local data and on-phone connections stay. → cuenta-eliminada (the sin-cuenta screen with a confirmation toast).",
+          "type": "self"
+        },
+        {
+          "label": "Continuar",
           "to": "06-perfil/privacidad-y-datos/borrar-datos",
+          "note": "From eliminar-todo; the full list and final confirmation live there.",
           "type": "link"
+        },
+        {
+          "label": "Cancelar",
+          "to": "self",
+          "note": "Closes the sheet → con-cuenta.",
+          "type": "self"
         },
         {
           "label": "Volver",
@@ -1859,7 +2452,7 @@
         {
           "label": "Código de recuperación",
           "to": "06-perfil/cuenta/codigo-recuperacion",
-          "note": "Decision A2: shows or regenerates the recovery code.",
+          "note": "Decision A2 and 0010 item 17: Luca never stores the code, so it shows when it was saved and offers Crear un código nuevo. Opens state ya-guardado.",
           "type": "child"
         }
       ],
@@ -1872,7 +2465,7 @@
       "id": "06-perfil/cuenta/codigo-recuperacion",
       "parent": "06-perfil/cuenta",
       "title": "Código de recuperación",
-      "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees it; the acknowledgement starts unticked.",
+      "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working and the backup is re-encrypted; the new code is shown once (mostrar). The acknowledgement starts unticked.",
       "states": [
         {
           "id": "mostrar",
@@ -1883,6 +2476,16 @@
           "id": "confirmado",
           "label": "Confirmado",
           "png": "06-perfil/cuenta/codigo-recuperacion/states/confirmado.png"
+        },
+        {
+          "id": "ya-guardado",
+          "label": "Ya guardado",
+          "png": "06-perfil/cuenta/codigo-recuperacion/states/ya-guardado.png"
+        },
+        {
+          "id": "confirmar-nuevo",
+          "label": "Confirmar código nuevo",
+          "png": "06-perfil/cuenta/codigo-recuperacion/states/confirmar-nuevo.png"
         }
       ],
       "ctas": [
@@ -1908,6 +2511,24 @@
           "to": "06-perfil/cuenta",
           "note": "Enabled only after ticking the acknowledgement.",
           "type": "link"
+        },
+        {
+          "label": "Crear un código nuevo",
+          "to": "self",
+          "note": "From ya-guardado → confirmar-nuevo.",
+          "type": "self"
+        },
+        {
+          "label": "Crear código nuevo",
+          "to": "self",
+          "note": "Invalidates the old code, re-encrypts the backup with a new one → mostrar (acknowledgement unticked).",
+          "type": "self"
+        },
+        {
+          "label": "Cancelar",
+          "to": "self",
+          "note": "Closes the sheet → ya-guardado.",
+          "type": "self"
         },
         {
           "label": "Volver",
@@ -1970,7 +2591,7 @@
       "id": "06-perfil/cuentas-y-fuentes",
       "parent": "06-perfil",
       "title": "Cuentas y fuentes",
-      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again.",
+      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4).",
       "states": [
         {
           "id": "default",
@@ -2013,6 +2634,12 @@
           "type": "child"
         },
         {
+          "label": "Movimientos que quitaste",
+          "to": "06-perfil/cuentas-y-fuentes/movimientos-quitados",
+          "note": "Movements left out of a scan or removed in Por revisar, each with Recuperar (decision 0010 §4, D-A-32). The row shows how many; with none it reads \"Ninguno\".",
+          "type": "child"
+        },
+        {
           "label": "Volver",
           "to": "back",
           "type": "back"
@@ -2034,11 +2661,18 @@
           "to": "self",
           "note": "Moves the account back to Cuentas detectadas; movements received meanwhile count again.",
           "type": "self"
+        },
+        {
+          "label": "Reenvío a Luca (fila de fuente)",
+          "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
+          "note": "Shown as a source row only when the forwarding address was set up; opens detalle-fuente#reenvio (decision 0010 §15). Row not drawn yet.",
+          "type": "child"
         }
       ],
       "children": [
         "06-perfil/cuentas-y-fuentes/detalle-cuenta",
-        "06-perfil/cuentas-y-fuentes/detalle-fuente"
+        "06-perfil/cuentas-y-fuentes/detalle-fuente",
+        "06-perfil/cuentas-y-fuentes/movimientos-quitados"
       ]
     },
     {
@@ -2135,7 +2769,7 @@
       "id": "06-perfil/cuentas-y-fuentes/detalle-fuente",
       "parent": "06-perfil/cuentas-y-fuentes",
       "title": "Detalle de fuente",
-      "summary": "One source (example: Gmail): status, exactly which senders are read, activity, manual sync, disconnect behind a confirmation.",
+      "summary": "One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15).",
       "states": [
         {
           "id": "default",
@@ -2146,9 +2780,35 @@
           "id": "confirmar-desconexion",
           "label": "Confirmar desconexión",
           "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/confirmar-desconexion.png"
+        },
+        {
+          "id": "desconectar-y-borrar",
+          "label": "Desconectar y borrar movimientos",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/desconectar-y-borrar.png"
+        },
+        {
+          "id": "remitente-apagado",
+          "label": "Un remitente apagado",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/remitente-apagado.png"
+        },
+        {
+          "id": "reenvio",
+          "label": "Reenvío activo",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/reenvio.png"
+        },
+        {
+          "id": "reenvio-desactivada",
+          "label": "Reenvío desactivado",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/reenvio-desactivada.png"
         }
       ],
       "ctas": [
+        {
+          "label": "Leer correos de Nequi",
+          "to": "self",
+          "note": "One switch per sender, aria-label Leer correos de {banco} (source_sender_setting, per mailbox). Off: the next scans and syncs skip that sender; saved movements stay. Snackbar with Deshacer (state remitente-apagado).",
+          "type": "self"
+        },
         {
           "label": "Sincronizar ahora",
           "to": "self",
@@ -2157,7 +2817,80 @@
         {
           "label": "Desconectar Gmail",
           "to": "self",
-          "note": "Opens confirmar-desconexion; on confirm returns to Cuentas y fuentes.",
+          "note": "→ confirmar-desconexion.",
+          "type": "self"
+        },
+        {
+          "label": "También borrar los 71 movimientos que vinieron de Gmail",
+          "to": "self",
+          "note": "Checkbox, unticked by default (state desconectar-y-borrar when ticked). Ticked: those movements and their alert text are deleted; learned rules stay; balances are recalculated.",
+          "type": "self"
+        },
+        {
+          "label": "Desconectar",
+          "to": "06-perfil/cuentas-y-fuentes",
+          "note": "Revokes Luca's Google permission and stops reading; with the box ticked the button reads Desconectar y borrar 71.",
+          "type": "link"
+        },
+        {
+          "label": "Cancelar",
+          "to": "self",
+          "note": "Closes the sheet → default.",
+          "type": "self"
+        },
+        {
+          "label": "Dirección activa",
+          "to": "self",
+          "note": "Forwarding source (forward.active). Off: mail arriving at the address is rejected; saved movements stay; snackbar with Deshacer (state reenvio-desactivada). On again reactivates the same address.",
+          "type": "self"
+        },
+        {
+          "label": "Copiar dirección",
+          "to": "system:clipboard",
+          "note": "Forwarding source.",
+          "type": "system"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/cuentas-y-fuentes/movimientos-quitados",
+      "parent": "06-perfil/cuentas-y-fuentes",
+      "title": "Movimientos que quitaste",
+      "summary": "Movements you left out of a scan or removed in Por revisar (No es un movimiento · Quitar, No, quitarlo). They are kept as dismissed: hidden, not counted, never recreated by the next alert or scan. Each has Recuperar: a removed draft goes back to Por revisar; a movement left out of a scan is saved and counts. The 30-day alert-text rule (decision 0004) still applies; the row stays. Decision 0010 §4, D-A-32.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Con movimientos quitados",
+          "png": "06-perfil/cuentas-y-fuentes/movimientos-quitados/states/default.png"
+        },
+        {
+          "id": "recuperado",
+          "label": "Movimiento recuperado",
+          "png": "06-perfil/cuentas-y-fuentes/movimientos-quitados/states/recuperado.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Nada quitado",
+          "png": "06-perfil/cuentas-y-fuentes/movimientos-quitados/states/vacio.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Recuperar",
+          "to": "self",
+          "note": "Acts at once: the row leaves the list and toast \"{nombre} volvió a tus movimientos · Deshacer\" (or \"volvió a Por revisar\" for a removed draft). State recuperado. Rows have no other tap target (a dismissed movement has no detail).",
+          "type": "self"
+        },
+        {
+          "label": "Deshacer (toast)",
+          "to": "self",
+          "note": "Puts the movement back in this list as dismissed for 6 s (principle P2).",
           "type": "self"
         },
         {
@@ -2316,6 +3049,61 @@
         {
           "label": "Guardar y continuar",
           "to": "04-cuentale",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/lo-que-luca-aprendio",
+      "parent": "06-perfil",
+      "title": "Lo que Luca aprendió",
+      "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Reglas",
+          "png": "06-perfil/lo-que-luca-aprendio/states/default.png"
+        },
+        {
+          "id": "regla-borrada",
+          "label": "Regla borrada (Deshacer)",
+          "png": "06-perfil/lo-que-luca-aprendio/states/regla-borrada.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin reglas",
+          "png": "06-perfil/lo-que-luca-aprendio/states/vacio.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Fila de una regla",
+          "to": "03-movimientos",
+          "note": "Tapping a rule opens Movimientos filtered to the movements it applied to (Rappi → Domicilios: 12; Lulo ahorros → RappiCard: its 2 card payments).",
+          "type": "link"
+        },
+        {
+          "label": "Borrar regla",
+          "to": "self",
+          "note": "Trash button on each row. Deletes at once. Shows regla-borrada with a Deshacer toast (8 s). Saved movements keep their category; future movements from that merchant fall back to Luca's defaults. Deleting a card-payment route makes the next matching payment ask again (03-movimientos/detalle-movimiento, state confirmar-pago-tarjeta).",
+          "type": "self"
+        },
+        {
+          "label": "Deshacer",
+          "to": "self",
+          "note": "Restores the rule with its count. Shows default.",
+          "type": "self"
+        },
+        {
+          "label": "Ver movimientos",
+          "to": "03-movimientos",
+          "note": "From vacio: rules are created by changing a movement's category chip.",
           "type": "link"
         },
         {
@@ -2537,7 +3325,7 @@
       "id": "06-perfil/privacidad-y-datos/borrar-datos",
       "parent": "06-perfil/privacidad-y-datos",
       "title": "Borrar todos mis datos",
-      "summary": "Full deletion (local, backup and account) with an explicit list of what is deleted, an export reminder, an acknowledgement and a final confirmation.",
+      "summary": "Full deletion (this phone, backup and account; reached from Privacidad y datos or Eliminar mi cuenta → Todo) with the complete list of what is deleted (decision 0010 item 18: movements with their alert text, accounts, learned rules, budgets and goals, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions revoked, backup and account), a note that crash reports already sent stay at Sentry until its retention period deletes them, an export reminder, an acknowledgement and a final confirmation.",
       "states": [
         {
           "id": "confirmar",

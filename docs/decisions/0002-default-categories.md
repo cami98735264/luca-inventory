@@ -30,7 +30,7 @@
 | `bancos-y-creditos` | Bancos y créditos | `landmark` | Cuotas de crédito, intereses, cuota de manejo, 4x1000 (GMF), seguros |
 | `otros` | Otros | `circle-dashed` | Anything unclassified; the review asks the user to pick |
 
-**Suggested extras** (off by default, one tap in Presupuestos y metas → Categorías): *Mascotas* (`paw-print`), *Cuidado personal* (`sparkles`), *Familia* (`users`, money sent to parents or children), *Regalos* (`gift`), *Hijos* (`baby`).
+**Suggested extras** (off by default, one tap in Perfil → Categorías, decision 0010): *Mascotas* (`paw-print`), *Cuidado personal* (`sparkles`), *Familia* (`users`, money sent to parents or children), *Regalos* (`gift`), *Hijos* (`baby`).
 
 ### Decisions behind the list
 - **Domicilios is its own category**, separate from *Comida fuera* and *Mercado*. It's the spending people most often want to cut, and the Inicio insight and budget example are about it. A Rappi Turbo grocery order counts as *Domicilios*, because the delivery habit is what matters.

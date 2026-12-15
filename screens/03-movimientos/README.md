@@ -33,6 +33,6 @@
 
 ## Child screens
 
-- [Agregar movimiento](agregar-movimiento/): Manual entry (always available, also the fallback when no AI is configured): type, amount, description, category, account, date. Suggests voice as the easier path.
+- [Agregar movimiento](agregar-movimiento/): Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path.
 - [Detalle de movimiento](detalle-movimiento/): One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003).
 - [Filtros de movimientos](filtros/): Bottom sheet over Movimientos: period, accounts and categories, with a live result count on the button.

@@ -1,6 +1,6 @@
 {
   "title": "Importar extracto",
-  "summary": "Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. Handles password-protected PDFs, de-duplicates against alerts, and rejects scans/photos.",
+  "summary": "Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. A password-protected PDF asks with the same sheet as the scan (decision 0010 item 13; Recordarlo en este celular unticked here; a number already saved is tried first). After reading, the same review list as revisar-escaneo (item 14): all new movements ticked, editable, untick to leave out, with the leave-out confirmation; movements already saved are matched, not duplicated, and listed under Ya los tenías. Rejects scans/photos.",
   "states": [
     {
       "id": "elegir",
@@ -16,7 +16,15 @@
     },
     {
       "id": "revision",
-      "label": "Resultado"
+      "label": "Revisar y agregar"
+    },
+    {
+      "id": "confirmar-quitar",
+      "label": "Confirmar quitar"
+    },
+    {
+      "id": "ya-los-tenias",
+      "label": "Ya los tenías"
     },
     {
       "id": "error",
@@ -27,22 +35,61 @@
     {
       "label": "Elegir archivo",
       "to": "system:file-picker",
-      "note": "Document picker filtered to PDF, XLSX, CSV. Opens clave-pdf if the PDF is encrypted, else procesando."
+      "note": "Document picker filtered to PDF, XLSX, CSV. Opens clave-pdf if the PDF is encrypted and no saved number opens it, else procesando."
+    },
+    {
+      "label": "Recordarlo en este celular",
+      "to": "self",
+      "note": "Checkbox, unticked by default in the import (ticked in the scan). Ticked: the number is saved encrypted only on this phone, never synced; forget it in Privacidad y datos."
     },
     {
       "label": "Abrir extracto",
       "to": "self",
-      "note": "clave-pdf → procesando."
+      "note": "clave-pdf → procesando. A wrong number asks again."
     },
     {
-      "label": "Agregar 46 movimientos",
+      "label": "Ya los tenías · 31",
+      "to": "self",
+      "note": "→ ya-los-tenias: the matched pairs."
+    },
+    {
+      "label": "No es el mismo",
+      "to": "self",
+      "note": "In ya-los-tenias: moves that statement line into the review list as a new movement (ticked)."
+    },
+    {
+      "label": "Entendido",
+      "to": "self",
+      "note": "Closes the sheet → revision."
+    },
+    {
+      "label": "Casilla de cada movimiento",
+      "to": "self",
+      "note": "Include or leave out; the header count and the Guardar button update."
+    },
+    {
+      "label": "Seleccionar todo / Quitar todos",
+      "to": "self"
+    },
+    {
+      "label": "Fila (fuera de la casilla)",
+      "to": "self",
+      "note": "Opens the same edit sheet as revisar-escaneo (amount, description, category, account, note)."
+    },
+    {
+      "label": "Guardar N movimientos",
       "to": "02-inicio",
-      "note": "Saves and returns to where the import started (Conectar fuentes or Cuentas y fuentes)."
+      "note": "Saves the ticked ones and returns to where the import started (Conectar fuentes, Tus saldos de hoy or Cuentas y fuentes). If some are unticked, opens confirmar-quitar first (principle P2)."
     },
     {
-      "label": "Revisar los 4 primero",
-      "to": "03-movimientos/detalle-movimiento/editar-movimiento",
-      "note": "Opens the first uncategorized movement."
+      "label": "Quitar y guardar",
+      "to": "02-inicio",
+      "note": "State confirmar-quitar: dismisses the unticked ones for good (also on re-import) and saves the rest."
+    },
+    {
+      "label": "Revisar otra vez",
+      "to": "self",
+      "note": "→ revision."
     },
     {
       "label": "Elegir otro archivo",
@@ -56,5 +103,42 @@
   "render": {
     "height": 900,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "elegir",
+      "match": "Elegir archivo",
+      "go": "state:clave-pdf"
+    },
+    {
+      "state": "clave-pdf",
+      "match": "Abrir extracto",
+      "go": "state:procesando"
+    },
+    {
+      "state": "procesando",
+      "after": 2000,
+      "go": "state:revision"
+    },
+    {
+      "state": "revision",
+      "match": "Ya los tenías",
+      "go": "state:ya-los-tenias"
+    },
+    {
+      "state": "ya-los-tenias",
+      "match": "Entendido",
+      "go": "state:revision"
+    },
+    {
+      "state": "revision",
+      "selector": ".mv .check",
+      "go": "state:confirmar-quitar"
+    },
+    {
+      "state": "confirmar-quitar",
+      "match": "Revisar otra vez",
+      "go": "state:revision"
+    }
+  ]
 }
