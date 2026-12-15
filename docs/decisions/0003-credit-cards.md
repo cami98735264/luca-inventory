@@ -56,6 +56,7 @@ Colombian cards ask "¿a cuántas cuotas?" at checkout.
   - "Registrar pago".
 - **Movimientos:**
   - The first card payment asks "¿Este pago es de una tarjeta de crédito tuya?" (`detalle-movimiento`, state `confirmar-pago-tarjeta`); after that it shows as `pago-tarjeta`.
+  - Real alerts (2026-12-15) show the bank side doesn't name the card: Lulo reports a PSE payment to **"Banco Davivienda Sa"** (RappiCard's issuer) and RappiCard sends its own "Comprobante de pago" seconds later. The question therefore names both: "Pagaste $980.400 a Banco Davivienda desde Lulo Bank y tu RappiCard recibió un pago por el mismo valor." Matching rules: [0004](0004-app-architecture.md).
   - Card purchases show the card's icon.
   - A card payment shows as *Pago de tarjeta* with an arrow icon, in neutral ink, and excluded from the month total.
 - **Estadísticas:** spending includes card purchases. "Pagos de tarjeta" are excluded, with a footnote.
