@@ -58,7 +58,7 @@ How to declare: *Declare permissions for your app* — https://support.google.co
 > - RECEIVE_SMS: to detect a new bank transaction SMS the moment it arrives and add it to the user's budget in real time.
 > - READ_SMS: to import past bank transaction SMS once, when the user enables the "Bank SMS" source, so their budget starts with their recent history.
 > - Messages are filtered on the device against a list of known bank/wallet sender IDs and short codes. All other SMS (personal, OTP, promotional) are ignored and never stored.
-> - Parsing happens entirely on the device. SMS content is never sent to Luca's servers or to any third party. The extracted movement is stored in an encrypted local database (SQLCipher). If the user creates an account, movements are included only in an end-to-end encrypted backup that Luca cannot read.
+> - Parsing happens entirely on the device. SMS content is never sent to Luca's servers or to any third party. The text of bank alerts is kept encrypted on the device for 30 days (to show the user where a movement came from), then deleted; it is excluded from backups. The extracted movement is stored in an encrypted local database (SQLCipher). If the user creates an account, movements are included only in an end-to-end encrypted backup that Luca cannot read.
 > - Luca never sends SMS, never reads or stores OTP codes, never moves money, and has no ads or analytics on financial data.
 
 **Is there an alternative?**
@@ -96,7 +96,7 @@ Requirements: *User Data* policy → "Prominent Disclosure & Consent Requirement
 > Luca lee los **SMS que te mandan tus bancos y billeteras** (por ejemplo Bancolombia, Nequi o DaviPlata) para **anotar automáticamente tus compras, pagos y transferencias** en tu presupuesto, incluso cuando no tienes la app abierta. Cuando lo activas, también revisa una sola vez los SMS bancarios que ya tienes, para que empieces con tu historial reciente.
 >
 > - Solo procesamos mensajes de **remitentes bancarios conocidos**. Tus SMS personales, códigos de verificación y publicidad **se ignoran y no se guardan**.
-> - De cada alerta tomamos el **monto, comercio, fecha, cuenta y tipo de movimiento**.
+> - De cada alerta tomamos el **monto, comercio, fecha, cuenta y tipo de movimiento**. El texto del SMS bancario se guarda cifrado en tu celular **30 días**, para mostrarte de dónde salió cada movimiento, y luego se borra.
 > - Todo pasa **dentro de tu celular**. Tus SMS **no se envían** a Luca ni a nadie más.
 > - Luca **nunca** envía SMS, **nunca** te pide claves del banco y **nunca** mueve tu plata.
 >
@@ -113,7 +113,7 @@ Requirements: *User Data* policy → "Prominent Disclosure & Consent Requirement
 > Luca lee las **notificaciones de las apps financieras** que tienes instaladas (por ejemplo Nequi, DaviPlata o la app de tu banco) para **anotar automáticamente tus movimientos** en tu presupuesto, incluso cuando no tienes Luca abierta.
 >
 > - Android le dará a Luca acceso a tus notificaciones. Luca **solo procesa las de apps financieras** que reconoce. Las demás (chats, redes sociales, correos, códigos) **se ignoran de inmediato y no se guardan**.
-> - De cada notificación tomamos el **monto, comercio, fecha y tipo de movimiento**.
+> - De cada notificación tomamos el **monto, comercio, fecha y tipo de movimiento**. El texto de la notificación financiera se guarda cifrado en tu celular **30 días** y luego se borra.
 > - Todo pasa **dentro de tu celular**. Nada se envía a Luca ni a nadie más.
 > - Luca no responde, no borra y no modifica tus notificaciones.
 >
@@ -184,7 +184,7 @@ Video requirements come from https://support.google.com/googleplay/android-devel
 - Implementation rules that support compliance:
   - Filter by package name against an allowlist of financial apps as the first step in `onNotificationPosted`. Drop everything else without logging it.
   - Never cancel, snooze or reply to notifications.
-  - Do not persist raw notification text. Store only the parsed movement.
+  - Store bank/wallet notification text only on the device, encrypted, for 30 days (decision 0004), excluded from backups. Never store text from other apps.
 - **Android 15+ OTP redaction:** notifications that contain OTPs are redacted for "untrusted" notification listeners (https://developer.android.com/about/versions/15/behavior-changes-all). This is fine for Luca, which doesn't need OTPs. Say so in reviews.
 - **Restricted settings:** for sideloaded APKs, Android blocks enabling notification access until the user allows "restricted settings". Play-installed apps are not affected. This only matters for beta testers who get a sideloaded APK.
 - Declare in the Data safety form that the app accesses notification content **only on device** (see §6).

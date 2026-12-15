@@ -47,8 +47,11 @@ flowchart LR
 
 ## 2. Components
 
+Code structure (layers, ports, composition root) and the alert pipeline are decided in [0004](../decisions/0004-app-architecture.md): domain rules (`@luca/core`) and parsers (`@luca/parsers`) are pure; use cases (`@luca/app`) depend only on small ports; storage, sources and sync are adapters wired in one place.
+
+
 ### Mobile app
-- **Alert readers** run in the background and feed raw text to the parsers:
+- **Alert readers** run in the background and write every bank alert to the **inbox** first (idempotent, retried after a crash), then the pipeline parses it ([0004](../decisions/0004-app-architecture.md)):
   - Gmail and Outlook are read through their APIs, with tokens kept in the secure store and calls made from the phone.
   - Android SMS and notification listeners are custom native modules (Kotlin, Expo Modules API).
   - Statement import (PDF, Excel, CSV) includes PDFs with passwords.
@@ -87,17 +90,20 @@ source(id, kind: gmail|outlook|sms|notification|statement|forwarding|voice|manua
 movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amount_cents (> 0), account_id,
          to_account_id? (transfer, card_payment), title, counterparty?, merchant?, category_id?, refund_of_category_id?,
          occurred_at, source: manual|voice|email|sms|notification|statement|forwarding, source_ref_hash?,
-         status: draft|confirmed, loan_id?, note?, created_at, updated_at, hlc)
+         status: draft|confirmed, loan_id?, note?, alert_id?, parser_id?, parser_version?, created_at, updated_at, hlc)
 category(…)  category_rule(…)          -- see decisions/0002
 loan(…)                                -- see decisions/0001
 budget(id, category_id, period: month, limit_cents)
 goal(id, name, target_cents, account_id?, due_on?)
 setting(key, value)                    -- appearance, scheme, AI choice, notifications
 outbox(seq, record_table, record_id, op, hlc)   -- account mode only
+alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subject?, text, received_at,
+            status: pending|saved|review|ignored|failed, reason?, parser_id?, parser_version?, processed_at?)
+                                       -- decision 0004; text deleted after 30 days; never synced
 ```
 
 - `source_ref_hash` is a hash of the bank's own reference, or of sender + amount + time. It's how duplicates are spotted without storing raw alert text.
-- **Raw alert text is not stored by default.** It's kept for 7 days, encrypted, so the user can tap "¿Por qué este movimiento?" on a movement, then deleted. (Open question O4.)
+- **Raw alert text stays on the phone only:** kept encrypted in `alert_inbox` for **30 days** (for "¿Por qué este movimiento?" and re-reading after a parser fix), then deleted. It is never synced, backed up or sent to Luca or an AI provider ([0004](../decisions/0004-app-architecture.md)). Alerts from non-bank senders are never stored.
 
 ## 4. Security and privacy
 
@@ -118,5 +124,5 @@ outbox(seq, record_table, record_id, op, hlc)   -- account mode only
 | O1 | Do iOS Shortcuts automations still pass bank SMS text to apps reliably? (half-day spike; deferred to the iPhone phase, A3) | iPhone SMS screen |
 | O2 | Can a ~1B-parameter local model on a mid-range Android phone (4 GB RAM) parse Colombian voice notes in under 3 s? | "Local" AI option and its default |
 | O3 | Does a typical HTML bank email parse within the Workers Free plan's **10 ms CPU** limit? If not, forwarding needs Workers Paid (USD 5/month) | Free-only forwarding |
-| O4 | Keep raw alert text for 7 days ("¿Por qué este movimiento?") or never? | Privacy copy |
+| O4 | ~~Keep raw alert text for 7 days or never?~~ **Resolved by 0004:** 30 days, encrypted, phone only | Privacy copy |
 | O5 | Groq's free tier is shared by every user of the free cloud AI option. At what usage does it run out, and what's the fallback? | "Gratis en la nube" |

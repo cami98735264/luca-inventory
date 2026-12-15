@@ -185,6 +185,7 @@ Ningún sistema es 100 % seguro. Protege tu celular con bloqueo de pantalla y gu
 ## 10. Cuánto tiempo guardamos los datos
 
 - **En tu celular:** hasta que los borres o desinstales la app.
+- **Texto original de las alertas de tu banco** (SMS, notificaciones, correos): se guarda cifrado **solo en tu celular durante 30 días**, para mostrarte de dónde salió cada movimiento, y luego se borra. Nunca se envía a Luca, no entra en la copia de seguridad y no se comparte con proveedores de IA. Los mensajes que no son de bancos o billeteras no se guardan.
 - **Directorio de cuentas y copia cifrada:** mientras tengas la cuenta. Al eliminarla, los borramos en un máximo de [30] días [CONFIRMAR], salvo que una ley nos obligue a conservar algo.
 - **Alertas reenviadas:** el correo original se borra de inmediato. El movimiento cifrado se guarda hasta que tu dispositivo lo descargue, y luego [CONFIRMAR: se borra / se mantiene como parte de la copia].
 - **Registros técnicos de seguridad:** máximo [X] días [CONFIRMAR].

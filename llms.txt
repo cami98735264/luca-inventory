@@ -25,7 +25,7 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 - App code: [luca-app](https://github.com/cami98735264/luca-app) (private) mounts this repo as `design/` and generates its tokens from `tokens/`
 - [Stack](docs/architecture/stack.md): Expo/React Native + Cloudflare Workers/D1/Durable Objects/Email Workers, free-tier budget, non-free costs, alternatives
 - [Launch paperwork](docs/launch/README.md): drafts of the privacy policy (Spanish, Ley 1581), Play SMS permissions declaration, Gmail OAuth verification (CASA analysis), Microsoft publisher verification; not submitted
-- [Decision log](docs/decisions/README.md): product and architecture decisions with status (0001 loans, 0002 categories, 0003 credit cards, A1 stack, A2 backup keys, A3 Android first — all accepted 2026-12-14)
+- [Decision log](docs/decisions/README.md): product and architecture decisions with status (0001 loans, 0002 categories, 0003 credit cards, 0004 app architecture (layers, alert pipeline, 30-day raw alert text on the phone), A1 stack, A2 backup keys, A3 Android first — all accepted 2026-12-14)
 - [Component library](docs/design/component-library.md): design-phase recommendation (shadcn/ui or React Native Reusables, Lucide, Recharts/Victory Native) and component mapping; not implemented
 - [Voice and tone](docs/brand/voice-and-tone.md): personality, es-CO copy rules, money/date formatting, microcopy library
 

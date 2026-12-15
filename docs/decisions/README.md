@@ -12,8 +12,9 @@ Decisions that change the product, the data model or the architecture. Each has 
 | 0003 | Credit cards: card = account holding debt; purchases are spending on the purchase date; paying the card (e.g. RappiCard from Lulo) is a card payment (transfer), never spending; cut-off, due date, cuotas, reminders | Accepted | [0003-credit-cards.md](0003-credit-cards.md) |
 | A1 | Stack: Expo/React Native, money data in encrypted SQLite on the phone (not D1), Cloudflare (Workers, D1, Durable Objects, Email Workers) for accounts, encrypted backup and forwarding | Accepted | [../architecture/stack.md](../architecture/stack.md) |
 | A2 | Backup keys: end-to-end. The data key syncs through the platform (Android Block Store, later iCloud Keychain) and a one-time recovery code covers other platforms; Luca never holds keys | Accepted | [../architecture/README.md](../architecture/README.md#4-security-and-privacy) |
+| 0004 | App architecture: domain rules → use cases → ports/adapters; alert pipeline (inbox first, idempotent, parse, dedupe, pair, review); raw alert text encrypted on the phone for 30 days, never synced | Accepted | [0004-app-architecture.md](0004-app-architecture.md) |
 | A3 | Android first. iPhone later (Apple developer programme, Sign in with Apple, iPhone alert workarounds) | Accepted | [../architecture/stack.md](../architecture/stack.md#decisions) |
 
-All five were accepted by the owner on 2026-12-14.
+0001–0003 and A1–A3 were accepted by the owner on 2026-12-14, 0004 on 2026-12-15.
 
 When a decision is accepted, change its status here and in its file, then update every screen, doc and index it affects in the same commit.

@@ -32,7 +32,7 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 | [`tokens/`](tokens/) | Generated tokens: DTCG JSON, CSS variables, Tailwind v3/v4 |
 | [`themes.yaml`](themes.yaml) | User-selectable colour schemes (source) |
 | [`docs/architecture/`](docs/architecture/) | Architecture (local-first, phone + Cloudflare), data model, security, and the [stack](docs/architecture/stack.md) with free-tier budget. Accepted; Android first |
-| [`docs/decisions/`](docs/decisions/) | Decision log: loans, default categories, credit cards, stack, backup keys, Android first (all accepted) |
+| [`docs/decisions/`](docs/decisions/) | Decision log: loans, default categories, credit cards, app architecture, stack, backup keys, Android first (all accepted) |
 | [`docs/launch/`](docs/launch/) | Launch paperwork drafts (not submitted): privacy policy (Ley 1581), Google Play SMS declaration, Gmail verification, Microsoft publisher verification |
 | [`docs/research/`](docs/research/) | Expert review round 1 (done), usability test plan (postponed) and results template for the clickable prototype |
 | [`docs/design/`](docs/design/) | Colour schemes, dark mode, motion, large text, data visualization rules, voice/AI-setup flows, component-library recommendation |
