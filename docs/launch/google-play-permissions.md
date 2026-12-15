@@ -223,7 +223,7 @@ Rules come from *Provide information for Google Play's Data safety section* — 
 | **Audio → Voice or sound recordings** | **Yes** (only if "Gratis en la nube" is chosen) | Collected (ephemeral); transferred to Groq as a **service provider** → not "shared" | App functionality | Optional | Proxied, not stored. Mark ephemeral. On-device and own-key options are not declared (BYO key goes directly from phone to a provider the user chose: user-initiated). *Uncertain:* the reviewer may treat Groq as a third party. If in doubt, also tick "Shared". |
 | **App activity → Other user-generated content** | **Yes** (cloud AI, text input) | Same as audio | App functionality | Optional | The typed sentence sent for parsing. |
 | Device or other IDs | Probably yes (device ID/public key in directory) | Collected | Account management | Optional | See User IDs row. |
-| App info and performance → Crash logs / Diagnostics | **Only if** a crash reporter is shipped | | | | [CONFIRM — the facts say "no analytics on financial data"; if Crashlytics/Sentry is used, declare it and make sure no financial data goes into crash logs] |
+| App info and performance → Crash logs / Diagnostics | **Yes** ([0007](../decisions/0007-crash-reports-and-backup-scope.md)) | Collected, not shared (the provider is a processor) | App functionality | Optional (switch in Ajustes > Privacidad) | Stack traces, app/OS version, device model, random install id. Scrubbed on the phone: no amounts, names, alert text or Gmail data. [CONFIRM provider: Sentry or Crashlytics] |
 | Location, Contacts, Photos, Health, Web history, Installed apps | No | | | | Notification listener filtering by package name is on-device, so "Installed apps" is not collected. |
 
 ### 6.3 Security practices section

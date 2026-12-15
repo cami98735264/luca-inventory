@@ -695,7 +695,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Tus saldos de hoy",
-      "summary": "Balance anchors (decision 0005), shown after the first scan and from Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank certificate or statement PDF. Unknown balances are never invented.",
+      "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented.",
       "states": [
         {
           "id": "default",
@@ -704,7 +704,7 @@
         },
         {
           "id": "certificado",
-          "label": "Con un certificado",
+          "label": "Con un extracto",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/certificado.png"
         }
       ],
@@ -718,7 +718,7 @@
         {
           "label": "Usar un certificado o extracto",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
-          "note": "Same PDF import (password-protected included). The document's balance on its date becomes the anchor; later movements are added. A reader per bank document is written only from a real anonymized sample.",
+          "note": "Same PDF import (password-protected included). The document's balance on its last day becomes the anchor; later movements are added. Readers exist for real statements of Nu, RappiCard, RappiCuenta, AV Villas, Davivienda, Nequi and Global66 (luca-app statement-fixtures); Nequi's certificate states no balance. Hidden in the app until the phone can open the PDF (decision 0005 implementation notes).",
           "type": "link"
         },
         {
@@ -936,6 +936,11 @@
           "png": "02-inicio/por-revisar/states/default.png"
         },
         {
+          "id": "elegir-cuenta",
+          "label": "A otra cuenta mía",
+          "png": "02-inicio/por-revisar/states/elegir-cuenta.png"
+        },
+        {
           "id": "vacio",
           "label": "Todo revisado",
           "png": "02-inicio/por-revisar/states/vacio.png"
@@ -963,19 +968,25 @@
         {
           "label": "A otra cuenta mía",
           "to": "system:sheet",
-          "note": "Account picker; saved as a transfer between own accounts.",
+          "note": "Opens the sheet \"¿A cuál de tus cuentas?\" (state elegir-cuenta; the source account is not listed); saved as a transfer between own accounts, or a card payment if a card is picked, and the route is learned.",
           "type": "system"
         },
         {
           "label": "Se la presté",
           "to": "self",
-          "note": "Loan given (decision 0001).",
+          "note": "Loan given (decision 0001), counterpart = the name in the alert; not spending.",
+          "type": "self"
+        },
+        {
+          "label": "Sí, guardarlo / No, quitarlo",
+          "to": "self",
+          "note": "Only for a low-confidence reading outside the first scan: \"¿Está bien este movimiento?\" (added while building, decision 0005 implementation notes).",
           "type": "self"
         },
         {
           "label": "Desde qué cuenta pagaste (chips)",
           "to": "self",
-          "note": "Sets the source account of the card payment.",
+          "note": "Sets the source account of the card payment and learns the route. \"Otra\" waits for the owner (what it means is not decided); the app omits it for now.",
           "type": "self"
         },
         {

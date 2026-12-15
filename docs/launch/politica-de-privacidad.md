@@ -9,6 +9,7 @@ Points for the lawyer to review:
 4. International transfer/transmission basis. The US is on the SIC's adequacy list (Circular Externa 005/2017, num. 3.2). The draft also asks for express authorization (Ley 1581 art. 26(a)) and relies on processor contracts (Decreto 1377/2013 arts. 24-25; Decreto 1074/2015 art. 2.2.2.25.5.1 and following). Check (a) whether Circular 005/2017 is still the current list, (b) whether to adopt the RIPD model clauses under SIC Circular Externa 003 de 2025 (reported by Olarte Moure, https://olartemoure.com/transferencias-internacionales-datos/ — the circular itself was NOT verified from the SIC site), and (c) which compiled article of Decreto 1074 now carries art. 25 of Decreto 1377. The DIAN normograma marks art. 25 as "no compilado".
 5. Minimum age. The draft limits use to people 18+ (Ley 1581 art. 7; Decreto 1377 art. 12). Confirm this, or design a guardian-authorization flow instead.
 6. Retention periods. The values in §10 are proposals; the owner needs to confirm them.
+6b. Crash reports (decision 0007, 2026-12-15): scrubbed diagnostics, processor in the US; provider and on-by-default still open.
 7. Cookies/website analytics are out of scope. Add a section if the website uses any.
 8. Consumer-law issues (Ley 1480/2011) and terms of service are out of scope.
 
@@ -133,6 +134,10 @@ Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Ajustes*
 
 **Importante:** el contenido de tus correos de Gmail u Outlook **nunca** se envía a ningún servicio de IA en la nube. Se procesa solo en tu celular.
 
+### Reportes de fallos
+
+Cuando la app falla, envía un **reporte técnico** para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: nunca lleva montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Puedes apagarlos en *Ajustes > Privacidad*. [CONFIRMAR PROVEEDOR Y SI VIENEN ENCENDIDOS]
+
 ## 7. Datos de Google (Gmail) — uso limitado
 
 El uso y la transferencia que hace Luca de la información recibida de las API de Google cumplen la [Política de Datos de Usuario de los Servicios de API de Google](https://developers.google.com/terms/api-services-user-data-policy), incluidos los requisitos de **Uso Limitado** (*Limited Use*).
@@ -161,6 +166,7 @@ Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso 
 | **Groq, Inc.** | Estados Unidos | **Encargado**, solo si eliges "Gratis en la nube" | El texto o audio que dictas |
 | **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo) y Android Block Store | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular. La llave de respaldo va cifrada de extremo a extremo cuando el celular lo permite |
 | **Microsoft Corporation** | Estados Unidos | Proveedor independiente: inicio de sesión con Microsoft y Outlook (tu propio correo) | Igual que Google, directamente desde tu celular |
+| [PROVEEDOR DE REPORTES DE FALLOS: Sentry o Google Firebase Crashlytics, por decidir] | Estados Unidos | **Encargado** | Reportes técnicos de fallos, sin datos financieros (ver *Reportes de fallos*) |
 | Autoridades competentes | Colombia | Solo por obligación legal u orden judicial | Solo lo que podamos entregar; la copia cifrada no la podemos descifrar |
 
 **Cómo aplica la ley colombiana a estos envíos a Estados Unidos:**

@@ -19,6 +19,6 @@ Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing ha
 
 ## Open decisions for the owner
 1. Company legal name, NIT, address and privacy email (domain decided: `web-projects.app`).
-2. Retention periods, Cloudflare logs, and whether a crash reporter ships (all change the Data safety answers).
-3. Whether movements read from Gmail go into the encrypted backup before Google's verification is settled.
+2. Retention periods and Cloudflare logs (change the Data safety answers). *Decided 2026-12-15 ([0007](../decisions/0007-crash-reports-and-backup-scope.md)):* a crash reporter ships; still open: its provider and whether it starts on.
+3. ~~Whether movements read from Gmail go into the encrypted backup~~ Decided 2026-12-15: yes, end-to-end encrypted like any movement ([0007](../decisions/0007-crash-reports-and-backup-scope.md)).
 4. Budget for CASA; company documents for Microsoft's partner programme.

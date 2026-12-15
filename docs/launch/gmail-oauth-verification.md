@@ -78,7 +78,7 @@ Data access (scopes): `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.pr
 >
 > **Why narrower scopes are insufficient.** The transaction amount, merchant and account appear only in the message **body**. `gmail.metadata` gives headers only and has no body, so Luca could not extract the amount. `gmail.labels` gives no message content. Luca never sends, modifies or deletes email, so it does not request `gmail.modify`, `gmail.send` or `mail.google.com`. Read-only access to message bodies is the minimum needed.
 >
-> **Data handling.** OAuth tokens are stored encrypted in Android Keystore. Gmail data is **never transmitted to Luca's servers or to any third party**, including AI providers. The text of bank emails is kept encrypted on the device for 30 days and then deleted; it is never included in backups. Parsed movements are stored in an encrypted on-device SQLite (SQLCipher) database. If the user opts into a backup account, movements are included only in an **end-to-end encrypted** backup. Luca does not hold the keys and cannot read it. There are no ads, no data sales, and no use for credit-worthiness or lending. No humans read the data. Users can disconnect Gmail in-app and delete all data from the app at any time.
+> **Data handling.** OAuth tokens are stored encrypted in Android Keystore. Gmail data is **never transmitted to Luca's servers or to any third party**, including AI providers. The text of bank emails is kept encrypted on the device for 30 days and then deleted; it is never included in backups. Parsed movements are stored in an encrypted on-device SQLite (SQLCipher) database. If the user opts into a backup account, movements are included only in an **end-to-end encrypted** backup. Luca does not hold the keys and cannot read it. Crash reports never contain Gmail data (they are scrubbed on the device). There are no ads, no data sales, and no use for credit-worthiness or lending. No humans read the data. Users can disconnect Gmail in-app and delete all data from the app at any time.
 >
 > **Application type:** Applications that use information from emails to provide reporting or monitoring services for the benefit of users (tracking bank transaction alerts as an automatic budget, analogous to tracking package or flight statuses).
 
@@ -150,7 +150,7 @@ Requirements come from the restricted-scope-verification page and the "Verificat
 ## 9. Open points for the owner
 
 1. Confirm the Gmail query strategy. Server-side search by `from:` list is fine, but the client must never fetch non-financial messages.
-2. Decide whether the backup of Gmail-derived movements is acceptable for Google's review, or whether to flag Gmail-derived rows to stay local-only until verification/CASA is settled.
+2. ~~Decide whether the backup of Gmail-derived movements is acceptable~~ Decided 2026-12-15 ([0007](../decisions/0007-crash-reports-and-backup-scope.md)): they go into the end-to-end encrypted backup like any movement.
 3. Budget for a CASA Tier 2 (or Tier 3) assessment.
 4. Domain name, support email, and an English privacy page.
 

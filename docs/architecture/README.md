@@ -110,7 +110,8 @@ alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subje
 
 ## 4. Security and privacy
 
-- **On the phone:** SQLCipher database, keys in the iOS Keychain or Android Keystore, optional app lock with fingerprint or face ("Bloquear con huella"), and no analytics on money data.
+- **On the phone:** SQLCipher database, keys in the iOS Keychain or Android Keystore, optional app lock with fingerprint or face ("Bloquear con huella"), and no analytics on money data. Crash reports ship but are scrubbed on the phone first: no amounts, names, alert text or Gmail data ([0007](../decisions/0007-crash-reports-and-backup-scope.md); provider still open).
+- **Backup scope ([0007](../decisions/0007-crash-reports-and-backup-scope.md)):** every movement goes into the end-to-end encrypted backup, Gmail-derived ones included; alert text and OAuth tokens never leave the phone.
 - **In the cloud:** only ciphertext, plus the minimum metadata needed to route it (user id, device ids, sizes, timestamps).
 - **Key management for backups (decision A2, accepted):** the approach, which keeps "Luca can't read your backup" true:
   1. A random **data key** is created when the first backup is made. It encrypts everything (XChaCha20-Poly1305, libsodium).

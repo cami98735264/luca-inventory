@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Con pendientes | <img src="states/default.png" width="160" alt="Por revisar: Con pendientes"> |
+| `elegir-cuenta` | A otra cuenta mía | <img src="states/elegir-cuenta.png" width="160" alt="Por revisar: A otra cuenta mía"> |
 | `vacio` | Todo revisado | <img src="states/vacio.png" width="160" alt="Por revisar: Todo revisado"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Por revisar, modo oscuro">
@@ -25,7 +26,8 @@
 | Sí, es mi RappiCard | Changes state on this same screen | ↻ state | Confirms the card payment; the route Lulo → RappiCard is remembered and later payments are recorded automatically (decision 0003). |
 | No, es un gasto | Changes state on this same screen | ↻ state | Saved as an expense; category asked inline. |
 | A otra persona | Changes state on this same screen | ↻ state | Expense; category asked inline. |
-| A otra cuenta mía | `system:sheet` | ⚙ system | Account picker; saved as a transfer between own accounts. |
-| Se la presté | Changes state on this same screen | ↻ state | Loan given (decision 0001). |
-| Desde qué cuenta pagaste (chips) | Changes state on this same screen | ↻ state | Sets the source account of the card payment. |
+| A otra cuenta mía | `system:sheet` | ⚙ system | Opens the sheet "¿A cuál de tus cuentas?" (state elegir-cuenta; the source account is not listed); saved as a transfer between own accounts, or a card payment if a card is picked, and the route is learned. |
+| Se la presté | Changes state on this same screen | ↻ state | Loan given (decision 0001), counterpart = the name in the alert; not spending. |
+| Sí, guardarlo / No, quitarlo | Changes state on this same screen | ↻ state | Only for a low-confidence reading outside the first scan: "¿Está bien este movimiento?" (added while building, decision 0005 implementation notes). |
+| Desde qué cuenta pagaste (chips) | Changes state on this same screen | ↻ state | Sets the source account of the card payment and learns the route. "Otra" waits for the owner (what it means is not decided); the app omits it for now. |
 | Volver | Back to the previous screen | ← back |  |

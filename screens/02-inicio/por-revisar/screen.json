@@ -7,6 +7,10 @@
       "label": "Con pendientes"
     },
     {
+      "id": "elegir-cuenta",
+      "label": "A otra cuenta mía"
+    },
+    {
       "id": "vacio",
       "label": "Todo revisado"
     }
@@ -30,17 +34,22 @@
     {
       "label": "A otra cuenta mía",
       "to": "system:sheet",
-      "note": "Account picker; saved as a transfer between own accounts."
+      "note": "Opens the sheet \"¿A cuál de tus cuentas?\" (state elegir-cuenta; the source account is not listed); saved as a transfer between own accounts, or a card payment if a card is picked, and the route is learned."
     },
     {
       "label": "Se la presté",
       "to": "self",
-      "note": "Loan given (decision 0001)."
+      "note": "Loan given (decision 0001), counterpart = the name in the alert; not spending."
+    },
+    {
+      "label": "Sí, guardarlo / No, quitarlo",
+      "to": "self",
+      "note": "Only for a low-confidence reading outside the first scan: \"¿Está bien este movimiento?\" (added while building, decision 0005 implementation notes)."
     },
     {
       "label": "Desde qué cuenta pagaste (chips)",
       "to": "self",
-      "note": "Sets the source account of the card payment."
+      "note": "Sets the source account of the card payment and learns the route. \"Otra\" waits for the owner (what it means is not decided); the app omits it for now."
     },
     {
       "label": "Volver",
@@ -55,6 +64,16 @@
     {
       "state": "default",
       "selector": ".question .chip",
+      "go": "state:vacio"
+    },
+    {
+      "state": "default",
+      "match": "A otra cuenta mía",
+      "go": "state:elegir-cuenta"
+    },
+    {
+      "state": "elegir-cuenta",
+      "selector": ".sheet .row",
       "go": "state:vacio"
     }
   ]

@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Tus saldos de hoy**
 
-> Balance anchors (decision 0005), shown after the first scan and from Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank certificate or statement PDF. Unknown balances are never invented.
+> Balance anchors (decision 0005), shown after the first scan's review and from Inicio ("Sin contar {n} cuentas · Agregar", "Agrega lo que debes"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/saldos`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,7 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Escribir saldos | <img src="states/default.png" width="160" alt="Tus saldos de hoy: Escribir saldos"> |
-| `certificado` | Con un certificado | <img src="states/certificado.png" width="160" alt="Tus saldos de hoy: Con un certificado"> |
+| `certificado` | Con un extracto | <img src="states/certificado.png" width="160" alt="Tus saldos de hoy: Con un extracto"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Tus saldos de hoy, modo oscuro">
 
@@ -23,7 +23,7 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Campo de saldo | `system:keyboard` | ⚙ system | Numeric keyboard; amount in COP. |
-| Usar un certificado o extracto | [Importar extracto](../importar-extracto/) | ↪ link | Same PDF import (password-protected included). The document's balance on its date becomes the anchor; later movements are added. A reader per bank document is written only from a real anonymized sample. |
+| Usar un certificado o extracto | [Importar extracto](../importar-extracto/) | ↪ link | Same PDF import (password-protected included). The document's balance on its last day becomes the anchor; later movements are added. Readers exist for real statements of Nu, RappiCard, RappiCuenta, AV Villas, Davivienda, Nequi and Global66 (luca-app statement-fixtures); Nequi's certificate states no balance. Hidden in the app until the phone can open the PDF (decision 0005 implementation notes). |
 | Guardar saldos | [Inicio](../../../../02-inicio/) | ↪ link | Saves the anchors; Inicio shows Saldo total from the accounts with a balance. |
 | Ahora no | [Inicio](../../../../02-inicio/) | ↪ link | Inicio shows Saldo total as — with Agrega tus saldos. |
 | Volver | Back to the previous screen | ← back |  |

@@ -1,6 +1,6 @@
 {
   "title": "Tus saldos de hoy",
-  "summary": "Balance anchors (decision 0005), shown after the first scan and from Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank certificate or statement PDF. Unknown balances are never invented.",
+  "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented.",
   "states": [
     {
       "id": "default",
@@ -8,7 +8,7 @@
     },
     {
       "id": "certificado",
-      "label": "Con un certificado"
+      "label": "Con un extracto"
     }
   ],
   "ctas": [
@@ -20,7 +20,7 @@
     {
       "label": "Usar un certificado o extracto",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
-      "note": "Same PDF import (password-protected included). The document's balance on its date becomes the anchor; later movements are added. A reader per bank document is written only from a real anonymized sample."
+      "note": "Same PDF import (password-protected included). The document's balance on its last day becomes the anchor; later movements are added. Readers exist for real statements of Nu, RappiCard, RappiCuenta, AV Villas, Davivienda, Nequi and Global66 (luca-app statement-fixtures); Nequi's certificate states no balance. Hidden in the app until the phone can open the PDF (decision 0005 implementation notes)."
     },
     {
       "label": "Guardar saldos",
