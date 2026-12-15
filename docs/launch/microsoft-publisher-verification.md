@@ -32,13 +32,13 @@
 ### A. Company and domain (owner)
 
 - [ ] Colombian legal entity: [RAZÓN SOCIAL], [NIT]. CPP enrollment requires "authority to sign agreements on the organization's behalf and can produce legal documents during the verification process". Some countries also require a Registration ID; for Colombia, expect the NIT. *Verify in Partner Center.* Source: https://learn.microsoft.com/en-us/partner-center/enroll/mpn-create-a-partner-center-account
-- [ ] Own the domain `[DOMINIO]` (the same one used for Google verification).
-- [ ] Set up a mailbox on that domain (e.g. `admin@[DOMINIO]`) for CPP verification. Microsoft rejects personal mail domains (gmail.com, outlook.com…) and `*.onmicrosoft.com` for this purpose.
+- [ ] Own the domain `web-projects.app` (the same one used for Google verification).
+- [ ] Set up a mailbox on that domain (e.g. `admin@web-projects.app`) for CPP verification. Microsoft rejects personal mail domains (gmail.com, outlook.com…) and `*.onmicrosoft.com` for this purpose.
 
 ### B. Microsoft Entra tenant (work account)
 
 - [ ] Create a work account / Entra tenant. CPP enrollment says: "Don't use Personal Azure free or trial accounts, Azure Government tenants, Legacy EA-only constructs, or Microsoft Accounts (MSA, Hotmail, or Outlook.com)". "Create work account sets up a tenant, an organization billing account which serves as legal entity."
-- [ ] Add `[DOMINIO]` as a **custom domain** in the tenant and verify it via a DNS TXT record.
+- [ ] Add `web-projects.app` as a **custom domain** in the tenant and verify it via a DNS TXT record.
 - [ ] Turn on **MFA** for the admin user(s). Publisher verification requires "Microsoft Entra multifactor authentication".
 - [ ] Give the user who will run verification **Application Administrator** or **Cloud Application Administrator** in Entra.
 - [ ] Not supported: Azure AD B2C tenants and national clouds.
@@ -64,10 +64,10 @@
 - [ ] **API permissions** (delegated): `openid`, `profile`, `email`, `offline_access`, `User.Read`, `Mail.Read`. Do **not** add `Mail.ReadWrite`, `Mail.Send` or any application permissions.
 - [ ] **Branding & properties:**
   - Name "Luca", logo.
-  - Home page URL `https://[DOMINIO]`.
-  - Terms of service URL `https://[DOMINIO]/terminos`.
-  - **Privacy statement URL** `https://[DOMINIO]/privacidad`.
-  - **Publisher domain** = `[DOMINIO]` (not `*.onmicrosoft.com`). See https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-publisher-domain
+  - Home page URL `https://luca.web-projects.app`.
+  - Terms of service URL `https://luca.web-projects.app/terminos`.
+  - **Privacy statement URL** `https://luca.web-projects.app/privacidad`.
+  - **Publisher domain** = `web-projects.app` (not `*.onmicrosoft.com`). See https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-publisher-domain
 - [ ] Accept the **Microsoft identity platform for developers Terms of Use**.
 
 ### E. Run publisher verification

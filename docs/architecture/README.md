@@ -70,7 +70,7 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
 - **D1:** small directory tables (`user`, `device`, `identity`, `forwarding_address`). No money data.
 - **Durable Object per user:** the encrypted change log (opaque blobs with sequence numbers) and the queue of forwarded alerts. One object per user also isolates users from each other and keeps every user's writes in order.
 - **Forwarding inbox:**
-  1. The user forwards bank emails to `<random>@alertas.<luca-domain>`.
+  1. The user forwards bank emails to `<random>@alertas.web-projects.app`.
   2. Email Routing hands each message to an Email Worker. The Worker runs `@luca/parsers` and **seals the movement to the user's device public key**, so only the phone can open it. It stores the sealed movement in the user's Durable Object and **drops the raw email**.
   3. This is the promise on the `reenvio-sin-cuenta` screen.
 - **AI proxy:** the free cloud AI option (the design names Groq) needs Luca's own provider key, which can't ship inside the app. The Worker forwards the request without storing it and rate-limits per device. "Tu propia clave" calls the provider straight from the phone with the user's key, so the Worker isn't involved.

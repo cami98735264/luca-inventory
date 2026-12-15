@@ -2,6 +2,8 @@
 
 Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing has been submitted.** Each file cites the official sources it was checked against and marks what is uncertain. Company details are placeholders (`[RAZÓN SOCIAL]`, `[NIT]`, `[CORREO DE PRIVACIDAD]`…).
 
+**Domain (owner, 2026-12-15): `web-projects.app`.** Luca's site is `https://luca.web-projects.app` (home, `/privacidad`, `/terminos`); `web-projects.app` is the domain verified with Google (authorized domain) and Microsoft (publisher domain); the forwarding inbox is `<random>@alertas.web-projects.app`. The domain is on the owner's Cloudflare account.
+
 | File | What it is | Needs |
 | --- | --- | --- |
 | [`politica-de-privacidad.md`](politica-de-privacidad.md) | Privacy policy in Spanish under Ley 1581 de 2012 and Decreto 1377 de 2013, including Google's "Limited Use" disclosure for Gmail data | Company details, a lawyer's review (points listed at the top), an English version for Google's reviewers |
@@ -16,7 +18,7 @@ Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing ha
 - **International transfers:** the SIC lists the US as adequate (Circular Externa 005 de 2017); the policy also asks for express consent and relies on processor contracts.
 
 ## Open decisions for the owner
-1. Company legal name, NIT, address, privacy email and domain.
+1. Company legal name, NIT, address and privacy email (domain decided: `web-projects.app`).
 2. Retention periods, Cloudflare logs, and whether a crash reporter ships (all change the Data safety answers).
 3. Whether movements read from Gmail go into the encrypted backup before Google's verification is settled.
 4. Budget for CASA; company documents for Microsoft's partner programme.

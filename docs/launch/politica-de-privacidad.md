@@ -44,7 +44,7 @@ Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca,
 | Domicilio y dirección | [DIRECCIÓN], [CIUDAD], Colombia |
 | Correo para privacidad y habeas data | [CORREO DE PRIVACIDAD] |
 | Teléfono | [TELÉFONO] |
-| Sitio web | [https://DOMINIO] |
+| Sitio web | https://luca.web-projects.app |
 | Área que atiende tus solicitudes | [ÁREA/PERSONA RESPONSABLE DE PROTECCIÓN DE DATOS] |
 
 En esta política, "Luca", "nosotros" o "nos" se refiere a [RAZÓN SOCIAL]. "Tú" eres la persona que usa la app, es decir, el **titular** de los datos.

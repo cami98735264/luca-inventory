@@ -40,8 +40,8 @@
 - [ ] A separate **production** Google Cloud project (with test/dev projects kept apart). Remove unused OAuth clients from the project, as Google suggests.
 - [ ] An **Android OAuth client** with the release package name + SHA-1. Include the Play App Signing key's SHA-1, not only the upload key.
 - [ ] Request **only** `gmail.readonly` plus basic sign-in scopes (`openid`, `email`, `profile`). Do not request `mail.google.com`, `gmail.modify` or `gmail.metadata`.
-- [ ] **Domain verification:** verify every authorized domain (e.g. `[DOMINIO]`) in **Google Search Console** using an account that is Owner/Editor on the Cloud project (restricted-scope-verification page, "Steps to prepare for verification").
-- [ ] **Public home page** on `[DOMINIO]`:
+- [ ] **Domain verification:** verify every authorized domain (e.g. `web-projects.app`) in **Google Search Console** using an account that is Owner/Editor on the Cloud project (restricted-scope-verification page, "Steps to prepare for verification").
+- [ ] **Public home page** on `web-projects.app`:
   - It must describe the app's functionality and link to the privacy policy (and optional ToS).
   - It must not be login-gated.
   - A Play Store link is NOT a valid home page.
@@ -58,10 +58,10 @@
 | App name | **Luca** (must match the Play listing and the in-app name; do not use "Google"/"Gmail" in the name) |
 | User support email | [CORREO DE SOPORTE] |
 | App logo | 120×120 px PNG of the Luca logo. A logo triggers brand verification, which is required anyway. |
-| Application home page | https://[DOMINIO]/ |
-| Application privacy policy link | https://[DOMINIO]/privacidad |
-| Application terms of service link | https://[DOMINIO]/terminos (optional) |
-| Authorized domains | [DOMINIO] |
+| Application home page | https://luca.web-projects.app/ |
+| Application privacy policy link | https://luca.web-projects.app/privacidad |
+| Application terms of service link | https://luca.web-projects.app/terminos (optional) |
+| Authorized domains | web-projects.app |
 | Developer contact information | [CORREO DEV] + a second owner |
 | User type | External |
 | Publishing status | Testing (≤100 test users) → In production after verification |
