@@ -23,7 +23,7 @@ Free-plan figures below were checked against Cloudflare's and Expo's pricing pag
 | API | **Cloudflare Workers + Hono** | Free tier, no servers, global, TypeScript |
 | Cloud data | **D1** (account directory) + **Durable Objects, SQLite-backed** (encrypted log, one per user) | Both on the Workers Free plan, with no card needed. R2 would also work but needs a paid subscription to be enabled |
 | Forwarding | **Cloudflare Email Routing + Email Workers** | Inbound email to a Worker, which suits the "forward your bank alerts" fallback |
-| Repo layout | One monorepo `luca-app`: `apps/mobile`, `apps/api`, `packages/parsers`, `packages/core` (domain, money, categories), `packages/tokens` | Parsers and domain rules shared by the phone and the Worker |
+| Repo layout | One monorepo [`luca-app`](https://github.com/cami98735264/luca-app) (created, milestone 0 done): `apps/mobile`, `apps/api`, `packages/parsers`, `packages/core` (domain, money, categories), `packages/tokens` | Parsers and domain rules shared by the phone and the Worker |
 | CI and builds | GitHub Actions + EAS Build (free: 15 Android + 15 iOS builds per month) or local builds | Free to start |
 | Tests | Vitest for packages, a **fixtures corpus** of anonymized real alerts per bank, Maestro for end-to-end flows | Parsers are the riskiest code, so they get the most tests |
 

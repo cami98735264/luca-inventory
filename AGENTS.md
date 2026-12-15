@@ -6,7 +6,7 @@ Instructions for AI agents (Claude Code, Codex, Cursor, Copilot, Gemini, etc.) w
 
 `luca-inventory` is the **single source of truth for Luca's identity**: product purpose, design system, design tokens, brand assets, voice and usage examples. Luca is a Colombian personal-finance mobile app that tracks money automatically by reading bank, neobank and wallet alerts from email, SMS and push notifications. Users can also describe movements by voice or text for an AI to turn into records, and explore them through advanced charts and statistics.
 
-There is no app code here: the project is in the **design phase**, moving toward build. Do not add implementation code (app scaffolds, component code); add specs, tokens, mockups, architecture docs and decision records. The architecture is in `docs/architecture/`, and decisions with their status are in `docs/decisions/`. *Accepted* decisions are binding; *Proposed* ones are not. This repo is consumed *by* app/web repos and by agents that need to know how Luca looks, sounds and behaves.
+There is no app code here. The app is built in a separate private repo, [`cami98735264/luca-app`](https://github.com/cami98735264/luca-app), which mounts this repo as its `design/` git submodule and generates its tokens from `tokens/`. Do not add implementation code (app scaffolds, component code); add specs, tokens, mockups, architecture docs and decision records. The architecture is in `docs/architecture/`, and decisions with their status are in `docs/decisions/`. *Accepted* decisions are binding; *Proposed* ones are not. This repo is consumed *by* luca-app and by agents that need to know how Luca looks, sounds and behaves.
 
 ## Read in this order
 
@@ -77,6 +77,7 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 
 **Every change must be reflected everywhere it appears in the repository, in the same commit.** A change is not done until every item that mentions, shows or depends on it matches. Before committing, go through this checklist:
 
+0. **Remember the app consumes this repo.** Changes to `tokens/`, logos, `assets/third-party/` or screen specs reach luca-app when its `design/` submodule is bumped and `pnpm tokens` runs there. Keep file names and token names stable, or say in the commit message what was renamed.
 1. **Search the whole repo** for the old wording, names, values, file names and behaviour (`grep -rn`), including Spanish UI copy. Update or remove every hit except historical records (`docs/research/*` findings, `logos/archive/`).
 2. **Design system:** `DESIGN.md` (tokens and rationale), `themes.yaml`, then `npm run build:tokens`.
 3. **Screens:** the affected `screens/**/screen.html` + `screen.json` (states, CTAs, `prototype` hotspots), then `npm run build:screens`, `npm run render:screens` and `npm run pdf:screens`.

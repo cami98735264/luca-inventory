@@ -22,6 +22,7 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 - [Data visualization](docs/design/data-visualization.md): chart types per question, colour-blind-safe chart palette, formatting, accessibility
 - [Voice capture and AI setup](docs/design/voice-and-ai-setup.md): screen-by-screen UX flows for "Cuéntale a Luca" and the AI setup wizard, states and errors
 - [Architecture](docs/architecture/README.md): local-first system shape, components (phone vs Cloudflare), data model, sync and backup encryption, open questions
+- App code: [luca-app](https://github.com/cami98735264/luca-app) (private) mounts this repo as `design/` and generates its tokens from `tokens/`
 - [Stack](docs/architecture/stack.md): Expo/React Native + Cloudflare Workers/D1/Durable Objects/Email Workers, free-tier budget, non-free costs, alternatives
 - [Decision log](docs/decisions/README.md): product and architecture decisions with status (0001 loans, 0002 categories, 0003 credit cards, A1 stack, A2 backup keys, A3 Android first — all accepted 2026-12-14)
 - [Component library](docs/design/component-library.md): design-phase recommendation (shadcn/ui or React Native Reusables, Lucide, Recharts/Victory Native) and component mapping; not implemented

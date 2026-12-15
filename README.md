@@ -9,6 +9,8 @@
 The single source of truth for **Luca's identity**: purpose, product description, design system, design tokens, brand assets, voice and usage examples.
 
 > 🤖 **AI agents:** start with [`AGENTS.md`](AGENTS.md) and [`llms.txt`](llms.txt).
+>
+> 📱 **App code:** [`luca-app`](https://github.com/cami98735264/luca-app) (private). It uses this repo as its `design/` submodule.
 
 ## What is Luca?
 
