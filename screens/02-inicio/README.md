@@ -17,6 +17,8 @@
 | `recien-conectado` | Saldos incompletos y por revisar | <img src="states/recien-conectado.png" width="160" alt="Inicio: Saldos incompletos y por revisar"> |
 | `vacio` | Sin movimientos | <img src="states/vacio.png" width="160" alt="Inicio: Sin movimientos"> |
 | `error-sincronizacion` | Fuente con error | <img src="states/error-sincronizacion.png" width="160" alt="Inicio: Fuente con error"> |
+| `varias-tarjetas` | Varias tarjetas | <img src="states/varias-tarjetas.png" width="160" alt="Inicio: Varias tarjetas"> |
+| `elegir-tarjeta` | Tus tarjetas | <img src="states/elegir-tarjeta.png" width="160" alt="Inicio: Tus tarjetas"> |
 | `montos-ocultos` | Montos ocultos | <img src="states/montos-ocultos.png" width="160" alt="Inicio: Montos ocultos"> |
 | `consejo-opciones` | Opciones del consejo | <img src="states/consejo-opciones.png" width="160" alt="Inicio: Opciones del consejo"> |
 | `consejo-oculto` | Consejo oculto | <img src="states/consejo-oculto.png" width="160" alt="Inicio: Consejo oculto"> |
@@ -43,7 +45,8 @@
 | Conectar una fuente | [Conectar fuentes](../01-bienvenida/elegir-cuenta/conectar-fuentes/) | ↪ link | From the empty state. |
 | Botón de voz | [Cuéntale a Luca](../04-cuentale/) | ↪ link |  |
 | Tab bar | Bottom tab bar (Inicio, Movimientos, Estadísticas, Perfil) | ▦ tabs | Movimientos, Estadísticas, Perfil. |
-| Tarjetas | [Tarjeta de crédito](tarjeta/) | ⤵ child | Card debt and due date, apart from the balance (decision 0003). |
+| Tarjetas | [Tarjeta de crédito](tarjeta/) | ⤵ child | Card debt and due date, apart from the balance (decision 0003). With one card it opens that card. With several (varias-tarjetas) the line reads "Debes {total} en {n} tarjetas · {tarjeta}, antes del {fecha}" (the nearest due date) and opens the Tus tarjetas sheet (elegir-tarjeta). A card with unknown debt adds "· {tarjeta} · Agrega lo que debes" and is not in the total (P7). |
+| RappiCard | [Tarjeta de crédito](tarjeta/) | ⤵ child | From the Tus tarjetas sheet: each row opens its card (a card with unknown debt reads "Agrega lo que debes" and opens its card, state sin-datos). Cerrar or Android back closes the sheet. |
 | Préstamos | [Préstamos](prestamos/) | ⤵ child | What others owe you and what you owe (decision 0001). |
 | N movimientos por revisar | [Por revisar](por-revisar/) | ⤵ child | Shown only when there are drafts (decision 0005). |
 | Sin contar N cuentas · Agregar | [Tus saldos de hoy](../01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/) | ↪ link | Saldo total adds only accounts with a known balance; never invents one (decision 0005). With no balance at all it shows — · Agrega tus saldos para ver tu total. |
@@ -52,5 +55,5 @@
 
 - [Notificaciones](notificaciones/): Inbox of in-app notices. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget warning → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment due → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notice types without a screen are not sent; with Suscripciones designed, every type in Perfil → Notificaciones now has one.
 - [Por revisar](por-revisar/): Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5).
-- [Préstamos](prestamos/): Loans between people (decision 0001), grouped into Te deben and Debes with totals. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.
-- [Tarjeta de crédito](tarjeta/): One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).
+- [Préstamos](prestamos/): Loans between people (decision 0001), grouped into Te deben and Debes with totals, plus Cerrados (paid back or passed to spending) at the end when there are any. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.
+- [Tarjeta de crédito](tarjeta/): One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show "—" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).

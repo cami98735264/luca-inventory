@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Cuéntale a Luca**
 
-> Voice/text capture, opened from the coral button in the tab bar. Full-screen Forest "conversation mode" with the live transcript. Includes the text and error states.
+> Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest "conversation mode". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads "Lector de Luca · sin IA". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then.
 
 - **Screen id:** `04-cuentale`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -13,25 +13,30 @@
 
 | State | What it shows | Render |
 | --- | --- | --- |
-| `escuchando` | Escuchando | <img src="states/escuchando.png" width="160" alt="Cuéntale a Luca: Escuchando"> |
-| `escribiendo` | Escribiendo | <img src="states/escribiendo.png" width="160" alt="Cuéntale a Luca: Escribiendo"> |
+| `escribiendo` | Escribiendo (por defecto) | <img src="states/escribiendo.png" width="160" alt="Cuéntale a Luca: Escribiendo (por defecto)"> |
+| `escuchando` | Escuchando (con motor de voz) | <img src="states/escuchando.png" width="160" alt="Cuéntale a Luca: Escuchando (con motor de voz)"> |
 | `sin-permiso-microfono` | Sin permiso de micrófono | <img src="states/sin-permiso-microfono.png" width="160" alt="Cuéntale a Luca: Sin permiso de micrófono"> |
-| `no-entendi` | No entendió | <img src="states/no-entendi.png" width="160" alt="Cuéntale a Luca: No entendió"> |
-| `sin-conexion` | Sin internet (IA en la nube) | <img src="states/sin-conexion.png" width="160" alt="Cuéntale a Luca: Sin internet (IA en la nube)"> |
+| `no-entendi` | No entendió (texto) | <img src="states/no-entendi.png" width="160" alt="Cuéntale a Luca: No entendió (texto)"> |
+| `no-entendi-voz` | No entendió (voz) | <img src="states/no-entendi-voz.png" width="160" alt="Cuéntale a Luca: No entendió (voz)"> |
+| `sin-conexion` | Sin internet (voz con IA en la nube) | <img src="states/sin-conexion.png" width="160" alt="Cuéntale a Luca: Sin internet (voz con IA en la nube)"> |
 
-**Dark mode** (first state): <img src="states/escuchando@dark.png" width="160" alt="Cuéntale a Luca, modo oscuro">
+**Dark mode** (first state): <img src="states/escribiendo@dark.png" width="160" alt="Cuéntale a Luca, modo oscuro">
 
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Terminar | [Revisión de lo que entendió](revision/) | ⤵ child | The coral stop button: ends listening and opens the review. One way to finish. |
+| Enviar | [Revisión de lo que entendió](revision/) | ⤵ child | Luca's reader turns the text into drafts on the phone (decision 0011) and opens the review (con-pregunta when a datum is missing). If an AI engine is set and the reader left questions, the text goes to that provider first; if it fails, revision proveedor-fallo. Text the reader can't read at all → no-entendi. |
+| Terminar | [Revisión de lo que entendió](revision/) | ⤵ child | Only with a voice engine. The coral stop button: ends listening and opens the review. One way to finish. |
 | Escribir | Changes state on this same screen | ↻ state | Switches to escribiendo. |
-| Etiqueta de IA (chip) | [Inteligencia artificial](../06-perfil/inteligencia-artificial/) | ↪ link | Change engine; also opened automatically the first time if no AI is configured. |
+| Lector de Luca · sin IA | [Inteligencia artificial](../06-perfil/inteligencia-artificial/) | ↪ link | Engine label (chip): shows the active engine and opens Perfil → Inteligencia artificial (state ajustes). With a voice engine it shows that engine (e.g. IA en tu celular). The AI wizard no longer opens by itself on the first tap (decision 0011). |
+| Escribirlo de nuevo | Changes state on this same screen | ↻ state | Switches to escribiendo, keeping the text so it can be fixed. |
+| Agregarlo a mano | [Agregar movimiento](../03-movimientos/agregar-movimiento/) | ↪ link | From no-entendi: the manual form, always available. |
 | Abrir ajustes | `system:android-settings` | ⚙ system | From sin-permiso-microfono. |
-| Usar la IA en tu celular | [Descarga de la IA local](../06-perfil/inteligencia-artificial/descarga-local/) | ↪ link | From sin-conexion. |
+| Escribir en vez de hablar | Changes state on this same screen | ↻ state | Switches to escribiendo. |
+| Escribirlo ahora | Changes state on this same screen | ↻ state | From sin-conexion: switches to escribiendo; the reader works offline. |
 | Cerrar | Back to the previous screen | ← back |  |
 
 ## Child screens
 
-- [Revisión de lo que entendió](revision/): The AI output as editable drafts, one card per movement. Missing data becomes one short question with quick answers; saving is blocked until it is answered.
+- [Revisión de lo que entendió](revision/): What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line "Entendido por: Lector de Luca" / "Entendido por: {proveedor}". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note "No pudimos usar {proveedor}; revisa lo que entendí" (proveedor-fallo).

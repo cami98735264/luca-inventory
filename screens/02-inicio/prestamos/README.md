@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Inicio](../) › **Préstamos**
 
-> Loans between people (decision 0001), grouped into Te deben and Debes with totals. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.
+> Loans between people (decision 0001), grouped into Te deben and Debes with totals, plus Cerrados (paid back or passed to spending) at the end when there are any. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.
 
 - **Screen id:** `02-inicio/prestamos`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Lista | <img src="states/default.png" width="160" alt="Préstamos: Lista"> |
+| `con-cerrados` | Con préstamos cerrados | <img src="states/con-cerrados.png" width="160" alt="Préstamos: Con préstamos cerrados"> |
 | `eliminado` | Préstamo eliminado (Deshacer) | <img src="states/eliminado.png" width="160" alt="Préstamos: Préstamo eliminado (Deshacer)"> |
 | `vacio` | Sin préstamos | <img src="states/vacio.png" width="160" alt="Préstamos: Sin préstamos"> |
 
@@ -24,11 +25,12 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Tu hermano | [Detalle de préstamo](detalle-prestamo/) | ⤵ child | Each row opens its loan. |
-| Tienda Don José | [Detalle de préstamo](detalle-prestamo/) | ⤵ child | Same screen, direction Debes. |
+| Tienda Don José | [Detalle de préstamo](detalle-prestamo/) | ⤵ child | Same screen, direction Debes (state me-prestaron). |
+| Camila | [Detalle de préstamo](detalle-prestamo/) | ⤵ child | A closed loan opens its detail read-only (states pagado / pasado-a-gasto). Cerrados lists them newest first, with a Pagado or A gasto tag; they don't add to Te deben or Debes, nor to Inicio's Préstamos line. |
 | Agregar préstamo | [Agregar movimiento](../../03-movimientos/agregar-movimiento/) | ↪ link | Opens Agregar movimiento with type Préstamo selected (state prestamo); voice also works ("le presté…", "me prestó…", "quedé debiendo…"). |
 | Deshacer | Changes state on this same screen | ↻ state | From eliminado (after Eliminar préstamo in the loan detail): restores the loan, its movement and its abonos as they were. Shows default. |
 | Volver | Back to the previous screen | ← back |  |
 
 ## Child screens
 
-- [Detalle de préstamo](detalle-prestamo/): One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. "Ya no me lo va a pagar" turns what is left into an expense. The user can edit it (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).
+- [Detalle de préstamo](detalle-prestamo/): One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. "Ya no me lo va a pagar" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read "Le debes a {who}", Te prestó, Llegó a (the account the money arrived in) and "No cuenta como ingreso"; Registrar abono asks ¿De qué cuenta salió?, closed they read "Ya le pagaste todo a {who}". Ya no me lo va a pagar isn't shown for them; a lender who forgives the debt is not defined yet (proposal: "Ya no tengo que pagarlo" → the rest becomes Otros ingresos). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010). The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).

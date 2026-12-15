@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Inicio](../../) › [Préstamos](../) › **Detalle de préstamo**
 
-> One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. "Ya no me lo va a pagar" turns what is left into an expense. The user can edit it (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).
+> One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. "Ya no me lo va a pagar" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read "Le debes a {who}", Te prestó, Llegó a (the account the money arrived in) and "No cuenta como ingreso"; Registrar abono asks ¿De qué cuenta salió?, closed they read "Ya le pagaste todo a {who}". Ya no me lo va a pagar isn't shown for them; a lender who forgives the debt is not defined yet (proposal: "Ya no tengo que pagarlo" → the rest becomes Otros ingresos). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010). The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).
 
 - **Screen id:** `02-inicio/prestamos/detalle-prestamo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,9 +14,18 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `abierto` | Abierto | <img src="states/abierto.png" width="160" alt="Detalle de préstamo: Abierto"> |
+| `vincular-remitente` | Nombre en tus alertas | <img src="states/vincular-remitente.png" width="160" alt="Detalle de préstamo: Nombre en tus alertas"> |
 | `sugerencia-abono` | Sugerencia de abono | <img src="states/sugerencia-abono.png" width="160" alt="Detalle de préstamo: Sugerencia de abono"> |
 | `con-abono` | Con un abono | <img src="states/con-abono.png" width="160" alt="Detalle de préstamo: Con un abono"> |
+| `registrar-abono` | Registrar abono | <img src="states/registrar-abono.png" width="160" alt="Detalle de préstamo: Registrar abono"> |
+| `abono-de-mas` | Abono mayor a lo que falta | <img src="states/abono-de-mas.png" width="160" alt="Detalle de préstamo: Abono mayor a lo que falta"> |
+| `abono-registrado` | Abono registrado | <img src="states/abono-registrado.png" width="160" alt="Detalle de préstamo: Abono registrado"> |
+| `editar-abono` | Editar un abono | <img src="states/editar-abono.png" width="160" alt="Detalle de préstamo: Editar un abono"> |
+| `abono-eliminado` | Abono eliminado | <img src="states/abono-eliminado.png" width="160" alt="Detalle de préstamo: Abono eliminado"> |
 | `perdonar` | Pasar a gasto | <img src="states/perdonar.png" width="160" alt="Detalle de préstamo: Pasar a gasto"> |
+| `pasado-a-gasto` | Pasado a gasto | <img src="states/pasado-a-gasto.png" width="160" alt="Detalle de préstamo: Pasado a gasto"> |
+| `pagado` | Pagado | <img src="states/pagado.png" width="160" alt="Detalle de préstamo: Pagado"> |
+| `me-prestaron` | Me prestaron (Debes) | <img src="states/me-prestaron.png" width="160" alt="Detalle de préstamo: Me prestaron (Debes)"> |
 | `editar` | Editar préstamo | <img src="states/editar.png" width="160" alt="Detalle de préstamo: Editar préstamo"> |
 | `editado` | Cambios guardados | <img src="states/editado.png" width="160" alt="Detalle de préstamo: Cambios guardados"> |
 | `eliminar` | Confirmar eliminar | <img src="states/eliminar.png" width="160" alt="Detalle de préstamo: Confirmar eliminar"> |
@@ -27,11 +36,18 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Registrar abono | `system:sheet` | ⚙ system | Amount and account; partial payments allowed. |
-| Sí, es un abono | Changes state on this same screen | ↻ state | Shows con-abono. |
+| Registrar abono | Changes state on this same screen | ↻ state | Shows registrar-abono: amount (number pad, formatted as you type) with what would be left ("Quedarían $20.000."), account chips (the loan's account preselected; credit cards excluded), Fecha (Hoy, Ayer, Anteayer or a date picker; not before the loan date). Partial payments allowed. Hidden when the loan is closed. |
+| Sí, es un abono | Changes state on this same screen | ↻ state | Shows con-abono with a Deshacer toast; links the sender to the loan. |
 | No, es otra cosa | Changes state on this same screen | ↻ state | Keeps the incoming money as income; asks again only for a different amount or sender. |
-| Ya no me lo va a pagar | Changes state on this same screen | ↻ state | Shows perdonar. |
-| Pasar a gasto | [Préstamos](../) | ↪ link | Closes the loan; the rest becomes a Gasto · Otros dated today. |
+| Ya no me lo va a pagar | Changes state on this same screen | ↻ state | Shows perdonar. Only for Presté loans with something still owed. |
+| Pasar a gasto | [Préstamos](../) | ↪ link | Closes the loan; the rest becomes a Gasto · Otros dated today. Lands on Préstamos; the loan reads as state pasado-a-gasto under Cerrados. |
+| Registrar abono (en la hoja) | Changes state on this same screen | ↻ state | Saves the abono and shows abono-registrado (toast "Registraste un abono de $10.000 · Deshacer", 8 s; Deshacer deletes it). Disabled with its reason while the amount is empty ("Escribe el monto") or over what is left (abono-de-mas: error under the field "Es más de lo que falta: $30.000."). |
+| Fila de abono | Changes state on this same screen | ↻ state | Shows editar-abono for that abono. One registered by hand can change amount, account and date, or be deleted. One that came from an alert (Nequi · De JUAN PÉREZ) shows its alert details read-only and the button reads No era un abono. Saving a change that pays the loan off closes it (pagado); lowering it reopens it. |
+| Eliminar abono | Changes state on this same screen | ↻ state | Deletes a hand-registered abono at once and shows abono-eliminado (toast "Eliminaste el abono de $10.000 · Deshacer"); what is owed goes back up and a closed loan reopens. For an abono from an alert the button is No era un abono: the movement goes back to plain income and isn't suggested again. |
+| Nombre en tus alertas | Changes state on this same screen | ↻ state | Agregar (or the saved name) shows vincular-remitente: chips of people who sent money in the last 60 days (newest first), or type the name as the alert shows it. Opened on a saved name, the sheet adds Quitar nombre; Luca then stops suggesting from it. |
+| Guardar (nombre en tus alertas) | Changes state on this same screen | ↻ state | Saves the linked name; toast "Luca te preguntará por la plata que te envíe JUAN PÉREZ". Disabled until a chip is chosen or a name typed. |
+| Pasaste a gasto | [Detalle de movimiento](../../../03-movimientos/detalle-movimiento/) | ↪ link | From pasado-a-gasto: the Gasto · Otros movement created by Ya no me lo va a pagar. |
+| Volver a abrir el préstamo | Changes state on this same screen | ↻ state | From pasado-a-gasto: deletes the Gasto · Otros movement and reopens the loan (state con-abono) with the toast "Volviste a abrir el préstamo · Deshacer". |
 | Poner fecha | `system:date-picker` | ⚙ system | Optional reminder; Luca only notifies the user, never the other person. |
 | Editar | Changes state on this same screen | ↻ state | Pencil in the top bar. Shows editar: direction (Presté / Me prestaron), person, amount, date, account. Changing the amount or account also changes the loan movement and that account's balance; abonos stay. |
 | Guardar cambios | Changes state on this same screen | ↻ state | Shows editado with a confirmation toast. Disabled while person or amount is empty; an amount below the abonos already received shows an error next to the field. |

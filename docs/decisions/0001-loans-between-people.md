@@ -25,8 +25,8 @@ Add **Préstamo** as its own movement type, alongside *Gasto*, *Ingreso* and *Tr
 
 **Lifecycle**
 1. **Created** by voice ("le presté…", "me prestó…", "quedé debiendo…"), manually, or by confirming a suggestion on an outgoing transfer to a person.
-2. **Repayments (abonos)** reduce what's outstanding, and partial payments are fine. When an incoming transfer looks like a repayment, Luca **suggests** the match ("¿Es un abono del préstamo a Juan?") and the user confirms. Nequi and DaviPlata alerts often include the sender's name, which makes this possible. Luca never matches without asking.
-3. **Closed** when the outstanding amount reaches $0.
+2. **Repayments (abonos)** reduce what's outstanding, and partial payments are fine. When an incoming transfer looks like a repayment, Luca **suggests** the match ("¿Es un abono del préstamo a Juan?") and the user confirms. Nequi and DaviPlata alerts often include the sender's name, which makes this possible. Luca never matches without asking. The loan can be linked to the name the person has in alerts (*Nombre en tus alertas*, e.g. "Tu hermano" = JUAN PÉREZ); accepting a suggestion links that sender, and the link can be removed.
+3. **Closed** when the outstanding amount reaches $0. Closed loans stay readable (Préstamos → *Cerrados*); editing or deleting an abono reopens one.
 4. **Forgiven:** "Ya no me lo va a pagar" turns the outstanding amount into a *Gasto* (category *Otros*, note "Préstamo perdonado") dated that day. From then on it counts as spending, because it now is.
 
 **Out of scope**
@@ -40,7 +40,7 @@ Add **Préstamo** as its own movement type, alongside *Gasto*, *Ingreso* and *Tr
 - **Movimientos:** a new type chip *Préstamos*, and loan movements carry a small "Te debe" or "Debes" tag.
 - **New screens:**
   - `02-inicio/prestamos`: a list grouped into *Te deben* and *Debes*, reached from the Inicio line and from Perfil.
-  - `02-inicio/prestamos/detalle-prestamo`: amount, abonos, outstanding, "Registrar abono", "Ya no me lo va a pagar" (states `abierto`, `sugerencia-abono`, `con-abono`, `perdonar`).
+  - `02-inicio/prestamos/detalle-prestamo`: amount, abonos, outstanding, "Registrar abono", "Ya no me lo va a pagar" (states `abierto`, `sugerencia-abono`, `con-abono`, `perdonar`; later `registrar-abono`, `editar-abono`, `vincular-remitente`, `pagado`, `pasado-a-gasto`, `me-prestaron` and the edit/delete states of 0010).
   - The repayment suggestion is the `sugerencia-abono` bottom sheet.
 - **Estadísticas and budgets:** loans are excluded, and a footnote says so ("No incluye préstamos").
 - **Voice and tone:** new strings ("Te debe", "Debes", "Registrar abono", "¿Es un abono…?").
@@ -61,4 +61,5 @@ Keep *Préstamos* as an expense category. It's simpler, but it distorts every to
 
 ## Implementation status (luca-app, 2026-12-15, milestone 5)
 - **Built:** Préstamos list (Te deben / Debes, empty state, delete with Deshacer) and Detalle de préstamo (progress, Registrar abono with Deshacer, *Ya no me lo va a pagar* → expense in Otros for what's left, Editar, Eliminar with the consequences listed), repayment suggestions when an incoming movement names the person. Loan and abono rows in Movimientos open the loan. Tested on the emulator (lend $50.000, abono $20.000 → "Juan te debe $30.000", delete + undo).
-- **Not built:** *Recordarme · Poner fecha* (no date picker or reminders yet), Fiado. Design gaps M5-1…M5-5 in `docs/audits/2026-12-15-ux-audit.md`.
+- **Not built:** *Recordarme · Poner fecha* (no date picker or reminders yet), Fiado.
+- **Design gaps M5-1…M5-5 designed (2026-12-15), app to follow:** closed loans (`detalle-prestamo#pagado`, `#pasado-a-gasto` with *Volver a abrir el préstamo*, Préstamos `#con-cerrados`), the *Registrar abono* sheet with a date and what would be left (`#registrar-abono`, `#abono-de-mas`, `#abono-registrado`), the *Abonos* list with *Editar abono* / *Eliminar abono* / *No era un abono* (`#editar-abono`, `#abono-eliminado`), *Me prestaron* copy (`#me-prestaron`), and *Nombre en tus alertas* (`#vincular-remitente`). Copy changes are listed in the audit (*Copy the app must adopt*). Forgiving a debt the user owes is still not defined (proposal: *Ya no tengo que pagarlo* → the rest becomes Otros ingresos).

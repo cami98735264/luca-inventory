@@ -1,10 +1,14 @@
 {
   "title": "Préstamos",
-  "summary": "Loans between people (decision 0001), grouped into Te deben and Debes with totals. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.",
+  "summary": "Loans between people (decision 0001), grouped into Te deben and Debes with totals, plus Cerrados (paid back or passed to spending) at the end when there are any. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.",
   "states": [
     {
       "id": "default",
       "label": "Lista"
+    },
+    {
+      "id": "con-cerrados",
+      "label": "Con préstamos cerrados"
     },
     {
       "id": "eliminado",
@@ -24,7 +28,12 @@
     {
       "label": "Tienda Don José",
       "to": "02-inicio/prestamos/detalle-prestamo",
-      "note": "Same screen, direction Debes."
+      "note": "Same screen, direction Debes (state me-prestaron)."
+    },
+    {
+      "label": "Camila",
+      "to": "02-inicio/prestamos/detalle-prestamo",
+      "note": "A closed loan opens its detail read-only (states pagado / pasado-a-gasto). Cerrados lists them newest first, with a Pagado or A gasto tag; they don't add to Te deben or Debes, nor to Inicio's Préstamos line."
     },
     {
       "label": "Agregar préstamo",
@@ -65,6 +74,16 @@
       "state": "eliminado",
       "match": "Deshacer",
       "go": "state:default"
+    },
+    {
+      "state": "con-cerrados",
+      "match": "Camila",
+      "go": "02-inicio/prestamos/detalle-prestamo#pagado"
+    },
+    {
+      "state": "con-cerrados",
+      "match": "Andrés",
+      "go": "02-inicio/prestamos/detalle-prestamo#pasado-a-gasto"
     }
   ]
 }

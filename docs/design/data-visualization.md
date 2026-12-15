@@ -52,6 +52,7 @@ Avoid: 3D charts, pie charts with more than 5 slices, dual axes, stacked areas w
 ## Accessibility
 
 - Every chart has a text summary for screen readers ("Gastaste $1.954.700 en diciembre, 8 % menos que en noviembre. La categoría más alta fue Vivienda, con $480.000").
-- A "Ver como tabla" action shows the same data as a list.
+- A "Ver como tabla" action shows the same data as a list: every category on its own row (nothing folded into *Otros*), then *Devoluciones* (refunds have no category and are subtracted) and *Total*; each row opens what explains it.
+- Honest data (P7): a period with no spending says so ("No hay gastos en junio.") and spending without a category stays *Sin categoría*, even when it is most of the total.
 - Focus/tap reveals the value of each bar or point; touch targets ≥ 44 pt even for thin bars.
 - Respect reduced motion: no animated chart entrances when it's on.

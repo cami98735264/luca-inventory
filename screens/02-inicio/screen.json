@@ -19,6 +19,14 @@
       "label": "Fuente con error"
     },
     {
+      "id": "varias-tarjetas",
+      "label": "Varias tarjetas"
+    },
+    {
+      "id": "elegir-tarjeta",
+      "label": "Tus tarjetas"
+    },
+    {
       "id": "montos-ocultos",
       "label": "Montos ocultos"
     },
@@ -109,7 +117,12 @@
     {
       "label": "Tarjetas",
       "to": "02-inicio/tarjeta",
-      "note": "Card debt and due date, apart from the balance (decision 0003)."
+      "note": "Card debt and due date, apart from the balance (decision 0003). With one card it opens that card. With several (varias-tarjetas) the line reads \"Debes {total} en {n} tarjetas · {tarjeta}, antes del {fecha}\" (the nearest due date) and opens the Tus tarjetas sheet (elegir-tarjeta). A card with unknown debt adds \"· {tarjeta} · Agrega lo que debes\" and is not in the total (P7)."
+    },
+    {
+      "label": "RappiCard",
+      "to": "02-inicio/tarjeta",
+      "note": "From the Tus tarjetas sheet: each row opens its card (a card with unknown debt reads \"Agrega lo que debes\" and opens its card, state sin-datos). Cerrar or Android back closes the sheet."
     },
     {
       "label": "Préstamos",
@@ -171,6 +184,21 @@
       "state": "consejo-oculto",
       "match": "Deshacer",
       "go": "state:default"
+    },
+    {
+      "state": "varias-tarjetas",
+      "match": "Tarjetas",
+      "go": "state:elegir-tarjeta"
+    },
+    {
+      "state": "elegir-tarjeta",
+      "match": "Cerrar",
+      "go": "state:varias-tarjetas"
+    },
+    {
+      "state": "elegir-tarjeta",
+      "selector": ".sheet .mi",
+      "go": "02-inicio/tarjeta#default"
     }
   ]
 }

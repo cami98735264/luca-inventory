@@ -1,14 +1,14 @@
 {
   "title": "Cuéntale a Luca",
-  "summary": "Voice/text capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\" with the live transcript. Includes the text and error states.",
+  "summary": "Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads \"Lector de Luca · sin IA\". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then.",
   "states": [
     {
-      "id": "escuchando",
-      "label": "Escuchando"
+      "id": "escribiendo",
+      "label": "Escribiendo (por defecto)"
     },
     {
-      "id": "escribiendo",
-      "label": "Escribiendo"
+      "id": "escuchando",
+      "label": "Escuchando (con motor de voz)"
     },
     {
       "id": "sin-permiso-microfono",
@@ -16,18 +16,27 @@
     },
     {
       "id": "no-entendi",
-      "label": "No entendió"
+      "label": "No entendió (texto)"
+    },
+    {
+      "id": "no-entendi-voz",
+      "label": "No entendió (voz)"
     },
     {
       "id": "sin-conexion",
-      "label": "Sin internet (IA en la nube)"
+      "label": "Sin internet (voz con IA en la nube)"
     }
   ],
   "ctas": [
     {
+      "label": "Enviar",
+      "to": "04-cuentale/revision",
+      "note": "Luca's reader turns the text into drafts on the phone (decision 0011) and opens the review (con-pregunta when a datum is missing). If an AI engine is set and the reader left questions, the text goes to that provider first; if it fails, revision proveedor-fallo. Text the reader can't read at all → no-entendi."
+    },
+    {
       "label": "Terminar",
       "to": "04-cuentale/revision",
-      "note": "The coral stop button: ends listening and opens the review. One way to finish."
+      "note": "Only with a voice engine. The coral stop button: ends listening and opens the review. One way to finish."
     },
     {
       "label": "Escribir",
@@ -35,9 +44,19 @@
       "note": "Switches to escribiendo."
     },
     {
-      "label": "Etiqueta de IA (chip)",
+      "label": "Lector de Luca · sin IA",
       "to": "06-perfil/inteligencia-artificial",
-      "note": "Change engine; also opened automatically the first time if no AI is configured."
+      "note": "Engine label (chip): shows the active engine and opens Perfil → Inteligencia artificial (state ajustes). With a voice engine it shows that engine (e.g. IA en tu celular). The AI wizard no longer opens by itself on the first tap (decision 0011)."
+    },
+    {
+      "label": "Escribirlo de nuevo",
+      "to": "self",
+      "note": "Switches to escribiendo, keeping the text so it can be fixed."
+    },
+    {
+      "label": "Agregarlo a mano",
+      "to": "03-movimientos/agregar-movimiento",
+      "note": "From no-entendi: the manual form, always available."
     },
     {
       "label": "Abrir ajustes",
@@ -45,9 +64,14 @@
       "note": "From sin-permiso-microfono."
     },
     {
-      "label": "Usar la IA en tu celular",
-      "to": "06-perfil/inteligencia-artificial/descarga-local",
-      "note": "From sin-conexion."
+      "label": "Escribir en vez de hablar",
+      "to": "self",
+      "note": "Switches to escribiendo."
+    },
+    {
+      "label": "Escribirlo ahora",
+      "to": "self",
+      "note": "From sin-conexion: switches to escribiendo; the reader works offline."
     },
     {
       "label": "Cerrar",
@@ -59,6 +83,11 @@
     "schemes": true
   },
   "prototype": [
+    {
+      "state": "escribiendo",
+      "selector": "[aria-label=\"Enviar\"]",
+      "go": "04-cuentale/revision#con-pregunta"
+    },
     {
       "state": "escuchando",
       "selector": "[aria-label=\"Terminar\"]",

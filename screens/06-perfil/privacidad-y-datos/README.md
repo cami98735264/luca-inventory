@@ -24,7 +24,7 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Permisos | `system:android-settings` | ⚙ system | App permission screen. |
-| Consentimientos de IA | [Inteligencia artificial](../inteligencia-artificial/) | ↪ link | Revoke or change the cloud provider. |
+| Consentimientos de IA | [Inteligencia artificial](../inteligencia-artificial/) | ↪ link | Opens Inteligencia artificial (state ajustes). Shows "Ninguno: lo que escribes no sale de tu celular" while only Luca's reader is used (decision 0011); with a provider accepted, "{proveedor}: aceptado" and the way to withdraw it. |
 | Descargar mis datos | [Descargar mis datos](exportar-datos/) | ⤵ child |  |
 | Borrar todos mis datos | [Borrar todos mis datos](borrar-datos/) | ⤵ child |  |
 | Política de privacidad | `system:web` | ⚙ system |  |

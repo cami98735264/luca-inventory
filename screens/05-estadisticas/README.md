@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Estadísticas**
 
-> Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003).
+> Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003). Refunds lower spending: they have no category, so the footnote says how much was subtracted and the table lists them as Devoluciones (sum of categories − Devoluciones = total). A period with no spending says so (periodo-vacio), and spending Luca can't categorize yet shows honestly as Sin categoría (mucho-sin-categoria), never spread over other categories.
 
 - **Screen id:** `05-estadisticas`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `default` | Mes | <img src="states/default.png" width="160" alt="Estadísticas: Mes"> |
 | `tabla` | Ver como tabla | <img src="states/tabla.png" width="160" alt="Estadísticas: Ver como tabla"> |
+| `periodo-vacio` | Periodo sin gastos | <img src="states/periodo-vacio.png" width="160" alt="Estadísticas: Periodo sin gastos"> |
+| `mucho-sin-categoria` | Casi todo sin categoría | <img src="states/mucho-sin-categoria.png" width="160" alt="Estadísticas: Casi todo sin categoría"> |
 | `vacio` | Sin datos | <img src="states/vacio.png" width="160" alt="Estadísticas: Sin datos"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Estadísticas, modo oscuro">
@@ -25,7 +27,13 @@
 | --- | --- | --- | --- |
 | Barra de categoría | [Detalle de categoría](detalle-categoria/) | ⤵ child |  |
 | Columna de un mes | [Movimientos](../03-movimientos/) | ↪ link | Movements filtered to that month. |
-| Ver como tabla | Changes state on this same screen | ↻ state | Shows tabla. |
+| Ver como tabla | Changes state on this same screen | ↻ state | Shows tabla: every category on its own row (nothing folded into Otros), then Devoluciones and Total. Hidden when the period has no spending. |
+| Otros | Changes state on this same screen | ↻ state | The Otros bar (categories after the top 5) shows tabla, where each one has its own row. |
+| Fila de la tabla | [Detalle de categoría](detalle-categoria/) | ⤵ child | Each category row in tabla opens its detail for the period (Sin categoría too). |
+| Devoluciones | [Movimientos](../03-movimientos/) | ↪ link | From tabla: Movimientos filtered to the period's refunds. |
+| Total | [Movimientos](../03-movimientos/) | ↪ link | From tabla: Movimientos filtered to Gastos in the period. |
+| Sin categoría | [Detalle de categoría](detalle-categoria/) | ⤵ child | mucho-sin-categoria: the Sin categoría bar opens its movements, where each can get a category. Until Luca learns categories (decision 0010, milestone 4) most real spending lands here; the line under the bars says how much and never promises that Luca will learn. |
+| Mes anterior | Changes state on this same screen | ↻ state | Previous period. A period with no spending shows periodo-vacio: "$0", "no hubo ingresos ni gastos en {periodo}", "No hay gastos en {periodo}." and, when the period is before the first movement Luca has, "Luca tiene tus movimientos desde el {fecha}." The next arrow is hidden on the current period. |
 | Filtros | [Filtros de movimientos](../03-movimientos/filtros/) | ↪ link |  |
 | Suscripciones | [Suscripciones](suscripciones/) | ⤵ child | The tile opens the list of detected subscriptions ($89.700 · 4 activas), each with No es una suscripción (decision 0010 §9, D-B-24). |
 | Tab bar | Bottom tab bar (Inicio, Movimientos, Estadísticas, Perfil) | ▦ tabs |  |

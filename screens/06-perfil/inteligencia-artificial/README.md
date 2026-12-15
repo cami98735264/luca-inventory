@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Inteligencia artificial**
 
-> Choose the AI engine that turns voice/text into records: on the phone, free cloud, or the user's own key. Opened as a 2-step wizard the first time the voice button is used, and as a setting from Perfil.
+> How Luca understands what you tell it (decision 0011). Luca's own reader ("Lector de Luca · sin IA", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show "Todavía no disponible" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap.
 
 - **Screen id:** `06-perfil/inteligencia-artificial`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -13,18 +13,18 @@
 
 | State | What it shows | Render |
 | --- | --- | --- |
-| `asistente` | Primera vez (asistente) | <img src="states/asistente.png" width="160" alt="Inteligencia artificial: Primera vez (asistente)"> |
-| `ajustes` | Desde Perfil | <img src="states/ajustes.png" width="160" alt="Inteligencia artificial: Desde Perfil"> |
+| `ajustes` | Desde Perfil (Lector de Luca en uso) | <img src="states/ajustes.png" width="160" alt="Inteligencia artificial: Desde Perfil (Lector de Luca en uso)"> |
+| `asistente` | Asistente para sumar una IA | <img src="states/asistente.png" width="160" alt="Inteligencia artificial: Asistente para sumar una IA"> |
 
-**Dark mode** (first state): <img src="states/asistente@dark.png" width="160" alt="Inteligencia artificial, modo oscuro">
+**Dark mode** (first state): <img src="states/ajustes@dark.png" width="160" alt="Inteligencia artificial, modo oscuro">
 
 ## Calls to action
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Continuar · En tu celular | [Descarga de la IA local](descarga-local/) | ⤵ child |  |
-| Continuar · Gratis en la nube | [Consentimiento IA en la nube](consentimiento-nube/) | ⤵ child |  |
-| Continuar · Tu propia clave | [Tu propia clave](tu-propia-clave/) | ⤵ child |  |
+| Tu propia clave | [Tu propia clave](tu-propia-clave/) | ⤵ child | From ajustes (the card) and from asistente (Continuar with it selected). Consent is asked before the first use. |
+| Continuar · En tu celular | [Descarga de la IA local](descarga-local/) | ⤵ child | Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test. |
+| Continuar · Gratis en la nube | [Consentimiento IA en la nube](consentimiento-nube/) | ⤵ child | Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the free cloud service exists. |
 | ¿Qué significa esto? | `system:sheet` | ⚙ system | Plain-language explainer sheet. |
 | Cerrar / Volver | Back to the previous screen | ← back |  |
 

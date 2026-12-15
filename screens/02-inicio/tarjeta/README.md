@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Inicio](../) › **Tarjeta de crédito**
 
-> One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).
+> One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show "—" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).
 
 - **Screen id:** `02-inicio/tarjeta`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,9 @@
 | --- | --- | --- |
 | `default` | Resumen | <img src="states/default.png" width="160" alt="Tarjeta de crédito: Resumen"> |
 | `registrar-pago` | Registrar pago | <img src="states/registrar-pago.png" width="160" alt="Tarjeta de crédito: Registrar pago"> |
+| `sin-datos` | Sin fechas, cupo ni deuda | <img src="states/sin-datos.png" width="160" alt="Tarjeta de crédito: Sin fechas, cupo ni deuda"> |
+| `fechas-tarjeta` | Fechas de tu tarjeta | <img src="states/fechas-tarjeta.png" width="160" alt="Tarjeta de crédito: Fechas de tu tarjeta"> |
+| `fechas-guardadas` | Fechas guardadas | <img src="states/fechas-guardadas.png" width="160" alt="Tarjeta de crédito: Fechas guardadas"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Tarjeta de crédito, modo oscuro">
 
@@ -23,8 +26,14 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Registrar pago | Changes state on this same screen | ↻ state | Shows registrar-pago. |
-| Guardar pago | Changes state on this same screen | ↻ state | Saves a card payment (transfer) and returns to default. |
+| Guardar pago | Changes state on this same screen | ↻ state | Saves a card payment (transfer) and returns to default with the toast "Pago registrado · Deshacer". Desde is chips of the followed savings and wallet accounts (the last one used preselected), with a line under them: "{monto} salen de {cuenta} y bajan lo que debes." With no such account: "Todavía no vemos ninguna cuenta tuya de ahorros o billetera. Conecta la cuenta desde la que pagas." Disabled with its reason: "Escribe el monto" / "Elige desde qué cuenta pagaste". |
 | Fila de movimiento | [Detalle de movimiento](../../03-movimientos/detalle-movimiento/) | ↪ link |  |
 | Ver las 18 compras | [Movimientos](../../03-movimientos/) | ↪ link | Filtered to this card since the last cut-off. |
+| Cambiar fechas o cupo | Changes state on this same screen | ↻ state | Shows fechas-tarjeta with the saved values. |
+| Agregar fechas de corte y pago | Changes state on this same screen | ↻ state | Shows fechas-tarjeta. The "—" rows of Próximo corte and Fecha límite de pago open it too. |
+| Agregar cupo | Changes state on this same screen | ↻ state | Shows fechas-tarjeta. |
+| Agrega lo que debes | [Tus saldos de hoy](../../01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/) | ↪ link | Tus saldos, to type what the card owes today (decision 0005). |
+| Guardar | Changes state on this same screen | ↻ state | Saves cut-off day, due day and cupo (any can stay empty) and shows fechas-guardadas (toast "Guardamos las fechas y el cupo"). A day outside 1–31 shows "Escribe un día entre 1 y 31" under its field. |
+| Ver las 7 compras | [Movimientos](../../03-movimientos/) | ↪ link | From sin-datos: filtered to this card, this calendar month (no cut-off day yet). |
 | Organizar esta tarjeta | [Detalle de cuenta](../../06-perfil/cuentas-y-fuentes/detalle-cuenta/) | ↪ link | Same Organizar options as any account (decision 0009). |
 | Volver | Back to the previous screen | ← back |  |

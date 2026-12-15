@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Cuéntale a Luca](../) › **Revisión de lo que entendió**
 
-> The AI output as editable drafts, one card per movement. Missing data becomes one short question with quick answers; saving is blocked until it is answered.
+> What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line "Entendido por: Lector de Luca" / "Entendido por: {proveedor}". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note "No pudimos usar {proveedor}; revisa lo que entendí" (proveedor-fallo).
 
 - **Screen id:** `04-cuentale/revision`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,7 @@
 | `con-pregunta` | Falta un dato | <img src="states/con-pregunta.png" width="160" alt="Revisión de lo que entendió: Falta un dato"> |
 | `listo-para-guardar` | Todo completo | <img src="states/listo-para-guardar.png" width="160" alt="Revisión de lo que entendió: Todo completo"> |
 | `guardado` | Guardado | <img src="states/guardado.png" width="160" alt="Revisión de lo que entendió: Guardado"> |
+| `proveedor-fallo` | No pudimos usar la IA | <img src="states/proveedor-fallo.png" width="160" alt="Revisión de lo que entendió: No pudimos usar la IA"> |
 
 **Dark mode** (first state): <img src="states/con-pregunta@dark.png" width="160" alt="Revisión de lo que entendió, modo oscuro">
 
@@ -23,8 +24,8 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Guardar N movimientos | Changes state on this same screen | ↻ state | Shows guardado; undo available for 5 s. |
+| Guardar N movimientos | Changes state on this same screen | ↻ state | Shows guardado; Deshacer available for 8 s (decision 0010). |
 | Tocar un dato | `system:sheet` | ⚙ system | Edit sheet for that field. |
-| Contarle otro | [Cuéntale a Luca](../) | ↪ link |  |
+| Contarle otro | [Cuéntale a Luca](../) | ↪ link | Opens Cuéntale a Luca in escribiendo (decision 0011). |
 | Ver mis movimientos | [Movimientos](../../03-movimientos/) | ↪ link |  |
 | Descartar | Back to the previous screen | ← back |  |

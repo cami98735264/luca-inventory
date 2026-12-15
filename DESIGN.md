@@ -754,7 +754,7 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 - **Apariencia**: live preview, scheme radio list with 3-stripe swatches and the coral dot, and a separate Modo control. See [`docs/design/color-schemes.md`](docs/design/color-schemes.md).
 
 **AI setup**
-- **`ai-option-card`** / **`-selected`**: radio cards for "En tu celular", "Gratis" and "Tu propia clave"; the suggested one carries **`badge-recommended`**.
+- **`ai-option-card`** / **`-selected`**: cards for "Lector de Luca · sin IA" (engine in use, decision 0011), "En tu celular", "Gratis" and "Tu propia clave"; the engine in use or suggested one carries **`badge-recommended`** ("En uso" / "Recomendado"); an option that isn't ready shows a neutral "Todavía no disponible" tag and its reason instead of a radio.
 
 **Charts**: rules in [`docs/design/data-visualization.md`](docs/design/data-visualization.md)
 - **`chart-series-1…5`**, **`chart-series-other`**, **`chart-income`**, **`chart-expense`**, **`chart-gridline`**, **`chart-axis-label`**, **`chart-tooltip`**, **`chart-highlight`**.

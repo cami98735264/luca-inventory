@@ -2,7 +2,7 @@
 
 > **Status: postponed by the owner.** An expert review was done instead: [`expert-review-round-1.md`](expert-review-round-1.md). Run this plan when participants are available; Tasks 1–2 matter most.
 
-> A small, cheap test of the riskiest parts of the design **before** any app code exists: first-run trust, choosing offline mode, connecting a source, and telling Luca a movement by voice. **Five people** are enough to find most serious problems ([Nielsen Norman Group](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)). The prototype and this plan are ready. **Running the sessions needs real participants and a facilitator; that part is not done yet.** Results go in [`usability-results-template.md`](usability-results-template.md) (copy it per round).
+> A small, cheap test of the riskiest parts of the design **before** any app code exists: first-run trust, choosing offline mode, connecting a source, and telling Luca a movement in a sentence (typed while no voice engine exists, [decision 0011](../decisions/0011-luca-reader-without-ai.md)). **Five people** are enough to find most serious problems ([Nielsen Norman Group](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)). The prototype and this plan are ready. **Running the sessions needs real participants and a facilitator; that part is not done yet.** Results go in [`usability-results-template.md`](usability-results-template.md) (copy it per round).
 
 ## What we want to learn
 
@@ -11,7 +11,7 @@
 | Q1 | Do people trust Luca enough to continue past the welcome screen? Do they understand that Luca never asks for bank passwords? | `01-bienvenida` | Welcome copy, order of the three promises |
 | Q2 | Do people who choose **"Usar sin cuenta"** understand what they give up (no backup, no other device, data lost with the phone)? | `elegir-cuenta`, `sin-cuenta` | Offline warning copy, whether the tick-box is enough |
 | Q3 | Can people connect Gmail without help, and do they believe the "read-only, bank senders only" promise? | `conectar-fuentes`, `conectar-correo` | Source hub layout, trust copy |
-| Q4 | Can people record a cash expense by voice, answer Luca's question and save, without errors? | `04-cuentale`, `revision` | Review screen, question pattern |
+| Q4 | Can people record a cash expense by telling Luca (typed), answer Luca's question and save, without errors? | `04-cuentale`, `revision` | Review screen, question pattern |
 | Q5 | Can people find "how much did I spend on groceries (mercado) this month" and set a spending limit? | `05-estadisticas`, insight, `nuevo-presupuesto` | Navigation, insight banner |
 
 ## Participants
@@ -51,9 +51,9 @@ Success: Gmail connected, then Continuar, then ¿Qué fechas leemos? (Este mes),
 > ¿Qué crees que puede ver Luca de tu correo? · Del 1 al 5, ¿qué tan tranquilo te sientes dándole acceso?
 
 **Tarea 3: contar un gasto en efectivo (Q4)**
-> Ayer pagaste 25 mil pesos de almuerzo con Nequi y le prestaste 50 mil a tu hermano. Cuéntaselo a Luca. (Imagina que hablas; el prototipo ya tiene la frase escrita.)
+> Ayer pagaste 25 mil pesos de almuerzo con Nequi y le prestaste 50 mil a tu hermano. Cuéntaselo a Luca. (El prototipo ya tiene la frase escrita.)
 
-Success: microphone, then **Terminar** (coral button), then answer "¿De qué cuenta salieron los $50.000?", then Guardar, then the "guardado" confirmation. **Ask:**
+Success: coral button (opens *escribiendo*), then the send arrow (**Enviar**), then answer "¿De qué cuenta salieron los $50.000?", then Guardar, then the "guardado" confirmation. **Ask:**
 > ¿Quedó guardado algo que no querías? ¿Cómo lo cambiarías?
 
 **Tarea 4: gasto en mercado (Q5)**

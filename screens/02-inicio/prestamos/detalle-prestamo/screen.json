@@ -1,10 +1,14 @@
 {
   "title": "Detalle de préstamo",
-  "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. The user can edit it (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
+  "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; a lender who forgives the debt is not defined yet (proposal: \"Ya no tengo que pagarlo\" → the rest becomes Otros ingresos). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010). The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
   "states": [
     {
       "id": "abierto",
       "label": "Abierto"
+    },
+    {
+      "id": "vincular-remitente",
+      "label": "Nombre en tus alertas"
     },
     {
       "id": "sugerencia-abono",
@@ -15,8 +19,40 @@
       "label": "Con un abono"
     },
     {
+      "id": "registrar-abono",
+      "label": "Registrar abono"
+    },
+    {
+      "id": "abono-de-mas",
+      "label": "Abono mayor a lo que falta"
+    },
+    {
+      "id": "abono-registrado",
+      "label": "Abono registrado"
+    },
+    {
+      "id": "editar-abono",
+      "label": "Editar un abono"
+    },
+    {
+      "id": "abono-eliminado",
+      "label": "Abono eliminado"
+    },
+    {
       "id": "perdonar",
       "label": "Pasar a gasto"
+    },
+    {
+      "id": "pasado-a-gasto",
+      "label": "Pasado a gasto"
+    },
+    {
+      "id": "pagado",
+      "label": "Pagado"
+    },
+    {
+      "id": "me-prestaron",
+      "label": "Me prestaron (Debes)"
     },
     {
       "id": "editar",
@@ -34,13 +70,13 @@
   "ctas": [
     {
       "label": "Registrar abono",
-      "to": "system:sheet",
-      "note": "Amount and account; partial payments allowed."
+      "to": "self",
+      "note": "Shows registrar-abono: amount (number pad, formatted as you type) with what would be left (\"Quedarían $20.000.\"), account chips (the loan's account preselected; credit cards excluded), Fecha (Hoy, Ayer, Anteayer or a date picker; not before the loan date). Partial payments allowed. Hidden when the loan is closed."
     },
     {
       "label": "Sí, es un abono",
       "to": "self",
-      "note": "Shows con-abono."
+      "note": "Shows con-abono with a Deshacer toast; links the sender to the loan."
     },
     {
       "label": "No, es otra cosa",
@@ -50,12 +86,47 @@
     {
       "label": "Ya no me lo va a pagar",
       "to": "self",
-      "note": "Shows perdonar."
+      "note": "Shows perdonar. Only for Presté loans with something still owed."
     },
     {
       "label": "Pasar a gasto",
       "to": "02-inicio/prestamos",
-      "note": "Closes the loan; the rest becomes a Gasto · Otros dated today."
+      "note": "Closes the loan; the rest becomes a Gasto · Otros dated today. Lands on Préstamos; the loan reads as state pasado-a-gasto under Cerrados."
+    },
+    {
+      "label": "Registrar abono (en la hoja)",
+      "to": "self",
+      "note": "Saves the abono and shows abono-registrado (toast \"Registraste un abono de $10.000 · Deshacer\", 8 s; Deshacer deletes it). Disabled with its reason while the amount is empty (\"Escribe el monto\") or over what is left (abono-de-mas: error under the field \"Es más de lo que falta: $30.000.\")."
+    },
+    {
+      "label": "Fila de abono",
+      "to": "self",
+      "note": "Shows editar-abono for that abono. One registered by hand can change amount, account and date, or be deleted. One that came from an alert (Nequi · De JUAN PÉREZ) shows its alert details read-only and the button reads No era un abono. Saving a change that pays the loan off closes it (pagado); lowering it reopens it."
+    },
+    {
+      "label": "Eliminar abono",
+      "to": "self",
+      "note": "Deletes a hand-registered abono at once and shows abono-eliminado (toast \"Eliminaste el abono de $10.000 · Deshacer\"); what is owed goes back up and a closed loan reopens. For an abono from an alert the button is No era un abono: the movement goes back to plain income and isn't suggested again."
+    },
+    {
+      "label": "Nombre en tus alertas",
+      "to": "self",
+      "note": "Agregar (or the saved name) shows vincular-remitente: chips of people who sent money in the last 60 days (newest first), or type the name as the alert shows it. Opened on a saved name, the sheet adds Quitar nombre; Luca then stops suggesting from it."
+    },
+    {
+      "label": "Guardar (nombre en tus alertas)",
+      "to": "self",
+      "note": "Saves the linked name; toast \"Luca te preguntará por la plata que te envíe JUAN PÉREZ\". Disabled until a chip is chosen or a name typed."
+    },
+    {
+      "label": "Pasaste a gasto",
+      "to": "03-movimientos/detalle-movimiento",
+      "note": "From pasado-a-gasto: the Gasto · Otros movement created by Ya no me lo va a pagar."
+    },
+    {
+      "label": "Volver a abrir el préstamo",
+      "to": "self",
+      "note": "From pasado-a-gasto: deletes the Gasto · Otros movement and reopens the loan (state con-abono) with the toast \"Volviste a abrir el préstamo · Deshacer\"."
     },
     {
       "label": "Poner fecha",
@@ -93,7 +164,7 @@
     }
   ],
   "render": {
-    "height": 900,
+    "height": 1010,
     "schemes": false
   },
   "prototype": [
@@ -109,11 +180,6 @@
     },
     {
       "state": "con-abono",
-      "match": "Ya no me lo va a pagar",
-      "go": "state:perdonar"
-    },
-    {
-      "state": "abierto",
       "match": "Ya no me lo va a pagar",
       "go": "state:perdonar"
     },
@@ -151,6 +217,96 @@
       "state": "eliminar",
       "selector": ".sheet .btn-destructive",
       "go": "02-inicio/prestamos#eliminado"
+    },
+    {
+      "state": "abierto",
+      "match": "Agregar",
+      "go": "state:vincular-remitente"
+    },
+    {
+      "state": "abierto",
+      "match": "Ya no me lo va a pagar",
+      "go": "state:perdonar"
+    },
+    {
+      "state": "vincular-remitente",
+      "match": "Guardar",
+      "go": "state:sugerencia-abono"
+    },
+    {
+      "state": "vincular-remitente",
+      "match": "Cancelar",
+      "go": "state:abierto"
+    },
+    {
+      "state": "con-abono",
+      "match": "Registrar abono",
+      "go": "state:registrar-abono"
+    },
+    {
+      "state": "registrar-abono",
+      "selector": ".sheet .btn-primary",
+      "go": "state:abono-registrado"
+    },
+    {
+      "state": "registrar-abono",
+      "match": "Cancelar",
+      "go": "state:con-abono"
+    },
+    {
+      "state": "abono-de-mas",
+      "match": "Cancelar",
+      "go": "state:con-abono"
+    },
+    {
+      "state": "abono-registrado",
+      "selector": ".menu .mi:first-child",
+      "go": "state:editar-abono"
+    },
+    {
+      "state": "editar-abono",
+      "match": "Eliminar abono",
+      "go": "state:abono-eliminado"
+    },
+    {
+      "state": "editar-abono",
+      "match": "Guardar cambios",
+      "go": "state:abono-registrado"
+    },
+    {
+      "state": "editar-abono",
+      "match": "Cancelar",
+      "go": "state:abono-registrado"
+    },
+    {
+      "state": "abono-eliminado",
+      "match": "Deshacer",
+      "go": "state:abono-registrado"
+    },
+    {
+      "state": "pasado-a-gasto",
+      "match": "Volver a abrir el préstamo",
+      "go": "state:con-abono"
+    },
+    {
+      "state": "con-abono",
+      "selector": ".menu .mi",
+      "go": "state:editar-abono"
+    },
+    {
+      "state": "abono-eliminado",
+      "selector": ".menu .mi",
+      "go": "state:editar-abono"
+    },
+    {
+      "state": "pagado",
+      "selector": ".menu .mi",
+      "go": "state:editar-abono"
+    },
+    {
+      "state": "pasado-a-gasto",
+      "selector": ".menu .mi",
+      "go": "state:editar-abono"
     }
   ]
 }

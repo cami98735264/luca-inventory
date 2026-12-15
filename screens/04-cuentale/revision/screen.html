@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luca · Revisión de lo que entendió</title>
-<meta name="luca-screen-height" content="844">
+<meta name="luca-screen-height" content="920">
 <!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
      #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
     <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
     <h1 class="t-headline-lg">Esto fue lo que entendí</h1>
     <p class="t-body-md muted" style="margin-top:6px">Revísalo antes de guardar. Toca cualquier dato para cambiarlo.</p>
-    <div class="quote t-body-sm" style="margin-top:16px"><i data-lucide="mic"></i><span>“Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 lucas a mi hermano.”</span></div>
+    <div class="quote t-body-sm" style="margin-top:16px"><i data-lucide="keyboard"></i><span>“Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 mil a mi hermano”</span></div>
 
     <div class="section">
       <div class="draft">
@@ -32,6 +32,7 @@
           <div class="field"><p class="k">Cuenta</p><p class="v">Nequi<i data-lucide="pencil"></i></p></div>
           <div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div>
         </div>
+        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
       </div>
       <div class="draft">
         <div class="row"><div class="cat" style="background:var(--color-surface-sunken);color:var(--color-ink-muted)"><i data-lucide="hand-coins"></i></div>
@@ -40,6 +41,7 @@
           <p class="q"><i data-lucide="circle-help"></i>¿De qué cuenta salieron los $50.000?</p>
           <div class="chips"><button class="chip">Nequi</button><button class="chip">Daviplata</button><button class="chip">Bancolombia</button><button class="chip">Efectivo</button></div>
         </div>
+        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
       </div>
     </div>
   </div>
@@ -54,7 +56,7 @@
     <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
     <h1 class="t-headline-lg">Esto fue lo que entendí</h1>
     <p class="t-body-md muted" style="margin-top:6px">Revísalo antes de guardar. Toca cualquier dato para cambiarlo.</p>
-    <div class="quote t-body-sm" style="margin-top:16px"><i data-lucide="mic"></i><span>“Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 lucas a mi hermano.”</span></div>
+    <div class="quote t-body-sm" style="margin-top:16px"><i data-lucide="keyboard"></i><span>“Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 mil a mi hermano”</span></div>
 
     <div class="section">
       <div class="draft">
@@ -64,11 +66,13 @@
           <div class="field"><p class="k">Cuenta</p><p class="v">Nequi<i data-lucide="pencil"></i></p></div>
           <div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div>
         </div>
+        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
       </div>
       <div class="draft">
         <div class="row"><div class="cat" style="background:var(--color-surface-sunken);color:var(--color-ink-muted)"><i data-lucide="hand-coins"></i></div>
           <div class="grow"><p class="t-label-lg">Le prestaste a tu hermano</p><p class="t-body-sm muted">Préstamo · Te debe · no cuenta como gasto</p></div><p class="t-amount-lg nowrap transfer">$50.000</p></div>
         <div class="fields"><div class="field"><p class="k">Cuenta</p><p class="v">Efectivo<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div></div>
+        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
       </div>
     </div>
   </div>
@@ -77,9 +81,43 @@
     <button class="btn btn-primary">Guardar 2 movimientos</button>
     <button class="btn btn-text">Descartar</button>
   </div>
-</section><section class="screen " data-state="guardado" aria-label="Guardado"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:120px;padding-top:8px"><div style="padding-top:110px" class="center"><div class="bigicon ok" style="margin:0 auto"><i data-lucide="check"></i></div><h1 class="t-headline-lg mt24">Listo, guardamos 2 movimientos</h1><p class="t-body-md muted mt8">Almuerzo −$25.000 · Préstamo a tu hermano $50.000 (te debe)</p></div></div><div class="bottom-bar"><button class="btn btn-secondary"><i data-lucide="mic"></i>Contarle otro</button><button class="btn btn-text">Ver mis movimientos</button></div><div class="toast" style="bottom:170px"><i data-lucide="circle-check"></i>Guardados en Movimientos<span class="undo">Deshacer</span></div></section>
+</section><section class="screen " data-state="guardado" aria-label="Guardado"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:120px;padding-top:8px"><div style="padding-top:110px" class="center"><div class="bigicon ok" style="margin:0 auto"><i data-lucide="check"></i></div><h1 class="t-headline-lg mt24">Listo, guardamos 2 movimientos</h1><p class="t-body-md muted mt8">Almuerzo −$25.000 · Préstamo a tu hermano $50.000 (te debe)</p></div></div><div class="bottom-bar"><button class="btn btn-secondary"><i data-lucide="message-square-plus"></i>Contarle otro</button><button class="btn btn-text">Ver mis movimientos</button></div><div class="toast" style="bottom:170px"><i data-lucide="circle-check"></i>Guardados en Movimientos<span class="undo">Deshacer</span></div></section><section class="screen " data-state="proveedor-fallo" aria-label="No pudimos usar la IA">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:170px">
+    <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
+    <h1 class="t-headline-lg">Esto fue lo que entendí</h1>
+    <div class="alert alert-warning" role="status" style="margin-top:12px"><i data-lucide="cloud-off"></i><div class="grow">No pudimos usar OpenRouter; revisa lo que entendí</div></div>
+    <div class="quote t-body-sm" style="margin-top:12px"><i data-lucide="keyboard"></i><span>“Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 mil a mi hermano”</span></div>
 
-<script type="application/json" id="luca-proto">{"id":"04-cuentale/revision","states":["con-pregunta","listo-para-guardar","guardado"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../../06-perfil/screen.html?proto#con-cuenta","Cuéntale a Luca":"../screen.html?proto#escuchando"},"ctas":[{"label":"Guardar N movimientos","to":"self","note":"Shows guardado; undo available for 5 s.","href":null},{"label":"Tocar un dato","to":"system:sheet","note":"Edit sheet for that field.","href":null},{"label":"Contarle otro","to":"04-cuentale","note":"","href":"../screen.html?proto#escuchando"},{"label":"Ver mis movimientos","to":"03-movimientos","note":"","href":"../../03-movimientos/screen.html?proto#default"},{"label":"Descartar","to":"back","note":"","href":null}],"hotspots":[{"state":"con-pregunta","selector":".question .chip","go":"state:listo-para-guardar","href":null},{"state":"listo-para-guardar","match":"Guardar 2 movimientos","go":"state:guardado","href":null}]}</script>
+    <div class="section">
+      <div class="draft">
+        <div class="row"><div class="cat" style="background:#E4E5EB;color:var(--color-chart-5)"><i data-lucide="utensils"></i></div>
+          <div class="grow"><p class="t-label-lg">Almuerzo</p><p class="t-body-sm muted">Gasto · Comida fuera</p></div><p class="t-amount-lg nowrap">−$25.000</p></div>
+        <div class="fields">
+          <div class="field"><p class="k">Cuenta</p><p class="v">Nequi<i data-lucide="pencil"></i></p></div>
+          <div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div>
+        </div>
+        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+      </div>
+      <div class="draft">
+        <div class="row"><div class="cat" style="background:var(--color-surface-sunken);color:var(--color-ink-muted)"><i data-lucide="hand-coins"></i></div>
+          <div class="grow"><p class="t-label-lg">Le prestaste a tu hermano</p><p class="t-body-sm muted">Préstamo · Te debe · no cuenta como gasto</p></div><p class="t-amount-lg nowrap transfer">$50.000</p></div>
+        <div class="question">
+          <p class="q"><i data-lucide="circle-help"></i>¿De qué cuenta salieron los $50.000?</p>
+          <div class="chips"><button class="chip">Nequi</button><button class="chip">Daviplata</button><button class="chip">Bancolombia</button><button class="chip">Efectivo</button></div>
+        </div>
+        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <p class="t-body-sm muted" style="text-align:center;margin-bottom:6px">Responde 1 pregunta para poder guardar</p>
+    <button class="btn btn-primary" disabled>Guardar 2 movimientos</button>
+    <button class="btn btn-text">Descartar</button>
+  </div>
+</section>
+
+<script type="application/json" id="luca-proto">{"id":"04-cuentale/revision","states":["con-pregunta","listo-para-guardar","guardado","proveedor-fallo"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../../06-perfil/screen.html?proto#con-cuenta","Cuéntale a Luca":"../screen.html?proto#escribiendo"},"ctas":[{"label":"Guardar N movimientos","to":"self","note":"Shows guardado; Deshacer available for 8 s (decision 0010).","href":null},{"label":"Tocar un dato","to":"system:sheet","note":"Edit sheet for that field.","href":null},{"label":"Contarle otro","to":"04-cuentale","note":"Opens Cuéntale a Luca in escribiendo (decision 0011).","href":"../screen.html?proto#escribiendo"},{"label":"Ver mis movimientos","to":"03-movimientos","note":"","href":"../../03-movimientos/screen.html?proto#default"},{"label":"Descartar","to":"back","note":"","href":null}],"hotspots":[{"state":"con-pregunta","selector":".question .chip","go":"state:listo-para-guardar","href":null},{"state":"listo-para-guardar","match":"Guardar 2 movimientos","go":"state:guardado","href":null},{"state":"proveedor-fallo","selector":".question .chip","go":"state:listo-para-guardar","href":null}]}</script>
 <script src="../../_kit/kit.js"></script>
 </body>
 </html>

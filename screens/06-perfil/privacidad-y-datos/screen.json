@@ -24,7 +24,7 @@
     {
       "label": "Consentimientos de IA",
       "to": "06-perfil/inteligencia-artificial",
-      "note": "Revoke or change the cloud provider."
+      "note": "Opens Inteligencia artificial (state ajustes). Shows \"Ninguno: lo que escribes no sale de tu celular\" while only Luca's reader is used (decision 0011); with a provider accepted, \"{proveedor}: aceptado\" and the way to withdraw it."
     },
     {
       "label": "Descargar mis datos",

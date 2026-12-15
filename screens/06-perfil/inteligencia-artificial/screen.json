@@ -1,28 +1,31 @@
 {
   "title": "Inteligencia artificial",
-  "summary": "Choose the AI engine that turns voice/text into records: on the phone, free cloud, or the user's own key. Opened as a 2-step wizard the first time the voice button is used, and as a setting from Perfil.",
+  "summary": "How Luca understands what you tell it (decision 0011). Luca's own reader (\"Lector de Luca · sin IA\", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show \"Todavía no disponible\" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap.",
   "states": [
     {
-      "id": "asistente",
-      "label": "Primera vez (asistente)"
+      "id": "ajustes",
+      "label": "Desde Perfil (Lector de Luca en uso)"
     },
     {
-      "id": "ajustes",
-      "label": "Desde Perfil"
+      "id": "asistente",
+      "label": "Asistente para sumar una IA"
     }
   ],
   "ctas": [
     {
+      "label": "Tu propia clave",
+      "to": "06-perfil/inteligencia-artificial/tu-propia-clave",
+      "note": "From ajustes (the card) and from asistente (Continuar with it selected). Consent is asked before the first use."
+    },
+    {
       "label": "Continuar · En tu celular",
-      "to": "06-perfil/inteligencia-artificial/descarga-local"
+      "to": "06-perfil/inteligencia-artificial/descarga-local",
+      "note": "Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test."
     },
     {
       "label": "Continuar · Gratis en la nube",
-      "to": "06-perfil/inteligencia-artificial/consentimiento-nube"
-    },
-    {
-      "label": "Continuar · Tu propia clave",
-      "to": "06-perfil/inteligencia-artificial/tu-propia-clave"
+      "to": "06-perfil/inteligencia-artificial/consentimiento-nube",
+      "note": "Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the free cloud service exists."
     },
     {
       "label": "¿Qué significa esto?",
@@ -35,21 +38,18 @@
     }
   ],
   "render": {
-    "height": 900,
+    "height": 1000,
     "schemes": false
   },
   "prototype": [
     {
+      "state": "ajustes",
+      "match": "Tu propia clave",
+      "go": "06-perfil/inteligencia-artificial/tu-propia-clave"
+    },
+    {
       "state": "asistente",
       "match": "Continuar",
-      "go": "06-perfil/inteligencia-artificial/descarga-local"
-    },
-    {
-      "selector": ".opt:nth-of-type(2)",
-      "go": "06-perfil/inteligencia-artificial/consentimiento-nube"
-    },
-    {
-      "selector": ".opt:nth-of-type(3)",
       "go": "06-perfil/inteligencia-artificial/tu-propia-clave"
     }
   ]

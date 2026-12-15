@@ -965,6 +965,16 @@
           "png": "02-inicio/states/error-sincronizacion.png"
         },
         {
+          "id": "varias-tarjetas",
+          "label": "Varias tarjetas",
+          "png": "02-inicio/states/varias-tarjetas.png"
+        },
+        {
+          "id": "elegir-tarjeta",
+          "label": "Tus tarjetas",
+          "png": "02-inicio/states/elegir-tarjeta.png"
+        },
+        {
           "id": "montos-ocultos",
           "label": "Montos ocultos",
           "png": "02-inicio/states/montos-ocultos.png"
@@ -1074,7 +1084,13 @@
         {
           "label": "Tarjetas",
           "to": "02-inicio/tarjeta",
-          "note": "Card debt and due date, apart from the balance (decision 0003).",
+          "note": "Card debt and due date, apart from the balance (decision 0003). With one card it opens that card. With several (varias-tarjetas) the line reads \"Debes {total} en {n} tarjetas · {tarjeta}, antes del {fecha}\" (the nearest due date) and opens the Tus tarjetas sheet (elegir-tarjeta). A card with unknown debt adds \"· {tarjeta} · Agrega lo que debes\" and is not in the total (P7).",
+          "type": "child"
+        },
+        {
+          "label": "RappiCard",
+          "to": "02-inicio/tarjeta",
+          "note": "From the Tus tarjetas sheet: each row opens its card (a card with unknown debt reads \"Agrega lo que debes\" and opens its card, state sin-datos). Cerrar or Android back closes the sheet.",
           "type": "child"
         },
         {
@@ -1298,12 +1314,17 @@
       "id": "02-inicio/prestamos",
       "parent": "02-inicio",
       "title": "Préstamos",
-      "summary": "Loans between people (decision 0001), grouped into Te deben and Debes with totals. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.",
+      "summary": "Loans between people (decision 0001), grouped into Te deben and Debes with totals, plus Cerrados (paid back or passed to spending) at the end when there are any. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.",
       "states": [
         {
           "id": "default",
           "label": "Lista",
           "png": "02-inicio/prestamos/states/default.png"
+        },
+        {
+          "id": "con-cerrados",
+          "label": "Con préstamos cerrados",
+          "png": "02-inicio/prestamos/states/con-cerrados.png"
         },
         {
           "id": "eliminado",
@@ -1326,7 +1347,13 @@
         {
           "label": "Tienda Don José",
           "to": "02-inicio/prestamos/detalle-prestamo",
-          "note": "Same screen, direction Debes.",
+          "note": "Same screen, direction Debes (state me-prestaron).",
+          "type": "child"
+        },
+        {
+          "label": "Camila",
+          "to": "02-inicio/prestamos/detalle-prestamo",
+          "note": "A closed loan opens its detail read-only (states pagado / pasado-a-gasto). Cerrados lists them newest first, with a Pagado or A gasto tag; they don't add to Te deben or Debes, nor to Inicio's Préstamos line.",
           "type": "child"
         },
         {
@@ -1355,12 +1382,17 @@
       "id": "02-inicio/prestamos/detalle-prestamo",
       "parent": "02-inicio/prestamos",
       "title": "Detalle de préstamo",
-      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, an optional reminder date. Incoming money that looks like a repayment is suggested, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. The user can edit it (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
+      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; a lender who forgives the debt is not defined yet (proposal: \"Ya no tengo que pagarlo\" → the rest becomes Otros ingresos). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010). The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
       "states": [
         {
           "id": "abierto",
           "label": "Abierto",
           "png": "02-inicio/prestamos/detalle-prestamo/states/abierto.png"
+        },
+        {
+          "id": "vincular-remitente",
+          "label": "Nombre en tus alertas",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/vincular-remitente.png"
         },
         {
           "id": "sugerencia-abono",
@@ -1373,9 +1405,49 @@
           "png": "02-inicio/prestamos/detalle-prestamo/states/con-abono.png"
         },
         {
+          "id": "registrar-abono",
+          "label": "Registrar abono",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/registrar-abono.png"
+        },
+        {
+          "id": "abono-de-mas",
+          "label": "Abono mayor a lo que falta",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/abono-de-mas.png"
+        },
+        {
+          "id": "abono-registrado",
+          "label": "Abono registrado",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/abono-registrado.png"
+        },
+        {
+          "id": "editar-abono",
+          "label": "Editar un abono",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/editar-abono.png"
+        },
+        {
+          "id": "abono-eliminado",
+          "label": "Abono eliminado",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/abono-eliminado.png"
+        },
+        {
           "id": "perdonar",
           "label": "Pasar a gasto",
           "png": "02-inicio/prestamos/detalle-prestamo/states/perdonar.png"
+        },
+        {
+          "id": "pasado-a-gasto",
+          "label": "Pasado a gasto",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/pasado-a-gasto.png"
+        },
+        {
+          "id": "pagado",
+          "label": "Pagado",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/pagado.png"
+        },
+        {
+          "id": "me-prestaron",
+          "label": "Me prestaron (Debes)",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/me-prestaron.png"
         },
         {
           "id": "editar",
@@ -1396,14 +1468,14 @@
       "ctas": [
         {
           "label": "Registrar abono",
-          "to": "system:sheet",
-          "note": "Amount and account; partial payments allowed.",
-          "type": "system"
+          "to": "self",
+          "note": "Shows registrar-abono: amount (number pad, formatted as you type) with what would be left (\"Quedarían $20.000.\"), account chips (the loan's account preselected; credit cards excluded), Fecha (Hoy, Ayer, Anteayer or a date picker; not before the loan date). Partial payments allowed. Hidden when the loan is closed.",
+          "type": "self"
         },
         {
           "label": "Sí, es un abono",
           "to": "self",
-          "note": "Shows con-abono.",
+          "note": "Shows con-abono with a Deshacer toast; links the sender to the loan.",
           "type": "self"
         },
         {
@@ -1415,14 +1487,56 @@
         {
           "label": "Ya no me lo va a pagar",
           "to": "self",
-          "note": "Shows perdonar.",
+          "note": "Shows perdonar. Only for Presté loans with something still owed.",
           "type": "self"
         },
         {
           "label": "Pasar a gasto",
           "to": "02-inicio/prestamos",
-          "note": "Closes the loan; the rest becomes a Gasto · Otros dated today.",
+          "note": "Closes the loan; the rest becomes a Gasto · Otros dated today. Lands on Préstamos; the loan reads as state pasado-a-gasto under Cerrados.",
           "type": "link"
+        },
+        {
+          "label": "Registrar abono (en la hoja)",
+          "to": "self",
+          "note": "Saves the abono and shows abono-registrado (toast \"Registraste un abono de $10.000 · Deshacer\", 8 s; Deshacer deletes it). Disabled with its reason while the amount is empty (\"Escribe el monto\") or over what is left (abono-de-mas: error under the field \"Es más de lo que falta: $30.000.\").",
+          "type": "self"
+        },
+        {
+          "label": "Fila de abono",
+          "to": "self",
+          "note": "Shows editar-abono for that abono. One registered by hand can change amount, account and date, or be deleted. One that came from an alert (Nequi · De JUAN PÉREZ) shows its alert details read-only and the button reads No era un abono. Saving a change that pays the loan off closes it (pagado); lowering it reopens it.",
+          "type": "self"
+        },
+        {
+          "label": "Eliminar abono",
+          "to": "self",
+          "note": "Deletes a hand-registered abono at once and shows abono-eliminado (toast \"Eliminaste el abono de $10.000 · Deshacer\"); what is owed goes back up and a closed loan reopens. For an abono from an alert the button is No era un abono: the movement goes back to plain income and isn't suggested again.",
+          "type": "self"
+        },
+        {
+          "label": "Nombre en tus alertas",
+          "to": "self",
+          "note": "Agregar (or the saved name) shows vincular-remitente: chips of people who sent money in the last 60 days (newest first), or type the name as the alert shows it. Opened on a saved name, the sheet adds Quitar nombre; Luca then stops suggesting from it.",
+          "type": "self"
+        },
+        {
+          "label": "Guardar (nombre en tus alertas)",
+          "to": "self",
+          "note": "Saves the linked name; toast \"Luca te preguntará por la plata que te envíe JUAN PÉREZ\". Disabled until a chip is chosen or a name typed.",
+          "type": "self"
+        },
+        {
+          "label": "Pasaste a gasto",
+          "to": "03-movimientos/detalle-movimiento",
+          "note": "From pasado-a-gasto: the Gasto · Otros movement created by Ya no me lo va a pagar.",
+          "type": "link"
+        },
+        {
+          "label": "Volver a abrir el préstamo",
+          "to": "self",
+          "note": "From pasado-a-gasto: deletes the Gasto · Otros movement and reopens the loan (state con-abono) with the toast \"Volviste a abrir el préstamo · Deshacer\".",
+          "type": "self"
         },
         {
           "label": "Poner fecha",
@@ -1472,7 +1586,7 @@
       "id": "02-inicio/tarjeta",
       "parent": "02-inicio",
       "title": "Tarjeta de crédito",
-      "summary": "One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).",
+      "summary": "One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show \"—\" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).",
       "states": [
         {
           "id": "default",
@@ -1483,6 +1597,21 @@
           "id": "registrar-pago",
           "label": "Registrar pago",
           "png": "02-inicio/tarjeta/states/registrar-pago.png"
+        },
+        {
+          "id": "sin-datos",
+          "label": "Sin fechas, cupo ni deuda",
+          "png": "02-inicio/tarjeta/states/sin-datos.png"
+        },
+        {
+          "id": "fechas-tarjeta",
+          "label": "Fechas de tu tarjeta",
+          "png": "02-inicio/tarjeta/states/fechas-tarjeta.png"
+        },
+        {
+          "id": "fechas-guardadas",
+          "label": "Fechas guardadas",
+          "png": "02-inicio/tarjeta/states/fechas-guardadas.png"
         }
       ],
       "ctas": [
@@ -1495,7 +1624,7 @@
         {
           "label": "Guardar pago",
           "to": "self",
-          "note": "Saves a card payment (transfer) and returns to default.",
+          "note": "Saves a card payment (transfer) and returns to default with the toast \"Pago registrado · Deshacer\". Desde is chips of the followed savings and wallet accounts (the last one used preselected), with a line under them: \"{monto} salen de {cuenta} y bajan lo que debes.\" With no such account: \"Todavía no vemos ninguna cuenta tuya de ahorros o billetera. Conecta la cuenta desde la que pagas.\" Disabled with its reason: \"Escribe el monto\" / \"Elige desde qué cuenta pagaste\".",
           "type": "self"
         },
         {
@@ -1507,6 +1636,42 @@
           "label": "Ver las 18 compras",
           "to": "03-movimientos",
           "note": "Filtered to this card since the last cut-off.",
+          "type": "link"
+        },
+        {
+          "label": "Cambiar fechas o cupo",
+          "to": "self",
+          "note": "Shows fechas-tarjeta with the saved values.",
+          "type": "self"
+        },
+        {
+          "label": "Agregar fechas de corte y pago",
+          "to": "self",
+          "note": "Shows fechas-tarjeta. The \"—\" rows of Próximo corte and Fecha límite de pago open it too.",
+          "type": "self"
+        },
+        {
+          "label": "Agregar cupo",
+          "to": "self",
+          "note": "Shows fechas-tarjeta.",
+          "type": "self"
+        },
+        {
+          "label": "Agrega lo que debes",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+          "note": "Tus saldos, to type what the card owes today (decision 0005).",
+          "type": "link"
+        },
+        {
+          "label": "Guardar",
+          "to": "self",
+          "note": "Saves cut-off day, due day and cupo (any can stay empty) and shows fechas-guardadas (toast \"Guardamos las fechas y el cupo\"). A day outside 1–31 shows \"Escribe un día entre 1 y 31\" under its field.",
+          "type": "self"
+        },
+        {
+          "label": "Ver las 7 compras",
+          "to": "03-movimientos",
+          "note": "From sin-datos: filtered to this card, this calendar month (no cut-off day yet).",
           "type": "link"
         },
         {
@@ -1843,17 +2008,17 @@
       "id": "04-cuentale",
       "parent": null,
       "title": "Cuéntale a Luca",
-      "summary": "Voice/text capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\" with the live transcript. Includes the text and error states.",
+      "summary": "Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads \"Lector de Luca · sin IA\". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then.",
       "states": [
         {
-          "id": "escuchando",
-          "label": "Escuchando",
-          "png": "04-cuentale/states/escuchando.png"
+          "id": "escribiendo",
+          "label": "Escribiendo (por defecto)",
+          "png": "04-cuentale/states/escribiendo.png"
         },
         {
-          "id": "escribiendo",
-          "label": "Escribiendo",
-          "png": "04-cuentale/states/escribiendo.png"
+          "id": "escuchando",
+          "label": "Escuchando (con motor de voz)",
+          "png": "04-cuentale/states/escuchando.png"
         },
         {
           "id": "sin-permiso-microfono",
@@ -1862,20 +2027,31 @@
         },
         {
           "id": "no-entendi",
-          "label": "No entendió",
+          "label": "No entendió (texto)",
           "png": "04-cuentale/states/no-entendi.png"
         },
         {
+          "id": "no-entendi-voz",
+          "label": "No entendió (voz)",
+          "png": "04-cuentale/states/no-entendi-voz.png"
+        },
+        {
           "id": "sin-conexion",
-          "label": "Sin internet (IA en la nube)",
+          "label": "Sin internet (voz con IA en la nube)",
           "png": "04-cuentale/states/sin-conexion.png"
         }
       ],
       "ctas": [
         {
+          "label": "Enviar",
+          "to": "04-cuentale/revision",
+          "note": "Luca's reader turns the text into drafts on the phone (decision 0011) and opens the review (con-pregunta when a datum is missing). If an AI engine is set and the reader left questions, the text goes to that provider first; if it fails, revision proveedor-fallo. Text the reader can't read at all → no-entendi.",
+          "type": "child"
+        },
+        {
           "label": "Terminar",
           "to": "04-cuentale/revision",
-          "note": "The coral stop button: ends listening and opens the review. One way to finish.",
+          "note": "Only with a voice engine. The coral stop button: ends listening and opens the review. One way to finish.",
           "type": "child"
         },
         {
@@ -1885,9 +2061,21 @@
           "type": "self"
         },
         {
-          "label": "Etiqueta de IA (chip)",
+          "label": "Lector de Luca · sin IA",
           "to": "06-perfil/inteligencia-artificial",
-          "note": "Change engine; also opened automatically the first time if no AI is configured.",
+          "note": "Engine label (chip): shows the active engine and opens Perfil → Inteligencia artificial (state ajustes). With a voice engine it shows that engine (e.g. IA en tu celular). The AI wizard no longer opens by itself on the first tap (decision 0011).",
+          "type": "link"
+        },
+        {
+          "label": "Escribirlo de nuevo",
+          "to": "self",
+          "note": "Switches to escribiendo, keeping the text so it can be fixed.",
+          "type": "self"
+        },
+        {
+          "label": "Agregarlo a mano",
+          "to": "03-movimientos/agregar-movimiento",
+          "note": "From no-entendi: the manual form, always available.",
           "type": "link"
         },
         {
@@ -1897,10 +2085,16 @@
           "type": "system"
         },
         {
-          "label": "Usar la IA en tu celular",
-          "to": "06-perfil/inteligencia-artificial/descarga-local",
-          "note": "From sin-conexion.",
-          "type": "link"
+          "label": "Escribir en vez de hablar",
+          "to": "self",
+          "note": "Switches to escribiendo.",
+          "type": "self"
+        },
+        {
+          "label": "Escribirlo ahora",
+          "to": "self",
+          "note": "From sin-conexion: switches to escribiendo; the reader works offline.",
+          "type": "self"
         },
         {
           "label": "Cerrar",
@@ -1916,7 +2110,7 @@
       "id": "04-cuentale/revision",
       "parent": "04-cuentale",
       "title": "Revisión de lo que entendió",
-      "summary": "The AI output as editable drafts, one card per movement. Missing data becomes one short question with quick answers; saving is blocked until it is answered.",
+      "summary": "What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line \"Entendido por: Lector de Luca\" / \"Entendido por: {proveedor}\". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note \"No pudimos usar {proveedor}; revisa lo que entendí\" (proveedor-fallo).",
       "states": [
         {
           "id": "con-pregunta",
@@ -1932,13 +2126,18 @@
           "id": "guardado",
           "label": "Guardado",
           "png": "04-cuentale/revision/states/guardado.png"
+        },
+        {
+          "id": "proveedor-fallo",
+          "label": "No pudimos usar la IA",
+          "png": "04-cuentale/revision/states/proveedor-fallo.png"
         }
       ],
       "ctas": [
         {
           "label": "Guardar N movimientos",
           "to": "self",
-          "note": "Shows guardado; undo available for 5 s.",
+          "note": "Shows guardado; Deshacer available for 8 s (decision 0010).",
           "type": "self"
         },
         {
@@ -1950,6 +2149,7 @@
         {
           "label": "Contarle otro",
           "to": "04-cuentale",
+          "note": "Opens Cuéntale a Luca in escribiendo (decision 0011).",
           "type": "link"
         },
         {
@@ -1969,7 +2169,7 @@
       "id": "05-estadisticas",
       "parent": null,
       "title": "Estadísticas",
-      "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003).",
+      "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003). Refunds lower spending: they have no category, so the footnote says how much was subtracted and the table lists them as Devoluciones (sum of categories − Devoluciones = total). A period with no spending says so (periodo-vacio), and spending Luca can't categorize yet shows honestly as Sin categoría (mucho-sin-categoria), never spread over other categories.",
       "states": [
         {
           "id": "default",
@@ -1980,6 +2180,16 @@
           "id": "tabla",
           "label": "Ver como tabla",
           "png": "05-estadisticas/states/tabla.png"
+        },
+        {
+          "id": "periodo-vacio",
+          "label": "Periodo sin gastos",
+          "png": "05-estadisticas/states/periodo-vacio.png"
+        },
+        {
+          "id": "mucho-sin-categoria",
+          "label": "Casi todo sin categoría",
+          "png": "05-estadisticas/states/mucho-sin-categoria.png"
         },
         {
           "id": "vacio",
@@ -2002,7 +2212,43 @@
         {
           "label": "Ver como tabla",
           "to": "self",
-          "note": "Shows tabla.",
+          "note": "Shows tabla: every category on its own row (nothing folded into Otros), then Devoluciones and Total. Hidden when the period has no spending.",
+          "type": "self"
+        },
+        {
+          "label": "Otros",
+          "to": "self",
+          "note": "The Otros bar (categories after the top 5) shows tabla, where each one has its own row.",
+          "type": "self"
+        },
+        {
+          "label": "Fila de la tabla",
+          "to": "05-estadisticas/detalle-categoria",
+          "note": "Each category row in tabla opens its detail for the period (Sin categoría too).",
+          "type": "child"
+        },
+        {
+          "label": "Devoluciones",
+          "to": "03-movimientos",
+          "note": "From tabla: Movimientos filtered to the period's refunds.",
+          "type": "link"
+        },
+        {
+          "label": "Total",
+          "to": "03-movimientos",
+          "note": "From tabla: Movimientos filtered to Gastos in the period.",
+          "type": "link"
+        },
+        {
+          "label": "Sin categoría",
+          "to": "05-estadisticas/detalle-categoria",
+          "note": "mucho-sin-categoria: the Sin categoría bar opens its movements, where each can get a category. Until Luca learns categories (decision 0010, milestone 4) most real spending lands here; the line under the bars says how much and never promises that Luca will learn.",
+          "type": "child"
+        },
+        {
+          "label": "Mes anterior",
+          "to": "self",
+          "note": "Previous period. A period with no spending shows periodo-vacio: \"$0\", \"no hubo ingresos ni gastos en {periodo}\", \"No hay gastos en {periodo}.\" and, when the period is before the first movement Luca has, \"Luca tiene tus movimientos desde el {fecha}.\" The next arrow is hidden on the current period.",
           "type": "self"
         },
         {
@@ -2934,33 +3180,36 @@
       "id": "06-perfil/inteligencia-artificial",
       "parent": "06-perfil",
       "title": "Inteligencia artificial",
-      "summary": "Choose the AI engine that turns voice/text into records: on the phone, free cloud, or the user's own key. Opened as a 2-step wizard the first time the voice button is used, and as a setting from Perfil.",
+      "summary": "How Luca understands what you tell it (decision 0011). Luca's own reader (\"Lector de Luca · sin IA\", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show \"Todavía no disponible\" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap.",
       "states": [
         {
-          "id": "asistente",
-          "label": "Primera vez (asistente)",
-          "png": "06-perfil/inteligencia-artificial/states/asistente.png"
+          "id": "ajustes",
+          "label": "Desde Perfil (Lector de Luca en uso)",
+          "png": "06-perfil/inteligencia-artificial/states/ajustes.png"
         },
         {
-          "id": "ajustes",
-          "label": "Desde Perfil",
-          "png": "06-perfil/inteligencia-artificial/states/ajustes.png"
+          "id": "asistente",
+          "label": "Asistente para sumar una IA",
+          "png": "06-perfil/inteligencia-artificial/states/asistente.png"
         }
       ],
       "ctas": [
         {
+          "label": "Tu propia clave",
+          "to": "06-perfil/inteligencia-artificial/tu-propia-clave",
+          "note": "From ajustes (the card) and from asistente (Continuar with it selected). Consent is asked before the first use.",
+          "type": "child"
+        },
+        {
           "label": "Continuar · En tu celular",
           "to": "06-perfil/inteligencia-artificial/descarga-local",
+          "note": "Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test.",
           "type": "child"
         },
         {
           "label": "Continuar · Gratis en la nube",
           "to": "06-perfil/inteligencia-artificial/consentimiento-nube",
-          "type": "child"
-        },
-        {
-          "label": "Continuar · Tu propia clave",
-          "to": "06-perfil/inteligencia-artificial/tu-propia-clave",
+          "note": "Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the free cloud service exists.",
           "type": "child"
         },
         {
@@ -3315,7 +3564,7 @@
         {
           "label": "Consentimientos de IA",
           "to": "06-perfil/inteligencia-artificial",
-          "note": "Revoke or change the cloud provider.",
+          "note": "Opens Inteligencia artificial (state ajustes). Shows \"Ninguno: lo que escribes no sale de tu celular\" while only Luca's reader is used (decision 0011); with a provider accepted, \"{proveedor}: aceptado\" and the way to withdraw it.",
           "type": "link"
         },
         {

@@ -55,10 +55,16 @@ Luca is a **smart, calm friend who's good with money**.
 | Budget near limit | Vas en el 80 % de tu presupuesto de transporte y faltan 9 días del mes. |
 | Sync error | No pudimos sincronizar Gmail. Vuelve a conectarlo para seguir viendo tus movimientos. |
 | Empty state | Aún no hay movimientos. Conecta tu correo o tus apps del banco y Luca hará el resto. |
+| Text capture prompt | Escríbeme qué movimientos hiciste. |
+| Engine label (no AI) | Lector de Luca · sin IA |
+| Text not understood | No te entendí bien. En “{texto}” no encontré un monto ni qué pasó. Escríbelo con el monto, en qué fue y con qué cuenta. |
 | Voice capture prompt | Cuéntame qué movimientos hiciste. |
 | Voice capture example hint | Ej.: "Pagué 25 mil de almuerzo con Nequi" |
 | AI review | Esto fue lo que entendí. Revísalo antes de guardar. |
 | AI unclear | ¿Con qué cuenta pagaste los 25.000? |
+| Who understood a draft | Entendido por: Lector de Luca · Entendido por: {proveedor} |
+| AI provider failed | No pudimos usar {proveedor}; revisa lo que entendí |
+| AI option not ready | Todavía no disponible |
 | AI setup (local) | Usar la IA en mi celular: tus audios nunca salen del teléfono. |
 | AI setup (cloud consent) | Para entenderte, enviaremos tu mensaje a {proveedor}. ¿Continuamos? |
 | Chart empty state | Cuando tengas unos movimientos, aquí verás cómo se mueve tu plata. |
@@ -96,9 +102,21 @@ Luca is a **smart, calm friend who's good with money**.
 | Loan from voice | Le prestaste a tu hermano · Préstamo · Te debe · no cuenta como gasto |
 | Repayment suggestion | ¿Es un abono de tu hermano? Recibiste $20.000 en Nequi de JUAN PÉREZ hoy, 9:40 a. m. Si es un abono, lo descontamos de lo que te debe y no cuenta como ingreso. |
 | Forgive a loan | ¿Pasar a gasto lo que falta? · Ya no me lo va a pagar |
+| Register a repayment | Registrar abono · Falta $30.000. Puede ser solo una parte. · Quedarían $20.000. |
+| Repayment over what's left | Es más de lo que falta: $30.000. |
+| Repayment saved / removed | Registraste un abono de $10.000 · Deshacer · Eliminaste el abono de $10.000 · Deshacer |
+| Loan sender in alerts | ¿Cómo aparece tu hermano en tus alertas? · Nombre en tus alertas |
+| Loan you owe | Le debes a tu mamá · No cuenta como ingreso. Cuando le pagues, regístralo como abono. |
+| Closed loan | Tu hermano ya te pagó todo · Préstamo cerrado. Ya no suma en lo que te deben. · Volver a abrir el préstamo |
 | First card payment | ¿Este pago es de una tarjeta de crédito tuya? … lo contamos como pago de tarjeta y no como gasto, para no contar tus compras dos veces. |
 | Card payment explained | Es el pago de tu tarjeta. No cuenta como gasto: tus compras ya se contaron el día que las hiciste. |
 | Credit limit | Cupo disponible: $2.770.000 de $4.000.000 |
+| Card dates unknown | Agregar fechas de corte y pago · Fechas de tu tarjeta: Las encuentras en tu extracto o en la app de tu banco. Deja vacío lo que no sepas. |
+| Card purchases without cut-off | Compras de este mes · Agrega tu fecha de corte para verlas por periodo. |
+| Inicio, several cards | Tarjetas · Debes $1.640.000 en 2 tarjetas · RappiCard, antes del 5 de enero |
+| Statistics, empty period | No hay gastos en junio. Luca tiene tus movimientos desde el 1 de julio. |
+| Statistics, refunds | Ya se restaron $35.000 de devoluciones. |
+| Statistics, uncategorized | Luca todavía no sabe la categoría de $1.214.700 de tus gastos. Toca Sin categoría para verlos y ponérsela. |
 | Card reminder (setting) | Pago de tarjetas · 3 días antes de la fecha límite |
 | Statistics exclusion | No incluye transferencias entre tus cuentas, préstamos ni pagos de tarjeta. |
 | Recovery code | Guarda tu código de recuperación · Luca no puede ver ni recuperar este código. · Lo guardé en un lugar seguro. |

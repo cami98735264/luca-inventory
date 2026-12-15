@@ -69,7 +69,7 @@ When something is unclear (a missing amount or account), Luca asks one short que
 
 **Choose your AI: simple by default, flexible for experts**
 
-The understanding is done by an AI model, and the user decides which one. Luca guides each option step by step, in plain language, so non-technical users never have to know what an "API key" is unless they want to.
+Typed text is first read by **Luca's own reader** on the phone: rule-based, no AI, offline and free ([decision 0011](../decisions/0011-luca-reader-without-ai.md)). An AI model is an optional improvement for what the reader can't finish (and, later, for voice), and the user decides which one. Luca guides each option step by step, in plain language, so non-technical users never have to know what an "API key" is unless they want to.
 
 | Option | Who it's for | How it works |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Principles for this feature:
 - **Guided, never technical by default.** The setup wizard recommends an option based on the user's phone and preferences; advanced settings stay one tap away for those who want them.
 - **Transparent.** Before using any cloud option, Luca says clearly which provider will receive the text or audio and what is sent.
 - **Always reviewable.** AI output is a draft. The user confirms or edits every record, and those corrections help Luca categorize better.
-- **Graceful fallback.** If no AI is configured or available, the user can still add a movement with a simple form.
+- **Graceful fallback.** With no AI configured, Luca's reader still understands typed text; the user can always add a movement with a simple form.
 
 ## Charts and statistics
 
