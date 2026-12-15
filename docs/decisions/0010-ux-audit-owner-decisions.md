@@ -48,6 +48,11 @@ Copy is es-CO, "tú". Every removal offers *Deshacer* or asks first (P2).
 - **Senders** in Detalle de fuente are the ones the parsers really read (no Bancolombia or DaviPlata until real alerts exist); the importar-extracto example uses Davivienda for the same reason.
 - **Notificaciones:** no notice type was dropped; every type now has a screen (Suscripciones made the last one possible). New notice *Gmail se desconectó*.
 
+## Implementation status (luca-app, 2026-12-15)
+- **Built:** Lo que Luca aprendió (learned card-payment and transfer routes, delete + Deshacer), Categorías (rename, icon, hide, add, delete unused custom, suggested extras), Préstamo type in Agregar movimiento (`addLoan`), loan edit/delete data functions (`updateLoan`, `deleteLoan`, `restoreLoan`), Movimientos que quitaste (Recuperar returns a Por revisar removal to Por revisar, a scan leave-out to Movimientos), *Quitar* on every Por revisar item, Ocultar montos (eye on Inicio, setting `ui.hide_amounts`, every shown amount masked), *Desde hoy* (setting `scan.reading_since`), per-sender switches (`source.<mailbox>.sender.<domain>`, skipped by alert and statement searches), disconnect with optional delete (`alert_inbox.mailbox`, migration 0005), *Recordarlo en este celular* on the statement password.
+- **Waiting for the feature they belong to:** category learning (so the *Categorías* group in Lo que Luca aprendió and the *Luca recordará* toast; until then the empty state talks about card payments and transfers), Préstamos list and loan detail screens, Inicio tips, Notificaciones, Suscripciones, Apariencia, Importar extracto, forwarding address, account/backup (Eliminar mi cuenta, código de recuperación), Borrar todos mis datos, Fiado.
+- **Outlook:** disconnecting deletes the token on the phone; Microsoft's consent isn't revoked from the app, so the sheet doesn't claim it.
+
 ## Consequences
 - Data model: `category.hidden`, custom categories (`category.custom`); `movement.status = 'dismissed'` kept instead of deleted; `subscription_dismissal`; `source_sender_setting` (per mailbox, per sender); settings `ui.hide_amounts`, `forward.active`.
 - Learned rules (`category_rule`, card-payment routes) get a list/delete API.
