@@ -74,6 +74,9 @@ From the owner's own phone (SMS) and Gmail, read once with consent and anonymize
 ### Declined, rejected and failed transactions (owner report, 2026-12-16)
 A real Lulo email, *"Compra rechazada en CONTABO\* HOLD ONLY por $23,116.50"*, showed up as a −$23.117 movement. No money moves in a declined, rejected or failed transaction, so for **every channel** (email, SMS, app notification), and whether or not a parser knows the format, the pipeline now drops these alerts before parsing: they never become a movement or a Por revisar item, and the alert is settled `ignored` / `declined`. Wording matched: *rechazada, declinada, fallida, denegada, no fue aprobada/procesada, no exitosa, no se pudo realizar*. Movements that an older version saved from such alerts move to *Movimientos que quitaste* when the app opens (recoverable).
 
+### One purchase, two channels, an hour apart (owner report, 2026-12-16)
+Lulo sent the SMS for a recurring Contabo charge at 1:52 a. m. and the email about it after 3:00 a. m. Luca dated each movement by when its alert arrived, so the 10-minute cross-channel check didn't see one purchase and saved it twice. Rule: a movement's time is **when the bank says it happened** (the alert's *Fecha … Hora …*, Colombia time) whenever the alert states it and the date is plausible (not after arrival, at most 3 days before); otherwise when the alert arrived. Duplicates across channels are matched on that time. Copies saved by older versions are moved to *Movimientos que quitaste* when the app opens (recoverable). Same report: a merchant called *CONTABO\* HOLD ONLY* that the bank approved is a real charge; only declined wording drops an alert (previous section).
+
 ## Open items (owner: product)
 
 - [ ] Google OAuth verification for `gmail.readonly` with on-device processing; get a written answer on CASA.
