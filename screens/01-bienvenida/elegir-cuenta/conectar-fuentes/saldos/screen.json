@@ -1,6 +1,6 @@
 {
   "title": "Tus saldos de hoy",
-  "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), una-cuenta-efectivo (Corregir saldo for Efectivo, owner 2026-12-16, audit D-B-38: the typed cash becomes its balance as said today; no statement import, no sobregiro, and it can't be left empty: Guardar saldo stays disabled with \"Escribe cuánto tienes\"), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\" Card statements with installment rows (decision 0012): the debt stays the statement's Pago total; the banner and the card row add \"Además, {monto} en cuotas que tu banco aún no te cobra\" (shown apart, never summed), name the purchases a cuotas found, and say when stated interest was recorded as a Gasto · Bancos y créditos.",
+  "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), una-cuenta-efectivo (Corregir saldo for Efectivo, owner 2026-12-16, audit D-B-38: the typed cash becomes its balance as said today; no statement import, no sobregiro, and it can't be left empty: Guardar saldo stays disabled with \"Escribe cuánto tienes\"), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\" Card statements with installment rows (decision 0012): the debt stays the statement's Pago total; the banner and the card row add \"Además, {monto} en cuotas que tu banco aún no te cobra\" (shown apart, never summed), name the purchases a cuotas found, and say when stated interest was recorded as a Gasto · Bancos y créditos. Decision 0015: every saved figure is kept as a checkpoint (a new one never erases an older one); state extracto-viejo: a statement dated more than 7 days before the first day Luca read isn't prefilled or counted (*Extracto del {fecha}: muy viejo* + warning), the user types today's. After a scan, this screen opens whenever the scan found an account, even if no movement was saved (Guardar solo mis cuentas).",
   "states": [
     {
       "id": "default",
@@ -25,6 +25,10 @@
     {
       "id": "saldo-negativo",
       "label": "Saldo negativo"
+    },
+    {
+      "id": "extracto-viejo",
+      "label": "Extracto muy viejo"
     }
   ],
   "ctas": [

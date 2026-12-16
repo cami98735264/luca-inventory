@@ -81,16 +81,20 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
 
 ## 3. Data model (phone)
 
-**Implemented** in luca-app `packages/db/src/schema.ts` (checked 2026-12-16): account, credit_card, category, loan, movement, alert_inbox, setting, budget, goal, goal_contribution, installment_plan, notice, and the sync tables `sync_outbox`, `sync_version`, `sync_state` (migrations 0000–0014). **Sketch only, not built:** `statement`, `category_rule` (category learning, [0002](../decisions/0002-default-categories.md)) and `source` (sources are kept as settings, `source.<mailbox>.*`). Accounts added by hand are ordinary `account` rows marked by the synced setting `account.manual.<id>` ([0009](../decisions/0009-organizing-detected-accounts.md) addendum, no migration). If this sketch and the schema disagree, update both in the same change.
+**Implemented** in luca-app `packages/db/src/schema.ts` (checked 2026-12-16): account, credit_card, category, loan, movement, alert_inbox, setting, budget, goal, goal_contribution, installment_plan, balance_check, notice, and the sync tables `sync_outbox`, `sync_version`, `sync_state` (migrations 0000–0016). **Sketch only, not built:** `statement`, `category_rule` (category learning, [0002](../decisions/0002-default-categories.md)) and `source` (sources are kept as settings, `source.<mailbox>.*`). Accounts added by hand are ordinary `account` rows marked by the synced setting `account.manual.<id>` ([0009](../decisions/0009-organizing-detected-accounts.md) addendum, no migration). If this sketch and the schema disagree, update both in the same change.
 
 Amounts are **integers in centavos** (`amount_cents`). Some bank alerts show `$50.000,00`, and integers avoid floating-point errors. The UI shows pesos without decimals, as in [voice-and-tone](../brand/voice-and-tone.md).
 
 ```
 account(id, institution, kind: savings|checking|wallet|credit_card|cash, name, last4?, currency='COP',
         opening_balance_cents, archived,       -- for a credit_card the balance is debt, never added to Saldo total
-        balance_anchor_cents, balance_anchor_at, balance_source,  -- decision 0005: user | certificate | statement; null = unknown, never invented
+        balance_anchor_cents, balance_anchor_at, balance_source,  -- decision 0005: user | certificate | statement | start; null = unknown, never invented
+                                       -- since 0015 a cache of the newest balance_check row, kept by database triggers
         merged_into_id, unfollowed_at)  -- decision 0009: merged alias (alerts with its digits land in the target) / stopped following (hidden, never recreated)
 credit_card(account_id, cutoff_day, due_day, limit_cents?)   -- see decisions/0003
+balance_check(id, account_id → account, cents, at, source: user|statement|certificate|start, created_at, updated_at)
+                                       -- decisions/0015: every confirmed balance, never overwritten; balance at t = last check ≤ t + confirmed
+                                       -- movements after it; gap between two checks ("Lo que Luca no vio") is computed, never stored
 statement(…)                                                   -- see decisions/0003 (not built)
 installment_plan(movement_id PK → movement, count 2..48, cuota_cents?, source: user|statement,   -- decisions/0012: a card purchase a N cuotas;
                  rate_monthly_pct?, rate_annual_pct?, statement_as_of?, statement_index?,   -- read from a card statement's installment rows

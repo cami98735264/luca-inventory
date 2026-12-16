@@ -1,6 +1,6 @@
 {
   "title": "Agregar movimiento",
-  "summary": "Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path.",
+  "summary": "Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path. Decision 0015 (state antes-del-saldo): when the chosen date is before the account's last confirmed balance, an info note says \"Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio.\" The movement still counts in Estadísticas and budgets.",
   "states": [
     {
       "id": "default",
@@ -33,6 +33,10 @@
     {
       "id": "salir-sin-guardar",
       "label": "Salir sin guardar"
+    },
+    {
+      "id": "antes-del-saldo",
+      "label": "Fecha antes del saldo confirmado"
     }
   ],
   "ctas": [

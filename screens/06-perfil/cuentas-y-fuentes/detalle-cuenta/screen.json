@@ -1,6 +1,6 @@
 {
   "title": "Detalle de cuenta",
-  "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove. Efectivo (state efectivo) has Ver movimientos and Corregir saldo (owner 2026-12-16, audit D-B-38), nothing to organize. An account added by hand (cuenta-a-mano) reads \"{Tipo} · Agregada a mano\" and organizes with Editar cuenta (name, type, bank; editar-cuenta) and Eliminar cuenta while it has no movements, or Dejar de seguir esta cuenta (decision 0009) once it has some; Unir con otra cuenta appears when a detected account of the same bank and kind exists.",
+  "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove. Efectivo (state efectivo) has Ver movimientos and Corregir saldo (owner 2026-12-16, audit D-B-38), nothing to organize. An account added by hand (cuenta-a-mano) reads \"{Tipo} · Agregada a mano\" and organizes with Editar cuenta (name, type, bank; editar-cuenta) and Eliminar cuenta while it has no movements, or Dejar de seguir esta cuenta (decision 0009) once it has some; Unir con otra cuenta appears when a detected account of the same bank and kind exists. Decision 0015: *Cómo llegamos a este saldo* (state como-llegamos) explains today's balance as the last confirmed balance (checkpoint: Lo dijiste / Extracto / Certificado / Saldo inicial) + the movements since, and each earlier pair of checkpoints as what Luca saw vs what the balances say, with the gap labelled *Lo que Luca no vio* (computed, never spending). Figures add up: $1.250.000 − $69.500 = $1.180.500; $980.000 + $310.000 = $1.290.000 vs $1.250.000 → −$40.000.",
   "states": [
     {
       "id": "default",
@@ -37,6 +37,10 @@
     {
       "id": "cuenta-editada",
       "label": "Cuenta editada"
+    },
+    {
+      "id": "como-llegamos",
+      "label": "Cómo llegamos a este saldo"
     }
   ],
   "ctas": [
@@ -99,6 +103,16 @@
       "label": "Eliminar cuenta",
       "to": "06-perfil/cuentas-y-fuentes",
       "note": "State cuenta-a-mano, only while the account has no movements: deletes it at once (nothing else is lost) and lands on Cuentas y fuentes, state cuenta-eliminada, with \"Eliminaste {nombre} · Deshacer\" (8 s; brings it back with its balance and a goal's link). With movements the row is Dejar de seguir esta cuenta (dejar-de-seguir), as for detected accounts."
+    },
+    {
+      "label": "Cómo llegamos a este saldo",
+      "to": "self",
+      "note": "Opens como-llegamos (decision 0015). Shown when the account has a balance."
+    },
+    {
+      "label": "23 movimientos desde entonces",
+      "to": "03-movimientos",
+      "note": "Movimientos filtered to this account from the checkpoint's moment to today (P3). The rows of earlier periods open the same list for their dates."
     }
   ],
   "render": {
@@ -106,6 +120,16 @@
     "schemes": false
   },
   "prototype": [
+    {
+      "state": "como-llegamos",
+      "selector": ".topbar .icon-btn",
+      "go": "state:default"
+    },
+    {
+      "state": "default",
+      "match": "Cómo llegamos",
+      "go": "state:como-llegamos"
+    },
     {
       "state": "cuenta-a-mano",
       "match": "Editar cuenta",

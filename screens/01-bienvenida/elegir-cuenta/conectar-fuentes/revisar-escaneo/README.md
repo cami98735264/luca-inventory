@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Revisa lo que encontramos**
 
-> Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, note, Es un préstamo, Dividir; the account is shown, not edited). Rule (audit A-33, owner 2026-12-16): the review sheet keeps the movement type and the account out; the type comes from the inline question, and both are changed after saving, in the movement itself (Movimientos › the movement). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio.
+> Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, note, Es un préstamo, Dividir; the account is shown, not edited). Rule (audit A-33, owner 2026-12-16): the review sheet keeps the movement type and the account out; the type comes from the inline question, and both are changed after saving, in the movement itself (Movimientos › the movement). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio. Decision 0015: the scan's main value is finding accounts and sources, so importing the past is optional. *Guardar solo mis cuentas* (state solo-cuentas) keeps the detected accounts, dismisses every movement (recoverable in Movimientos que quitaste) and continues to Tus saldos de hoy, like Guardar. Tus saldos follows whenever the scan found an account, even with nothing saved.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -19,6 +19,7 @@
 | `sin-alertas` | Ninguna alerta | <img src="states/sin-alertas.png" width="160" alt="Revisa lo que encontramos: Ninguna alerta"> |
 | `confirmar-quitar` | Confirmar quitar | <img src="states/confirmar-quitar.png" width="160" alt="Revisa lo que encontramos: Confirmar quitar"> |
 | `salir` | Salir sin guardar | <img src="states/salir.png" width="160" alt="Revisa lo que encontramos: Salir sin guardar"> |
+| `solo-cuentas` | Guardar solo mis cuentas | <img src="states/solo-cuentas.png" width="160" alt="Revisa lo que encontramos: Guardar solo mis cuentas"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Revisa lo que encontramos, modo oscuro">
 
@@ -42,3 +43,5 @@
 | Conectar otra fuente | [Conectar fuentes](../) | ↪ link | State sin-alertas (the scan found no bank alert at all, unlike sin-nuevos where everything was already saved). |
 | Cancelar | Changes state on this same screen | ↻ state | Editar movimiento sheet: closes it without applying the edits. Android back = Cancelar; if a field changed it asks "¿Descartar los cambios?" (Descartar / Seguir editando) first. |
 | A otra cuenta mía | `system:sheet` | ⚙ system | Opens the same "¿A cuál de tus cuentas?" sheet as 02-inicio/por-revisar#elegir-cuenta; the account picked is applied on Guardar (transfer, or card payment when it is a card), so the question doesn't come back in Por revisar. Closing the sheet leaves the question unanswered. |
+| Guardar solo mis cuentas | Changes state on this same screen | ↻ state | Opens solo-cuentas (decision 0015). |
+| Guardar solo mis cuentas (confirmación) | [Tus saldos de hoy](../saldos/) | ↪ link | Dismisses every movement of the review (never counted, recoverable), keeps the accounts and opens Tus saldos de hoy. Volver closes the sheet. |

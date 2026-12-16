@@ -1,0 +1,68 @@
+# 0015: Balance checkpoints and the difference Luca didn't see
+
+- **Status:** Recorded 2026-12-16; owner review pending. Refines [0005](0005-balances-and-review.md) §1 (one anchor per account becomes a history of checkpoints) and [0006](0006-scan-flow.md) §3 (what happens after the review). Owner's brief: *Luca's balance matches what the user really has, every peso is traceable to a confirmed balance or a movement, it stays correct as new movements arrive, and it makes sense for any date the user analyzes.*
+- **Affects:** [`conectar-fuentes/revisar-escaneo`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo/) (new state `solo-cuentas`), [`conectar-fuentes/saldos`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/) (new state `extracto-viejo`), [`06-perfil/cuentas-y-fuentes/detalle-cuenta`](../../screens/06-perfil/cuentas-y-fuentes/detalle-cuenta/) (new state `como-llegamos`), [`03-movimientos/agregar-movimiento`](../../screens/03-movimientos/agregar-movimiento/) (new state `antes-del-saldo`), the data model (new table `balance_check`), luca-app `@luca/db` (balances), `@luca/app` (scan).
+
+## Context: what the owner saw, reproduced
+
+Reproduced on 2026-12-16 with the owner's real anonymized alerts (89) and statements (17) in a test that follows his flow (scan → statements → review → Tus saldos → new alerts → movements added by hand). Each finding has a regression test in luca-app `packages/db/test/balance-checkpoints.test.ts`.
+
+| # | Owner's observation | What the code did | Verdict |
+|---|---|---|---|
+| 1 | The scan can't see every operation, so collected movements never add up to the bank's balance. | True by nature: alerts miss movements (no alert, an alert no reader knows, a source not connected). 0005 already refuses to build balances from movements alone, but nothing showed **how much** Luca missed. | Confirmed. |
+| 2 | Once balances are set by hand, the total is detached from the movement list. | A typed balance replaced the account's single anchor. Movements before it stopped counting and the old anchor was lost, so nothing explained the jump between "what Luca saw" and "what you typed". | Confirmed. |
+| 3 | After confirming statement balances, the total is frozen. | Movements *after* the anchor do count (tested). The total looked frozen for three reasons: (a) **Lulo, the owner's main account, has no statement reader**, so its balance stayed unknown and Saldo total left it out (*Sin contar 1 cuenta*): every Lulo movement changed nothing; (b) most of his spending is on RappiCard, which changes *Debes* on the card, not Saldo total; (c) any movement dated before the anchor (added by hand for an earlier day, a later scan of earlier dates, Cuéntale "ayer", a draft answered later) was ignored without a word. | Confirmed, with three causes. |
+| 4 | If statements are skipped the balance shows as unset; this seems to happen only when no account was detected. | Saldo total shows "—" whenever **no bank account** has a balance, not only when none was detected: detected accounts without a statement and without a typed figure count as unknown too. Also, a review that saves no movement (the owner's "untick everything" idea) went straight to Inicio and **skipped Tus saldos**, and *Desde hoy, sin traer nada de antes* finds no accounts at all. | Partly confirmed: the cause is "no balance", not "no account". |
+
+**Gaps found that the owner didn't list:**
+
+- **G5. Phantom cash.** Efectivo started at $0 and added every movement ever imported. The owner's history has two ATM withdrawals ($845.000 in 2025 and $55.500): Efectivo showed **$900.500** he doesn't have, inside Saldo total.
+- **G6. Old statements count as today.** A statement is used as the anchor however old it is. In the owner's mailbox a Nequi statement of May 2025 became Nequi's "current" balance plus 18 months of whatever alerts Luca happened to read.
+- **G7. No balance for a past date.** Only today's balance exists; Estadísticas, goals and the account detail can't say what an account had on 30 nov.
+- **G8. No history of confirmations.** Merging two accounts kept only the newer anchor; the older one vanished.
+
+## Options considered
+
+How other finance apps keep a balance honest when transactions are incomplete:
+
+| Approach | Who does it | Fits Luca? |
+|---|---|---|
+| **A. One anchor, movements after it** (today, 0005) | — | Correct after the anchor, but earlier movements vanish silently and nothing shows what Luca missed (observations 2, 3c). |
+| **B. Opening balance + every transaction** | Wallet by BudgetBakers (balance = initial + incomes − expenses), Money Lover | Needs complete capture. Alerts miss movements, so the balance drifts further every month; importing history inflates it (G5). Rejected. |
+| **C. The bank's balance only** | Monarch, Copilot (balances come from an aggregator; manual accounts are "update the balance when it changes", with an editable balance history) | Luca has no bank connection in Colombia yet (open finance later). Typing every balance daily is too much work. Kept as an *input*: any balance the user or a statement gives is accepted. |
+| **D. Reconcile with a stored adjustment transaction** | YNAB (*Reconciliation Balance Adjustment*, reconciled transactions locked), Actual Budget (*Reconciliation balance adjustment* dated today), arc | Traceable, but the adjustment is a fixed amount: when the missing movement arrives later (Luca's email check runs every 15–30 min, scans can read earlier dates, drafts are answered days later) it is counted **twice** until the next reconcile. YNAB avoids this by locking reconciled transactions and refusing imports older than the last reconciliation; Luca can't, because its sources are late by nature. Two phones creating adjustments would also conflict in sync. |
+| **E. Checkpoints with a computed difference** (chosen) | Balance history editing in Monarch is the closest; the difference is computed like Actual's reconcile tool computes its "difference", but never written down | See below. |
+
+## Decision
+
+1. **Checkpoints, not one anchor.** Every balance the user types, a statement states, or an account starts with in Luca is kept as a **checkpoint**: account, amount, the moment it was true, and where it came from (*Lo dijiste* / *Extracto* / *Certificado* / *Saldo inicial*). A new one never erases an older one. *Olvidar saldo* (0005 A-40) removes the account's checkpoints, with Deshacer.
+2. **Balance at any moment** = the last checkpoint at or before that moment + the confirmed movements after it. Today's balance is the same rule with "now". For a moment before the first checkpoint, Luca counts **backwards** from the first checkpoint and labels the figure *calculado hacia atrás*. No checkpoint: unknown ("—"), as in 0005.
+3. **The difference Luca didn't see** between two checkpoints = the newer checkpoint − (the older one + the movements Luca saw between them). It is **computed every time, never stored**, so a movement that arrives late or is added for an earlier day makes the difference smaller instead of counting twice, and the checkpoints stay true. It is not spending or income: Estadísticas, budgets and *Entró / Salió* never include it. It is shown where the balance is explained (§6).
+4. **A movement before the last checkpoint doesn't change today's balance** (the confirmed figure already includes it), and Luca says so: *Agregar movimiento* with a date before the account's last checkpoint shows "Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio." (state `antes-del-saldo`). The movement still counts in Estadísticas and budgets.
+5. **Old documents don't count as today.** A statement or certificate dated more than **7 days before the first day Luca read** (the earliest scan range, or the day of *Desde hoy*) is *desactualizado*: the account isn't counted in Saldo total (*Sin contar*), and Tus saldos shows it without prefilling: "Extracto del 31 may 2025: es muy viejo para calcular el de hoy. Escribe el de hoy." (state `extracto-viejo`). The 7 days cover card statements cut a few days before the month starts. Typed balances and *Saldo inicial* never go stale.
+6. **Cómo llegamos a este saldo** (Detalle de cuenta, state `como-llegamos`): from the last checkpoint to today — "Saldo que confirmaste · {fecha} ({origen})", "{n} movimientos desde entonces · {±monto}", "Hoy · {saldo}" — and, for each earlier pair of checkpoints, "Del {fecha} al {fecha}: Luca vio {±monto}; tu saldo dice {±monto}. Lo que Luca no vio: {±monto}". The movement count opens Movimientos filtered to that account and those dates (P3). Every peso of today's balance is either a checkpoint or a listed movement.
+7. **Efectivo starts with a *Saldo inicial*.** When Efectivo is created it gets a `start` checkpoint ($0, or what the user types) at that moment, so withdrawals imported from before don't invent cash (G5). Existing Efectivo accounts get one at their creation date.
+8. **The scan finds accounts; importing the past is optional.** After the review, **Tus saldos de hoy always follows when the scan found at least one account**, even if no movement was saved. The review gets a second action under *Guardar*: **Guardar solo mis cuentas** → sheet `solo-cuentas`: "Guardamos tus {n} cuentas y no traemos movimientos de antes. Con tus saldos de hoy, Luca cuenta cada movimiento nuevo." *Guardar solo mis cuentas* / *Volver*. The movements are dismissed like unticked ones (recoverable in *Movimientos que quitaste*). Importing history stays the default because Estadísticas and budgets use it; with §3 it can no longer distort a balance the user confirms.
+9. **Saldo total says what it leaves out** (0005): unchanged rule — accounts without a usable checkpoint are *Sin contar {n} cuentas · Agregar* — now also covering desactualizado accounts. Card debt stays out of Saldo total and on the cards line (0003).
+
+## Why E beats the alternatives
+- **Reliable:** checkpoints are facts the user or the bank stated, so they never move; today's balance is always "a fact + what Luca saw since". Late alerts, backdated entries, a second phone and a rescan can't double count, because nothing derived is stored (unlike D).
+- **Traceable:** every peso is a checkpoint, a movement, or an explicitly labelled *Lo que Luca no vio* between two checkpoints (observations 1–2).
+- **Correct as movements arrive:** anything after the last checkpoint moves the balance at once; anything before it is explained instead of ignored (observation 3).
+- **Any date:** the same rule gives the balance on any day, forwards from a checkpoint or backwards from the first one, with the label saying which.
+- **Scalable and sync-friendly:** one small row per confirmation, computed in one pass over the account's movements; rows are only inserted or deleted, so two phones never fight over a derived figure.
+- **User-friendly:** the user does what they already do (type today's balance, let statements fill in); the only new screen piece is an explanation, and the scan's best value — finding accounts and sources — no longer forces importing the past.
+
+## Consequences
+- Data model: new synced table `balance_check` (`id`, `account_id`, `cents`, `at`, `source` = `user | statement | certificate | start`, timestamps). `account.balance_anchor_*` stay as a cache of the newest checkpoint, kept equal by database triggers, so older readers keep working. The migration copies every existing anchor into a checkpoint and gives Efectivo accounts without one a `start` checkpoint at their creation.
+- Merging accounts moves all checkpoints (G8).
+- The scan stores the first day read (`scan.reading_since`, phone-only) for §5.
+- Statements in the scan (0008 rule 4: never overwrite a newer anchor) keep working: an older statement still becomes a checkpoint, so it explains an earlier period without changing today.
+
+## Implementation status
+Built in luca-app (2026-12-16), before the owner's review so he can try it; device check pending (PC off).
+- `@luca/db`: table `balance_check` (migration 0015) + migration 0016 (sync capture, cache triggers that keep `account.balance_anchor_*` equal to the newest checkpoint, backfill of existing anchors and Efectivo's *Saldo inicial*); `repo.ts` `checkpointsByAccount`, `movementDeltas`, `accountBalances` (checkpoint + stale rule), `setBalanceAnchor` (adds a checkpoint; deterministic id per account/source/moment), `clearBalanceAnchor` + `restoreBalanceChecks`, `ensureCashStart` (from `completeOnboarding`), `accountsToBalance`, merge moves checkpoints; `balance-story.ts` `balanceStory`, `balanceAt`, `checkpointAfter`; export includes `balanceChecks`.
+- `@luca/app`: `noteReadingSince` (`scan.reading_since`, called when a scan starts), statements in the scan keep older checkpoints, `balance_check` in `SYNC_TABLES`.
+- App: `revisar.tsx` (*Guardar solo mis cuentas*, Tus saldos after every scan with accounts), `saldos.tsx` (`extracto-viejo`), `cuenta/[id].tsx` (*Cómo llegamos a este saldo*), `agregar.tsx` (`antes-del-saldo`).
+- Tests: `packages/db/test/balance-checkpoints.test.ts` (19 cases on the owner's real alerts and statements: each observation, each gap, any-date balances, cards, cache, merge, sync, re-reading a statement, the migration backfill). Web export checked with headless Chrome (Corregir saldo → Cómo llegamos; Agregar with an earlier date shows the note).
+- Not built: Cuéntale a Luca doesn't show the `antes-del-saldo` note yet (its drafts with an earlier date count the same way); a chart of the balance over time (the data exists: `balanceAt`).

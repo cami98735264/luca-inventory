@@ -943,7 +943,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Revisa lo que encontramos",
-      "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, note, Es un préstamo, Dividir; the account is shown, not edited). Rule (audit A-33, owner 2026-12-16): the review sheet keeps the movement type and the account out; the type comes from the inline question, and both are changed after saving, in the movement itself (Movimientos › the movement). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio.",
+      "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, note, Es un préstamo, Dividir; the account is shown, not edited). Rule (audit A-33, owner 2026-12-16): the review sheet keeps the movement type and the account out; the type comes from the inline question, and both are changed after saving, in the movement itself (Movimientos › the movement). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio. Decision 0015: the scan's main value is finding accounts and sources, so importing the past is optional. *Guardar solo mis cuentas* (state solo-cuentas) keeps the detected accounts, dismisses every movement (recoverable in Movimientos que quitaste) and continues to Tus saldos de hoy, like Guardar. Tus saldos follows whenever the scan found an account, even with nothing saved.",
       "states": [
         {
           "id": "default",
@@ -974,6 +974,11 @@
           "id": "salir",
           "label": "Salir sin guardar",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo/states/salir.png"
+        },
+        {
+          "id": "solo-cuentas",
+          "label": "Guardar solo mis cuentas",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo/states/solo-cuentas.png"
         }
       ],
       "ctas": [
@@ -1069,6 +1074,18 @@
           "to": "system:sheet",
           "note": "Opens the same \"¿A cuál de tus cuentas?\" sheet as 02-inicio/por-revisar#elegir-cuenta; the account picked is applied on Guardar (transfer, or card payment when it is a card), so the question doesn't come back in Por revisar. Closing the sheet leaves the question unanswered.",
           "type": "system"
+        },
+        {
+          "label": "Guardar solo mis cuentas",
+          "to": "self",
+          "note": "Opens solo-cuentas (decision 0015).",
+          "type": "self"
+        },
+        {
+          "label": "Guardar solo mis cuentas (confirmación)",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+          "note": "Dismisses every movement of the review (never counted, recoverable), keeps the accounts and opens Tus saldos de hoy. Volver closes the sheet.",
+          "type": "link"
         }
       ],
       "children": []
@@ -1077,7 +1094,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Tus saldos de hoy",
-      "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), una-cuenta-efectivo (Corregir saldo for Efectivo, owner 2026-12-16, audit D-B-38: the typed cash becomes its balance as said today; no statement import, no sobregiro, and it can't be left empty: Guardar saldo stays disabled with \"Escribe cuánto tienes\"), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\" Card statements with installment rows (decision 0012): the debt stays the statement's Pago total; the banner and the card row add \"Además, {monto} en cuotas que tu banco aún no te cobra\" (shown apart, never summed), name the purchases a cuotas found, and say when stated interest was recorded as a Gasto · Bancos y créditos.",
+      "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), una-cuenta-efectivo (Corregir saldo for Efectivo, owner 2026-12-16, audit D-B-38: the typed cash becomes its balance as said today; no statement import, no sobregiro, and it can't be left empty: Guardar saldo stays disabled with \"Escribe cuánto tienes\"), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\" Card statements with installment rows (decision 0012): the debt stays the statement's Pago total; the banner and the card row add \"Además, {monto} en cuotas que tu banco aún no te cobra\" (shown apart, never summed), name the purchases a cuotas found, and say when stated interest was recorded as a Gasto · Bancos y créditos. Decision 0015: every saved figure is kept as a checkpoint (a new one never erases an older one); state extracto-viejo: a statement dated more than 7 days before the first day Luca read isn't prefilled or counted (*Extracto del {fecha}: muy viejo* + warning), the user types today's. After a scan, this screen opens whenever the scan found an account, even if no movement was saved (Guardar solo mis cuentas).",
       "states": [
         {
           "id": "default",
@@ -1108,6 +1125,11 @@
           "id": "saldo-negativo",
           "label": "Saldo negativo",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/saldo-negativo.png"
+        },
+        {
+          "id": "extracto-viejo",
+          "label": "Extracto muy viejo",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/extracto-viejo.png"
         }
       ],
       "ctas": [
@@ -2314,7 +2336,7 @@
       "id": "03-movimientos/agregar-movimiento",
       "parent": "03-movimientos",
       "title": "Agregar movimiento",
-      "summary": "Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path.",
+      "summary": "Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path. Decision 0015 (state antes-del-saldo): when the chosen date is before the account's last confirmed balance, an info note says \"Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio.\" The movement still counts in Estadísticas and budgets.",
       "states": [
         {
           "id": "default",
@@ -2355,6 +2377,11 @@
           "id": "salir-sin-guardar",
           "label": "Salir sin guardar",
           "png": "03-movimientos/agregar-movimiento/states/salir-sin-guardar.png"
+        },
+        {
+          "id": "antes-del-saldo",
+          "label": "Fecha antes del saldo confirmado",
+          "png": "03-movimientos/agregar-movimiento/states/antes-del-saldo.png"
         }
       ],
       "ctas": [
@@ -4061,7 +4088,7 @@
       "id": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
       "parent": "06-perfil/cuentas-y-fuentes",
       "title": "Detalle de cuenta",
-      "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove. Efectivo (state efectivo) has Ver movimientos and Corregir saldo (owner 2026-12-16, audit D-B-38), nothing to organize. An account added by hand (cuenta-a-mano) reads \"{Tipo} · Agregada a mano\" and organizes with Editar cuenta (name, type, bank; editar-cuenta) and Eliminar cuenta while it has no movements, or Dejar de seguir esta cuenta (decision 0009) once it has some; Unir con otra cuenta appears when a detected account of the same bank and kind exists.",
+      "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove. Efectivo (state efectivo) has Ver movimientos and Corregir saldo (owner 2026-12-16, audit D-B-38), nothing to organize. An account added by hand (cuenta-a-mano) reads \"{Tipo} · Agregada a mano\" and organizes with Editar cuenta (name, type, bank; editar-cuenta) and Eliminar cuenta while it has no movements, or Dejar de seguir esta cuenta (decision 0009) once it has some; Unir con otra cuenta appears when a detected account of the same bank and kind exists. Decision 0015: *Cómo llegamos a este saldo* (state como-llegamos) explains today's balance as the last confirmed balance (checkpoint: Lo dijiste / Extracto / Certificado / Saldo inicial) + the movements since, and each earlier pair of checkpoints as what Luca saw vs what the balances say, with the gap labelled *Lo que Luca no vio* (computed, never spending). Figures add up: $1.250.000 − $69.500 = $1.180.500; $980.000 + $310.000 = $1.290.000 vs $1.250.000 → −$40.000.",
       "states": [
         {
           "id": "default",
@@ -4107,6 +4134,11 @@
           "id": "cuenta-editada",
           "label": "Cuenta editada",
           "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/cuenta-editada.png"
+        },
+        {
+          "id": "como-llegamos",
+          "label": "Cómo llegamos a este saldo",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/como-llegamos.png"
         }
       ],
       "ctas": [
@@ -4180,6 +4212,18 @@
           "label": "Eliminar cuenta",
           "to": "06-perfil/cuentas-y-fuentes",
           "note": "State cuenta-a-mano, only while the account has no movements: deletes it at once (nothing else is lost) and lands on Cuentas y fuentes, state cuenta-eliminada, with \"Eliminaste {nombre} · Deshacer\" (8 s; brings it back with its balance and a goal's link). With movements the row is Dejar de seguir esta cuenta (dejar-de-seguir), as for detected accounts.",
+          "type": "link"
+        },
+        {
+          "label": "Cómo llegamos a este saldo",
+          "to": "self",
+          "note": "Opens como-llegamos (decision 0015). Shown when the account has a balance.",
+          "type": "self"
+        },
+        {
+          "label": "23 movimientos desde entonces",
+          "to": "03-movimientos",
+          "note": "Movimientos filtered to this account from the checkpoint's moment to today (P3). The rows of earlier periods open the same list for their dates.",
           "type": "link"
         }
       ],

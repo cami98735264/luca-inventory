@@ -1,6 +1,6 @@
 # 0005. Real balances and the review queue
 
-- **Status:** Accepted by the owner on 2026-12-15 (balances, including certificates and statements); the review queue follows from 0004.
+- **Status:** Accepted by the owner on 2026-12-15 (balances, including certificates and statements); the review queue follows from 0004. §1 refined by [0015](0015-balance-checkpoints.md) (recorded 2026-12-16, owner review pending): one anchor per account becomes a history of checkpoints.
 - **Affects:** Inicio, first scan, new screens `02-inicio/por-revisar` and `01-bienvenida/elegir-cuenta/conectar-fuentes/saldos`, the data model (account balance anchor), `luca-app` (`@luca/db`, `@luca/app`).
 
 ## Context
@@ -63,3 +63,6 @@ Drafts still count in no total, and now the screens say so: Movimientos lists th
 
 ## Addendum (owner 2026-12-16): Efectivo and accounts added by hand (audit D-B-38)
 *Corregir saldo* also works for Efectivo (Tus saldos state `una-cuenta-efectivo`): the typed amount becomes Efectivo's anchor dated now, so its balance stops being opening balance + every movement and counts only what comes after. An account added by hand starts with a `user` anchor dated the moment it was added. Details in [0009](0009-organizing-detected-accounts.md) (addendum of 2026-12-16).
+
+## Addendum (2026-12-16): anchors become checkpoints ([0015](0015-balance-checkpoints.md), owner review pending)
+The owner reported that balances looked frozen and detached from the movements. Reproduced on his real alerts and statements: his main account (Lulo) has no statement, so it stayed out of Saldo total; movements dated before an anchor were ignored without a word; Efectivo added every imported ATM withdrawal ($900.500 he doesn't have); a 2025 statement counted as today. [0015](0015-balance-checkpoints.md) keeps every confirmed balance as a checkpoint, computes the gap between two of them as *Lo que Luca no vio*, explains movements before the last checkpoint, ignores statements older than what Luca read, gives Efectivo a *Saldo inicial*, and always opens Tus saldos after a scan that found accounts. The rules of this decision (never invent, "—", *Sin contar*) stay.

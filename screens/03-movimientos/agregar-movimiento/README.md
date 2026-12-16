@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Movimientos](../) › **Agregar movimiento**
 
-> Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path.
+> Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path. Decision 0015 (state antes-del-saldo): when the chosen date is before the account's last confirmed balance, an info note says "Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio." The movement still counts in Estadísticas and budgets.
 
 - **Screen id:** `03-movimientos/agregar-movimiento`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -21,6 +21,7 @@
 | `prestamo-fiado` | Préstamo: fiado | <img src="states/prestamo-fiado.png" width="160" alt="Agregar movimiento: Préstamo: fiado"> |
 | `elegir-fecha` | Fecha (calendario) | <img src="states/elegir-fecha.png" width="160" alt="Agregar movimiento: Fecha (calendario)"> |
 | `salir-sin-guardar` | Salir sin guardar | <img src="states/salir-sin-guardar.png" width="160" alt="Agregar movimiento: Salir sin guardar"> |
+| `antes-del-saldo` | Fecha antes del saldo confirmado | <img src="states/antes-del-saldo.png" width="160" alt="Agregar movimiento: Fecha antes del saldo confirmado"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Agregar movimiento, modo oscuro">
 
