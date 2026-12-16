@@ -12,7 +12,9 @@ Entry point: the coral **voice button** in the centre of the tab bar, available 
 - Send → the reader makes drafts → Revisión. Text it can't read at all → *no-entendi*: _"No te entendí bien"_, says what it couldn't find (amount, what happened), shows an example, and offers "Escribirlo de nuevo" (keeps the text) or "Agregarlo a mano".
 - With an AI engine set, the reader still runs first; only sentences it can't finish go to the provider (after consent).
 
-### A1. Voice capture (`04-cuentale#escuchando`, only with a voice engine)
+### A1. Voice capture (`04-cuentale#escuchando`)
+
+- **Engine (decision 0011 addendum, 2026-12-17):** Android's speech recognizer (es-CO) turns speech into text for Luca's reader. On-device Spanish when available (*Voz en tu celular*); otherwise Google's dictation after the one-time `#voz-google` sheet (*Dictado de Google*). Luca never stores audio. Phones without a recognizer stay text-only; the empty text box shows a mic (`#escribiendo-vacio`).
 
 - Full-screen **Forest** surface (`voice-capture-surface`), so it feels like a distinct "conversation mode".
 - Top: close (X), and the active engine as a small label ("Lector de Luca · sin IA" while typing with no AI; "IA en tu celular" once a voice engine exists), tappable to change it.
