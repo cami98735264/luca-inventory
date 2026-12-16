@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Presupuestos y metas](../) › **Nueva meta**
 
-> Create a savings goal: name, target, date, where the money is kept; Luca computes the monthly amount needed.
+> Create or edit a savings goal: ¿Para qué ahorras? (up to 40 characters; error "Escribe para qué ahorras"), Ícono (12 choices in a 6 × 2 grid of 44 pt radio buttons with Spanish labels: Alcancía piggy-bank — the default —, Viaje plane, Emergencias umbrella, Casa house, Carro car, Estudio graduation-cap, Tecnología laptop, Regalo gift, Salud heart-pulse, Bebé baby, Mascota paw-print, Celebración party-popper; shown on the goal card), ¿Cuánto necesitas?, ¿Para cuándo? (this month up to 5 years ahead; editing keeps a past month choosable), ¿Dónde la guardas? (a followed money account or pocket, never a credit card — its known balance is the progress — or "Lo anoto yo en Luca": progress is what the user notes in Lo que has guardado). The sheet lists each account with "Tienes {saldo}" or "Sin saldo todavía". Insight: "Necesitas ahorrar {mensual} al mes para llegar a tiempo." (what is left ÷ months left, rounded up to $1.000; "este mes" when the month is the current one) followed by "Ya cuenta lo que tienes en {cuenta} ({saldo})." when the balance is known, "Aún no sabemos el saldo de {cuenta}: cuando lo agregues, Luca lo descuenta." when it isn't, or "Cada vez que guardes, toca la meta y anótalo." for Lo anoto yo; when the balance already covers the target: "Ya tienes {saldo} en {cuenta}: llegaste a tu meta." Example (15 dic 2026): $3.000.000 for Junio 2027 = 6 months, $2.500.000 left after the $500.000 in Bolsillo Viaje ÷ 6 = $416.667 → $417.000. Opened from Editar meta the same form reads "Editar meta" with "Guardar cambios"; changing where the money is kept restarts the pace (A este ritmo) from that account's balance today. Leaving with changes (X or Android back) asks first.
 
 - **Screen id:** `06-perfil/presupuestos-y-metas/nueva-meta`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -13,7 +13,11 @@
 
 | State | What it shows | Render |
 | --- | --- | --- |
-| `default` | Formulario | <img src="states/default.png" width="160" alt="Nueva meta: Formulario"> |
+| `default` | Formulario (con cuenta) | <img src="states/default.png" width="160" alt="Nueva meta: Formulario (con cuenta)"> |
+| `donde-la-guardas` | ¿Dónde la guardas? (Lo anoto yo) | <img src="states/donde-la-guardas.png" width="160" alt="Nueva meta: ¿Dónde la guardas? (Lo anoto yo)"> |
+| `lo-anoto-yo` | Sin cuenta: Lo anoto yo en Luca | <img src="states/lo-anoto-yo.png" width="160" alt="Nueva meta: Sin cuenta: Lo anoto yo en Luca"> |
+| `editar` | Editar meta | <img src="states/editar.png" width="160" alt="Nueva meta: Editar meta"> |
+| `salir-sin-guardar` | Salir sin guardar | <img src="states/salir-sin-guardar.png" width="160" alt="Nueva meta: Salir sin guardar"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Nueva meta, modo oscuro">
 
@@ -21,5 +25,11 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Crear meta | Back to the previous screen | ← back |  |
-| Cerrar | Back to the previous screen | ← back |  |
+| Ícono | Changes state on this same screen | ↻ state | Radio group; the chosen icon gets the primary-soft fill and a 2 px primary-strong ring (not colour alone: aria-checked). |
+| ¿Dónde la guardas? | Changes state on this same screen | ↻ state | Shows donde-la-guardas. |
+| Lo anoto yo en Luca | Changes state on this same screen | ↻ state | Shows lo-anoto-yo. |
+| Crear meta | [Presupuestos y metas](../) | ↪ link | Saves and opens Metas with the toast "Creaste tu meta {nombre}". Disabled until every field is filled, with the reason of the first missing one ("Escribe para qué ahorras", "Escribe cuánto necesitas", "Elige para cuándo", "Elige dónde la guardas"). |
+| Guardar cambios | [Presupuestos y metas](../) | ↪ link | From editar: saves and goes back with the toast "Guardaste los cambios". |
+| Cerrar | Changes state on this same screen | ↻ state | With changes shows salir-sin-guardar ("¿Salir sin guardar?" + "La meta no se crea." or, editing, "Los cambios que hiciste no se guardan."); without changes goes back. |
+| Salir sin guardar | Back to the previous screen | ← back | Destructive button in the confirm sheet. |
+| Seguir editando | Changes state on this same screen | ↻ state | Closes the confirm sheet. Shows default. |

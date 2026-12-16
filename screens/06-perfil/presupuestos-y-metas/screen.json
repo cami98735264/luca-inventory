@@ -1,18 +1,50 @@
 {
   "title": "Presupuestos y metas",
-  "summary": "Budgets per category with pace and overspend (warning, never error), and savings goals with projections.",
+  "summary": "Budgets per category (one per expense category, per week or month) and savings goals. A budget's spent amount is that category's bar in Estadísticas for the current period, with the same rules (confirmed movements of followed accounts, refunds subtract, card purchases on the purchase date, no transfers between your accounts, loans or card payments), so both screens always agree; the caption under the list says so. STATUS RULE for the line under each budget, first match wins (pct = round(spent ÷ limit × 100); elapsed = share of the period gone by, today included; n = days left, today included, \"1 día\"/\"n días\"): (1) spent > limit → \"Te pasaste por {spent − limit}\" in warning colour with a triangle icon, bar full in warning (a warning, never an error); (2) the alert is on and pct ≥ its threshold (80 %) → \"Vas en el {pct} %: te quedan {limit − spent} para {n} días\" in ink with a warning-coloured bell icon (this is the mark Avisarme al 80 % promises); (3) pct > elapsed + 15 → \"Te quedan {limit − spent} para {n} días\" (muted); (4) otherwise \"Vas bien: {pct} % a {comienzo | mitad | final} de {mes | semana}\" (comienzo while elapsed ≤ 33 %, mitad ≤ 66 %, final after). Example on 15 dic: 48 % of December gone, 17 days left; Mercado 72 % > 63 → rule 3, Comida fuera 54 % → rule 4, Compras 82 % → rule 2. Goals: saved = the linked account's known balance (decision 0005) or, for a goal kept with \"Lo anoto yo en Luca\", the sum of what the user noted. GOAL SUBTITLE RULE, first match wins: balance unknown → \"{cuenta} · agrega su saldo para ver cuánto llevas\", the amount reads \"—\" and no bar is drawn (an empty bar would claim $0, P7); reached → \"Ya llegaste a tu meta\" (brand ink, check icon); target month over → \"Ya pasó {mes año}: te faltan {resto}\" (no blame; Editar meta moves the date); 28+ days of history and money came in → \"A este ritmo, la cumples en {mes}\" (\"{mes} de {año}\" beyond 12 months); otherwise \"{cuenta}\" or \"Para {mes año}\", then \" · {mensual} al mes\" (what is left ÷ months left, rounded up to $1.000). Every card has a ⋮ button (aria-label \"Opciones del presupuesto de {categoría}\" / \"Opciones de la meta {nombre}\", 44 pt target) opening a sheet with Editar / Borrar; Borrar acts at once with an 8 s Deshacer toast (P2), and Android back closes the sheet first (P6). The form screens confirm on return with a toast (\"Creaste tu presupuesto de {categoría}\", \"Creaste tu meta {nombre}\", \"Guardaste los cambios\"). Figures match 05-estadisticas (Diciembre 2026) and 06-perfil/cuentas-y-fuentes (Lulo Bank · Bolsillo Viaje $500.000). Not defined yet: taking money out of a goal kept by hand (the data model accepts a negative entry; the sheet only adds).",
   "states": [
     {
       "id": "presupuestos",
       "label": "Presupuestos"
     },
     {
-      "id": "metas",
-      "label": "Metas"
+      "id": "opciones-presupuesto",
+      "label": "Opciones de un presupuesto"
+    },
+    {
+      "id": "presupuesto-borrado",
+      "label": "Presupuesto borrado (Deshacer)"
     },
     {
       "id": "vacio",
       "label": "Sin presupuestos"
+    },
+    {
+      "id": "metas",
+      "label": "Metas"
+    },
+    {
+      "id": "metas-casos",
+      "label": "Metas: sin saldo, cumplida y vencida"
+    },
+    {
+      "id": "opciones-meta",
+      "label": "Opciones de una meta"
+    },
+    {
+      "id": "meta-borrada",
+      "label": "Meta borrada (Deshacer)"
+    },
+    {
+      "id": "lo-que-has-guardado",
+      "label": "Lo que has guardado (meta sin cuenta)"
+    },
+    {
+      "id": "anotacion-borrada",
+      "label": "Anotación borrada (Deshacer)"
+    },
+    {
+      "id": "metas-vacio",
+      "label": "Sin metas"
     }
   ],
   "ctas": [
@@ -21,18 +53,102 @@
       "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto"
     },
     {
+      "label": "Crear mi primer presupuesto",
+      "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto"
+    },
+    {
       "label": "Nueva meta",
       "to": "06-perfil/presupuestos-y-metas/nueva-meta"
     },
     {
+      "label": "Crear mi primera meta",
+      "to": "06-perfil/presupuestos-y-metas/nueva-meta",
+      "note": "From metas-vacio (\"Aún no tienes metas. Dile a Luca para qué ahorras y para cuándo, y te dice cuánto guardar cada mes.\")."
+    },
+    {
       "label": "Presupuesto (tarjeta)",
       "to": "03-movimientos",
-      "note": "Movements of that category this period."
+      "note": "Movements of that category this period (the ones behind the spent amount, P3)."
+    },
+    {
+      "label": "Opciones del presupuesto (⋮)",
+      "to": "self",
+      "note": "Shows opciones-presupuesto: sheet \"Presupuesto de {categoría}\" with Editar presupuesto, Borrar presupuesto, the line \"Borrarlo no toca tus movimientos.\" and Cancelar."
+    },
+    {
+      "label": "Editar presupuesto",
+      "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
+      "note": "Opens the same form in state editar (title \"Editar presupuesto\", button \"Guardar cambios\")."
+    },
+    {
+      "label": "Borrar presupuesto",
+      "to": "self",
+      "note": "Deletes at once, no confirm: shows presupuesto-borrado with the toast \"Borraste el presupuesto de {categoría}\" · Deshacer (8 s). Movements are not touched."
+    },
+    {
+      "label": "Meta con cuenta (tarjeta)",
+      "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
+      "note": "A goal linked to an account with a known balance opens that account (its balance is the saved amount, P3)."
+    },
+    {
+      "label": "Meta sin saldo (tarjeta)",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "A goal whose account balance is unknown opens Tus saldos to add it (metas-casos, Carro)."
+    },
+    {
+      "label": "Meta anotada a mano (tarjeta)",
+      "to": "self",
+      "note": "A goal kept with Lo anoto yo en Luca shows lo-que-has-guardado."
+    },
+    {
+      "label": "Opciones de la meta (⋮)",
+      "to": "self",
+      "note": "Shows opciones-meta: sheet \"{nombre}\" with Anotar lo que guardaste (only for goals kept by hand), Editar meta, Borrar meta, the line \"Borrarla no mueve tu plata ni toca tus movimientos.\" plus, for goals kept by hand, \"Lo que anotaste se borra con ella.\", and Cancelar."
+    },
+    {
+      "label": "Anotar lo que guardaste",
+      "to": "self",
+      "note": "Shows lo-que-has-guardado."
+    },
+    {
+      "label": "Editar meta",
+      "to": "06-perfil/presupuestos-y-metas/nueva-meta",
+      "note": "Opens the same form in state editar (title \"Editar meta\", button \"Guardar cambios\")."
+    },
+    {
+      "label": "Borrar meta",
+      "to": "self",
+      "note": "Deletes the goal and what was noted toward it at once: shows meta-borrada with the toast \"Borraste la meta {nombre}\" · Deshacer (8 s), which restores both. Money in the linked account is not touched."
+    },
+    {
+      "label": "Anotar",
+      "to": "self",
+      "note": "In Lo que has guardado (\"Para {meta}. Anota cada vez que guardes plata para esta meta.\", field \"¿Cuánto guardaste hoy?\", number pad, formatted as you type). Adds the amount dated today, clears the field and shows the toast \"Anotaste {monto} en {meta}\"; the list and the card update. Disabled with the reason \"Escribe cuánto guardaste\" while empty. With nothing noted the list reads \"Todavía no has anotado nada.\"."
+    },
+    {
+      "label": "Borrar anotación (papelera)",
+      "to": "self",
+      "note": "Each row (date as Hoy / Ayer / 3 dic, amount) has a trash button labelled \"Borrar {monto} del {fecha}\". Deletes at once and shows anotacion-borrada: toast \"Borraste lo que anotaste\" · Deshacer (8 s), shown above the sheet."
+    },
+    {
+      "label": "Listo",
+      "to": "self",
+      "note": "Closes Lo que has guardado (as do Android back and tapping outside). Shows metas."
+    },
+    {
+      "label": "Deshacer",
+      "to": "self",
+      "note": "Restores what was just deleted (budget, goal with its notes, or one note) with its original id and dates."
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "Closes the options sheet."
     },
     {
       "label": "Presupuestos / Metas",
       "to": "self",
-      "note": "Segmented control switches state."
+      "note": "Segmented control (tabs) switches state; opened with ?tab=metas from a goal notice it starts on Metas."
     },
     {
       "label": "Volver",
@@ -42,5 +158,33 @@
   "render": {
     "height": 900,
     "schemes": false
-  }
+  },
+  "prototype": [
+    { "state": "presupuestos", "selector": ".kebab", "go": "state:opciones-presupuesto" },
+    { "state": "presupuestos", "match": "Metas", "go": "state:metas" },
+    { "state": "opciones-presupuesto", "match": "Editar presupuesto", "go": "06-perfil/presupuestos-y-metas/nuevo-presupuesto#editar" },
+    { "state": "opciones-presupuesto", "match": "Borrar presupuesto", "go": "state:presupuesto-borrado" },
+    { "state": "opciones-presupuesto", "match": "Cancelar", "go": "state:presupuestos" },
+    { "state": "presupuesto-borrado", "selector": ".toast .undo", "go": "state:presupuestos" },
+    { "state": "vacio", "match": "Metas", "go": "state:metas-vacio" },
+    { "state": "metas", "selector": ".kebab", "go": "state:opciones-meta" },
+    { "state": "metas", "selector": ".goal-manual", "go": "state:lo-que-has-guardado" },
+    { "state": "metas", "selector": ".goal-account", "go": "06-perfil/cuentas-y-fuentes/detalle-cuenta" },
+    { "state": "metas", "match": "Presupuestos", "go": "state:presupuestos" },
+    { "state": "metas-casos", "selector": ".goal-unknown", "go": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos" },
+    { "state": "metas-casos", "selector": ".kebab", "go": "state:opciones-meta" },
+    { "state": "metas-casos", "match": "Presupuestos", "go": "state:presupuestos" },
+    { "state": "opciones-meta", "match": "Anotar lo que guardaste", "go": "state:lo-que-has-guardado" },
+    { "state": "opciones-meta", "match": "Editar meta", "go": "06-perfil/presupuestos-y-metas/nueva-meta#editar" },
+    { "state": "opciones-meta", "match": "Borrar meta", "go": "state:meta-borrada" },
+    { "state": "opciones-meta", "match": "Cancelar", "go": "state:metas" },
+    { "state": "meta-borrada", "selector": ".toast .undo", "go": "state:metas" },
+    { "state": "meta-borrada", "selector": ".goal-account", "go": "06-perfil/cuentas-y-fuentes/detalle-cuenta" },
+    { "state": "lo-que-has-guardado", "selector": ".sheet .del", "go": "state:anotacion-borrada" },
+    { "state": "lo-que-has-guardado", "match": "Listo", "go": "state:metas" },
+    { "state": "lo-que-has-guardado", "match": "Anotar", "go": "toast:Anotaste $150.000 en Fondo de emergencia" },
+    { "state": "anotacion-borrada", "selector": ".toast .undo", "go": "state:lo-que-has-guardado" },
+    { "state": "anotacion-borrada", "match": "Listo", "go": "state:metas" },
+    { "state": "metas-vacio", "match": "Presupuestos", "go": "state:vacio" }
+  ]
 }

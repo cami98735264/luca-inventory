@@ -97,8 +97,9 @@ movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amo
                                        -- pending_review/scan_id: first-scan review, dismissed = left out, never re-imported (decisions/0006)
 category(…)  category_rule(…)          -- see decisions/0002
 loan(…)                                -- see decisions/0001
-budget(id, category_id, period: month, limit_cents)
-goal(id, name, target_cents, account_id?, due_on?)
+budget(id, category_id, period: week|month, limit_cents, alert_pct?)   -- one per expense category (checked on save); spent = Estadísticas
+goal(id, name, icon, target_cents, target_month, account_id?, start_cents?)   -- saved = account balance, else Σ goal_contribution
+goal_contribution(id, goal_id, amount_cents, occurred_at)                   -- "Lo anoto yo en Luca"
 setting(key, value)                    -- appearance, scheme, AI choice, notifications
 outbox(seq, record_table, record_id, op, hlc)   -- account mode only
 alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subject?, text, received_at,

@@ -3428,7 +3428,7 @@
       "id": "06-perfil/presupuestos-y-metas",
       "parent": "06-perfil",
       "title": "Presupuestos y metas",
-      "summary": "Budgets per category with pace and overspend (warning, never error), and savings goals with projections.",
+      "summary": "Budgets per category (one per expense category, per week or month) and savings goals. A budget's spent amount is that category's bar in Estadísticas for the current period, with the same rules (confirmed movements of followed accounts, refunds subtract, card purchases on the purchase date, no transfers between your accounts, loans or card payments), so both screens always agree; the caption under the list says so. STATUS RULE for the line under each budget, first match wins (pct = round(spent ÷ limit × 100); elapsed = share of the period gone by, today included; n = days left, today included, \"1 día\"/\"n días\"): (1) spent > limit → \"Te pasaste por {spent − limit}\" in warning colour with a triangle icon, bar full in warning (a warning, never an error); (2) the alert is on and pct ≥ its threshold (80 %) → \"Vas en el {pct} %: te quedan {limit − spent} para {n} días\" in ink with a warning-coloured bell icon (this is the mark Avisarme al 80 % promises); (3) pct > elapsed + 15 → \"Te quedan {limit − spent} para {n} días\" (muted); (4) otherwise \"Vas bien: {pct} % a {comienzo | mitad | final} de {mes | semana}\" (comienzo while elapsed ≤ 33 %, mitad ≤ 66 %, final after). Example on 15 dic: 48 % of December gone, 17 days left; Mercado 72 % > 63 → rule 3, Comida fuera 54 % → rule 4, Compras 82 % → rule 2. Goals: saved = the linked account's known balance (decision 0005) or, for a goal kept with \"Lo anoto yo en Luca\", the sum of what the user noted. GOAL SUBTITLE RULE, first match wins: balance unknown → \"{cuenta} · agrega su saldo para ver cuánto llevas\", the amount reads \"—\" and no bar is drawn (an empty bar would claim $0, P7); reached → \"Ya llegaste a tu meta\" (brand ink, check icon); target month over → \"Ya pasó {mes año}: te faltan {resto}\" (no blame; Editar meta moves the date); 28+ days of history and money came in → \"A este ritmo, la cumples en {mes}\" (\"{mes} de {año}\" beyond 12 months); otherwise \"{cuenta}\" or \"Para {mes año}\", then \" · {mensual} al mes\" (what is left ÷ months left, rounded up to $1.000). Every card has a ⋮ button (aria-label \"Opciones del presupuesto de {categoría}\" / \"Opciones de la meta {nombre}\", 44 pt target) opening a sheet with Editar / Borrar; Borrar acts at once with an 8 s Deshacer toast (P2), and Android back closes the sheet first (P6). The form screens confirm on return with a toast (\"Creaste tu presupuesto de {categoría}\", \"Creaste tu meta {nombre}\", \"Guardaste los cambios\"). Figures match 05-estadisticas (Diciembre 2026) and 06-perfil/cuentas-y-fuentes (Lulo Bank · Bolsillo Viaje $500.000). Not defined yet: taking money out of a goal kept by hand (the data model accepts a negative entry; the sheet only adds).",
       "states": [
         {
           "id": "presupuestos",
@@ -3436,14 +3436,54 @@
           "png": "06-perfil/presupuestos-y-metas/states/presupuestos.png"
         },
         {
-          "id": "metas",
-          "label": "Metas",
-          "png": "06-perfil/presupuestos-y-metas/states/metas.png"
+          "id": "opciones-presupuesto",
+          "label": "Opciones de un presupuesto",
+          "png": "06-perfil/presupuestos-y-metas/states/opciones-presupuesto.png"
+        },
+        {
+          "id": "presupuesto-borrado",
+          "label": "Presupuesto borrado (Deshacer)",
+          "png": "06-perfil/presupuestos-y-metas/states/presupuesto-borrado.png"
         },
         {
           "id": "vacio",
           "label": "Sin presupuestos",
           "png": "06-perfil/presupuestos-y-metas/states/vacio.png"
+        },
+        {
+          "id": "metas",
+          "label": "Metas",
+          "png": "06-perfil/presupuestos-y-metas/states/metas.png"
+        },
+        {
+          "id": "metas-casos",
+          "label": "Metas: sin saldo, cumplida y vencida",
+          "png": "06-perfil/presupuestos-y-metas/states/metas-casos.png"
+        },
+        {
+          "id": "opciones-meta",
+          "label": "Opciones de una meta",
+          "png": "06-perfil/presupuestos-y-metas/states/opciones-meta.png"
+        },
+        {
+          "id": "meta-borrada",
+          "label": "Meta borrada (Deshacer)",
+          "png": "06-perfil/presupuestos-y-metas/states/meta-borrada.png"
+        },
+        {
+          "id": "lo-que-has-guardado",
+          "label": "Lo que has guardado (meta sin cuenta)",
+          "png": "06-perfil/presupuestos-y-metas/states/lo-que-has-guardado.png"
+        },
+        {
+          "id": "anotacion-borrada",
+          "label": "Anotación borrada (Deshacer)",
+          "png": "06-perfil/presupuestos-y-metas/states/anotacion-borrada.png"
+        },
+        {
+          "id": "metas-vacio",
+          "label": "Sin metas",
+          "png": "06-perfil/presupuestos-y-metas/states/metas-vacio.png"
         }
       ],
       "ctas": [
@@ -3453,20 +3493,121 @@
           "type": "child"
         },
         {
+          "label": "Crear mi primer presupuesto",
+          "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
+          "type": "child"
+        },
+        {
           "label": "Nueva meta",
           "to": "06-perfil/presupuestos-y-metas/nueva-meta",
           "type": "child"
         },
         {
+          "label": "Crear mi primera meta",
+          "to": "06-perfil/presupuestos-y-metas/nueva-meta",
+          "note": "From metas-vacio (\"Aún no tienes metas. Dile a Luca para qué ahorras y para cuándo, y te dice cuánto guardar cada mes.\").",
+          "type": "child"
+        },
+        {
           "label": "Presupuesto (tarjeta)",
           "to": "03-movimientos",
-          "note": "Movements of that category this period.",
+          "note": "Movements of that category this period (the ones behind the spent amount, P3).",
           "type": "link"
+        },
+        {
+          "label": "Opciones del presupuesto (⋮)",
+          "to": "self",
+          "note": "Shows opciones-presupuesto: sheet \"Presupuesto de {categoría}\" with Editar presupuesto, Borrar presupuesto, the line \"Borrarlo no toca tus movimientos.\" and Cancelar.",
+          "type": "self"
+        },
+        {
+          "label": "Editar presupuesto",
+          "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
+          "note": "Opens the same form in state editar (title \"Editar presupuesto\", button \"Guardar cambios\").",
+          "type": "child"
+        },
+        {
+          "label": "Borrar presupuesto",
+          "to": "self",
+          "note": "Deletes at once, no confirm: shows presupuesto-borrado with the toast \"Borraste el presupuesto de {categoría}\" · Deshacer (8 s). Movements are not touched.",
+          "type": "self"
+        },
+        {
+          "label": "Meta con cuenta (tarjeta)",
+          "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
+          "note": "A goal linked to an account with a known balance opens that account (its balance is the saved amount, P3).",
+          "type": "link"
+        },
+        {
+          "label": "Meta sin saldo (tarjeta)",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+          "note": "A goal whose account balance is unknown opens Tus saldos to add it (metas-casos, Carro).",
+          "type": "link"
+        },
+        {
+          "label": "Meta anotada a mano (tarjeta)",
+          "to": "self",
+          "note": "A goal kept with Lo anoto yo en Luca shows lo-que-has-guardado.",
+          "type": "self"
+        },
+        {
+          "label": "Opciones de la meta (⋮)",
+          "to": "self",
+          "note": "Shows opciones-meta: sheet \"{nombre}\" with Anotar lo que guardaste (only for goals kept by hand), Editar meta, Borrar meta, the line \"Borrarla no mueve tu plata ni toca tus movimientos.\" plus, for goals kept by hand, \"Lo que anotaste se borra con ella.\", and Cancelar.",
+          "type": "self"
+        },
+        {
+          "label": "Anotar lo que guardaste",
+          "to": "self",
+          "note": "Shows lo-que-has-guardado.",
+          "type": "self"
+        },
+        {
+          "label": "Editar meta",
+          "to": "06-perfil/presupuestos-y-metas/nueva-meta",
+          "note": "Opens the same form in state editar (title \"Editar meta\", button \"Guardar cambios\").",
+          "type": "child"
+        },
+        {
+          "label": "Borrar meta",
+          "to": "self",
+          "note": "Deletes the goal and what was noted toward it at once: shows meta-borrada with the toast \"Borraste la meta {nombre}\" · Deshacer (8 s), which restores both. Money in the linked account is not touched.",
+          "type": "self"
+        },
+        {
+          "label": "Anotar",
+          "to": "self",
+          "note": "In Lo que has guardado (\"Para {meta}. Anota cada vez que guardes plata para esta meta.\", field \"¿Cuánto guardaste hoy?\", number pad, formatted as you type). Adds the amount dated today, clears the field and shows the toast \"Anotaste {monto} en {meta}\"; the list and the card update. Disabled with the reason \"Escribe cuánto guardaste\" while empty. With nothing noted the list reads \"Todavía no has anotado nada.\".",
+          "type": "self"
+        },
+        {
+          "label": "Borrar anotación (papelera)",
+          "to": "self",
+          "note": "Each row (date as Hoy / Ayer / 3 dic, amount) has a trash button labelled \"Borrar {monto} del {fecha}\". Deletes at once and shows anotacion-borrada: toast \"Borraste lo que anotaste\" · Deshacer (8 s), shown above the sheet.",
+          "type": "self"
+        },
+        {
+          "label": "Listo",
+          "to": "self",
+          "note": "Closes Lo que has guardado (as do Android back and tapping outside). Shows metas.",
+          "type": "self"
+        },
+        {
+          "label": "Deshacer",
+          "to": "self",
+          "note": "Restores what was just deleted (budget, goal with its notes, or one note) with its original id and dates.",
+          "type": "self"
+        },
+        {
+          "label": "Cancelar",
+          "to": "self",
+          "note": "Closes the options sheet.",
+          "type": "self"
         },
         {
           "label": "Presupuestos / Metas",
           "to": "self",
-          "note": "Segmented control switches state.",
+          "note": "Segmented control (tabs) switches state; opened with ?tab=metas from a goal notice it starts on Metas.",
           "type": "self"
         },
         {
@@ -3484,24 +3625,82 @@
       "id": "06-perfil/presupuestos-y-metas/nueva-meta",
       "parent": "06-perfil/presupuestos-y-metas",
       "title": "Nueva meta",
-      "summary": "Create a savings goal: name, target, date, where the money is kept; Luca computes the monthly amount needed.",
+      "summary": "Create or edit a savings goal: ¿Para qué ahorras? (up to 40 characters; error \"Escribe para qué ahorras\"), Ícono (12 choices in a 6 × 2 grid of 44 pt radio buttons with Spanish labels: Alcancía piggy-bank — the default —, Viaje plane, Emergencias umbrella, Casa house, Carro car, Estudio graduation-cap, Tecnología laptop, Regalo gift, Salud heart-pulse, Bebé baby, Mascota paw-print, Celebración party-popper; shown on the goal card), ¿Cuánto necesitas?, ¿Para cuándo? (this month up to 5 years ahead; editing keeps a past month choosable), ¿Dónde la guardas? (a followed money account or pocket, never a credit card — its known balance is the progress — or \"Lo anoto yo en Luca\": progress is what the user notes in Lo que has guardado). The sheet lists each account with \"Tienes {saldo}\" or \"Sin saldo todavía\". Insight: \"Necesitas ahorrar {mensual} al mes para llegar a tiempo.\" (what is left ÷ months left, rounded up to $1.000; \"este mes\" when the month is the current one) followed by \"Ya cuenta lo que tienes en {cuenta} ({saldo}).\" when the balance is known, \"Aún no sabemos el saldo de {cuenta}: cuando lo agregues, Luca lo descuenta.\" when it isn't, or \"Cada vez que guardes, toca la meta y anótalo.\" for Lo anoto yo; when the balance already covers the target: \"Ya tienes {saldo} en {cuenta}: llegaste a tu meta.\" Example (15 dic 2026): $3.000.000 for Junio 2027 = 6 months, $2.500.000 left after the $500.000 in Bolsillo Viaje ÷ 6 = $416.667 → $417.000. Opened from Editar meta the same form reads \"Editar meta\" with \"Guardar cambios\"; changing where the money is kept restarts the pace (A este ritmo) from that account's balance today. Leaving with changes (X or Android back) asks first.",
       "states": [
         {
           "id": "default",
-          "label": "Formulario",
+          "label": "Formulario (con cuenta)",
           "png": "06-perfil/presupuestos-y-metas/nueva-meta/states/default.png"
+        },
+        {
+          "id": "donde-la-guardas",
+          "label": "¿Dónde la guardas? (Lo anoto yo)",
+          "png": "06-perfil/presupuestos-y-metas/nueva-meta/states/donde-la-guardas.png"
+        },
+        {
+          "id": "lo-anoto-yo",
+          "label": "Sin cuenta: Lo anoto yo en Luca",
+          "png": "06-perfil/presupuestos-y-metas/nueva-meta/states/lo-anoto-yo.png"
+        },
+        {
+          "id": "editar",
+          "label": "Editar meta",
+          "png": "06-perfil/presupuestos-y-metas/nueva-meta/states/editar.png"
+        },
+        {
+          "id": "salir-sin-guardar",
+          "label": "Salir sin guardar",
+          "png": "06-perfil/presupuestos-y-metas/nueva-meta/states/salir-sin-guardar.png"
         }
       ],
       "ctas": [
         {
+          "label": "Ícono",
+          "to": "self",
+          "note": "Radio group; the chosen icon gets the primary-soft fill and a 2 px primary-strong ring (not colour alone: aria-checked).",
+          "type": "self"
+        },
+        {
+          "label": "¿Dónde la guardas?",
+          "to": "self",
+          "note": "Shows donde-la-guardas.",
+          "type": "self"
+        },
+        {
+          "label": "Lo anoto yo en Luca",
+          "to": "self",
+          "note": "Shows lo-anoto-yo.",
+          "type": "self"
+        },
+        {
           "label": "Crear meta",
-          "to": "back",
-          "type": "back"
+          "to": "06-perfil/presupuestos-y-metas",
+          "note": "Saves and opens Metas with the toast \"Creaste tu meta {nombre}\". Disabled until every field is filled, with the reason of the first missing one (\"Escribe para qué ahorras\", \"Escribe cuánto necesitas\", \"Elige para cuándo\", \"Elige dónde la guardas\").",
+          "type": "link"
+        },
+        {
+          "label": "Guardar cambios",
+          "to": "06-perfil/presupuestos-y-metas",
+          "note": "From editar: saves and goes back with the toast \"Guardaste los cambios\".",
+          "type": "link"
         },
         {
           "label": "Cerrar",
+          "to": "self",
+          "note": "With changes shows salir-sin-guardar (\"¿Salir sin guardar?\" + \"La meta no se crea.\" or, editing, \"Los cambios que hiciste no se guardan.\"); without changes goes back.",
+          "type": "self"
+        },
+        {
+          "label": "Salir sin guardar",
           "to": "back",
+          "note": "Destructive button in the confirm sheet.",
           "type": "back"
+        },
+        {
+          "label": "Seguir editando",
+          "to": "self",
+          "note": "Closes the confirm sheet. Shows default.",
+          "type": "self"
         }
       ],
       "children": []
@@ -3510,24 +3709,65 @@
       "id": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
       "parent": "06-perfil/presupuestos-y-metas",
       "title": "Nuevo presupuesto",
-      "summary": "Create a budget: category (prefilled when coming from an insight), amount, period, alert threshold. Shows last month as a reference.",
+      "summary": "Create or edit a budget: Categoría (prefilled when opened from an Inicio tip), Límite with last period's spending as a reference (\"El mes pasado gastaste $342.000 en domicilios.\" / \"La semana pasada …\", or \"El mes pasado no gastaste en {categoría}.\"), Cada Semana/Mes and Avisarme al 80 %. One budget per expense category: in the picker, categories that already have one stay listed but unavailable with \"Ya tiene presupuesto\" (muted text and icon, aria-disabled; not faded with opacity, which fails contrast), and the sheet says how to change those; a hidden category keeps its budget and stays listed while editing it. Opened from Editar presupuesto the same form reads \"Editar presupuesto\" with \"Guardar cambios\" (state editar). AVISARME AL 80 % — final copy \"Te avisamos al celular y lo marcamos aquí antes de que te pases.\"; the mark is the bell line in presupuestos-y-metas (rule 2 there). While budget notices to the phone are not built, the app shows only \"Lo marcamos aquí antes de que te pases.\" (no promise of a later feature); when Presupuestos is off in Preferencias de notificaciones it reads \"Tienes apagados los avisos de presupuestos; lo marcamos aquí antes de que te pases.\" Errors next to their field: \"Escribe un límite mayor que $0\"; the disabled button says why (\"Elige una categoría\" / \"Escribe el límite\"). Leaving with changes (X or Android back) asks first (salir-sin-guardar); without changes it just closes.",
       "states": [
         {
           "id": "default",
           "label": "Desde un insight (Domicilios)",
           "png": "06-perfil/presupuestos-y-metas/nuevo-presupuesto/states/default.png"
+        },
+        {
+          "id": "elegir-categoria",
+          "label": "Elegir categoría (Ya tiene presupuesto)",
+          "png": "06-perfil/presupuestos-y-metas/nuevo-presupuesto/states/elegir-categoria.png"
+        },
+        {
+          "id": "editar",
+          "label": "Editar presupuesto",
+          "png": "06-perfil/presupuestos-y-metas/nuevo-presupuesto/states/editar.png"
+        },
+        {
+          "id": "salir-sin-guardar",
+          "label": "Salir sin guardar",
+          "png": "06-perfil/presupuestos-y-metas/nuevo-presupuesto/states/salir-sin-guardar.png"
         }
       ],
       "ctas": [
         {
+          "label": "Categoría",
+          "to": "self",
+          "note": "Shows elegir-categoria: expense categories in the order of Categorías; choosing one closes the sheet and updates the reference under Límite.",
+          "type": "self"
+        },
+        {
           "label": "Crear presupuesto",
-          "to": "back",
-          "type": "back"
+          "to": "06-perfil/presupuestos-y-metas",
+          "note": "Saves and goes back to Presupuestos with the toast \"Creaste tu presupuesto de {categoría}\".",
+          "type": "link"
+        },
+        {
+          "label": "Guardar cambios",
+          "to": "06-perfil/presupuestos-y-metas",
+          "note": "From editar: saves and goes back with the toast \"Guardaste los cambios\".",
+          "type": "link"
         },
         {
           "label": "Cerrar",
+          "to": "self",
+          "note": "With changes shows salir-sin-guardar (\"¿Salir sin guardar?\" + \"El presupuesto no se crea.\" or, editing, \"Los cambios que hiciste no se guardan.\"); without changes goes back.",
+          "type": "self"
+        },
+        {
+          "label": "Salir sin guardar",
           "to": "back",
+          "note": "Destructive button in the confirm sheet.",
           "type": "back"
+        },
+        {
+          "label": "Seguir editando",
+          "to": "self",
+          "note": "Closes the confirm sheet (as does Android back). Shows default.",
+          "type": "self"
         }
       ],
       "children": []

@@ -1,24 +1,66 @@
 {
   "title": "Nuevo presupuesto",
-  "summary": "Create a budget: category (prefilled when coming from an insight), amount, period, alert threshold. Shows last month as a reference.",
+  "summary": "Create or edit a budget: Categoría (prefilled when opened from an Inicio tip), Límite with last period's spending as a reference (\"El mes pasado gastaste $342.000 en domicilios.\" / \"La semana pasada …\", or \"El mes pasado no gastaste en {categoría}.\"), Cada Semana/Mes and Avisarme al 80 %. One budget per expense category: in the picker, categories that already have one stay listed but unavailable with \"Ya tiene presupuesto\" (muted text and icon, aria-disabled; not faded with opacity, which fails contrast), and the sheet says how to change those; a hidden category keeps its budget and stays listed while editing it. Opened from Editar presupuesto the same form reads \"Editar presupuesto\" with \"Guardar cambios\" (state editar). AVISARME AL 80 % — final copy \"Te avisamos al celular y lo marcamos aquí antes de que te pases.\"; the mark is the bell line in presupuestos-y-metas (rule 2 there). While budget notices to the phone are not built, the app shows only \"Lo marcamos aquí antes de que te pases.\" (no promise of a later feature); when Presupuestos is off in Preferencias de notificaciones it reads \"Tienes apagados los avisos de presupuestos; lo marcamos aquí antes de que te pases.\" Errors next to their field: \"Escribe un límite mayor que $0\"; the disabled button says why (\"Elige una categoría\" / \"Escribe el límite\"). Leaving with changes (X or Android back) asks first (salir-sin-guardar); without changes it just closes.",
   "states": [
     {
       "id": "default",
       "label": "Desde un insight (Domicilios)"
+    },
+    {
+      "id": "elegir-categoria",
+      "label": "Elegir categoría (Ya tiene presupuesto)"
+    },
+    {
+      "id": "editar",
+      "label": "Editar presupuesto"
+    },
+    {
+      "id": "salir-sin-guardar",
+      "label": "Salir sin guardar"
     }
   ],
   "ctas": [
     {
+      "label": "Categoría",
+      "to": "self",
+      "note": "Shows elegir-categoria: expense categories in the order of Categorías; choosing one closes the sheet and updates the reference under Límite."
+    },
+    {
       "label": "Crear presupuesto",
-      "to": "back"
+      "to": "06-perfil/presupuestos-y-metas",
+      "note": "Saves and goes back to Presupuestos with the toast \"Creaste tu presupuesto de {categoría}\"."
+    },
+    {
+      "label": "Guardar cambios",
+      "to": "06-perfil/presupuestos-y-metas",
+      "note": "From editar: saves and goes back with the toast \"Guardaste los cambios\"."
     },
     {
       "label": "Cerrar",
-      "to": "back"
+      "to": "self",
+      "note": "With changes shows salir-sin-guardar (\"¿Salir sin guardar?\" + \"El presupuesto no se crea.\" or, editing, \"Los cambios que hiciste no se guardan.\"); without changes goes back."
+    },
+    {
+      "label": "Salir sin guardar",
+      "to": "back",
+      "note": "Destructive button in the confirm sheet."
+    },
+    {
+      "label": "Seguir editando",
+      "to": "self",
+      "note": "Closes the confirm sheet (as does Android back). Shows default."
     }
   ],
   "render": {
     "height": 844,
     "schemes": false
-  }
+  },
+  "prototype": [
+    { "state": "default", "selector": ".cat-field", "go": "state:elegir-categoria" },
+    { "state": "default", "selector": "[aria-label=\"Cerrar\"]", "go": "state:salir-sin-guardar" },
+    { "state": "elegir-categoria", "selector": ".cat-row", "go": "state:default" },
+    { "state": "editar", "selector": "[aria-label=\"Cerrar\"]", "go": "06-perfil/presupuestos-y-metas#presupuestos" },
+    { "state": "salir-sin-guardar", "match": "Seguir editando", "go": "state:default" },
+    { "state": "salir-sin-guardar", "match": "Salir sin guardar", "go": "06-perfil/presupuestos-y-metas#presupuestos" }
+  ]
 }

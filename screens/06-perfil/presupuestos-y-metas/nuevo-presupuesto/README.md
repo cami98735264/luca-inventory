@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Presupuestos y metas](../) › **Nuevo presupuesto**
 
-> Create a budget: category (prefilled when coming from an insight), amount, period, alert threshold. Shows last month as a reference.
+> Create or edit a budget: Categoría (prefilled when opened from an Inicio tip), Límite with last period's spending as a reference ("El mes pasado gastaste $342.000 en domicilios." / "La semana pasada …", or "El mes pasado no gastaste en {categoría}."), Cada Semana/Mes and Avisarme al 80 %. One budget per expense category: in the picker, categories that already have one stay listed but unavailable with "Ya tiene presupuesto" (muted text and icon, aria-disabled; not faded with opacity, which fails contrast), and the sheet says how to change those; a hidden category keeps its budget and stays listed while editing it. Opened from Editar presupuesto the same form reads "Editar presupuesto" with "Guardar cambios" (state editar). AVISARME AL 80 % — final copy "Te avisamos al celular y lo marcamos aquí antes de que te pases."; the mark is the bell line in presupuestos-y-metas (rule 2 there). While budget notices to the phone are not built, the app shows only "Lo marcamos aquí antes de que te pases." (no promise of a later feature); when Presupuestos is off in Preferencias de notificaciones it reads "Tienes apagados los avisos de presupuestos; lo marcamos aquí antes de que te pases." Errors next to their field: "Escribe un límite mayor que $0"; the disabled button says why ("Elige una categoría" / "Escribe el límite"). Leaving with changes (X or Android back) asks first (salir-sin-guardar); without changes it just closes.
 
 - **Screen id:** `06-perfil/presupuestos-y-metas/nuevo-presupuesto`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,9 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Desde un insight (Domicilios) | <img src="states/default.png" width="160" alt="Nuevo presupuesto: Desde un insight (Domicilios)"> |
+| `elegir-categoria` | Elegir categoría (Ya tiene presupuesto) | <img src="states/elegir-categoria.png" width="160" alt="Nuevo presupuesto: Elegir categoría (Ya tiene presupuesto)"> |
+| `editar` | Editar presupuesto | <img src="states/editar.png" width="160" alt="Nuevo presupuesto: Editar presupuesto"> |
+| `salir-sin-guardar` | Salir sin guardar | <img src="states/salir-sin-guardar.png" width="160" alt="Nuevo presupuesto: Salir sin guardar"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Nuevo presupuesto, modo oscuro">
 
@@ -21,5 +24,9 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Crear presupuesto | Back to the previous screen | ← back |  |
-| Cerrar | Back to the previous screen | ← back |  |
+| Categoría | Changes state on this same screen | ↻ state | Shows elegir-categoria: expense categories in the order of Categorías; choosing one closes the sheet and updates the reference under Límite. |
+| Crear presupuesto | [Presupuestos y metas](../) | ↪ link | Saves and goes back to Presupuestos with the toast "Creaste tu presupuesto de {categoría}". |
+| Guardar cambios | [Presupuestos y metas](../) | ↪ link | From editar: saves and goes back with the toast "Guardaste los cambios". |
+| Cerrar | Changes state on this same screen | ↻ state | With changes shows salir-sin-guardar ("¿Salir sin guardar?" + "El presupuesto no se crea." or, editing, "Los cambios que hiciste no se guardan."); without changes goes back. |
+| Salir sin guardar | Back to the previous screen | ← back | Destructive button in the confirm sheet. |
+| Seguir editando | Changes state on this same screen | ↻ state | Closes the confirm sheet (as does Android back). Shows default. |

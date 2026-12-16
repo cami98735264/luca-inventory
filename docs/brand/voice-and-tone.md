@@ -53,6 +53,13 @@ Luca is a **smart, calm friend who's good with money**.
 | Weekly insight | Esta semana gastaste $180.000 en domicilios. ¿Quieres ponerte un límite? |
 | Forgotten subscription | Llevas 3 meses pagando Spotify y Deezer. ¿Necesitas los dos? |
 | Budget near limit | Vas en el 80 % de tu presupuesto de transporte y faltan 9 días del mes. |
+| Budget line (rule in presupuestos-y-metas) | Te pasaste por $15.400 · Vas en el 82 %: te quedan $22.000 para 17 días · Te quedan $168.000 para 17 días · Vas bien: 54 % a mitad de mes |
+| Budget alert switch | Avisarme al 80 % · Te avisamos al celular y lo marcamos aquí antes de que te pases. |
+| One budget per category | Ya tiene presupuesto |
+| Goal states | Bancolombia · agrega su saldo para ver cuánto llevas · Ya llegaste a tu meta · Ya pasó noviembre 2026: te faltan $600.000 · A este ritmo, la cumples en octubre |
+| Goal without an account | Lo anoto yo en Luca · Lo que has guardado · ¿Cuánto guardaste hoy? · Anotar · Todavía no has anotado nada. |
+| Delete a budget or goal | Borrarlo no toca tus movimientos. · Borraste el presupuesto de Transporte · Deshacer |
+| Leave a form with changes | ¿Salir sin guardar? · Salir sin guardar · Seguir editando |
 | Sync error | No pudimos sincronizar Gmail. Vuelve a conectarlo para seguir viendo tus movimientos. |
 | Empty state | Aún no hay movimientos. Conecta tu correo o tus apps del banco y Luca hará el resto. |
 | Text capture prompt | Escríbeme qué movimientos hiciste. |
