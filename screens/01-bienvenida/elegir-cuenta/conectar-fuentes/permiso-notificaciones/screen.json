@@ -1,6 +1,6 @@
 {
   "title": "Permiso de notificaciones",
-  "summary": "Android pre-permission explainer for notification access, with an example Nequi notification. Android only. Only bank and wallet apps are read (Nequi, DaviPlata, Davivienda, Bancolombia, Lulo, Nu, Rappi, AV Villas, Global66). Until Luca has a parser for an app's wording, its money notifications go to Por revisar (unreadable-alert card) instead of being saved automatically; promotions are dropped.",
+  "summary": "Android pre-permission explainer for notification access, with an example Nequi notification. Android only. Only bank and wallet apps are read (Nequi, DaviPlata, Davivienda, Bancolombia, Lulo, Nu, Rappi, AV Villas, Global66). Until Luca has a parser for an app's wording, its money notifications go to Por revisar (unreadable-alert card) instead of being saved automatically; promotions are dropped. Android 13+ (audit PH-3, found on the owner's phone 2026-12-16): a sideloaded install can't get notification access (\"Ajuste restringido\"); denegado adds an info alert that explains *Permitir ajustes restringidos* in the app's settings and an *Abrir ajustes de Luca* button. Play installs never see the block.",
   "states": [
     {
       "id": "default",
