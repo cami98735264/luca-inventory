@@ -59,6 +59,11 @@ How other finance apps keep a balance honest when transactions are incomplete:
 - The scan stores the first day read (`scan.reading_since`, phone-only) for §5.
 - Statements in the scan (0008 rule 4: never overwrite a newer anchor) keep working: an older statement still becomes a checkpoint, so it explains an earlier period without changing today.
 
+## Addendum (2026-12-16, owner report): movements on an account without a balance
+The owner added a movement to an account with no balance and saw Saldo total stay the same, so it looked as if nothing was saved. It was saved (Movimientos, Estadísticas, budgets), but an account without a balance is left out of the total (§1), and nothing said so. Not blocked: the spending is real and Estadísticas need it. Instead, Agregar movimiento says it before saving and offers the fix:
+- Account without a balance (not cards): warning *"{Cuenta} todavía no tiene saldo."* + *"Guardamos el movimiento y cuenta en tus estadísticas, pero tu Saldo total no cambia hasta que nos digas cuánto tienes ahí."* (transfers: *"…lo que sale de ahí no se descuenta de tu Saldo total…"*), text button *Agregar saldo de {Cuenta}* → Tus saldos for that account. The toast after saving adds *"· {Cuenta} sin saldo: tu Saldo total no cambia"*.
+- Savings account that would go below $0: *"Con esto, {Cuenta} quedaría en −$X."* + *"Si tu app del banco dice otra cosa, corrige el saldo; si no, guárdalo igual."*, text button *Corregir saldo de {Cuenta}*. Saving is still allowed (the balance may simply be old).
+
 ## Implementation status
 Built in luca-app (2026-12-16). Opened on the emulator over existing data (migrations 0015–0016 ran, *Cómo llegamos a este saldo* checked) the same day.
 - `@luca/db`: table `balance_check` (migration 0015) + migration 0016 (sync capture, cache triggers that keep `account.balance_anchor_*` equal to the newest checkpoint, backfill of existing anchors and Efectivo's *Saldo inicial*); `repo.ts` `checkpointsByAccount`, `movementDeltas`, `accountBalances` (checkpoint + stale rule), `setBalanceAnchor` (adds a checkpoint; deterministic id per account/source/moment), `clearBalanceAnchor` + `restoreBalanceChecks`, `ensureCashStart` (from `completeOnboarding`), `accountsToBalance`, merge moves checkpoints; `balance-story.ts` `balanceStory`, `balanceAt`, `checkpointAfter`; export includes `balanceChecks`.
