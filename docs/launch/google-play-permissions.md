@@ -67,7 +67,7 @@ How to declare: *Declare permissions for your app* — https://support.google.co
 
 **User-facing feature location:**
 
-> Onboarding → "Conecta tus fuentes" → "SMS de tu banco". Also: Ajustes → Fuentes → SMS. Users can turn it off at any time, and the app keeps working with the other sources and manual/voice entry.
+> Onboarding → "Conecta tus fuentes" → "SMS de tu banco". Also: Perfil → Cuentas y fuentes → SMS. Users can turn it off at any time, and the app keeps working with the other sources and manual/voice entry.
 
 **Video link:** [UNLISTED YOUTUBE URL] (see §4)
 
@@ -100,7 +100,7 @@ Requirements: *User Data* policy → "Prominent Disclosure & Consent Requirement
 > - Todo pasa **dentro de tu celular**. Tus SMS **no se envían** a Luca ni a nadie más.
 > - Luca **nunca** envía SMS, **nunca** te pide claves del banco y **nunca** mueve tu plata.
 >
-> Puedes apagarlo cuando quieras en *Ajustes > Fuentes*.
+> Puedes apagarlo cuando quieras en *Perfil > Cuentas y fuentes*.
 >
 > [ **Aceptar** ]  [ Ahora no ]
 >
@@ -150,7 +150,7 @@ Requirements: *User Data* policy → "Prominent Disclosure & Consent Requirement
 ### Behavior when the user declines
 
 - Declining hides the source, and the app keeps working with the other sources and manual/voice entry.
-- The user can re-open the screen from *Ajustes > Fuentes*.
+- The user can re-open the screen from *Perfil > Cuentas y fuentes*.
 - If the user declines several times, don't ask again (avoid "consent fatigue").
 
 ---
@@ -163,12 +163,12 @@ Video requirements come from https://support.google.com/googleplay/android-devel
 - [ ] Open the app from the launcher.
 - [ ] Walk through onboarding to "Conecta tus fuentes" → "SMS de tu banco".
 - [ ] Show the **full** prominent disclosure. Scroll slowly if needed, and add English captions translating the Spanish text.
-- [ ] **Decline path:** tap "Ahora no", show the app still works (manual entry), then re-open the disclosure from *Ajustes > Fuentes*.
+- [ ] **Decline path:** tap "Ahora no", show the app still works (manual entry), then re-open the disclosure from *Perfil > Cuentas y fuentes*.
 - [ ] **Accept path:** tap "Aceptar", then the Android system permission dialog, then "Allow".
 - [ ] Send a test bank SMS from a known bank sender (or show one arriving). The movement appears in the budget within seconds. Narrate or caption: "parsed on device; SMS content never leaves the phone".
 - [ ] Show the one-time import of past bank SMS.
 - [ ] Show that a personal SMS and an OTP SMS are **ignored**: they do not appear anywhere in Luca.
-- [ ] Show *Ajustes > Fuentes > SMS → Desactivar*.
+- [ ] Show *Perfil > Cuentas y fuentes > SMS → Desactivar*.
 - [ ] Repeat a short version for notification access: disclosure, system settings toggle, a Nequi notification creating a movement, and a WhatsApp notification being ignored.
 - [ ] Keep it to about 2–4 minutes, with English captions or voice-over.
 
@@ -236,7 +236,7 @@ Rules come from *Provide information for Google Play's Data safety section* — 
 | **Audio → Voice or sound recordings** | **Yes** (only if "Gratis en la nube" is chosen) | Collected (ephemeral); transferred to Groq as a **service provider** → not "shared" | App functionality | Optional | Proxied, not stored. Mark ephemeral. On-device and own-key options are not declared (BYO key goes directly from phone to a provider the user chose: user-initiated). *Uncertain:* the reviewer may treat Groq as a third party. If in doubt, also tick "Shared". |
 | **App activity → Other user-generated content** | **Yes** (cloud AI, text input) | Same as audio | App functionality | Optional | The typed sentence sent for parsing. |
 | Device or other IDs | Probably yes (device ID/public key in directory) | Collected | Account management | Optional | See User IDs row. |
-| App info and performance → Crash logs / Diagnostics | **Yes** ([0007](../decisions/0007-crash-reports-and-backup-scope.md)) | Collected, not shared (the provider is a processor) | App functionality | Optional (switch in Ajustes > Privacidad) | Stack traces, app/OS version, device model, random install id. Scrubbed on the phone: no amounts, names, alert text or Gmail data. Provider: Sentry (processor). |
+| App info and performance → Crash logs / Diagnostics | **Yes** ([0007](../decisions/0007-crash-reports-and-backup-scope.md)) | Collected, not shared (the provider is a processor) | App functionality | Optional (switch in Perfil > Privacidad y datos) | Stack traces, app/OS version, device model, random install id. Scrubbed on the phone: no amounts, names, alert text or Gmail data. Provider: Sentry (processor). |
 | Location, Contacts, Photos, Health, Web history, Installed apps | No | | | | Notification listener filtering by package name is on-device, so "Installed apps" is not collected. |
 
 ### 6.3 Security practices section

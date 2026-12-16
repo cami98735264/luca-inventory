@@ -12,7 +12,7 @@ The launch paperwork had two open questions that change what Luca declares to us
 ### 1. A crash reporter ships
 - Luca sends **crash reports and error diagnostics** (stack trace, app version, Android version, device model, a random install id) so failures that users never report can be fixed. The owner's real-device tests showed why: the first Gmail failures on the phone left no trace until logging was added.
 - **Never in a crash report:** amounts, balances, merchants, account or card numbers, names, alert text (SMS, notification or email), email addresses, OAuth tokens, or anything read from Gmail/Outlook. Reports are scrubbed on the phone before sending (`beforeSend`), breadcrumbs from network calls and the console are off, and screenshots/session replay are off.
-- Users can turn crash reports off (*Ajustes > Privacidad*). Whether it starts on or off is open (below).
+- Users can turn crash reports off (*Perfil > Privacidad y datos*). Whether it starts on or off is open (below).
 - Declared in Play Data safety as *App info and performance → Crash logs, Diagnostics*: collected, not shared (the provider is a processor), purpose *App functionality*, optional.
 
 ### 2. Gmail-derived movements go into the encrypted backup
@@ -22,7 +22,7 @@ The launch paperwork had two open questions that change what Luca declares to us
 
 ## Provider and default (owner, 2026-12-16)
 - **Sentry** (`@sentry/react-native`, free Developer plan), behind a provider-neutral `CrashReporter` port in the app.
-- **On by default**, switch in *Ajustes > Privacidad y datos > Reportes de fallos*.
+- **On by default**, switch in *Perfil > Privacidad y datos > Reportes de fallos*.
 - Still needed from the owner: the Sentry account and the project's DSN (a public value, not a secret). Until the DSN is set, the app sends nothing.
 
 ## Consequences

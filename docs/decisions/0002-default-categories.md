@@ -69,3 +69,7 @@ movement.category_id → category.id   (null for transfer, loan, loan_repayment)
 ```
 
 User corrections create `category_rule` rows with `origin=user`, which win over defaults. This is how Luca "learns from your corrections" without any model training.
+
+## Implementation status (luca-app, 2026-12-16)
+- **Built:** the default list (`@luca/core`), `category` with rename, icon, hide, add and delete-unused in Perfil → Categorías ([0010](0010-ux-audit-owner-decisions.md) §2), category chips in Agregar/Editar movimiento, Cuéntale keywords, Estadísticas colours by spend rank.
+- **Not built: category learning.** There is no `category_rule` table yet, so alert-made movements arrive without a category and a correction applies to that movement only; *Lo que Luca aprendió* lists card-payment and transfer routes, not categories, and the app shows no *Luca recordará* toast. Consequence: a bank alert moves a budget only after the user categorises the movement ([0013](0013-local-notifications.md) *Background checks*, Limits). It is the next planned piece (luca-app ROADMAP).

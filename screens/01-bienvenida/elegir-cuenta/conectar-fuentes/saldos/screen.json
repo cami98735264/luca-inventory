@@ -36,7 +36,7 @@
     {
       "label": "Usar un certificado o extracto",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto",
-      "note": "Same PDF import (password-protected included). The document's balance on its last day becomes the anchor; later movements are added. Readers exist for real statements of Nu, RappiCard, RappiCuenta, AV Villas, Davivienda, Nequi and Global66 (luca-app statement-fixtures); Nequi's certificate states no balance. Built in luca-app (2026-12-16) as the balance-only import (importar-extracto#elegir-saldo); back here, state certificado. Hidden while the phone build has no file picker (decision 0005 implementation notes)."
+      "note": "Same PDF import (password-protected included). The document's balance on its last day becomes the anchor; later movements are added. Readers exist for real statements of Nu, RappiCard, RappiCuenta, AV Villas, Davivienda, Nequi and Global66 (luca-app statement-fixtures); Nequi's certificate states no balance. Built in luca-app (2026-12-16) as the balance-only import (importar-extracto#elegir-saldo); back here, state certificado. Hidden in a phone build without the file picker; expo-document-picker is installed in luca-app since 2026-12-16 (decision 0005 implementation notes)."
     },
     {
       "label": "Guardar saldos",

@@ -57,14 +57,14 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
   - Gmail and Outlook are read through their APIs, with tokens kept in the secure store and calls made from the phone.
   - **First scan ([0006](../decisions/0006-scan-flow.md)):** the user picks the dates (default: the 1st of this month to today); sources report progress, wait out provider rate limits (Gmail's per-user quota, Graph 429) instead of failing, and save everything as `pending_review` under one `scan_id` until the user approves it in Revisa lo que encontramos. Later reads of new alerts are saved directly, with doubtful ones in Por revisar ([0005](../decisions/0005-balances-and-review.md)).
   - Android SMS and notification listeners are custom native modules (Kotlin, Expo Modules API). They queue each bank alert and start a Headless JS task that saves it through the pipeline and posts any notice it causes, even with Luca closed; a periodic background check (expo-background-task, ≥ 15 min) catches what a headless start missed ([0013](../decisions/0013-local-notifications.md), *Background checks*). Email has no push to the phone: the same periodic check reads each connected mailbox from its last read (sender-restricted queries, no statements, switch *Revisar mi correo en segundo plano*), and scans read it on demand; instant email alerts would need forwarding (later).
-  - Statement import (PDF, Excel, CSV) includes PDFs with passwords.
+  - Statement import (PDF, Excel, CSV) includes PDFs with passwords. *Built so far:* PDF statements read for balances during the scan and in Importar extracto (balance-only), plus RappiCard installment rows ([0008](../decisions/0008-statements-in-the-scan.md), [0012](../decisions/0012-installment-purchases.md)); statement movements, Excel and CSV are not read yet.
 - **Parsers (`@luca/parsers`)** are deterministic, one per sender format (Bancolombia email, Nequi push, DaviPlata SMS…), tested against a fixtures corpus. The same TypeScript package runs on the phone and in the Email Worker. AI is used only for voice input and for alerts no parser recognizes, and its output is always a draft.
 - **Dedupe and matching:**
   - The same movement arriving by email and SMS is merged, using account, amount, time window and reference number.
   - Transfers between your own accounts are paired, including **card payments** (e.g. Lulo → RappiCard), which are never counted as spending ([0003](../decisions/0003-credit-cards.md)). A credit card's balance is debt, shown apart from the money you have.
   - Loan repayments are suggested, never applied automatically ([0001](../decisions/0001-loans-between-people.md)).
 - **Database:** SQLite encrypted with SQLCipher, with the key in the Keychain or Keystore. Typed queries and migrations go through an ORM.
-- **Sync engine** (account mode): every change is written to a local outbox, encrypted on the phone and pushed. On pull, changes are decrypted and merged last-writer-wins per record, using a hybrid logical clock. Personal finance data is rarely edited on two phones at once, so this is enough. No CRDT library is needed. Rows Luca creates from alerts (movements, detected accounts) get ids derived from the alert, so two phones reading the same mailbox before syncing write the same record. Sync runs when the app opens, returns to the foreground or goes to the background, every few minutes while open, and on *Respaldar ahora* ([0014](../decisions/0014-account-sign-in-and-sync.md)).
+- **Sync engine** (account mode): every change is written to a local outbox, encrypted on the phone and pushed. On pull, changes are decrypted and merged last-writer-wins per record, using a hybrid logical clock. Personal finance data is rarely edited on two phones at once, so this is enough. No CRDT library is needed. Rows Luca creates from alerts (movements, detected accounts) get ids derived from the alert, so two phones reading the same mailbox before syncing write the same record. Sync runs when the app opens, returns to the foreground or goes to the background, every few minutes while open, and on *Respaldar ahora* ([0014](../decisions/0014-account-sign-in-and-sync.md)); there is no OS-scheduled background sync yet (audit M6-3).
 
 ### Cloud (account mode only)
 - **Worker API:**
@@ -81,7 +81,7 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
 
 ## 3. Data model (phone)
 
-**Implemented** in luca-app `packages/db/src/schema.ts` (milestone 1: account, credit_card, category, loan, movement, setting). The other tables arrive with their milestones. If this sketch and the schema disagree, update both in the same change.
+**Implemented** in luca-app `packages/db/src/schema.ts` (checked 2026-12-16): account, credit_card, category, loan, movement, alert_inbox, setting, budget, goal, goal_contribution, installment_plan, notice, and the sync tables `sync_outbox`, `sync_version`, `sync_state` (migrations 0000–0014). **Sketch only, not built:** `statement`, `category_rule` (category learning, [0002](../decisions/0002-default-categories.md)) and `source` (sources are kept as settings, `source.<mailbox>.*`). Accounts added by hand are ordinary `account` rows marked by the synced setting `account.manual.<id>` ([0009](../decisions/0009-organizing-detected-accounts.md) addendum, no migration). If this sketch and the schema disagree, update both in the same change.
 
 Amounts are **integers in centavos** (`amount_cents`). Some bank alerts show `$50.000,00`, and integers avoid floating-point errors. The UI shows pesos without decimals, as in [voice-and-tone](../brand/voice-and-tone.md).
 
@@ -112,11 +112,12 @@ loan(id, direction: lent|borrowed, kind: money|fiado|earlier, counterparty_name,
 budget(id, category_id, period: week|month, limit_cents, alert_pct?)   -- one per expense category (checked on save); spent = Estadísticas
 goal(id, name, icon, target_cents, target_month, account_id?, start_cents?)   -- saved = account balance, else Σ goal_contribution
 goal_contribution(id, goal_id, amount_cents, occurred_at)                   -- "Lo anoto yo en Luca"
-setting(key, value)                    -- appearance, scheme, AI choice; notify.pref.<budgets|cards|loans|tips> and tip.* (hidden tips) sync,
-                                       -- notice.seen_at stays on the phone (decision 0013)
+setting(key, value)                    -- appearance (ui.scheme, ui.mode), AI choice, source.<mailbox>.* cursors: phone only. Synced (allowlist in
+                                       -- @luca/app sync/policy.ts): pair.route.*, subscription.dismissed.*, loan.suggest.no.*, ui.hide_amounts,
+                                       -- source.<mailbox>.sender.*, notify.pref.*, tip.*, account.manual.<id>; notice.seen_at stays on the phone (0013)
 notice(id, kind: budget_alert|budget_over|card_due|card_cutoff|loan, at, data)   -- decision 0013: Notificaciones inbox, device-local
                                        -- (never synced; each phone derives its own), id = idempotency key (e.g. budget_over:<budget>:<period>)
-outbox(seq, record_table, record_id, op, hlc)   -- account mode only
+sync_outbox(seq, tbl, pk, at) · sync_version(tbl, pk, hlc) · sync_state(key, value)   -- account mode only (luca-app sync-protocol.md §5)
 alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subject?, text, received_at,
             status: pending|saved|review|ignored|failed, reason?, parser_id?, parser_version?, processed_at?)
                                        -- decision 0004; text deleted after 30 days; text never synced (only an encrypted processed-alert marker)
@@ -127,7 +128,7 @@ alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subje
 
 ## 4. Security and privacy
 
-- **On the phone:** SQLCipher database, keys in the iOS Keychain or Android Keystore, optional app lock with fingerprint or face ("Bloquear con huella"), and no analytics on money data. Crash reports ship but are scrubbed on the phone first: no amounts, names, alert text or Gmail data ([0007](../decisions/0007-crash-reports-and-backup-scope.md); Sentry, on by default, switch in Privacidad y datos).
+- **On the phone:** SQLCipher database, keys in the iOS Keychain or Android Keystore, optional app lock with fingerprint or face ("Bloquear con huella", designed, not built yet), and no analytics on money data. Crash reports ship but are scrubbed on the phone first: no amounts, names, alert text or Gmail data ([0007](../decisions/0007-crash-reports-and-backup-scope.md); Sentry, on by default, switch in Privacidad y datos).
 - **Backup scope ([0007](../decisions/0007-crash-reports-and-backup-scope.md)):** every movement goes into the end-to-end encrypted backup, Gmail-derived ones included; alert text and OAuth tokens never leave the phone.
 - **In the cloud:** only ciphertext, plus the minimum metadata needed to route it (user id, device ids, sizes, timestamps).
 - **Key management for backups (decision A2, accepted):** the approach, which keeps "Luca can't read your backup" true:

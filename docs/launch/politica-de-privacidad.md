@@ -79,7 +79,7 @@ Te registras con Google o Microsoft (más adelante, Apple). Además de lo anteri
 | Identificador interno de usuario y el identificador que te da Google/Microsoft ("subject") | Saber que eres tú cuando entras y en tus otros dispositivos | Directorio de cuentas en Cloudflare (D1) |
 | Un identificador de tu cuenta de Google o Microsoft (no guardamos tu correo ni tu nombre) | Saber que eres tú cuando entras desde otro celular | Directorio de cuentas |
 | Lista de tus dispositivos: el nombre y modelo que le pone tu celular (por ejemplo "Galaxy Tab"), el sistema, cuándo entró y cuándo se conectó por última vez, y la **llave pública** de cada uno cuando el buzón de reenvío la necesite | Mostrarte tus dispositivos en *Tu cuenta* para que puedas quitar uno, sincronizar y sellar información para ellos | Directorio de cuentas |
-| **Copia de seguridad cifrada de extremo a extremo** (registro de cambios de tus movimientos) | Que no pierdas tus datos si cambias o pierdes el celular | Cloudflare (Durable Objects). **Luca no la puede leer** |
+| **Copia de seguridad cifrada de extremo a extremo** (registro de cambios de tus movimientos, cuentas, categorías, préstamos, compras a cuotas, presupuestos, metas y algunas preferencias; y, por cada alerta ya procesada, una marca sin texto, remitente ni asunto: un código que la identifica y qué pasó con ella, para que otro celular no la vuelva a leer) | Que no pierdas tus datos si cambias o pierdes el celular | Cloudflare (Durable Objects). **Luca no la puede leer** |
 | Registro de tu autorización (versión de esta política, fecha y hora) | Probar que nos diste autorización, como exige la ley | Directorio de cuentas |
 | Datos técnicos mínimos de seguridad (por ejemplo, la dirección IP de la conexión, en registros de corta duración) [CONFIRMAR CONFIGURACIÓN DE LOGS] | Proteger el servicio contra abuso y ataques | Cloudflare |
 
@@ -125,7 +125,7 @@ Antes de tratar tus datos te pedimos tu **autorización previa, expresa e inform
 - **Al activar cada fuente** (correo, SMS, notificaciones, buzón de reenvío, IA en la nube): te mostramos una pantalla que explica qué datos se leen, para qué y dónde quedan. Tú tocas "Aceptar" o "Ahora no". Además, Android o tu proveedor de correo te piden su propio permiso.
 - **Tu silencio nunca cuenta como autorización.** Si sales de la pantalla sin aceptar, la fuente queda apagada.
 
-Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Ajustes*, quita el permiso en Android o en tu cuenta de Google/Microsoft, o elimina tu cuenta.
+Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Perfil > Cuentas y fuentes*, quita el permiso en Android o en tu cuenta de Google/Microsoft, o elimina tu cuenta.
 
 ## 6. Inteligencia artificial: tú eliges
 
@@ -140,7 +140,7 @@ Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Ajustes*
 
 ### Reportes de fallos
 
-Cuando la app falla, envía un **reporte técnico** a Sentry para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: nunca lleva montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Vienen **encendidos**; puedes apagarlos cuando quieras en *Ajustes > Privacidad y datos > Reportes de fallos*.
+Cuando la app falla, envía un **reporte técnico** a Sentry para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: nunca lleva montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Vienen **encendidos**; puedes apagarlos cuando quieras en *Perfil > Privacidad y datos > Reportes de fallos*.
 
 ## 7. Datos de Google (Gmail) — uso limitado
 
@@ -156,7 +156,7 @@ En concreto:
 - **No transferimos** datos de Gmail ni datos derivados de ellos a terceros. Las únicas excepciones son las que permite esa política: con tu consentimiento para una función visible de la app, por seguridad, para cumplir la ley, o en una fusión o adquisición con tu consentimiento previo y explícito.
 - **No usamos** esos datos para publicidad, para venderlos, para evaluar tu capacidad de crédito ni para préstamos. Tampoco para entrenar modelos de IA generales.
 - **Ninguna persona lee tus correos**, salvo que nos des tu acuerdo expreso para ver mensajes específicos (por ejemplo, para resolver un error que nos reportas), o cuando sea necesario por seguridad o para cumplir la ley.
-- Puedes quitar el acceso en cualquier momento desde Luca (*Ajustes > Fuentes > Gmail > Desconectar*) o desde https://myaccount.google.com/permissions.
+- Puedes quitar el acceso en cualquier momento desde Luca (*Perfil > Cuentas y fuentes > Gmail > Desconectar*) o desde https://myaccount.google.com/permissions.
 
 Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso `Mail.Read`. Puedes quitar el acceso en https://account.live.com/consent/Manage (cuentas personales) [VERIFICAR URL].
 
@@ -220,7 +220,7 @@ Ten en cuenta que no podemos ver ni corregir datos que solo existen en tu celula
 
 **Canales:**
 - Correo: [CORREO DE PRIVACIDAD]
-- En la app: *Ajustes > Ayuda > Privacidad*
+- En la app: *Perfil > Privacidad y datos > Política de privacidad*
 - Dirección física: [DIRECCIÓN]
 
 Pueden presentarlos tú, tus causahabientes o tu representante o apoderado debidamente acreditado.

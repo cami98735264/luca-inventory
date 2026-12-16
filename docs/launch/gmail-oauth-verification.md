@@ -105,7 +105,7 @@ Requirements come from the restricted-scope-verification page and the "Verificat
 | 7 | 1:10 | Inbox (in Gmail app) shows a Bancolombia alert → Luca shows the same movement with amount/merchant/category | "Each bank alert becomes a movement in the budget." |
 | 8 | 1:30 | Show a non-financial email that does NOT appear in Luca | "Only known financial senders are read." |
 | 9 | 1:40 | Budget / reports screen using these movements | "This is the user-facing feature the scope enables." |
-| 10 | 1:55 | Ajustes → Fuentes → Gmail → Desconectar; then Ajustes → Mis datos → Borrar todo | "Users can revoke access and delete all data." |
+| 10 | 1:55 | Perfil → Cuentas y fuentes → Gmail → Desconectar; then Perfil → Privacidad y datos → Borrar todos mis datos | "Users can revoke access and delete all data." |
 | 11 | 2:10 | (Optional) Airplane-mode / network inspector showing no Gmail payload to Luca domains | "Gmail content never leaves the device." |
 
 ---
