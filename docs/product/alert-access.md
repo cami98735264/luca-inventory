@@ -71,6 +71,9 @@ From the owner's own phone (SMS) and Gmail, read once with consent and anonymize
 - Alerts that move no money are common and must be ignored: declined or rejected purchases, failed PSE and Bre-B, failed automatic debits, zero-amount card holds, and Transfiya transfers still waiting to be accepted.
 - A purchase and an unrelated deposit can share the same amount minutes apart, so card purchases are never matched as transfers.
 
+### Declined, rejected and failed transactions (owner report, 2026-12-16)
+A real Lulo email, *"Compra rechazada en CONTABO\* HOLD ONLY por $23,116.50"*, showed up as a −$23.117 movement. No money moves in a declined, rejected or failed transaction, so for **every channel** (email, SMS, app notification), and whether or not a parser knows the format, the pipeline now drops these alerts before parsing: they never become a movement or a Por revisar item, and the alert is settled `ignored` / `declined`. Wording matched: *rechazada, declinada, fallida, denegada, no fue aprobada/procesada, no exitosa, no se pudo realizar*. Movements that an older version saved from such alerts move to *Movimientos que quitaste* when the app opens (recoverable).
+
 ## Open items (owner: product)
 
 - [ ] Google OAuth verification for `gmail.readonly` with on-device processing; get a written answer on CASA.
