@@ -26,5 +26,5 @@ Decision 0005 lets a bank statement set an account's balance. The owner's own ma
 - Privacy policy and Gmail verification text: statements' PDFs are read on the phone for the balance; the document number is stored encrypted on the phone only.
 - Open technical work: pdf.js runs directly on the web build; on Android it runs inside a hidden WebView (no network), so both platforms share one parser and one text-layout routine. The Android path needs a device test.
 
-## Addendum (2026-12-16, [0015](0015-balance-checkpoints.md), owner review pending)
+## Addendum (2026-12-16, [0015](0015-balance-checkpoints.md), accepted)
 A statement's balance is now kept as a **checkpoint** even when the account has a newer one (it explains an earlier period without changing today). A statement dated more than 7 days before the first day Luca read is *desactualizado*: not counted in Saldo total and not prefilled in Tus saldos (`saldos#extracto-viejo`).

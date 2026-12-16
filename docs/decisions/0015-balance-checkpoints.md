@@ -1,6 +1,6 @@
 # 0015: Balance checkpoints and the difference Luca didn't see
 
-- **Status:** Recorded 2026-12-16; owner review pending. Refines [0005](0005-balances-and-review.md) §1 (one anchor per account becomes a history of checkpoints) and [0006](0006-scan-flow.md) §3 (what happens after the review). Owner's brief: *Luca's balance matches what the user really has, every peso is traceable to a confirmed balance or a movement, it stays correct as new movements arrive, and it makes sense for any date the user analyzes.*
+- **Status:** Accepted by the owner on 2026-12-16 (after trying it; recorded the same day). Refines [0005](0005-balances-and-review.md) §1 (one anchor per account becomes a history of checkpoints) and [0006](0006-scan-flow.md) §3 (what happens after the review). Owner's brief: *Luca's balance matches what the user really has, every peso is traceable to a confirmed balance or a movement, it stays correct as new movements arrive, and it makes sense for any date the user analyzes.*
 - **Affects:** [`conectar-fuentes/revisar-escaneo`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo/) (new state `solo-cuentas`), [`conectar-fuentes/saldos`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/) (new state `extracto-viejo`), [`06-perfil/cuentas-y-fuentes/detalle-cuenta`](../../screens/06-perfil/cuentas-y-fuentes/detalle-cuenta/) (new state `como-llegamos`), [`03-movimientos/agregar-movimiento`](../../screens/03-movimientos/agregar-movimiento/) (new state `antes-del-saldo`), the data model (new table `balance_check`), luca-app `@luca/db` (balances), `@luca/app` (scan).
 
 ## Context: what the owner saw, reproduced
@@ -60,7 +60,7 @@ How other finance apps keep a balance honest when transactions are incomplete:
 - Statements in the scan (0008 rule 4: never overwrite a newer anchor) keep working: an older statement still becomes a checkpoint, so it explains an earlier period without changing today.
 
 ## Implementation status
-Built in luca-app (2026-12-16), before the owner's review so he can try it; device check pending (PC off).
+Built in luca-app (2026-12-16). Opened on the emulator over existing data (migrations 0015–0016 ran, *Cómo llegamos a este saldo* checked) the same day.
 - `@luca/db`: table `balance_check` (migration 0015) + migration 0016 (sync capture, cache triggers that keep `account.balance_anchor_*` equal to the newest checkpoint, backfill of existing anchors and Efectivo's *Saldo inicial*); `repo.ts` `checkpointsByAccount`, `movementDeltas`, `accountBalances` (checkpoint + stale rule), `setBalanceAnchor` (adds a checkpoint; deterministic id per account/source/moment), `clearBalanceAnchor` + `restoreBalanceChecks`, `ensureCashStart` (from `completeOnboarding`), `accountsToBalance`, merge moves checkpoints; `balance-story.ts` `balanceStory`, `balanceAt`, `checkpointAfter`; export includes `balanceChecks`.
 - `@luca/app`: `noteReadingSince` (`scan.reading_since`, called when a scan starts), statements in the scan keep older checkpoints, `balance_check` in `SYNC_TABLES`.
 - App: `revisar.tsx` (*Guardar solo mis cuentas*, Tus saldos after every scan with accounts), `saldos.tsx` (`extracto-viejo`), `cuenta/[id].tsx` (*Cómo llegamos a este saldo*), `agregar.tsx` (`antes-del-saldo`).

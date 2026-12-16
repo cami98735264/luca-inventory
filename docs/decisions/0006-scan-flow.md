@@ -49,5 +49,5 @@ A scan left with *Seguir en segundo plano* shows on Inicio as a banner above Sal
 - Rango: estimates read "aprox. n min" and the onboarding shows no "Paso n de m" counter (A-50, D-A-51).
 - **Decided (owner 2026-12-16, audit A-33):** the review sheet keeps the movement type and the account out on purpose; the type comes from the inline question, and both are changed after saving, in the movement (Movimientos › the movement).
 
-## Addendum (2026-12-16): Guardar solo mis cuentas ([0015](0015-balance-checkpoints.md), owner review pending)
+## Addendum (2026-12-16): Guardar solo mis cuentas ([0015](0015-balance-checkpoints.md), accepted)
 The scan's main value is finding accounts and alert sources. The review gets *Guardar solo mis cuentas* (`revisar-escaneo#solo-cuentas`): keeps the detected accounts, dismisses every movement (recoverable in *Movimientos que quitaste*) and continues to Tus saldos de hoy. Tus saldos now follows **every** scan that found an account, even when nothing was saved (before, a review that saved nothing went straight to Inicio). The first day read is kept (`scan.reading_since`, phone only) so an older statement isn't taken as today's balance.
