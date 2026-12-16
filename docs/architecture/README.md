@@ -128,7 +128,7 @@ alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subje
 | # | Question | Blocks |
 | --- | --- | --- |
 | O1 | Do iOS Shortcuts automations still pass bank SMS text to apps reliably? (half-day spike; deferred to the iPhone phase, A3) | iPhone SMS screen |
-| O2 | Can a ~1B-parameter local model on a mid-range Android phone (4 GB RAM) parse Colombian voice notes in under 3 s? | "Local" AI option and its default |
+| O2 | Can a ~1B-parameter local model on a mid-range Android phone (4 GB RAM) parse Colombian voice notes in under 3 s? | "Local" AI option and its default. **Partial (2026-12-16, emulator on the owner's PC):** llama.rn + Qwen2.5 0.5B/1.5B Q4_K_M work; ~6 s per sentence after a 41–44 s cold first prompt, 0.6/1.3 GB RAM; with Luca's reader first (decision 0011) 29/30 bench sentences right, no new unsafe drafts. Real-phone speed still unmeasured (luca-app `docs/research/on-phone-ai-spike.md`) |
 | O3 | Does a typical HTML bank email parse within the Workers Free plan's **10 ms CPU** limit? If not, forwarding needs Workers Paid (USD 5/month) | Free-only forwarding |
 | O4 | ~~Keep raw alert text for 7 days or never?~~ **Resolved by 0004:** 30 days, encrypted, phone only | Privacy copy |
 | O5 | Groq's free tier is shared by every user of the free cloud AI option. At what usage does it run out, and what's the fallback? | "Gratis en la nube" |
