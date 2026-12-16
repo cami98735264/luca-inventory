@@ -1,6 +1,6 @@
 # 0014: Account sign-in, backup and sync on the phone (milestone 6)
 
-- **Status:** Accepted (design delegated by the owner on 2026-12-16 together with the milestone-6 phone work; open items at the end). Builds on A2 (backup keys), A3 (Android first), 0004 (architecture), 0007 (backup scope) and 0010 §16–17 (delete account, recovery code).
+- **Status:** Recorded 2026-12-16 while building the milestone-6 phone side (the owner asked for milestone 6 to proceed); owner review pending, open items at the end. Builds on A2 (backup keys), A3 (Android first), 0004 (architecture), 0007 (backup scope) and 0010 §16–17 (delete account, recovery code).
 - **Spec:** luca-app `docs/architecture/sync-protocol.md` (wire protocol, keys, endpoints). Screens: [`01-bienvenida/elegir-cuenta`](../../screens/01-bienvenida/elegir-cuenta/), [`06-perfil/cuenta`](../../screens/06-perfil/cuenta/), [`respaldar`](../../screens/06-perfil/cuenta/respaldar/), [`codigo-recuperacion`](../../screens/06-perfil/cuenta/codigo-recuperacion/).
 
 ## Decision
