@@ -7,6 +7,10 @@
       "label": "Con pendientes"
     },
     {
+      "id": "cuotas-pagadas",
+      "label": "Pago que incluyó cuotas"
+    },
+    {
       "id": "elegir-cuenta",
       "label": "A otra cuenta mía"
     },
@@ -95,6 +99,16 @@
       "label": "Sí, lo agrego",
       "to": "03-movimientos/agregar-movimiento",
       "note": "Unreadable alert (audit D-A-16): opens Agregar movimiento prefilled with the account and date; the original alert text is shown above the form. No es un movimiento dismisses it (Deshacer; recoverable in Movimientos que quitaste)."
+    },
+    {
+      "label": "Sí, la pagué completa",
+      "to": "self",
+      "note": "Decision 0012 §6, cuotas-pagadas: asked when a confirmed payment to a card, after the statement that listed a plan, covers everything Luca knew the card owed then (statement Pago total + purchases − payments since) and the plan still has cuotas por facturar. Sí closes the plan on the payment date (toast Marcamos la compra como pagada · Deshacer, 8 s); the payment itself is already confirmed and unchanged."
+    },
+    {
+      "label": "No",
+      "to": "self",
+      "note": "From cuotas-pagadas: the plan stays open; never asked again for that payment."
     }
   ],
   "render": {

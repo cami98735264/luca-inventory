@@ -1,6 +1,6 @@
 {
   "title": "Código de recuperación",
-  "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working (the key's server copy is re-wrapped with the new code; re-encrypting the whole backup under a new key comes later, decision 0014); the new code is shown once (mostrar). creando: the few seconds Argon2id takes on the phone. The acknowledgement starts unticked.",
+  "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working (the key's server copy is re-wrapped with the new code; re-encrypting the whole backup under a new key comes later, decision 0014); the new code is shown once (mostrar). creando: the few seconds Argon2id takes on the phone. The acknowledgement starts unticked. Mandatory while Android Block Store is missing (decision 0014, owner 2026-12-16): mostrar has no Volver and Android back does nothing until Listo, because \"Sin este código, si pierdes el celular pierdes tu copia\". sin-guardar: an account whose code was never confirmed (it skipped it before this rule, or Luca closed on mostrar); Luca can't show that code again, so Crear mi código makes a new one at once (no confirmation: nothing saved stops working) → creando → mostrar.",
   "states": [
     {
       "id": "mostrar",
@@ -13,6 +13,10 @@
     {
       "id": "ya-guardado",
       "label": "Ya guardado"
+    },
+    {
+      "id": "sin-guardar",
+      "label": "Código sin guardar"
     },
     {
       "id": "confirmar-nuevo",
@@ -61,6 +65,11 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Crear mi código",
+      "to": "self",
+      "note": "From sin-guardar: makes a new code right away (re-wraps the key copy; nothing saved stops working, so no confirmation) → creando → mostrar, mandatory like a first code."
     }
   ],
   "render": {

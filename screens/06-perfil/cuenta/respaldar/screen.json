@@ -1,6 +1,6 @@
 {
   "title": "Respaldar con una cuenta",
-  "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2). Decision 0014: a new Luca account is created only after the privacy-policy checkbox (consentimiento; Ley 1581). If the account already has a backup, pedir-codigo asks the recovery code and merges this phone's data with it. error keeps what was uploaded (the next try continues); no-disponible when this build has no API address (buttons disabled, P10).",
+  "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup the recovery code is mandatory (decision A2; 0014, owner 2026-12-16: while Block Store is missing there is no Más tarde). Decision 0014: a new Luca account is created only after the privacy-policy checkbox (consentimiento; Ley 1581). If the account already has a backup, pedir-codigo asks the recovery code and merges this phone's data with it. error keeps what was uploaded (the next try continues); no-disponible when this build has no API address (buttons disabled, P10).",
   "states": [
     {
       "id": "default",
@@ -44,12 +44,7 @@
     {
       "label": "Guardar mi código",
       "to": "06-perfil/cuenta/codigo-recuperacion",
-      "note": "From listo (decision A2)."
-    },
-    {
-      "label": "Más tarde",
-      "to": "06-perfil",
-      "note": "Tu cuenta keeps a reminder row."
+      "note": "From listo, the only way on (decision 0014, owner 2026-12-16): the recovery code is mandatory while Android Block Store isn't built, because without it a lost phone means a lost backup. No Más tarde; Android back does nothing here."
     },
     {
       "label": "Crear mi cuenta",

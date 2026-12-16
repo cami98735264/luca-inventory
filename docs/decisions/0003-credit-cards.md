@@ -33,7 +33,7 @@ With this, **budgets and charts reflect the day you spent**, not the day you pai
 
 Colombian cards ask "¿a cuántas cuotas?" at checkout.
 - **Default:** the full purchase counts as spending on the purchase date, because that's when the decision was made. Card debt holds the whole purchase (the statement's *saldo total*); the installment plan only sets what each cut-off bills (refined in [0012](0012-installment-purchases.md), 2026-12-16).
-- **Option** (Preferencias): "Contar compras a cuotas mes a mes" spreads it, so each month counts its own *cuota*. *(2026-12-16: not designed or built; whether to keep it is an owner question in [0012](0012-installment-purchases.md).)*
+- **No option** to count purchases a cuotas month by month: the *"Contar compras a cuotas mes a mes"* option first listed here was dropped by the owner on 2026-12-16 ([0012](0012-installment-purchases.md) §1); there is one rule.
 - Interest on installments is its own *Gasto · Bancos y créditos* when the statement shows it.
 - Details (marking a purchase *a N cuotas*, Debes hoy vs. *Tu próximo pago*, *Compras a cuotas*, which cuota is billed when, data model): [0012](0012-installment-purchases.md).
 
@@ -76,7 +76,7 @@ Colombian cards ask "¿a cuántas cuotas?" at checkout.
 account.kind = credit_card
 credit_card(account_id, cutoff_day, due_day, limit_cents?, last4?)
 statement(id, account_id, period_end, due_on, total_cents, minimum_cents, source: import|alert|manual)
-installment_plan(movement_id, count, cuota_cents?, source: user|statement)   -- as built, see 0012 (first cuota = first cut-off on/after the purchase, derived)
+installment_plan(movement_id, count, cuota_cents?, source: user|statement, rate?, statement_as_of/index?, settled_at/by?)   -- as built, see 0012 (first cuota = first cut-off on/after the purchase, derived; a statement's "i de N" wins)
 movement.type ∈ {expense, income, transfer, card_payment, loan, loan_repayment}
 card_payment: from_account_id (Lulo) → to_account_id (card); excluded from spending/income
 card_debt = Σ purchases + charges − Σ card_payments − Σ refunds   (derived)

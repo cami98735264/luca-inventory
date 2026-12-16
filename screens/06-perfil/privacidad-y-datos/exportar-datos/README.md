@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Privacidad y datos](../) › **Descargar mis datos**
 
-> Data portability (Ley 1581; privacy policy: Perfil > Privacidad y datos > Descargar mis datos). Two formats: Hoja de cálculo (.csv, movements only: Fecha, Tipo, Monto, Cuenta, Hacia, Categoría, Descripción, Nota, Origen, Estado) or Copia completa (.json: movements, accounts and cards with balances, categories, learned rules, loans, budgets and goals). Periodo (Todo el historial / Este año / Este mes) filters movements only. Never included: secrets (document number, AI key) and raw alert text. preparando while the file is built; listo offers Guardar archivo, which opens Android's folder picker (Storage Access Framework) and writes the file there (web: the browser download); Compartir via the share sheet is added once expo-sharing is in the build. error when the file can't be written (audit D-B-62).
+> Data portability (Ley 1581; privacy policy: Perfil > Privacidad y datos > Descargar mis datos). Two formats: Hoja de cálculo (.csv, movements only: Fecha, Tipo, Monto, Cuenta, Hacia, Categoría, Descripción, Nota, Origen, Estado) or Copia completa (.json: movements, accounts and cards with balances, categories, learned rules, loans, budgets and goals). Periodo (Todo el historial / Este año / Este mes) filters movements only. Never included: secrets (document number, AI key) and raw alert text. preparando while the file is built; listo offers Guardar archivo, which opens Android's folder picker (Storage Access Framework) and writes the file there (web: the browser download); next to it, Compartir (owner 2026-12-16, audit D-B-62) opens the phone's share sheet with the file (correo, Drive, WhatsApp…); it only appears when the build has the share module (expo-sharing; on web, when the browser can share files), and then the helper reads "Guárdalo en una carpeta de tu celular o compártelo con otra app, como tu correo." (without it: "Elige una carpeta de tu celular para guardarlo. Ahí puedes abrirlo o enviarlo."). error when the file can't be written (audit D-B-62).
 
 - **Screen id:** `06-perfil/privacidad-y-datos/exportar-datos`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -26,6 +26,7 @@
 | --- | --- | --- | --- |
 | Preparar archivo | Changes state on this same screen | ↻ state | → preparando → listo. |
 | Guardar archivo | `system:folder-picker` | ⚙ system | Android folder picker; the file is written there. Cancelling the picker stays on listo; a write failure → error. |
+| Compartir | `system:share-sheet` | ⚙ system | From listo (audit D-B-62, owner 2026-12-16). Writes a temporary copy in Luca's cache (replaced by the next export) and opens the share sheet with it; closing the sheet stays on listo with no toast (Android doesn't say whether it was sent). Hidden, not disabled, when the share module is missing. A failure to share shows the toast "No pudimos compartir el archivo. Inténtalo de nuevo o guárdalo." and stays on listo. |
 | Intentar otra vez | Changes state on this same screen | ↻ state | From error: opens the folder picker again. |
 | Listo | Back to the previous screen | ← back |  |
 | Cancelar | Back to the previous screen | ← back |  |

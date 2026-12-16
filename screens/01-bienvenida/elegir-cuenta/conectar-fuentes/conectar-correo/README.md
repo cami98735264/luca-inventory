@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Conectar correo**
 
-> Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise. Outlook has its own pre-consent sheet (antes-de-microsoft) and refusal state (error-outlook). Error copy quotes Google's consent exactly as antes-de-google does (“Ver tus mensajes de correo electrónico”). conectado shows the connected address with Cambiar.
+> Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise. Outlook has its own pre-consent sheet (antes-de-microsoft) and refusal state (error-outlook). Error copy quotes Google's consent exactly as antes-de-google does (“Ver tus mensajes de correo electrónico”). conectado shows the connected address with Cambiar. Third point (decision 0013, Background checks): email has no push to the phone; Luca reads it in the periodic background check (every 15–30 min, best effort, switch in Perfil → Notificaciones) and when the user scans, so the screen doesn't promise instant email-based notices. Instant email alerts would need forwarding (Email Workers, later).
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)

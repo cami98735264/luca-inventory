@@ -25,7 +25,7 @@ Entry point: the coral **voice button** in the centre of the tab bar, available 
 
 - Light screen, title _"Esto fue lo que entendí"_ and the original sentence quoted in small text (so users can check what was heard or typed).
 - Each draft ends with a small line saying who understood it: _"Entendido por: Lector de Luca"_ or _"Entendido por: {proveedor}"_.
-- If the chosen AI provider fails or there's no connection, the reader's drafts are shown with their questions and the note _"No pudimos usar {proveedor}; revisa lo que entendí"_ (`revision#proveedor-fallo`).
+- If the chosen AI provider fails or there's no connection, the reader's drafts are shown with their questions and the note _"No pudimos usar {proveedor}; revisa lo que entendí"_ (`revision#proveedor-fallo`). Until the user answers a question, the note offers *Intentar de nuevo con {proveedor}* (same text again); after the first answer it goes, so answers are never thrown away.
 - One **`draft-record`** card per movement: category icon, merchant/description, amount (income green `+` / expense Ink `−` / loan neutral with no sign), account, date. Every field is tappable to edit in a bottom sheet. Loans ("le presté…", "me prestó…", "quedé debiendo…") become a **Préstamo** draft ("Le prestaste a tu hermano · Préstamo · Te debe"), never an expense ([decision 0001](../decisions/0001-loans-between-people.md)).
 - If something is missing or ambiguous, the card shows a **`draft-record-question`** with quick answers as chips (_"¿Con qué cuenta pagaste?"_ → Nequi · Daviplata · Efectivo). Never guess silently.
 - Primary button: **"Guardar 2 movimientos"** (count in the label). Disabled until every question is answered. Secondary: "Descartar".
@@ -39,8 +39,8 @@ Entry point: the coral **voice button** in the centre of the tab bar, available 
 | Nothing understood (typed) | _"No te entendí bien"_ + what was missing and an example; "Escribirlo de nuevo" / "Agregarlo a mano" (`no-entendi`) |
 | Nothing understood (voice) | _"No te entendí bien. ¿Lo intentas de nuevo o lo escribes?"_ (`no-entendi-voz`) |
 | AI not configured | **Superseded by [decision 0011](../decisions/0011-luca-reader-without-ai.md):** Luca's own reader (no AI) understands typed text; capture opens in *escribiendo* with the label "Lector de Luca · sin IA" until a voice engine exists. The wizard is optional, from that label or Perfil |
-| Offline + cloud AI (voice) | Save the recording as pending; process it when back online (badge on Movimientos); "Escribirlo ahora" switches to typing, which works offline |
-| AI provider fails (typed) | The reader's drafts with their questions + _"No pudimos usar {proveedor}; revisa lo que entendí"_ (`revision#proveedor-fallo`) |
+| Offline + cloud AI (voice) | Nothing is recorded or queued (owner 2026-12-16, audit D-B-17): "No tienes internet" + *Escríbelo ahora* (typing, empty box; the reader works offline) or *Ahora no* (`04-cuentale#sin-conexion`) |
+| AI provider fails (typed) | The reader's drafts with their questions + _"No pudimos usar {proveedor}; revisa lo que entendí"_ (`revision#proveedor-fallo`), with *Intentar de nuevo con {proveedor}* until the first answer (owner 2026-12-16, audit D-B-63) |
 
 ## Flow B: AI setup wizard
 

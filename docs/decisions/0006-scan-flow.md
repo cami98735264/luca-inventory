@@ -26,7 +26,7 @@
 
 ### 3. Revisa lo que encontramos (`conectar-fuentes/revisar-escaneo`)
 - Every movement from the scan, grouped by day, **all selected by default**. The header shows *{n} movimientos · {m} seleccionados* and lets you select or deselect all; account chips filter the list.
-- Each row: checkbox, merchant, bank · time, amount, category (a suggestion, editable). Tapping the row (not the checkbox) opens a sheet to **edit** amount, description, category and account, and to **add details** (a note, *Es un préstamo*, split later).
+- Each row: checkbox, merchant, bank · time, amount, category (a suggestion, editable). Tapping the row (not the checkbox) opens a sheet to **edit** amount, description and category (the account is shown, not edited), and to **add details** (a note, *Es un préstamo*, split later).
 - Doubtful movements (decision 0005 cases: first card payment of a route, money sent by transfer, card payment with no source) show their question inline with quick answers. Answering is optional: if saved unanswered, they go to Por revisar.
 - *Agregar un movimiento que falta* opens Agregar movimiento.
 - **Guardar {m} movimientos** confirms the selected ones. Deselected ones are **dismissed**: never counted, and remembered so the next scan doesn't bring them back. Their alert text follows decision 0004 (deleted after 30 days).
@@ -47,4 +47,4 @@ A scan left with *Seguir en segundo plano* shows on Inicio as a banner above Sal
 - **No bank alert at all** (D-A-35, `revisar-escaneo#sin-alertas`): "No encontramos alertas de bancos… Tu banco puede avisar por SMS o a otro correo." with *Elegir otras fechas*, *Conectar otra fuente*, *Ir a mi inicio*; `sin-nuevos` stays for "everything was already saved". The app tells them apart by the number of bank alerts the scan found.
 - **Answers in the review:** *A otra cuenta mía* opens "¿A cuál de tus cuentas?" right there and Guardar saves the transfer (or card payment) to that account, so Por revisar doesn't ask again (A-29; `ReviewDecision.toAccountId`). The edit sheet has *Cancelar* and asks "¿Descartar los cambios?" when something changed (D-A-34); clearing the category clears it (A-33). Day totals count only selected, answered rows; own-account moves show as ⇄ (D-A-31, D-A-36).
 - Rango: estimates read "aprox. n min" and the onboarding shows no "Paso n de m" counter (A-50, D-A-51).
-- Not built: changing a reviewed movement's type or account inside the review sheet (A-33); it's done after saving, in Detalle de movimiento.
+- **Decided (owner 2026-12-16, audit A-33):** the review sheet keeps the movement type and the account out on purpose; the type comes from the inline question, and both are changed after saving, in the movement (Movimientos › the movement).

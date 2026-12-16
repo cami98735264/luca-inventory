@@ -344,7 +344,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Conectar correo",
-      "summary": "Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise. Outlook has its own pre-consent sheet (antes-de-microsoft) and refusal state (error-outlook). Error copy quotes Google's consent exactly as antes-de-google does (“Ver tus mensajes de correo electrónico”). conectado shows the connected address with Cambiar.",
+      "summary": "Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise. Outlook has its own pre-consent sheet (antes-de-microsoft) and refusal state (error-outlook). Error copy quotes Google's consent exactly as antes-de-google does (“Ver tus mensajes de correo electrónico”). conectado shows the connected address with Cambiar. Third point (decision 0013, Background checks): email has no push to the phone; Luca reads it in the periodic background check (every 15–30 min, best effort, switch in Perfil → Notificaciones) and when the user scans, so the screen doesn't promise instant email-based notices. Instant email alerts would need forwarding (Email Workers, later).",
       "states": [
         {
           "id": "default",
@@ -943,7 +943,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Revisa lo que encontramos",
-      "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, account, note, Es un préstamo, Dividir). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio.",
+      "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, note, Es un préstamo, Dividir; the account is shown, not edited). Rule (audit A-33, owner 2026-12-16): the review sheet keeps the movement type and the account out; the type comes from the inline question, and both are changed after saving, in the movement itself (Movimientos › the movement). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio.",
       "states": [
         {
           "id": "default",
@@ -1077,7 +1077,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Tus saldos de hoy",
-      "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\"",
+      "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), una-cuenta-efectivo (Corregir saldo for Efectivo, owner 2026-12-16, audit D-B-38: the typed cash becomes its balance as said today; no statement import, no sobregiro, and it can't be left empty: Guardar saldo stays disabled with \"Escribe cuánto tienes\"), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\" Card statements with installment rows (decision 0012): the debt stays the statement's Pago total; the banner and the card row add \"Además, {monto} en cuotas que tu banco aún no te cobra\" (shown apart, never summed), name the purchases a cuotas found, and say when stated interest was recorded as a Gasto · Bancos y créditos.",
       "states": [
         {
           "id": "default",
@@ -1093,6 +1093,11 @@
           "id": "una-cuenta",
           "label": "Corregir un saldo",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/una-cuenta.png"
+        },
+        {
+          "id": "una-cuenta-efectivo",
+          "label": "Corregir el efectivo",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/una-cuenta-efectivo.png"
         },
         {
           "id": "olvidar-saldo",
@@ -1162,7 +1167,7 @@
         {
           "label": "Campo leído de un extracto",
           "to": "system:keyboard",
-          "note": "State certificado: a balance read from a statement stays editable (\"Toca para corregirlo\"); typing replaces it with \"Lo que dijiste hoy\". Card statements may leave out cuotas not billed yet, so a card row read from one says \"Puede no incluir cuotas que aún no te cobran\" (decision 0008).",
+          "note": "State certificado: a balance read from a statement stays editable (\"Toca para corregirlo\"); typing replaces it with \"Lo que dijiste hoy\". A card row read from a statement with purchases a cuotas says \"Además, {monto} en cuotas por facturar\" (decision 0012: shown apart, the debt stays Pago total).",
           "type": "system"
         }
       ],
@@ -1546,6 +1551,11 @@
           "png": "02-inicio/por-revisar/states/default.png"
         },
         {
+          "id": "cuotas-pagadas",
+          "label": "Pago que incluyó cuotas",
+          "png": "02-inicio/por-revisar/states/cuotas-pagadas.png"
+        },
+        {
           "id": "elegir-cuenta",
           "label": "A otra cuenta mía",
           "png": "02-inicio/por-revisar/states/elegir-cuenta.png"
@@ -1653,6 +1663,18 @@
           "to": "03-movimientos/agregar-movimiento",
           "note": "Unreadable alert (audit D-A-16): opens Agregar movimiento prefilled with the account and date; the original alert text is shown above the form. No es un movimiento dismisses it (Deshacer; recoverable in Movimientos que quitaste).",
           "type": "link"
+        },
+        {
+          "label": "Sí, la pagué completa",
+          "to": "self",
+          "note": "Decision 0012 §6, cuotas-pagadas: asked when a confirmed payment to a card, after the statement that listed a plan, covers everything Luca knew the card owed then (statement Pago total + purchases − payments since) and the plan still has cuotas por facturar. Sí closes the plan on the payment date (toast Marcamos la compra como pagada · Deshacer, 8 s); the payment itself is already confirmed and unchanged.",
+          "type": "self"
+        },
+        {
+          "label": "No",
+          "to": "self",
+          "note": "From cuotas-pagadas: the plan stays open; never asked again for that payment.",
+          "type": "self"
         }
       ],
       "children": []
@@ -1740,7 +1762,7 @@
       "id": "02-inicio/prestamos/detalle-prestamo",
       "parent": "02-inicio/prestamos",
       "title": "Detalle de préstamo",
-      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; a lender who forgives the debt is not defined yet (proposal: \"Ya no tengo que pagarlo\" → the rest becomes Otros ingresos). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010): state fiado reads \"Le debes a Tienda Don José\", Te fiaron, Qué fue (the category the purchase counts in; no account, because no money moved) and \"Ya cuenta como gasto en Mercado\"; its abonos leave an account and aren't counted again. Recordarme (recordarme, con-recordatorio, editar-recordatorio) stores a date and an optional repeat on the loan; the phone notification itself belongs to Notificaciones. The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
+      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; instead \"Ya no tengo que pagarlo\" (audit L-6, owner 2026-12-16; also for a fiado) confirms in perdonar-deuda and turns what is left into an Ingreso · Otros ingresos dated today (no account balance moves: the money arrived with the loan, or never moved for a fiado), closing the loan as deuda-perdonada (Pasaste a ingreso row, Volver a abrir el préstamo, Deshacer toast). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010): state fiado reads \"Le debes a Tienda Don José\", Te fiaron, Qué fue (the category the purchase counts in; no account, because no money moved) and \"Ya cuenta como gasto en Mercado\"; its abonos leave an account and aren't counted again. Recordarme (recordarme, con-recordatorio, editar-recordatorio) stores a date and an optional repeat on the loan; the phone notification itself belongs to Notificaciones. The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
       "states": [
         {
           "id": "abierto",
@@ -1828,6 +1850,16 @@
           "png": "02-inicio/prestamos/detalle-prestamo/states/me-prestaron.png"
         },
         {
+          "id": "perdonar-deuda",
+          "label": "Ya no tengo que pagarlo (confirmar)",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/perdonar-deuda.png"
+        },
+        {
+          "id": "deuda-perdonada",
+          "label": "Ya no tienes que pagarlo (cerrado)",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/deuda-perdonada.png"
+        },
+        {
           "id": "fiado",
           "label": "Fiado (Debes, sin cuenta)",
           "png": "02-inicio/prestamos/detalle-prestamo/states/fiado.png"
@@ -1883,6 +1915,18 @@
           "to": "02-inicio/prestamos",
           "note": "Closes the loan; the rest becomes a Gasto · Otros dated today. Lands on Préstamos; the loan reads as state pasado-a-gasto under Cerrados.",
           "type": "link"
+        },
+        {
+          "label": "Ya no tengo que pagarlo",
+          "to": "self",
+          "note": "Me prestaron loans and fiados with something still owed (audit L-6, owner 2026-12-16). Shows perdonar-deuda: \"¿Ya no tienes que pagarle a {who}?\" / \"Los {rest} que faltan se registran como ingreso en Otros ingresos, con fecha de hoy, y el préstamo se cierra. No entra plata a ninguna cuenta.\" with Pasar a ingreso and Cancelar.",
+          "type": "self"
+        },
+        {
+          "label": "Pasar a ingreso",
+          "to": "self",
+          "note": "Closes the debt: the rest becomes an Ingreso · Otros ingresos dated today, tied to the loan (counts as income, moves no balance; for a fiado the purchase stays the spending in its category). Stays on the loan, state deuda-perdonada, with the toast \"Ya no le debes a {who}: {rest} en Otros ingresos · Deshacer\" (8 s; Deshacer puts the debt back exactly as it was). The row Pasaste a ingreso opens that movement; Volver a abrir el préstamo deletes it and reopens the debt (toast \"Volviste a abrir el préstamo · Deshacer\"); later abono changes keep it equal to what the abonos didn't cover. In Préstamos it reads under Cerrados as \"$200.000 · pasaste a ingreso $200.000\". Deleting the loan drops it (the loan's own movement becomes the Ingreso · Otros ingresos instead).",
+          "type": "self"
         },
         {
           "label": "Registrar abono (en la hoja)",
@@ -2017,6 +2061,11 @@
           "png": "02-inicio/tarjeta/states/sin-cuotas.png"
         },
         {
+          "id": "extracto-cuotas",
+          "label": "Con cuotas de tu extracto",
+          "png": "02-inicio/tarjeta/states/extracto-cuotas.png"
+        },
+        {
           "id": "registrar-pago",
           "label": "Registrar pago",
           "png": "02-inicio/tarjeta/states/registrar-pago.png"
@@ -2143,6 +2192,18 @@
           "to": "self",
           "note": "sin-cuotas: Compras a cuotas with no plan. The purchase rows above open the movement, where Cuotas is set.",
           "type": "self"
+        },
+        {
+          "label": "Además, $305.672 en cuotas que tu banco aún no te cobra.",
+          "to": "self",
+          "note": "Decision 0012 §2 (owner, 2026-12-16): Debes hoy follows the bank app (statement Pago total + new purchases − payments); the capital por facturar of plans the anchor's statement already listed is shown on this separate line, never added. Only open plans count (settled or fully billed ones left the list). Purchases a cuotas confirmed after the anchor keep the \"Incluye {monto} de compras a cuotas…\" line. Tap scrolls to Compras a cuotas.",
+          "type": "self"
+        },
+        {
+          "label": "Xtrade Brokers",
+          "to": "03-movimientos/detalle-movimiento",
+          "note": "A plan read from a statement (0012 §4): \"Cuota {i} de {n} en este corte · {capital} de capital por cuota\" and \"Tasa {M.V} mensual ({E.A} E.A.) · del extracto del {fecha}\" (0 % shows \"sin intereses\"). Opens state cuotas-del-extracto.",
+          "type": "link"
         }
       ],
       "children": []
@@ -2423,6 +2484,21 @@
           "id": "compra-a-cuotas",
           "label": "Compra a cuotas",
           "png": "03-movimientos/detalle-movimiento/states/compra-a-cuotas.png"
+        },
+        {
+          "id": "cuotas-del-extracto",
+          "label": "Cuotas del extracto",
+          "png": "03-movimientos/detalle-movimiento/states/cuotas-del-extracto.png"
+        },
+        {
+          "id": "confirmar-pagada",
+          "label": "Confirmar: ya la pagué completa",
+          "png": "03-movimientos/detalle-movimiento/states/confirmar-pagada.png"
+        },
+        {
+          "id": "pagada-antes",
+          "label": "Pagada antes de tiempo",
+          "png": "03-movimientos/detalle-movimiento/states/pagada-antes.png"
         }
       ],
       "ctas": [
@@ -2524,6 +2600,24 @@
           "label": "Deshacer (cambiado a gasto)",
           "to": "self",
           "note": "Restores the transfer or card payment (and the learned route) exactly as it was.",
+          "type": "self"
+        },
+        {
+          "label": "Ya la pagué completa",
+          "to": "self",
+          "note": "Decision 0012 §6: only on a purchase with an open plan. → confirmar-pagada (sheet ¿Ya pagaste completa esta compra?). Sí, ya la pagué closes the plan (settled_by user, today) → pagada-antes with the toast Compra pagada completa · Deshacer (8 s). The debt never changes.",
+          "type": "self"
+        },
+        {
+          "label": "Sí, ya la pagué",
+          "to": "self",
+          "note": "From confirmar-pagada → pagada-antes.",
+          "type": "self"
+        },
+        {
+          "label": "36 cuotas · del extracto",
+          "to": "self",
+          "note": "Plan read from the card statement (source statement, 0012 §4): capital per cuota and Tasa as printed (0 % = sin intereses). Choosing a count here makes it the user's plan, which statements never overwrite again (P12). Opens elegir-cuotas.",
           "type": "self"
         }
       ],
@@ -2679,7 +2773,7 @@
       "id": "04-cuentale",
       "parent": null,
       "title": "Cuéntale a Luca",
-      "summary": "Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads \"Lector de Luca · sin IA\". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then. With the on-phone AI active (model downloaded, no own key), opening the screen loads the model and pre-reads its fixed instructions in the background (warm-up, audit AI-4), so the first sentence costs like the next ones; the engine label reads \"IA en tu celular\" (Luca's reader still runs first). When the reader left questions and the model is filling them, the screen shows entendiendo-ia: the sentence stays in the box, the send button is busy, and a status line says the AI is completing what was missing. Its second line depends on the warm-up: still preparing → \"Se está preparando: la primera vez que abres Cuéntale tarda un poco más. Las siguientes son más rápidas.\"; already warm → \"Tarda unos segundos.\". Sentences the reader reads completely never wait for the model.",
+      "summary": "Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads \"Lector de Luca · sin IA\". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then. With the on-phone AI active (model downloaded, no own key), opening the screen loads the model and pre-reads its fixed instructions in the background (warm-up, audit AI-4), so the first sentence costs like the next ones; the engine label reads \"IA en tu celular\" (Luca's reader still runs first). When the reader left questions and the model is filling them, the screen shows entendiendo-ia: the sentence stays in the box, the send button is busy, and a status line says the AI is completing what was missing. Its second line depends on the warm-up: still preparing → \"Se está preparando: la primera vez que abres Cuéntale tarda un poco más. Las siguientes son más rápidas.\"; already warm → \"Tarda unos segundos.\". Sentences the reader reads completely never wait for the model. Cloud voice with no internet (sin-conexion, audit D-B-17, owner 2026-12-16) never records or queues audio: it says so and offers Escríbelo ahora (text mode, empty box) or Ahora no.",
       "states": [
         {
           "id": "escribiendo",
@@ -2778,15 +2872,21 @@
           "type": "self"
         },
         {
-          "label": "Escribirlo ahora",
+          "label": "Escríbelo ahora",
           "to": "self",
-          "note": "From sin-conexion: switches to escribiendo; the reader works offline.",
+          "note": "From sin-conexion (audit D-B-17, owner 2026-12-16): cloud voice with no internet keeps no audio and queues nothing; this switches to escribiendo with an empty box (nothing from the recording is kept) and the mic off; the reader works offline.",
           "type": "self"
         },
         {
           "label": "Cerrar",
           "to": "back",
           "note": "Closes at once when the box is empty. With text typed (or a transcript), X or Android back shows descartar-texto: \"¿Descartar lo que me contaste?\" Descartar (red) / Seguir escribiendo (audit D-B-18).",
+          "type": "back"
+        },
+        {
+          "label": "Ahora no",
+          "to": "back",
+          "note": "From sin-conexion: closes Cuéntale; nothing was recorded or saved, so there is nothing pending anywhere.",
           "type": "back"
         }
       ],
@@ -2798,7 +2898,7 @@
       "id": "04-cuentale/revision",
       "parent": "04-cuentale",
       "title": "Revisión de lo que entendió",
-      "summary": "What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line \"Entendido por: Lector de Luca\" / \"Entendido por: {proveedor}\". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note \"No pudimos usar {proveedor}; revisa lo que entendí\" (proveedor-fallo).",
+      "summary": "What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line \"Entendido por: Lector de Luca\" / \"Entendido por: {proveedor}\". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note \"No pudimos usar {proveedor}; revisa lo que entendí\" (proveedor-fallo). Until the user answers any question, the note offers \"Intentar de nuevo con {proveedor}\" (audit D-B-63, owner 2026-12-16): it sends the same text to the provider again (busy while it runs); success replaces the drafts with the provider's, another failure keeps them and the note. After the first answer the link goes away, so nothing the user answered is thrown away.",
       "states": [
         {
           "id": "con-pregunta",
@@ -2893,6 +2993,12 @@
           "label": "Quitar",
           "to": "self",
           "note": "On every card when there are two or more (with one, Descartar does it): removes that draft, the button becomes \"Guardar {N−1} movimiento(s)\" and the toast \"Quitamos {descripción} · Deshacer\" (8 s) brings it back (state quitado, audit D-B-20). aria-label \"Quitar {descripción}\".",
+          "type": "self"
+        },
+        {
+          "label": "Intentar de nuevo con {proveedor}",
+          "to": "self",
+          "note": "proveedor-fallo only, and only while no question has been answered (owner 2026-12-16, audit D-B-63). Re-sends the original text to the chosen provider: the link reads \"Intentando con {proveedor}…\" while it runs; success shows the provider's drafts (con-pregunta or listo-para-guardar), a new failure keeps the reader's drafts and the note. Hidden after the first answer or edit.",
           "type": "self"
         }
       ],
@@ -3417,7 +3523,7 @@
       "id": "06-perfil/cuenta",
       "parent": "06-perfil",
       "title": "Tu cuenta",
-      "summary": "Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA. Sync status (decision 0014): the backup card shows Última copia, Cambios sin respaldar when the outbox isn't empty, and one alert for the last error: sin-conexion (info, retried by itself), error-fecha (clock_skew: Revisa la fecha de tu celular, Reintentar), error-espacio (quota_exceeded, 50 MB). Respaldar ahora runs a sync round with a spinner and ends in a toast (Respaldado). A device removed elsewhere (device_revoked) shows sesion-cerrada. Este celular has no chevron; other devices open quitar-dispositivo. codigo-pendiente: the recovery-code row while the code was never confirmed. error-llave (audit M6-5): another phone made a new key (Empezar de cero or Crear un código nuevo with a new key), so this phone can't decrypt new changes; the alert asks to sign out and back in with the recovery code. Cerrar sesión says it backs up first, removes this phone's data, and the copy opens again with the recovery code (Block Store isn't built, audit M6-1).",
+      "summary": "Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA. Sync status (decision 0014): the backup card shows Última copia, Cambios sin respaldar when the outbox isn't empty, and one alert for the last error: sin-conexion (info, retried by itself), error-fecha (clock_skew: Revisa la fecha de tu celular, Reintentar), error-espacio (quota_exceeded, 50 MB). Respaldar ahora runs a sync round with a spinner and ends in a toast (Respaldado). A device removed elsewhere (device_revoked) shows sesion-cerrada. Este celular has no chevron; other devices open quitar-dispositivo. codigo-pendiente: accounts whose code was never confirmed (made before the code became mandatory, or Luca closed on mostrar) get a warning at the top, \"Guarda tu código de recuperación. Sin este código, si pierdes el celular pierdes tu copia.\", with Crear mi código (a new code at once, then mostrar), plus the row badge; the Perfil row says \"Guarda tu código de recuperación\" (decision 0014, owner 2026-12-16). error-llave (audit M6-5): another phone made a new key (Empezar de cero or Crear un código nuevo with a new key), so this phone can't decrypt new changes; the alert asks to sign out and back in with the recovery code. Cerrar sesión says it backs up first, removes this phone's data, and the copy opens again with the recovery code (Block Store isn't built, audit M6-1).",
       "states": [
         {
           "id": "con-cuenta",
@@ -3602,6 +3708,12 @@
           "to": "self",
           "note": "On: Luca syncs when the app opens, every few minutes while open and when it goes to the background. Off: only Respaldar ahora.",
           "type": "self"
+        },
+        {
+          "label": "Crear mi código",
+          "to": "06-perfil/cuenta/codigo-recuperacion",
+          "note": "From codigo-pendiente: Luca can't show the old code, so this creates a new one at once (codigo-recuperacion creando → mostrar, mandatory). The Código de recuperación row opens state sin-guardar instead.",
+          "type": "child"
         }
       ],
       "children": [
@@ -3613,7 +3725,7 @@
       "id": "06-perfil/cuenta/codigo-recuperacion",
       "parent": "06-perfil/cuenta",
       "title": "Código de recuperación",
-      "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working (the key's server copy is re-wrapped with the new code; re-encrypting the whole backup under a new key comes later, decision 0014); the new code is shown once (mostrar). creando: the few seconds Argon2id takes on the phone. The acknowledgement starts unticked.",
+      "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working (the key's server copy is re-wrapped with the new code; re-encrypting the whole backup under a new key comes later, decision 0014); the new code is shown once (mostrar). creando: the few seconds Argon2id takes on the phone. The acknowledgement starts unticked. Mandatory while Android Block Store is missing (decision 0014, owner 2026-12-16): mostrar has no Volver and Android back does nothing until Listo, because \"Sin este código, si pierdes el celular pierdes tu copia\". sin-guardar: an account whose code was never confirmed (it skipped it before this rule, or Luca closed on mostrar); Luca can't show that code again, so Crear mi código makes a new one at once (no confirmation: nothing saved stops working) → creando → mostrar.",
       "states": [
         {
           "id": "mostrar",
@@ -3629,6 +3741,11 @@
           "id": "ya-guardado",
           "label": "Ya guardado",
           "png": "06-perfil/cuenta/codigo-recuperacion/states/ya-guardado.png"
+        },
+        {
+          "id": "sin-guardar",
+          "label": "Código sin guardar",
+          "png": "06-perfil/cuenta/codigo-recuperacion/states/sin-guardar.png"
         },
         {
           "id": "confirmar-nuevo",
@@ -3687,6 +3804,12 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Crear mi código",
+          "to": "self",
+          "note": "From sin-guardar: makes a new code right away (re-wraps the key copy; nothing saved stops working, so no confirmation) → creando → mostrar, mandatory like a first code.",
+          "type": "self"
         }
       ],
       "children": []
@@ -3695,7 +3818,7 @@
       "id": "06-perfil/cuenta/respaldar",
       "parent": "06-perfil/cuenta",
       "title": "Respaldar con una cuenta",
-      "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2). Decision 0014: a new Luca account is created only after the privacy-policy checkbox (consentimiento; Ley 1581). If the account already has a backup, pedir-codigo asks the recovery code and merges this phone's data with it. error keeps what was uploaded (the next try continues); no-disponible when this build has no API address (buttons disabled, P10).",
+      "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup the recovery code is mandatory (decision A2; 0014, owner 2026-12-16: while Block Store is missing there is no Más tarde). Decision 0014: a new Luca account is created only after the privacy-policy checkbox (consentimiento; Ley 1581). If the account already has a backup, pedir-codigo asks the recovery code and merges this phone's data with it. error keeps what was uploaded (the next try continues); no-disponible when this build has no API address (buttons disabled, P10).",
       "states": [
         {
           "id": "default",
@@ -3748,13 +3871,7 @@
         {
           "label": "Guardar mi código",
           "to": "06-perfil/cuenta/codigo-recuperacion",
-          "note": "From listo (decision A2).",
-          "type": "link"
-        },
-        {
-          "label": "Más tarde",
-          "to": "06-perfil",
-          "note": "Tu cuenta keeps a reminder row.",
+          "note": "From listo, the only way on (decision 0014, owner 2026-12-16): the recovery code is mandatory while Android Block Store isn't built, because without it a lost phone means a lost backup. No Más tarde; Android back does nothing here.",
           "type": "link"
         },
         {
@@ -3794,7 +3911,7 @@
       "id": "06-perfil/cuentas-y-fuentes",
       "parent": "06-perfil",
       "title": "Cuentas y fuentes",
-      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4). Every source shows the same status pattern: badge Activo (or Reconectar on error) and the last read in the subline (audit D-B-40). Efectivo is listed in its own group with its balance (opening balance + movements you note by hand; audit D-B-38); it opens Detalle de cuenta with Ver movimientos only (no rename, merge or stop following). An account whose balance Luca doesn't know shows \"sin saldo\" and an Agregar saldo link instead of an amount (decision 0005; state saldo-desconocido, audit D-B-39).",
+      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4). Every source shows the same status pattern: badge Activo (or Reconectar on error) and the last read in the subline (audit D-B-40). Efectivo y cuentas a mano (audit D-B-38, owner 2026-12-16) lists Efectivo with its balance and every account added by hand (cards included, subline \"{Tipo} · agregada a mano\"), then Agregar cuenta a mano (state agregar-cuenta): Nombre, Tipo (Cuenta de ahorros, Cuenta corriente, Billetera, Tarjeta de crédito, Otra: money outside a bank, like an alcancía), Banco (optional, from the banks Luca knows; Ninguno by default) and ¿Cuánto tienes hoy? (for a card ¿Cuánto debes hoy?), which becomes the balance as you said it today (decision 0005). Efectivo opens Detalle de cuenta with Ver movimientos and Corregir saldo (no rename, merge or stop following); an account added by hand opens Detalle de cuenta with Editar cuenta and Eliminar cuenta (no movements) or Dejar de seguir (with movements). An account whose balance Luca doesn't know shows \"sin saldo\" and an Agregar saldo link instead of an amount (decision 0005; state saldo-desconocido, audit D-B-39).",
       "states": [
         {
           "id": "default",
@@ -3815,6 +3932,21 @@
           "id": "saldo-desconocido",
           "label": "Cuenta sin saldo",
           "png": "06-perfil/cuentas-y-fuentes/states/saldo-desconocido.png"
+        },
+        {
+          "id": "agregar-cuenta",
+          "label": "Agregar cuenta a mano",
+          "png": "06-perfil/cuentas-y-fuentes/states/agregar-cuenta.png"
+        },
+        {
+          "id": "cuenta-agregada",
+          "label": "Cuenta agregada",
+          "png": "06-perfil/cuentas-y-fuentes/states/cuenta-agregada.png"
+        },
+        {
+          "id": "cuenta-eliminada",
+          "label": "Cuenta eliminada",
+          "png": "06-perfil/cuentas-y-fuentes/states/cuenta-eliminada.png"
         }
       ],
       "ctas": [
@@ -3893,6 +4025,30 @@
           "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
           "note": "Cash: Saldo hoy and Ver movimientos; no Organizar actions.",
           "type": "child"
+        },
+        {
+          "label": "Agregar cuenta a mano",
+          "to": "self",
+          "note": "Opens agregar-cuenta (sheet; Android back closes it; with something typed, closing asks \"¿Descartar esta cuenta?\"). Banco opens chips of the banks Luca knows (Nequi, Bancolombia, Davivienda, DaviPlata, AV Villas, Lulo Bank, Nu, RappiCard, RappiCuenta, Global66) plus Ninguno; a chosen bank shows its official icon, Ninguno a neutral one. If alerts from that bank arrive later they can land in this account, or it can be joined with the detected one (decision 0009).",
+          "type": "self"
+        },
+        {
+          "label": "Agregar cuenta",
+          "to": "self",
+          "note": "Disabled with its reason until there is a name (\"Escribe el nombre\") and an amount (\"Escribe cuánto tienes hoy\" / \"Escribe cuánto debes hoy\"; $0 is valid). Saves and shows cuenta-agregada: the row in Efectivo y cuentas a mano and the toast \"Agregaste {nombre} · Deshacer\" (8 s; Deshacer removes it while it has no movements). From then on it appears in Agregar movimiento, Cuéntale, Tus saldos and Saldo total.",
+          "type": "self"
+        },
+        {
+          "label": "Cuenta a mano",
+          "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
+          "note": "Opens Detalle de cuenta, state cuenta-a-mano (Editar cuenta, Eliminar cuenta or Dejar de seguir).",
+          "type": "child"
+        },
+        {
+          "label": "Deshacer (cuenta eliminada)",
+          "to": "self",
+          "note": "State cuenta-eliminada (after Eliminar cuenta in Detalle de cuenta): brings the account back with its balance, type and goal link.",
+          "type": "self"
         }
       ],
       "children": [
@@ -3905,7 +4061,7 @@
       "id": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
       "parent": "06-perfil/cuentas-y-fuentes",
       "title": "Detalle de cuenta",
-      "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove.",
+      "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove. Efectivo (state efectivo) has Ver movimientos and Corregir saldo (owner 2026-12-16, audit D-B-38), nothing to organize. An account added by hand (cuenta-a-mano) reads \"{Tipo} · Agregada a mano\" and organizes with Editar cuenta (name, type, bank; editar-cuenta) and Eliminar cuenta while it has no movements, or Dejar de seguir esta cuenta (decision 0009) once it has some; Unir con otra cuenta appears when a detected account of the same bank and kind exists.",
       "states": [
         {
           "id": "default",
@@ -3931,6 +4087,26 @@
           "id": "dejar-de-seguir",
           "label": "Confirmar dejar de seguir",
           "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/dejar-de-seguir.png"
+        },
+        {
+          "id": "efectivo",
+          "label": "Efectivo",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/efectivo.png"
+        },
+        {
+          "id": "cuenta-a-mano",
+          "label": "Cuenta agregada a mano",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/cuenta-a-mano.png"
+        },
+        {
+          "id": "editar-cuenta",
+          "label": "Editar cuenta",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/editar-cuenta.png"
+        },
+        {
+          "id": "cuenta-editada",
+          "label": "Cuenta editada",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/cuenta-editada.png"
         }
       ],
       "ctas": [
@@ -3987,6 +4163,24 @@
           "to": "back",
           "note": "Android back closes an open sheet first.",
           "type": "back"
+        },
+        {
+          "label": "Corregir saldo (Efectivo)",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+          "note": "State efectivo: opens Tus saldos state una-cuenta-efectivo. The typed amount becomes the cash balance as you said it today (decision 0005); earlier cash movements stay in the history.",
+          "type": "link"
+        },
+        {
+          "label": "Editar cuenta",
+          "to": "self",
+          "note": "State cuenta-a-mano: opens editar-cuenta (Nombre, Tipo, Banco opcional; the balance changes in Corregir saldo). Switching between Tarjeta de crédito and a money type is only possible while it has no movements (\"Ya tiene movimientos: no puede cambiar entre tarjeta y cuenta\"). Guardar cambios shows cuenta-editada with \"Guardamos los cambios · Deshacer\" (8 s; puts the old name, type and bank back).",
+          "type": "self"
+        },
+        {
+          "label": "Eliminar cuenta",
+          "to": "06-perfil/cuentas-y-fuentes",
+          "note": "State cuenta-a-mano, only while the account has no movements: deletes it at once (nothing else is lost) and lands on Cuentas y fuentes, state cuenta-eliminada, with \"Eliminaste {nombre} · Deshacer\" (8 s; brings it back with its balance and a goal's link). With movements the row is Dejar de seguir esta cuenta (dejar-de-seguir), as for detected accounts.",
+          "type": "link"
         }
       ],
       "children": []
@@ -4492,7 +4686,7 @@
       "id": "06-perfil/preferencias-notificaciones",
       "parent": "06-perfil",
       "title": "Notificaciones",
-      "summary": "Which notices Luca sends (decision 0013). Each switch applies at once (no Guardar) and turns its type off both on the phone and in the Notificaciones inbox. Sync problems are always on because they affect data completeness. Presupuestos follows each budget's own Avisarme al % (D-B-52) plus a notice when you pass the limit; Tarjetas sends one notice 3 days before the due day and one on the cut-off day (9:00 a. m.), only for cards with those days set; Préstamos sends one on the date given to each open loan. Defaults: Cada movimiento nuevo off, everything else on. The switches follow the user to another phone with the backup; what was already sent stays on this phone. When Android has Luca's notifications turned off (Android 13+ permission denied, or blocked in system settings), state bloqueadas shows a warning banner and *Activar en el celular*: it asks for the permission if Android still allows asking, otherwise opens Luca's notification settings; the switches still work and the inbox keeps filling (D-B-51). Turning a type on while the permission was never asked asks for it right then. Switches are focusable (role switch, aria-checked).",
+      "summary": "Which notices Luca sends (decision 0013). Each switch applies at once (no Guardar) and turns its type off both on the phone and in the Notificaciones inbox. Sync problems are always on because they affect data completeness. Presupuestos follows each budget's own Avisarme al % (D-B-52) plus a notice when you pass the limit; Tarjetas sends one notice 3 days before the due day and one on the cut-off day (9:00 a. m.), only for cards with those days set; Préstamos sends one on the date given to each open loan. Defaults: Cada movimiento nuevo off, everything else on. The switches follow the user to another phone with the backup; what was already sent stays on this phone. When Android has Luca's notifications turned off (Android 13+ permission denied, or blocked in system settings), state bloqueadas shows a warning banner and *Activar en el celular*: it asks for the permission if Android still allows asking, otherwise opens Luca's notification settings; the switches still work and the inbox keeps filling (D-B-51). Turning a type on while the permission was never asked asks for it right then. Switches are focusable (role switch, aria-checked). En segundo plano (decision 0013, Background checks; owner 2026-12-16): *Revisar mi correo en segundo plano* (default on, only listed with a mailbox connected) lets the periodic background check read each connected mailbox from its last read, every 15–30 min, best effort; *Que Luca funcione en segundo plano* (only on Xiaomi/Redmi/POCO) opens the guide. Footer: notices are prepared on the phone even with Luca closed; bank SMS and notifications are checked as they arrive, email every 15–30 min (with the switch off the footer says *tu correo, cuando buscas movimientos* and *ni internet*). No promise of instant email notices.",
       "states": [
         {
           "id": "default",
@@ -4528,6 +4722,54 @@
           "to": "self",
           "note": "Brings back a tip type hidden with No mostrar este tipo on Inicio (decision 0010 §7); the row disappears when no type is hidden. The Consejos switch turns every tip off.",
           "type": "self"
+        },
+        {
+          "label": "Revisar mi correo en segundo plano",
+          "to": "self",
+          "note": "Switch, default on, applies at once (setting source.email.background). Off: email is read only when the user scans. Hidden when no mailbox is connected.",
+          "type": "self"
+        },
+        {
+          "label": "Que Luca funcione en segundo plano",
+          "to": "06-perfil/preferencias-notificaciones/segundo-plano",
+          "note": "Only on Xiaomi/Redmi/POCO phones (Build.MANUFACTURER/BRAND).",
+          "type": "child"
+        }
+      ],
+      "children": [
+        "06-perfil/preferencias-notificaciones/segundo-plano"
+      ]
+    },
+    {
+      "id": "06-perfil/preferencias-notificaciones/segundo-plano",
+      "parent": "06-perfil/preferencias-notificaciones",
+      "title": "Que Luca funcione en segundo plano",
+      "summary": "Guide for Xiaomi/Redmi/POCO phones (MIUI/HyperOS), decision 0013 Background checks (owner 2026-12-16). Those phones stop apps that aren't open, so the background alert task and the periodic check (bank SMS/notifications, email every 15–30 min, notices) never run unless the user turns on Inicio automático and sets Ahorro de batería to Sin restricciones. Shown once, on app start, when Build.MANUFACTURER/BRAND is Xiaomi, Redmi or POCO and Luca reads at least one source (SMS, notifications or a mailbox); always reachable from Perfil → Notificaciones → En segundo plano. Android only; no other brand sees it. The setting names vary by MIUI/HyperOS version, so the copy says so.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Guía para Xiaomi",
+          "png": "06-perfil/preferencias-notificaciones/segundo-plano/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Abrir ajustes de Luca",
+          "to": "system:android-settings",
+          "note": "Luca's app info page (Linking.openSettings), where Inicio automático and Ahorro de batería live on MIUI/HyperOS. Coming back keeps the guide open.",
+          "type": "system"
+        },
+        {
+          "label": "Ya lo hice",
+          "to": "back",
+          "note": "Closes the guide. Luca can't read these MIUI settings, so it trusts the user and doesn't ask again.",
+          "type": "back"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "note": "Same as Ya lo hice; the guide is still in Perfil → Notificaciones.",
+          "type": "back"
         }
       ],
       "children": []
@@ -5033,7 +5275,7 @@
       "id": "06-perfil/privacidad-y-datos/exportar-datos",
       "parent": "06-perfil/privacidad-y-datos",
       "title": "Descargar mis datos",
-      "summary": "Data portability (Ley 1581; privacy policy: Perfil > Privacidad y datos > Descargar mis datos). Two formats: Hoja de cálculo (.csv, movements only: Fecha, Tipo, Monto, Cuenta, Hacia, Categoría, Descripción, Nota, Origen, Estado) or Copia completa (.json: movements, accounts and cards with balances, categories, learned rules, loans, budgets and goals). Periodo (Todo el historial / Este año / Este mes) filters movements only. Never included: secrets (document number, AI key) and raw alert text. preparando while the file is built; listo offers Guardar archivo, which opens Android's folder picker (Storage Access Framework) and writes the file there (web: the browser download); Compartir via the share sheet is added once expo-sharing is in the build. error when the file can't be written (audit D-B-62).",
+      "summary": "Data portability (Ley 1581; privacy policy: Perfil > Privacidad y datos > Descargar mis datos). Two formats: Hoja de cálculo (.csv, movements only: Fecha, Tipo, Monto, Cuenta, Hacia, Categoría, Descripción, Nota, Origen, Estado) or Copia completa (.json: movements, accounts and cards with balances, categories, learned rules, loans, budgets and goals). Periodo (Todo el historial / Este año / Este mes) filters movements only. Never included: secrets (document number, AI key) and raw alert text. preparando while the file is built; listo offers Guardar archivo, which opens Android's folder picker (Storage Access Framework) and writes the file there (web: the browser download); next to it, Compartir (owner 2026-12-16, audit D-B-62) opens the phone's share sheet with the file (correo, Drive, WhatsApp…); it only appears when the build has the share module (expo-sharing; on web, when the browser can share files), and then the helper reads \"Guárdalo en una carpeta de tu celular o compártelo con otra app, como tu correo.\" (without it: \"Elige una carpeta de tu celular para guardarlo. Ahí puedes abrirlo o enviarlo.\"). error when the file can't be written (audit D-B-62).",
       "states": [
         {
           "id": "default",
@@ -5067,6 +5309,12 @@
           "label": "Guardar archivo",
           "to": "system:folder-picker",
           "note": "Android folder picker; the file is written there. Cancelling the picker stays on listo; a write failure → error.",
+          "type": "system"
+        },
+        {
+          "label": "Compartir",
+          "to": "system:share-sheet",
+          "note": "From listo (audit D-B-62, owner 2026-12-16). Writes a temporary copy in Luca's cache (replaced by the next export) and opens the share sheet with it; closing the sheet stays on listo with no toast (Android doesn't say whether it was sent). Hidden, not disabled, when the share module is missing. A failure to share shows the toast \"No pudimos compartir el archivo. Inténtalo de nuevo o guárdalo.\" and stays on listo.",
           "type": "system"
         },
         {

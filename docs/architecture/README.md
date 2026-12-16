@@ -56,7 +56,7 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
 - **Alert readers** run in the background and write every bank alert to the **inbox** first (idempotent, retried after a crash), then the pipeline parses it ([0004](../decisions/0004-app-architecture.md)):
   - Gmail and Outlook are read through their APIs, with tokens kept in the secure store and calls made from the phone.
   - **First scan ([0006](../decisions/0006-scan-flow.md)):** the user picks the dates (default: the 1st of this month to today); sources report progress, wait out provider rate limits (Gmail's per-user quota, Graph 429) instead of failing, and save everything as `pending_review` under one `scan_id` until the user approves it in Revisa lo que encontramos. Later reads of new alerts are saved directly, with doubtful ones in Por revisar ([0005](../decisions/0005-balances-and-review.md)).
-  - Android SMS and notification listeners are custom native modules (Kotlin, Expo Modules API).
+  - Android SMS and notification listeners are custom native modules (Kotlin, Expo Modules API). They queue each bank alert and start a Headless JS task that saves it through the pipeline and posts any notice it causes, even with Luca closed; a periodic background check (expo-background-task, ≥ 15 min) catches what a headless start missed ([0013](../decisions/0013-local-notifications.md), *Background checks*). Email has no push to the phone: the same periodic check reads each connected mailbox from its last read (sender-restricted queries, no statements, switch *Revisar mi correo en segundo plano*), and scans read it on demand; instant email alerts would need forwarding (later).
   - Statement import (PDF, Excel, CSV) includes PDFs with passwords.
 - **Parsers (`@luca/parsers`)** are deterministic, one per sender format (Bancolombia email, Nequi push, DaviPlata SMS…), tested against a fixtures corpus. The same TypeScript package runs on the phone and in the Email Worker. AI is used only for voice input and for alerts no parser recognizes, and its output is always a draft.
 - **Dedupe and matching:**
@@ -92,8 +92,11 @@ account(id, institution, kind: savings|checking|wallet|credit_card|cash, name, l
         merged_into_id, unfollowed_at)  -- decision 0009: merged alias (alerts with its digits land in the target) / stopped following (hidden, never recreated)
 credit_card(account_id, cutoff_day, due_day, limit_cents?)   -- see decisions/0003
 statement(…)                                                   -- see decisions/0003 (not built)
-installment_plan(movement_id PK → movement, count 2..48, cuota_cents?, source: user|statement)   -- decisions/0012: a card purchase a N cuotas;
+installment_plan(movement_id PK → movement, count 2..48, cuota_cents?, source: user|statement,   -- decisions/0012: a card purchase a N cuotas;
+                 rate_monthly_pct?, rate_annual_pct?, statement_as_of?, statement_index?,   -- read from a card statement's installment rows
+                 settled_at?, settled_by?: user|payment|statement, settled_payment_id?)     -- paid off early (0012 §6)
                                        -- spending and debt keep the full amount; cuotas billed and "te falta" are derived from the card's cut-off day
+                                       -- (a statement's "i de N" wins); cuotas por facturar are shown apart from Debes hoy, never added
 source(id, kind: gmail|outlook|sms|notification|statement|forwarding|voice|manual, status, last_seen_at)
 movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amount_cents (> 0), account_id,
          to_account_id? (transfer, card_payment), title, counterparty?, merchant?, category_id?, refund_of_category_id?,
@@ -129,7 +132,7 @@ alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subje
 - **In the cloud:** only ciphertext, plus the minimum metadata needed to route it (user id, device ids, sizes, timestamps).
 - **Key management for backups (decision A2, accepted):** the approach, which keeps "Luca can't read your backup" true:
   1. A random **data key** is created when the first backup is made. It encrypts everything (XChaCha20-Poly1305 via `@noble/ciphers` on the phone, which also reads AES-256-GCM records from the web build; [0014](../decisions/0014-account-sign-in-and-sync.md)).
-  2. The data key is kept in the platform's end-to-end encrypted key sync: **iCloud Keychain** on iPhone, **Android Block Store** on Android. That way, signing in on a new phone **of the same platform** restores everything with no extra step, which matches the current `entrar` screen. *Implementation status (2026-12-16):* Block Store isn't built yet; the key sits in the phone's secure store only, so every new phone asks for the recovery code and the app copy says so (0014).
+  2. The data key is kept in the platform's end-to-end encrypted key sync: **iCloud Keychain** on iPhone, **Android Block Store** on Android. That way, signing in on a new phone **of the same platform** restores everything with no extra step, which matches the current `entrar` screen. *Implementation status (2026-12-16):* Block Store isn't built yet; the key sits in the phone's secure store only, so every new phone asks for the recovery code, which is therefore mandatory (no *Más tarde*; owner, 2026-12-16), and the app copy says so (0014).
   3. A **recovery code** shown once, when the backup is created, covers moving between iPhone and Android, or a phone without key sync. The server stores the data key encrypted with a key derived from that code (Argon2id, computed on the phone).
   4. **Screens:** `06-perfil/cuenta/codigo-recuperacion` (offered right after the first backup, and kept as a row in Tu cuenta) and `elegir-cuenta` state `pedir-codigo` (restore when the key isn't on the phone). The rejected alternative was Luca holding the keys.
   5. **Android first (A3):** at launch only Android Block Store is needed. iCloud Keychain is added with the iPhone version.

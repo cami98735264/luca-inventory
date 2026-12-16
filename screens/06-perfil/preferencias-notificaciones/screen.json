@@ -1,6 +1,6 @@
 {
   "title": "Notificaciones",
-  "summary": "Which notices Luca sends (decision 0013). Each switch applies at once (no Guardar) and turns its type off both on the phone and in the Notificaciones inbox. Sync problems are always on because they affect data completeness. Presupuestos follows each budget's own Avisarme al % (D-B-52) plus a notice when you pass the limit; Tarjetas sends one notice 3 days before the due day and one on the cut-off day (9:00 a. m.), only for cards with those days set; Préstamos sends one on the date given to each open loan. Defaults: Cada movimiento nuevo off, everything else on. The switches follow the user to another phone with the backup; what was already sent stays on this phone. When Android has Luca's notifications turned off (Android 13+ permission denied, or blocked in system settings), state bloqueadas shows a warning banner and *Activar en el celular*: it asks for the permission if Android still allows asking, otherwise opens Luca's notification settings; the switches still work and the inbox keeps filling (D-B-51). Turning a type on while the permission was never asked asks for it right then. Switches are focusable (role switch, aria-checked).",
+  "summary": "Which notices Luca sends (decision 0013). Each switch applies at once (no Guardar) and turns its type off both on the phone and in the Notificaciones inbox. Sync problems are always on because they affect data completeness. Presupuestos follows each budget's own Avisarme al % (D-B-52) plus a notice when you pass the limit; Tarjetas sends one notice 3 days before the due day and one on the cut-off day (9:00 a. m.), only for cards with those days set; Préstamos sends one on the date given to each open loan. Defaults: Cada movimiento nuevo off, everything else on. The switches follow the user to another phone with the backup; what was already sent stays on this phone. When Android has Luca's notifications turned off (Android 13+ permission denied, or blocked in system settings), state bloqueadas shows a warning banner and *Activar en el celular*: it asks for the permission if Android still allows asking, otherwise opens Luca's notification settings; the switches still work and the inbox keeps filling (D-B-51). Turning a type on while the permission was never asked asks for it right then. Switches are focusable (role switch, aria-checked). En segundo plano (decision 0013, Background checks; owner 2026-12-16): *Revisar mi correo en segundo plano* (default on, only listed with a mailbox connected) lets the periodic background check read each connected mailbox from its last read, every 15–30 min, best effort; *Que Luca funcione en segundo plano* (only on Xiaomi/Redmi/POCO) opens the guide. Footer: notices are prepared on the phone even with Luca closed; bank SMS and notifications are checked as they arrive, email every 15–30 min (with the switch off the footer says *tu correo, cuando buscas movimientos* and *ni internet*). No promise of instant email notices.",
   "states": [
     {
       "id": "default",
@@ -30,10 +30,32 @@
       "label": "Mostrar otra vez",
       "to": "self",
       "note": "Brings back a tip type hidden with No mostrar este tipo on Inicio (decision 0010 §7); the row disappears when no type is hidden. The Consejos switch turns every tip off."
+    },
+    {
+      "label": "Revisar mi correo en segundo plano",
+      "to": "self",
+      "note": "Switch, default on, applies at once (setting source.email.background). Off: email is read only when the user scans. Hidden when no mailbox is connected."
+    },
+    {
+      "label": "Que Luca funcione en segundo plano",
+      "to": "06-perfil/preferencias-notificaciones/segundo-plano",
+      "note": "Only on Xiaomi/Redmi/POCO phones (Build.MANUFACTURER/BRAND)."
     }
   ],
   "render": {
-    "height": 1100,
+    "height": 1340,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Que Luca funcione",
+      "go": "06-perfil/preferencias-notificaciones/segundo-plano"
+    },
+    {
+      "state": "bloqueadas",
+      "match": "Que Luca funcione",
+      "go": "06-perfil/preferencias-notificaciones/segundo-plano"
+    }
+  ]
 }

@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Tu cuenta](../) › **Respaldar con una cuenta**
 
-> Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2). Decision 0014: a new Luca account is created only after the privacy-policy checkbox (consentimiento; Ley 1581). If the account already has a backup, pedir-codigo asks the recovery code and merges this phone's data with it. error keeps what was uploaded (the next try continues); no-disponible when this build has no API address (buttons disabled, P10).
+> Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup the recovery code is mandatory (decision A2; 0014, owner 2026-12-16: while Block Store is missing there is no Más tarde). Decision 0014: a new Luca account is created only after the privacy-policy checkbox (consentimiento; Ley 1581). If the account already has a backup, pedir-codigo asks the recovery code and merges this phone's data with it. error keeps what was uploaded (the next try continues); no-disponible when this build has no API address (buttons disabled, P10).
 
 - **Screen id:** `06-perfil/cuenta/respaldar`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -29,8 +29,7 @@
 | --- | --- | --- | --- |
 | Continuar con Google / Apple / Microsoft | `system:oauth` | ⚙ system | System OAuth (ID token) → POST /v1/session. No account yet → consentimiento; account with a backup → pedir-codigo (unless this phone already has the key); else subiendo. |
 | Volver | Back to the previous screen | ← back |  |
-| Guardar mi código | [Código de recuperación](../codigo-recuperacion/) | ↪ link | From listo (decision A2). |
-| Más tarde | [Perfil](../../) | ↪ link | Tu cuenta keeps a reminder row. |
+| Guardar mi código | [Código de recuperación](../codigo-recuperacion/) | ↪ link | From listo, the only way on (decision 0014, owner 2026-12-16): the recovery code is mandatory while Android Block Store isn't built, because without it a lost phone means a lost backup. No Más tarde; Android back does nothing here. |
 | Crear mi cuenta | Changes state on this same screen | ↻ state | From consentimiento, enabled only after ticking the checkbox; sends the policy version with the sign-in → subiendo. |
 | Política de privacidad | `system:web` | ⚙ system | Opens the policy from the consent sheet. |
 | Juntar y respaldar | Changes state on this same screen | ↻ state | From pedir-codigo: opens the backup with the code, then pulls, merges and pushes → subiendo. A wrong code shows the error under the field (as elegir-cuenta#codigo-incorrecto). |

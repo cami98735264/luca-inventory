@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Cuentas y fuentes](../) › **Detalle de cuenta**
 
-> One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove.
+> One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove. Efectivo (state efectivo) has Ver movimientos and Corregir saldo (owner 2026-12-16, audit D-B-38), nothing to organize. An account added by hand (cuenta-a-mano) reads "{Tipo} · Agregada a mano" and organizes with Editar cuenta (name, type, bank; editar-cuenta) and Eliminar cuenta while it has no movements, or Dejar de seguir esta cuenta (decision 0009) once it has some; Unir con otra cuenta appears when a detected account of the same bank and kind exists.
 
 - **Screen id:** `06-perfil/cuentas-y-fuentes/detalle-cuenta`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -18,6 +18,10 @@
 | `unir` | Elegir con cuál unir | <img src="states/unir.png" width="160" alt="Detalle de cuenta: Elegir con cuál unir"> |
 | `confirmar-unir` | Confirmar unión | <img src="states/confirmar-unir.png" width="160" alt="Detalle de cuenta: Confirmar unión"> |
 | `dejar-de-seguir` | Confirmar dejar de seguir | <img src="states/dejar-de-seguir.png" width="160" alt="Detalle de cuenta: Confirmar dejar de seguir"> |
+| `efectivo` | Efectivo | <img src="states/efectivo.png" width="160" alt="Detalle de cuenta: Efectivo"> |
+| `cuenta-a-mano` | Cuenta agregada a mano | <img src="states/cuenta-a-mano.png" width="160" alt="Detalle de cuenta: Cuenta agregada a mano"> |
+| `editar-cuenta` | Editar cuenta | <img src="states/editar-cuenta.png" width="160" alt="Detalle de cuenta: Editar cuenta"> |
+| `cuenta-editada` | Cuenta editada | <img src="states/cuenta-editada.png" width="160" alt="Detalle de cuenta: Cuenta editada"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Detalle de cuenta, modo oscuro">
 
@@ -34,3 +38,6 @@
 | Dejar de seguir esta cuenta | Changes state on this same screen | ↻ state | Opens dejar-de-seguir. |
 | Dejar de seguir (confirmación) | [Cuentas y fuentes](../) | ↪ link | Back to Cuentas y fuentes, state cuenta-dejada, with a Deshacer toast. |
 | Volver | Back to the previous screen | ← back | Android back closes an open sheet first. |
+| Corregir saldo (Efectivo) | [Tus saldos de hoy](../../../01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/) | ↪ link | State efectivo: opens Tus saldos state una-cuenta-efectivo. The typed amount becomes the cash balance as you said it today (decision 0005); earlier cash movements stay in the history. |
+| Editar cuenta | Changes state on this same screen | ↻ state | State cuenta-a-mano: opens editar-cuenta (Nombre, Tipo, Banco opcional; the balance changes in Corregir saldo). Switching between Tarjeta de crédito and a money type is only possible while it has no movements ("Ya tiene movimientos: no puede cambiar entre tarjeta y cuenta"). Guardar cambios shows cuenta-editada with "Guardamos los cambios · Deshacer" (8 s; puts the old name, type and bank back). |
+| Eliminar cuenta | [Cuentas y fuentes](../) | ↪ link | State cuenta-a-mano, only while the account has no movements: deletes it at once (nothing else is lost) and lands on Cuentas y fuentes, state cuenta-eliminada, with "Eliminaste {nombre} · Deshacer" (8 s; brings it back with its balance and a goal's link). With movements the row is Dejar de seguir esta cuenta (dejar-de-seguir), as for detected accounts. |

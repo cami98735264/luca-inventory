@@ -26,6 +26,9 @@
 | `elegir-cuotas` | ¿A cuántas cuotas? | <img src="states/elegir-cuotas.png" width="160" alt="Detalle de movimiento: ¿A cuántas cuotas?"> |
 | `cuotas-otra` | Otra cantidad de cuotas | <img src="states/cuotas-otra.png" width="160" alt="Detalle de movimiento: Otra cantidad de cuotas"> |
 | `compra-a-cuotas` | Compra a cuotas | <img src="states/compra-a-cuotas.png" width="160" alt="Detalle de movimiento: Compra a cuotas"> |
+| `cuotas-del-extracto` | Cuotas del extracto | <img src="states/cuotas-del-extracto.png" width="160" alt="Detalle de movimiento: Cuotas del extracto"> |
+| `confirmar-pagada` | Confirmar: ya la pagué completa | <img src="states/confirmar-pagada.png" width="160" alt="Detalle de movimiento: Confirmar: ya la pagué completa"> |
+| `pagada-antes` | Pagada antes de tiempo | <img src="states/pagada-antes.png" width="160" alt="Detalle de movimiento: Pagada antes de tiempo"> |
 
 **Dark mode** (first state): <img src="states/gasto@dark.png" width="160" alt="Detalle de movimiento, modo oscuro">
 
@@ -50,6 +53,9 @@
 | Deshacer (cuotas) | Changes state on this same screen | ↻ state | Restores the previous plan (or none). Shows compra-tarjeta when there was none. |
 | No es un pago de tarjeta | Changes state on this same screen | ↻ state | pago-tarjeta: opens no-es-pago-tarjeta ("¿Qué fue este movimiento?"): Un gasto → expense of the source account (cambiado-a-gasto, toast "Lo cambiamos a gasto · Deshacer"); Una transferencia a otra cuenta mía → the account sheet as in Por revisar ("¿A cuál de tus cuentas?"). The card's debt goes back up. "Dejar de emparejar pagos a {beneficiario}" (checked by default when the payment was matched by a learned route) forgets that route, as Lo que Luca aprendió does; Deshacer restores the type and the route. Audit D-B-03, decision 0003. |
 | Deshacer (cambiado a gasto) | Changes state on this same screen | ↻ state | Restores the transfer or card payment (and the learned route) exactly as it was. |
+| Ya la pagué completa | Changes state on this same screen | ↻ state | Decision 0012 §6: only on a purchase with an open plan. → confirmar-pagada (sheet ¿Ya pagaste completa esta compra?). Sí, ya la pagué closes the plan (settled_by user, today) → pagada-antes with the toast Compra pagada completa · Deshacer (8 s). The debt never changes. |
+| Sí, ya la pagué | Changes state on this same screen | ↻ state | From confirmar-pagada → pagada-antes. |
+| 36 cuotas · del extracto | Changes state on this same screen | ↻ state | Plan read from the card statement (source statement, 0012 §4): capital per cuota and Tasa as printed (0 % = sin intereses). Choosing a count here makes it the user's plan, which statements never overwrite again (P12). Opens elegir-cuotas. |
 
 ## Child screens
 

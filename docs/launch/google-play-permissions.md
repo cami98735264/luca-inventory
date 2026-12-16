@@ -196,6 +196,12 @@ Video requirements come from https://support.google.com/googleplay/android-devel
 - **No `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM`:** reminders are scheduled best effort (inexact), so the *Exact alarm* policy section doesn't apply. Requesting either later would need the Play declaration (only alarm/calendar apps qualify for `USE_EXACT_ALARM`). Keep them out of the final manifest (`tools:node="remove"` if an SDK adds them).
 - Data safety: nothing to declare for notifications (processed on the device only).
 
+### 5.2 Background checks with Luca closed (WAKE_LOCK, WorkManager; no foreground service)
+
+- Since 2026-12-16 ([decision 0013](../decisions/0013-local-notifications.md), *Background checks*) a bank SMS or bank-app notification that the readers queue starts a short **Headless JS task** (React Native `HeadlessJsTaskService`, ≤ 60 s) that saves it on the phone and posts any budget notice; a **periodic background check** (`expo-background-task` = Android WorkManager, ≥ 15 min, only with a network) catches what was missed, refreshes reminders and reads new bank emails from the connected mailboxes (the phone calls Gmail/Graph directly, as in a scan; switch *Revisar mi correo en segundo plano*). Nothing goes to Luca's servers.
+- Permissions this adds to the merged manifest: `WAKE_LOCK` (declared by Luca's `luca-alerts` module; React Native holds it only while the task runs) and, from WorkManager, `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED` (re-schedules the check after a restart) and `FOREGROUND_SERVICE` (WorkManager's own system service; Luca starts no foreground service and declares no foreground-service type). All are normal install-time permissions: no runtime prompt and no Play declaration form. **Check the merged manifest of the next build** (`aapt dump permissions`) and add `tools:node="remove"` for `FOREGROUND_SERVICE` if Play Console flags it.
+- No `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, no exact alarms, no keep-alive service. On Xiaomi/Redmi/POCO the app shows a one-time guide (*Que Luca funcione en segundo plano*) that opens Luca's own app-info page so the user can turn on autostart and *Sin restricciones*; it doesn't request the battery-optimization exemption permission. Data safety: unchanged (on-device processing only).
+
 ---
 
 ## 6. Draft Data safety form answers

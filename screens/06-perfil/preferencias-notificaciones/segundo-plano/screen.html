@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Que Luca funcione en segundo plano</title>
+<meta name="luca-screen-height" content="844">
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../../tokens/themes.css">
+<link rel="stylesheet" href="../../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>.guide-steps{display:grid;gap:14px;padding:16px}</style>
+</head>
+<body>
+<section class="screen " data-state="default" aria-label="Guía para Xiaomi"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:150px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><span class="grow"></span></div>
+<div style="width:56px;height:56px;border-radius:16px;background:var(--color-primary-soft);display:flex;align-items:center;justify-content:center;margin-top:8px;color:var(--color-brand-ink)"><i data-lucide="battery-charging"></i></div>
+<h1 class="t-headline-lg" style="margin-top:20px">Que Luca funcione en segundo plano</h1>
+<p class="t-body-md muted mt8">Tu Xiaomi cierra las apps que no estás usando para ahorrar batería. Con estos dos ajustes, Luca lee las alertas de tu banco y te avisa aunque no la tengas abierta.</p>
+<div class="card mt16"><div class="guide-steps"><div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--color-primary-soft);color:var(--color-brand-ink);font-weight:700" aria-hidden="true">1</span><p class="t-body-md grow" style="padding-top:3px">Toca <strong>Abrir ajustes de Luca</strong>.</p></div><div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--color-primary-soft);color:var(--color-brand-ink);font-weight:700" aria-hidden="true">2</span><p class="t-body-md grow" style="padding-top:3px">Activa <strong>Inicio automático</strong>.</p></div><div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--color-primary-soft);color:var(--color-brand-ink);font-weight:700" aria-hidden="true">3</span><p class="t-body-md grow" style="padding-top:3px">Entra a <strong>Ahorro de batería</strong> y elige <strong>Sin restricciones</strong>.</p></div><div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--color-primary-soft);color:var(--color-brand-ink);font-weight:700" aria-hidden="true">4</span><p class="t-body-md grow" style="padding-top:3px">Vuelve a Luca y toca <strong>Ya lo hice</strong>.</p></div></div></div>
+<p class="t-body-sm muted mt8">Los nombres cambian un poco según tu versión de MIUI o HyperOS. Usa algo más de batería; puedes volver a cambiarlo cuando quieras.</p>
+</div><div class="bottom-bar"><button class="btn btn-primary"><i data-lucide="settings-2"></i>Abrir ajustes de Luca</button><button class="btn btn-text">Ya lo hice</button></div></section>
+<script type="application/json" id="luca-proto">{"id":"06-perfil/preferencias-notificaciones/segundo-plano","states":["default"],"tabs":{"Inicio":"../../../02-inicio/screen.html?proto#default","Movimientos":"../../../03-movimientos/screen.html?proto#default","Estadísticas":"../../../05-estadisticas/screen.html?proto#default","Perfil":"../../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../../04-cuentale/screen.html?proto#escribiendo"},"ctas":[{"label":"Abrir ajustes de Luca","to":"system:android-settings","note":"Luca's app info page (Linking.openSettings), where Inicio automático and Ahorro de batería live on MIUI/HyperOS. Coming back keeps the guide open.","href":null},{"label":"Ya lo hice","to":"back","note":"Closes the guide. Luca can't read these MIUI settings, so it trusts the user and doesn't ask again.","href":null},{"label":"Volver","to":"back","note":"Same as Ya lo hice; the guide is still in Perfil → Notificaciones.","href":null}],"hotspots":[]}</script>
+<script src="../../../_kit/kit.js"></script>
+</body>
+</html>

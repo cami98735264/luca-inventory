@@ -83,7 +83,8 @@ Luca is a **smart, calm friend who's good with money**.
 | AI review | Esto fue lo que entendí. Revísalo antes de guardar. |
 | AI unclear | ¿Con qué cuenta pagaste los 25.000? |
 | Who understood a draft | Entendido por: Lector de Luca · Entendido por: {proveedor} |
-| AI provider failed | No pudimos usar {proveedor}; revisa lo que entendí |
+| AI provider failed | No pudimos usar {proveedor}; revisa lo que entendí · Intentar de nuevo con {proveedor} (only until the first answer) |
+| Cloud voice, no internet | No tienes internet · Tu IA de voz funciona en la nube, así que ahora no puede escucharte. No guardamos el audio. Escríbelo y Luca lo lee en tu celular, sin internet. · Escríbelo ahora · Ahora no |
 | AI option not ready | Todavía no disponible |
 | AI setup (local) | Usar la IA en mi celular: tus audios nunca salen del teléfono. |
 | AI setup (cloud consent) | Para entenderte, enviaremos tu mensaje a {proveedor}. ¿Continuamos? |
@@ -116,7 +117,7 @@ Luca is a **smart, calm friend who's good with money**.
 | Balance, some accounts unknown | Sin contar 2 cuentas · Agregar |
 | Ask for balances (title) | Tus saldos de hoy. Las alertas dicen qué entra y qué sale, pero casi nunca cuánto tienes. Dinos tu saldo una vez y Luca lo mantiene al día. |
 | Ask a balance / a card debt | ¿Cuánto tienes hoy? · ¿Cuánto debes hoy? · (empty field) Sin dato — never "$0" · Déjalo vacío si no sabes. |
-| Balance read from a statement | Leímos tu extracto de AV Villas. Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500. · Del extracto del 30 nov · Toca para corregirlo · (card) Puede no incluir cuotas que aún no te cobran |
+| Balance read from a statement | Leímos tu extracto de AV Villas. Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500. · Del extracto del 30 nov · Toca para corregirlo · (card) Además, $305.672 en cuotas por facturar · Además, $305.672 en cuotas que tu banco aún no te cobra |
 | Correct or forget one balance | Corrige el saldo de AV Villas · Guardar saldo · ¿Olvidar el saldo de Lulo Bank? Luca dejará de contar esta cuenta en tu Saldo total hasta que escribas su saldo otra vez. Sus movimientos no se borran. · Olvidar saldo · Dejarlo como estaba · ¿Saldo negativo? Es un sobregiro · Sobregiro: le debes al banco · (card) Saldo a favor |
 | Card with unknown debt | RappiCard · Agrega lo que debes |
 | Review queue row (Inicio) | 3 movimientos por revisar · No cuentan en tus totales hasta que respondas |
@@ -143,6 +144,7 @@ Luca is a **smart, calm friend who's good with money**.
 | Loan from voice | Le prestaste a tu hermano · Préstamo · Te debe · no cuenta como gasto |
 | Repayment suggestion | ¿Es un abono de tu hermano? Recibiste $20.000 en Nequi de JUAN PÉREZ hoy, 9:40 a. m. Si es un abono, lo descontamos de lo que te debe y no cuenta como ingreso. |
 | Forgive a loan | ¿Pasar a gasto lo que falta? · Ya no me lo va a pagar |
+| Forgive a debt you owe | Ya no tengo que pagarlo · ¿Ya no tienes que pagarle a {who}? · Los {rest} que faltan se registran como ingreso en Otros ingresos, con fecha de hoy, y el préstamo se cierra. No entra plata a ninguna cuenta. · Pasar a ingreso · Ya no le debes a {who}: {rest} en Otros ingresos |
 | Register a repayment | Registrar abono · Falta $30.000. Puede ser solo una parte. · Quedarían $20.000. |
 | Repayment over what's left | Es más de lo que falta: $30.000. |
 | Repayment saved / removed | Registraste un abono de $10.000 · Deshacer · Eliminaste el abono de $10.000 · Deshacer |
@@ -194,7 +196,7 @@ Luca is a **smart, calm friend who's good with money**.
 | Cash | Efectivo · Lo que anotas a mano |
 | AI key and consent | Tu clave · Permiso para usar {proveedor} · Aceptado el {fecha} · Retirar · Dar permiso · Retiraste el permiso. No enviaremos nada a {proveedor} sin preguntarte. · Dejar de usar tu clave · La borramos de este celular |
 | AI key that failed | Primero prueba una clave que funcione · Verás los modelos cuando la conexión funcione. |
-| Export | Descargar mis datos · Te preparamos un archivo con tus datos y lo guardas donde quieras. Luca no lo envía a ningún lado. · Hoja de cálculo (.csv) · Copia completa (.json) · Nunca incluye tus claves (número de documento, clave de IA) ni el texto de tus alertas. · Preparar archivo · Preparando tu archivo… · Tu archivo está listo · Guardar archivo · No pudimos guardar el archivo |
+| Export | Descargar mis datos · Te preparamos un archivo con tus datos y lo guardas donde quieras. Luca no lo envía a ningún lado. · Hoja de cálculo (.csv) · Copia completa (.json) · Nunca incluye tus claves (número de documento, clave de IA) ni el texto de tus alertas. · Preparar archivo · Preparando tu archivo… · Tu archivo está listo · Guárdalo en una carpeta de tu celular o compártelo con otra app, como tu correo. · Guardar archivo · Compartir · No pudimos guardar el archivo · No pudimos compartir el archivo. Inténtalo de nuevo o guárdalo. |
 | Delete data | Borrar todos mis datos |
 | Delete confirmation | Listo. Borramos todos tus datos de Luca. |
 | Delete, account call failed | No pudimos borrar tu cuenta y tu copia. Revisa tu internet e inténtalo de nuevo. No borramos nada de este celular. · Intentar otra vez |

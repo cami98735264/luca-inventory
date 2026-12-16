@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Tu cuenta](../) › **Código de recuperación**
 
-> Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working (the key's server copy is re-wrapped with the new code; re-encrypting the whole backup under a new key comes later, decision 0014); the new code is shown once (mostrar). creando: the few seconds Argon2id takes on the phone. The acknowledgement starts unticked.
+> Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working (the key's server copy is re-wrapped with the new code; re-encrypting the whole backup under a new key comes later, decision 0014); the new code is shown once (mostrar). creando: the few seconds Argon2id takes on the phone. The acknowledgement starts unticked. Mandatory while Android Block Store is missing (decision 0014, owner 2026-12-16): mostrar has no Volver and Android back does nothing until Listo, because "Sin este código, si pierdes el celular pierdes tu copia". sin-guardar: an account whose code was never confirmed (it skipped it before this rule, or Luca closed on mostrar); Luca can't show that code again, so Crear mi código makes a new one at once (no confirmation: nothing saved stops working) → creando → mostrar.
 
 - **Screen id:** `06-perfil/cuenta/codigo-recuperacion`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,7 @@
 | `mostrar` | Mostrar código | <img src="states/mostrar.png" width="160" alt="Código de recuperación: Mostrar código"> |
 | `confirmado` | Confirmado | <img src="states/confirmado.png" width="160" alt="Código de recuperación: Confirmado"> |
 | `ya-guardado` | Ya guardado | <img src="states/ya-guardado.png" width="160" alt="Código de recuperación: Ya guardado"> |
+| `sin-guardar` | Código sin guardar | <img src="states/sin-guardar.png" width="160" alt="Código de recuperación: Código sin guardar"> |
 | `confirmar-nuevo` | Confirmar código nuevo | <img src="states/confirmar-nuevo.png" width="160" alt="Código de recuperación: Confirmar código nuevo"> |
 | `creando` | Creando el código | <img src="states/creando.png" width="160" alt="Código de recuperación: Creando el código"> |
 
@@ -33,3 +34,4 @@
 | Crear código nuevo | Changes state on this same screen | ↻ state | Invalidates the old code (the server's key copy is re-wrapped with a new one) → creando → mostrar (acknowledgement unticked). |
 | Cancelar | Changes state on this same screen | ↻ state | Closes the sheet → ya-guardado. |
 | Volver | Back to the previous screen | ← back |  |
+| Crear mi código | Changes state on this same screen | ↻ state | From sin-guardar: makes a new code right away (re-wraps the key copy; nothing saved stops working, so no confirmation) → creando → mostrar, mandatory like a first code. |

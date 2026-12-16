@@ -53,6 +53,18 @@
     {
       "id": "compra-a-cuotas",
       "label": "Compra a cuotas"
+    },
+    {
+      "id": "cuotas-del-extracto",
+      "label": "Cuotas del extracto"
+    },
+    {
+      "id": "confirmar-pagada",
+      "label": "Confirmar: ya la pagué completa"
+    },
+    {
+      "id": "pagada-antes",
+      "label": "Pagada antes de tiempo"
     }
   ],
   "ctas": [
@@ -138,6 +150,21 @@
       "label": "Deshacer (cambiado a gasto)",
       "to": "self",
       "note": "Restores the transfer or card payment (and the learned route) exactly as it was."
+    },
+    {
+      "label": "Ya la pagué completa",
+      "to": "self",
+      "note": "Decision 0012 §6: only on a purchase with an open plan. → confirmar-pagada (sheet ¿Ya pagaste completa esta compra?). Sí, ya la pagué closes the plan (settled_by user, today) → pagada-antes with the toast Compra pagada completa · Deshacer (8 s). The debt never changes."
+    },
+    {
+      "label": "Sí, ya la pagué",
+      "to": "self",
+      "note": "From confirmar-pagada → pagada-antes."
+    },
+    {
+      "label": "36 cuotas · del extracto",
+      "to": "self",
+      "note": "Plan read from the card statement (source statement, 0012 §4): capital per cuota and Tasa as printed (0 % = sin intereses). Choosing a count here makes it the user's plan, which statements never overwrite again (P12). Opens elegir-cuotas."
     }
   ],
   "render": {

@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Con pendientes | <img src="states/default.png" width="160" alt="Por revisar: Con pendientes"> |
+| `cuotas-pagadas` | Pago que incluyó cuotas | <img src="states/cuotas-pagadas.png" width="160" alt="Por revisar: Pago que incluyó cuotas"> |
 | `elegir-cuenta` | A otra cuenta mía | <img src="states/elegir-cuenta.png" width="160" alt="Por revisar: A otra cuenta mía"> |
 | `otra-cuenta` | Pagó desde otra cuenta | <img src="states/otra-cuenta.png" width="160" alt="Por revisar: Pagó desde otra cuenta"> |
 | `elegir-categoria` | Gasto: elegir categoría | <img src="states/elegir-categoria.png" width="160" alt="Por revisar: Gasto: elegir categoría"> |
@@ -40,3 +41,5 @@
 | Volver | Back to the previous screen | ← back |  |
 | Deshacer (toast) | Changes state on this same screen | ↻ state | After No es un movimiento · Quitar or No, quitarlo: brings the movement back to the queue for 6 s (principle P2). State quitado. |
 | Sí, lo agrego | [Agregar movimiento](../../03-movimientos/agregar-movimiento/) | ↪ link | Unreadable alert (audit D-A-16): opens Agregar movimiento prefilled with the account and date; the original alert text is shown above the form. No es un movimiento dismisses it (Deshacer; recoverable in Movimientos que quitaste). |
+| Sí, la pagué completa | Changes state on this same screen | ↻ state | Decision 0012 §6, cuotas-pagadas: asked when a confirmed payment to a card, after the statement that listed a plan, covers everything Luca knew the card owed then (statement Pago total + purchases − payments since) and the plan still has cuotas por facturar. Sí closes the plan on the payment date (toast Marcamos la compra como pagada · Deshacer, 8 s); the payment itself is already confirmed and unchanged. |
+| No | Changes state on this same screen | ↻ state | From cuotas-pagadas: the plan stays open; never asked again for that payment. |

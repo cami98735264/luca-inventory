@@ -11,6 +11,10 @@
       "label": "Sin compras a cuotas"
     },
     {
+      "id": "extracto-cuotas",
+      "label": "Con cuotas de tu extracto"
+    },
+    {
       "id": "registrar-pago",
       "label": "Registrar pago"
     },
@@ -115,6 +119,16 @@
       "label": "¿Compraste algo a cuotas? Ábrelo y elige a cuántas.",
       "to": "self",
       "note": "sin-cuotas: Compras a cuotas with no plan. The purchase rows above open the movement, where Cuotas is set."
+    },
+    {
+      "label": "Además, $305.672 en cuotas que tu banco aún no te cobra.",
+      "to": "self",
+      "note": "Decision 0012 §2 (owner, 2026-12-16): Debes hoy follows the bank app (statement Pago total + new purchases − payments); the capital por facturar of plans the anchor's statement already listed is shown on this separate line, never added. Only open plans count (settled or fully billed ones left the list). Purchases a cuotas confirmed after the anchor keep the \"Incluye {monto} de compras a cuotas…\" line. Tap scrolls to Compras a cuotas."
+    },
+    {
+      "label": "Xtrade Brokers",
+      "to": "03-movimientos/detalle-movimiento",
+      "note": "A plan read from a statement (0012 §4): \"Cuota {i} de {n} en este corte · {capital} de capital por cuota\" and \"Tasa {M.V} mensual ({E.A} E.A.) · del extracto del {fecha}\" (0 % shows \"sin intereses\"). Opens state cuotas-del-extracto."
     }
   ],
   "render": {

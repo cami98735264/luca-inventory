@@ -1,0 +1,31 @@
+{
+  "title": "Que Luca funcione en segundo plano",
+  "summary": "Guide for Xiaomi/Redmi/POCO phones (MIUI/HyperOS), decision 0013 Background checks (owner 2026-12-16). Those phones stop apps that aren't open, so the background alert task and the periodic check (bank SMS/notifications, email every 15–30 min, notices) never run unless the user turns on Inicio automático and sets Ahorro de batería to Sin restricciones. Shown once, on app start, when Build.MANUFACTURER/BRAND is Xiaomi, Redmi or POCO and Luca reads at least one source (SMS, notifications or a mailbox); always reachable from Perfil → Notificaciones → En segundo plano. Android only; no other brand sees it. The setting names vary by MIUI/HyperOS version, so the copy says so.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Guía para Xiaomi"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Abrir ajustes de Luca",
+      "to": "system:android-settings",
+      "note": "Luca's app info page (Linking.openSettings), where Inicio automático and Ahorro de batería live on MIUI/HyperOS. Coming back keeps the guide open."
+    },
+    {
+      "label": "Ya lo hice",
+      "to": "back",
+      "note": "Closes the guide. Luca can't read these MIUI settings, so it trusts the user and doesn't ask again."
+    },
+    {
+      "label": "Volver",
+      "to": "back",
+      "note": "Same as Ya lo hice; the guide is still in Perfil → Notificaciones."
+    }
+  ],
+  "render": {
+    "height": 844,
+    "schemes": false
+  }
+}

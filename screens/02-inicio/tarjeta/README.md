@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | `default` | Resumen | <img src="states/default.png" width="160" alt="Tarjeta de crédito: Resumen"> |
 | `sin-cuotas` | Sin compras a cuotas | <img src="states/sin-cuotas.png" width="160" alt="Tarjeta de crédito: Sin compras a cuotas"> |
+| `extracto-cuotas` | Con cuotas de tu extracto | <img src="states/extracto-cuotas.png" width="160" alt="Tarjeta de crédito: Con cuotas de tu extracto"> |
 | `registrar-pago` | Registrar pago | <img src="states/registrar-pago.png" width="160" alt="Tarjeta de crédito: Registrar pago"> |
 | `sin-datos` | Sin fechas, cupo ni deuda | <img src="states/sin-datos.png" width="160" alt="Tarjeta de crédito: Sin fechas, cupo ni deuda"> |
 | `fechas-tarjeta` | Fechas de tu tarjeta | <img src="states/fechas-tarjeta.png" width="160" alt="Tarjeta de crédito: Fechas de tu tarjeta"> |
@@ -44,3 +45,5 @@
 | Incluye {monto} de compras a cuotas… | Changes state on this same screen | ↻ state | Line under Debes hoy, only when a plan still has cuotas to bill and the cut-off day is known: Σ Te falta. Scrolls to Compras a cuotas. Debes hoy itself is never reduced by plans (decision 0012 §2). |
 | Tu próximo pago | Changes state on this same screen | ↻ state | Only with a cut-off day. Compras de una cuota = purchases since the last cut-off without a plan; Cuotas de este corte = one cuota of every plan with cuotas left; Suma sin intereses = both. Never labelled Pago total / Pago mínimo (those come from the bank's statement). Hidden in sin-datos. |
 | ¿Compraste algo a cuotas? Ábrelo y elige a cuántas. | Changes state on this same screen | ↻ state | sin-cuotas: Compras a cuotas with no plan. The purchase rows above open the movement, where Cuotas is set. |
+| Además, $305.672 en cuotas que tu banco aún no te cobra. | Changes state on this same screen | ↻ state | Decision 0012 §2 (owner, 2026-12-16): Debes hoy follows the bank app (statement Pago total + new purchases − payments); the capital por facturar of plans the anchor's statement already listed is shown on this separate line, never added. Only open plans count (settled or fully billed ones left the list). Purchases a cuotas confirmed after the anchor keep the "Incluye {monto} de compras a cuotas…" line. Tap scrolls to Compras a cuotas. |
+| Xtrade Brokers | [Detalle de movimiento](../../03-movimientos/detalle-movimiento/) | ↪ link | A plan read from a statement (0012 §4): "Cuota {i} de {n} en este corte · {capital} de capital por cuota" and "Tasa {M.V} mensual ({E.A} E.A.) · del extracto del {fecha}" (0 % shows "sin intereses"). Opens state cuotas-del-extracto. |

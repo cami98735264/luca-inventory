@@ -1,6 +1,6 @@
 {
   "title": "Detalle de préstamo",
-  "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; a lender who forgives the debt is not defined yet (proposal: \"Ya no tengo que pagarlo\" → the rest becomes Otros ingresos). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010): state fiado reads \"Le debes a Tienda Don José\", Te fiaron, Qué fue (the category the purchase counts in; no account, because no money moved) and \"Ya cuenta como gasto en Mercado\"; its abonos leave an account and aren't counted again. Recordarme (recordarme, con-recordatorio, editar-recordatorio) stores a date and an optional repeat on the loan; the phone notification itself belongs to Notificaciones. The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
+  "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; instead \"Ya no tengo que pagarlo\" (audit L-6, owner 2026-12-16; also for a fiado) confirms in perdonar-deuda and turns what is left into an Ingreso · Otros ingresos dated today (no account balance moves: the money arrived with the loan, or never moved for a fiado), closing the loan as deuda-perdonada (Pasaste a ingreso row, Volver a abrir el préstamo, Deshacer toast). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010): state fiado reads \"Le debes a Tienda Don José\", Te fiaron, Qué fue (the category the purchase counts in; no account, because no money moved) and \"Ya cuenta como gasto en Mercado\"; its abonos leave an account and aren't counted again. Recordarme (recordarme, con-recordatorio, editar-recordatorio) stores a date and an optional repeat on the loan; the phone notification itself belongs to Notificaciones. The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
   "states": [
     {
       "id": "abierto",
@@ -71,6 +71,14 @@
       "label": "Me prestaron (Debes)"
     },
     {
+      "id": "perdonar-deuda",
+      "label": "Ya no tengo que pagarlo (confirmar)"
+    },
+    {
+      "id": "deuda-perdonada",
+      "label": "Ya no tienes que pagarlo (cerrado)"
+    },
+    {
       "id": "fiado",
       "label": "Fiado (Debes, sin cuenta)"
     },
@@ -116,6 +124,16 @@
       "label": "Pasar a gasto",
       "to": "02-inicio/prestamos",
       "note": "Closes the loan; the rest becomes a Gasto · Otros dated today. Lands on Préstamos; the loan reads as state pasado-a-gasto under Cerrados."
+    },
+    {
+      "label": "Ya no tengo que pagarlo",
+      "to": "self",
+      "note": "Me prestaron loans and fiados with something still owed (audit L-6, owner 2026-12-16). Shows perdonar-deuda: \"¿Ya no tienes que pagarle a {who}?\" / \"Los {rest} que faltan se registran como ingreso en Otros ingresos, con fecha de hoy, y el préstamo se cierra. No entra plata a ninguna cuenta.\" with Pasar a ingreso and Cancelar."
+    },
+    {
+      "label": "Pasar a ingreso",
+      "to": "self",
+      "note": "Closes the debt: the rest becomes an Ingreso · Otros ingresos dated today, tied to the loan (counts as income, moves no balance; for a fiado the purchase stays the spending in its category). Stays on the loan, state deuda-perdonada, with the toast \"Ya no le debes a {who}: {rest} en Otros ingresos · Deshacer\" (8 s; Deshacer puts the debt back exactly as it was). The row Pasaste a ingreso opens that movement; Volver a abrir el préstamo deletes it and reopens the debt (toast \"Volviste a abrir el préstamo · Deshacer\"); later abono changes keep it equal to what the abonos didn't cover. In Préstamos it reads under Cerrados as \"$200.000 · pasaste a ingreso $200.000\". Deleting the loan drops it (the loan's own movement becomes the Ingreso · Otros ingresos instead)."
     },
     {
       "label": "Registrar abono (en la hoja)",
@@ -436,6 +454,36 @@
       "state": "fiado",
       "match": "Qué fue",
       "go": "state:editar"
+    },
+    {
+      "state": "me-prestaron",
+      "match": "Ya no tengo que pagarlo",
+      "go": "state:perdonar-deuda"
+    },
+    {
+      "state": "fiado",
+      "match": "Ya no tengo que pagarlo",
+      "go": "state:perdonar-deuda"
+    },
+    {
+      "state": "perdonar-deuda",
+      "match": "Pasar a ingreso",
+      "go": "state:deuda-perdonada"
+    },
+    {
+      "state": "perdonar-deuda",
+      "match": "Cancelar",
+      "go": "state:me-prestaron"
+    },
+    {
+      "state": "deuda-perdonada",
+      "match": "Volver a abrir el préstamo",
+      "go": "state:me-prestaron"
+    },
+    {
+      "state": "deuda-perdonada",
+      "selector": ".toast .undo",
+      "go": "state:me-prestaron"
     }
   ]
 }

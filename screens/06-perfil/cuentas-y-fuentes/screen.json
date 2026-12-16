@@ -1,6 +1,6 @@
 {
   "title": "Cuentas y fuentes",
-  "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4). Every source shows the same status pattern: badge Activo (or Reconectar on error) and the last read in the subline (audit D-B-40). Efectivo is listed in its own group with its balance (opening balance + movements you note by hand; audit D-B-38); it opens Detalle de cuenta with Ver movimientos only (no rename, merge or stop following). An account whose balance Luca doesn't know shows \"sin saldo\" and an Agregar saldo link instead of an amount (decision 0005; state saldo-desconocido, audit D-B-39).",
+  "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4). Every source shows the same status pattern: badge Activo (or Reconectar on error) and the last read in the subline (audit D-B-40). Efectivo y cuentas a mano (audit D-B-38, owner 2026-12-16) lists Efectivo with its balance and every account added by hand (cards included, subline \"{Tipo} · agregada a mano\"), then Agregar cuenta a mano (state agregar-cuenta): Nombre, Tipo (Cuenta de ahorros, Cuenta corriente, Billetera, Tarjeta de crédito, Otra: money outside a bank, like an alcancía), Banco (optional, from the banks Luca knows; Ninguno by default) and ¿Cuánto tienes hoy? (for a card ¿Cuánto debes hoy?), which becomes the balance as you said it today (decision 0005). Efectivo opens Detalle de cuenta with Ver movimientos and Corregir saldo (no rename, merge or stop following); an account added by hand opens Detalle de cuenta with Editar cuenta and Eliminar cuenta (no movements) or Dejar de seguir (with movements). An account whose balance Luca doesn't know shows \"sin saldo\" and an Agregar saldo link instead of an amount (decision 0005; state saldo-desconocido, audit D-B-39).",
   "states": [
     {
       "id": "default",
@@ -17,6 +17,18 @@
     {
       "id": "saldo-desconocido",
       "label": "Cuenta sin saldo"
+    },
+    {
+      "id": "agregar-cuenta",
+      "label": "Agregar cuenta a mano"
+    },
+    {
+      "id": "cuenta-agregada",
+      "label": "Cuenta agregada"
+    },
+    {
+      "id": "cuenta-eliminada",
+      "label": "Cuenta eliminada"
     }
   ],
   "ctas": [
@@ -82,6 +94,26 @@
       "label": "Efectivo",
       "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
       "note": "Cash: Saldo hoy and Ver movimientos; no Organizar actions."
+    },
+    {
+      "label": "Agregar cuenta a mano",
+      "to": "self",
+      "note": "Opens agregar-cuenta (sheet; Android back closes it; with something typed, closing asks \"¿Descartar esta cuenta?\"). Banco opens chips of the banks Luca knows (Nequi, Bancolombia, Davivienda, DaviPlata, AV Villas, Lulo Bank, Nu, RappiCard, RappiCuenta, Global66) plus Ninguno; a chosen bank shows its official icon, Ninguno a neutral one. If alerts from that bank arrive later they can land in this account, or it can be joined with the detected one (decision 0009)."
+    },
+    {
+      "label": "Agregar cuenta",
+      "to": "self",
+      "note": "Disabled with its reason until there is a name (\"Escribe el nombre\") and an amount (\"Escribe cuánto tienes hoy\" / \"Escribe cuánto debes hoy\"; $0 is valid). Saves and shows cuenta-agregada: the row in Efectivo y cuentas a mano and the toast \"Agregaste {nombre} · Deshacer\" (8 s; Deshacer removes it while it has no movements). From then on it appears in Agregar movimiento, Cuéntale, Tus saldos and Saldo total."
+    },
+    {
+      "label": "Cuenta a mano",
+      "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
+      "note": "Opens Detalle de cuenta, state cuenta-a-mano (Editar cuenta, Eliminar cuenta or Dejar de seguir)."
+    },
+    {
+      "label": "Deshacer (cuenta eliminada)",
+      "to": "self",
+      "note": "State cuenta-eliminada (after Eliminar cuenta in Detalle de cuenta): brings the account back with its balance, type and goal link."
     }
   ],
   "render": {
@@ -96,6 +128,36 @@
     {
       "selector": "button + p.group-title + .menu .mi",
       "go": "06-perfil/cuentas-y-fuentes/detalle-cuenta"
+    },
+    {
+      "state": "default",
+      "match": "Agregar cuenta a mano",
+      "go": "state:agregar-cuenta"
+    },
+    {
+      "state": "agregar-cuenta",
+      "selector": ".sheet .btn-primary",
+      "go": "state:cuenta-agregada"
+    },
+    {
+      "state": "agregar-cuenta",
+      "selector": ".sheet .btn-text",
+      "go": "state:default"
+    },
+    {
+      "state": "cuenta-agregada",
+      "selector": ".toast .undo",
+      "go": "state:default"
+    },
+    {
+      "state": "cuenta-agregada",
+      "match": "Alcancía",
+      "go": "06-perfil/cuentas-y-fuentes/detalle-cuenta#cuenta-a-mano"
+    },
+    {
+      "state": "cuenta-eliminada",
+      "selector": ".toast .undo",
+      "go": "state:cuenta-agregada"
     }
   ]
 }

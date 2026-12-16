@@ -1,6 +1,6 @@
 {
   "title": "Tu cuenta",
-  "summary": "Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA. Sync status (decision 0014): the backup card shows Última copia, Cambios sin respaldar when the outbox isn't empty, and one alert for the last error: sin-conexion (info, retried by itself), error-fecha (clock_skew: Revisa la fecha de tu celular, Reintentar), error-espacio (quota_exceeded, 50 MB). Respaldar ahora runs a sync round with a spinner and ends in a toast (Respaldado). A device removed elsewhere (device_revoked) shows sesion-cerrada. Este celular has no chevron; other devices open quitar-dispositivo. codigo-pendiente: the recovery-code row while the code was never confirmed. error-llave (audit M6-5): another phone made a new key (Empezar de cero or Crear un código nuevo with a new key), so this phone can't decrypt new changes; the alert asks to sign out and back in with the recovery code. Cerrar sesión says it backs up first, removes this phone's data, and the copy opens again with the recovery code (Block Store isn't built, audit M6-1).",
+  "summary": "Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA. Sync status (decision 0014): the backup card shows Última copia, Cambios sin respaldar when the outbox isn't empty, and one alert for the last error: sin-conexion (info, retried by itself), error-fecha (clock_skew: Revisa la fecha de tu celular, Reintentar), error-espacio (quota_exceeded, 50 MB). Respaldar ahora runs a sync round with a spinner and ends in a toast (Respaldado). A device removed elsewhere (device_revoked) shows sesion-cerrada. Este celular has no chevron; other devices open quitar-dispositivo. codigo-pendiente: accounts whose code was never confirmed (made before the code became mandatory, or Luca closed on mostrar) get a warning at the top, \"Guarda tu código de recuperación. Sin este código, si pierdes el celular pierdes tu copia.\", with Crear mi código (a new code at once, then mostrar), plus the row badge; the Perfil row says \"Guarda tu código de recuperación\" (decision 0014, owner 2026-12-16). error-llave (audit M6-5): another phone made a new key (Empezar de cero or Crear un código nuevo with a new key), so this phone can't decrypt new changes; the alert asks to sign out and back in with the recovery code. Cerrar sesión says it backs up first, removes this phone's data, and the copy opens again with the recovery code (Block Store isn't built, audit M6-1).",
   "states": [
     {
       "id": "con-cuenta",
@@ -152,6 +152,11 @@
       "label": "Copia automática",
       "to": "self",
       "note": "On: Luca syncs when the app opens, every few minutes while open and when it goes to the background. Off: only Respaldar ahora."
+    },
+    {
+      "label": "Crear mi código",
+      "to": "06-perfil/cuenta/codigo-recuperacion",
+      "note": "From codigo-pendiente: Luca can't show the old code, so this creates a new one at once (codigo-recuperacion creando → mostrar, mandatory). The Código de recuperación row opens state sin-guardar instead."
     }
   ],
   "render": {

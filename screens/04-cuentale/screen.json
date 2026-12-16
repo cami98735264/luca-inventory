@@ -1,6 +1,6 @@
 {
   "title": "Cuéntale a Luca",
-  "summary": "Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads \"Lector de Luca · sin IA\". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then. With the on-phone AI active (model downloaded, no own key), opening the screen loads the model and pre-reads its fixed instructions in the background (warm-up, audit AI-4), so the first sentence costs like the next ones; the engine label reads \"IA en tu celular\" (Luca's reader still runs first). When the reader left questions and the model is filling them, the screen shows entendiendo-ia: the sentence stays in the box, the send button is busy, and a status line says the AI is completing what was missing. Its second line depends on the warm-up: still preparing → \"Se está preparando: la primera vez que abres Cuéntale tarda un poco más. Las siguientes son más rápidas.\"; already warm → \"Tarda unos segundos.\". Sentences the reader reads completely never wait for the model.",
+  "summary": "Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads \"Lector de Luca · sin IA\". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then. With the on-phone AI active (model downloaded, no own key), opening the screen loads the model and pre-reads its fixed instructions in the background (warm-up, audit AI-4), so the first sentence costs like the next ones; the engine label reads \"IA en tu celular\" (Luca's reader still runs first). When the reader left questions and the model is filling them, the screen shows entendiendo-ia: the sentence stays in the box, the send button is busy, and a status line says the AI is completing what was missing. Its second line depends on the warm-up: still preparing → \"Se está preparando: la primera vez que abres Cuéntale tarda un poco más. Las siguientes son más rápidas.\"; already warm → \"Tarda unos segundos.\". Sentences the reader reads completely never wait for the model. Cloud voice with no internet (sin-conexion, audit D-B-17, owner 2026-12-16) never records or queues audio: it says so and offers Escríbelo ahora (text mode, empty box) or Ahora no.",
   "states": [
     {
       "id": "escribiendo",
@@ -82,14 +82,19 @@
       "note": "Switches to escribiendo."
     },
     {
-      "label": "Escribirlo ahora",
+      "label": "Escríbelo ahora",
       "to": "self",
-      "note": "From sin-conexion: switches to escribiendo; the reader works offline."
+      "note": "From sin-conexion (audit D-B-17, owner 2026-12-16): cloud voice with no internet keeps no audio and queues nothing; this switches to escribiendo with an empty box (nothing from the recording is kept) and the mic off; the reader works offline."
     },
     {
       "label": "Cerrar",
       "to": "back",
       "note": "Closes at once when the box is empty. With text typed (or a transcript), X or Android back shows descartar-texto: \"¿Descartar lo que me contaste?\" Descartar (red) / Seguir escribiendo (audit D-B-18)."
+    },
+    {
+      "label": "Ahora no",
+      "to": "back",
+      "note": "From sin-conexion: closes Cuéntale; nothing was recorded or saved, so there is nothing pending anywhere."
     }
   ],
   "render": {
@@ -121,6 +126,16 @@
       "state": "escribiendo",
       "match": "Cerrar",
       "go": "state:descartar-texto"
+    },
+    {
+      "state": "sin-conexion",
+      "match": "Escríbelo ahora",
+      "go": "state:escribiendo"
+    },
+    {
+      "state": "sin-conexion",
+      "match": "Ahora no",
+      "go": "back"
     }
   ]
 }
