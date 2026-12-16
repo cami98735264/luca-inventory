@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Inteligencia artificial](../) › **Descarga de la IA local**
 
-> One-time download of the on-device model (decision 0011 "En tu celular"; default Qwen2.5 0.5B, 398 MB), Wi-Fi only by default. The download runs in the app, not tied to this screen: leaving with Seguir usando Luca or back keeps it going while Luca is open, and an interrupted download resumes where it stopped. There is no download-finished notification (audit AI-3): the copy says "La descarga sigue aunque salgas de esta pantalla", never "Te avisamos cuando termine". States: sin-descargar (size + Descargar), sin-espacio (Descargar disabled, the warning says why), descargando (progress, time left, Pausar), esperando-wifi (Wi-Fi only and the phone is on mobile data: it waits and resumes by itself, or the user turns the switch off), en-pausa, error (other error copy in the same alert: "La descarga llegó incompleta. Inténtalo otra vez." when the checksum fails, "No hay espacio suficiente en tu celular. Libera espacio e inténtalo otra vez." when space ran out), listo (with Borrar la IA de este celular, audit AI-1) and borrar (confirm sheet). While the file is checked after the download the progress line reads "revisando el archivo…" and no buttons but Seguir usando Luca show. The same screen opened when the model is already on the phone shows listo.
+> One-time download of the on-device model (decision 0011 "En tu celular"). The user picks it (owner 2026-12-16): *Rápida* (Qwen2.5 0.5B, 398 MB, ~7 s per sentence, ~1 GB memory) or *Más precisa* (Qwen2.5 1.5B, 986 MB, ~11 s, ~2,3 GB; numbers measured on the owner's mid-range phone), never named as models. Luca marks one *Recomendada* and preselects it, with the reason in one line: less than 6 GB of memory or not enough free space for the bigger one + 500 MB → Rápida ("tu celular tiene 4 GB de memoria: la rápida es la que mejor le va" / "tienes poco espacio libre: la rápida ocupa menos"); otherwise Más precisa ("tu celular tiene 8 GB de memoria y espacio de sobra"); once used, the speed measured on this phone wins: more than 15 s per sentence on average (3+ sentences) → Rápida (state lenta). Wi-Fi only by default. The download runs in the app, not tied to this screen: leaving with Seguir usando Luca or back keeps it going while Luca is open, and an interrupted download resumes where it stopped. There is no download-finished notification (audit AI-3): the copy says "La descarga sigue aunque salgas de esta pantalla", never "Te avisamos cuando termine". States: sin-descargar (size + Descargar), sin-espacio (Descargar disabled, the warning says why), descargando (progress, time left, Pausar), esperando-wifi (Wi-Fi only and the phone is on mobile data: it waits and resumes by itself, or the user turns the switch off), en-pausa, error (other error copy in the same alert: "La descarga llegó incompleta. Inténtalo otra vez." when the checksum fails, "No hay espacio suficiente en tu celular. Libera espacio e inténtalo otra vez." when space ran out), listo (says which one; *Cambiar a la IA {otra}*; Borrar la IA de este celular, audit AI-1), cambiar (the other one preselected; the current one keeps working until the new one is verified, then it is deleted to free its space), lenta (listo when this phone measured the chosen one as slow: warning + recommendation) and borrar (confirm sheet). While the file is checked after the download the progress line reads "revisando el archivo…" and no buttons but Seguir usando Luca show. The same screen opened when the model is already on the phone shows listo.
 
 - **Screen id:** `06-perfil/inteligencia-artificial/descarga-local`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,11 +15,13 @@
 | --- | --- | --- |
 | `descargando` | Descargando | <img src="states/descargando.png" width="160" alt="Descarga de la IA local: Descargando"> |
 | `sin-descargar` | Sin descargar | <img src="states/sin-descargar.png" width="160" alt="Descarga de la IA local: Sin descargar"> |
+| `cambiar` | Cambiar de IA | <img src="states/cambiar.png" width="160" alt="Descarga de la IA local: Cambiar de IA"> |
 | `sin-espacio` | Sin espacio suficiente | <img src="states/sin-espacio.png" width="160" alt="Descarga de la IA local: Sin espacio suficiente"> |
 | `esperando-wifi` | Esperando wifi | <img src="states/esperando-wifi.png" width="160" alt="Descarga de la IA local: Esperando wifi"> |
 | `en-pausa` | En pausa | <img src="states/en-pausa.png" width="160" alt="Descarga de la IA local: En pausa"> |
 | `error` | No se pudo descargar | <img src="states/error.png" width="160" alt="Descarga de la IA local: No se pudo descargar"> |
 | `listo` | Lista | <img src="states/listo.png" width="160" alt="Descarga de la IA local: Lista"> |
+| `lenta` | Lista, pero lenta en este celular | <img src="states/lenta.png" width="160" alt="Descarga de la IA local: Lista, pero lenta en este celular"> |
 | `borrar` | Confirmar borrar | <img src="states/borrar.png" width="160" alt="Descarga de la IA local: Confirmar borrar"> |
 
 **Dark mode** (first state): <img src="states/descargando@dark.png" width="160" alt="Descarga de la IA local, modo oscuro">
@@ -28,6 +30,7 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
+| Rápida / Más precisa | Changes state on this same screen | ↻ state | Radio cards; the recommended one carries the *Recomendada* badge and starts selected. The Descargar button shows the selected size. |
 | Descargar (398 MB) | Changes state on this same screen | ↻ state | From sin-descargar: starts the download (state descargando), or esperando-wifi when Solo con wifi is on and the phone isn't on Wi-Fi. |
 | Solo con wifi | Changes state on this same screen | ↻ state | Switch, on by default. Turning it off while esperando-wifi starts the download on mobile data at once. |
 | Pausar | Changes state on this same screen | ↻ state | From descargando: opens en-pausa; the downloaded part is kept. |
@@ -41,3 +44,4 @@
 | Borrar | Changes state on this same screen | ↻ state | From borrar: releases the model and deletes the file, then shows sin-descargar ("Descarga la IA a tu celular") so it can be downloaded again; Luca's reader keeps working. |
 | Cancelar | Changes state on this same screen | ↻ state | Closes the sheet (state listo). Android back does the same. |
 | Volver | Back to the previous screen | ← back |  |
+| Cambiar a la {otra} ({tamaño}) | Changes state on this same screen | ↻ state | From listo/lenta. The current IA keeps answering until the new one is downloaded and verified; then the old file is deleted. |
