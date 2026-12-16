@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Tu cuenta](../) › **Respaldar con una cuenta**
 
-> Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2).
+> Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2). Decision 0014: a new Luca account is created only after the privacy-policy checkbox (consentimiento; Ley 1581). If the account already has a backup, pedir-codigo asks the recovery code and merges this phone's data with it. error keeps what was uploaded (the next try continues); no-disponible when this build has no API address (buttons disabled, P10).
 
 - **Screen id:** `06-perfil/cuenta/respaldar`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,10 @@
 | `default` | Elegir proveedor | <img src="states/default.png" width="160" alt="Respaldar con una cuenta: Elegir proveedor"> |
 | `subiendo` | Subiendo | <img src="states/subiendo.png" width="160" alt="Respaldar con una cuenta: Subiendo"> |
 | `listo` | Respaldado | <img src="states/listo.png" width="160" alt="Respaldar con una cuenta: Respaldado"> |
+| `consentimiento` | Crear cuenta: aceptar la política | <img src="states/consentimiento.png" width="160" alt="Respaldar con una cuenta: Crear cuenta: aceptar la política"> |
+| `pedir-codigo` | La cuenta ya tiene una copia | <img src="states/pedir-codigo.png" width="160" alt="Respaldar con una cuenta: La cuenta ya tiene una copia"> |
+| `error` | No se pudo respaldar | <img src="states/error.png" width="160" alt="Respaldar con una cuenta: No se pudo respaldar"> |
+| `no-disponible` | Cuentas todavía no disponibles | <img src="states/no-disponible.png" width="160" alt="Respaldar con una cuenta: Cuentas todavía no disponibles"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Respaldar con una cuenta, modo oscuro">
 
@@ -23,7 +27,12 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Continuar con Google / Apple / Microsoft | `system:oauth` | ⚙ system | System OAuth, then subiendo. |
+| Continuar con Google / Apple / Microsoft | `system:oauth` | ⚙ system | System OAuth (ID token) → POST /v1/session. No account yet → consentimiento; account with a backup → pedir-codigo (unless this phone already has the key); else subiendo. |
 | Volver | Back to the previous screen | ← back |  |
 | Guardar mi código | [Código de recuperación](../codigo-recuperacion/) | ↪ link | From listo (decision A2). |
 | Más tarde | [Perfil](../../) | ↪ link | Tu cuenta keeps a reminder row. |
+| Crear mi cuenta | Changes state on this same screen | ↻ state | From consentimiento, enabled only after ticking the checkbox; sends the policy version with the sign-in → subiendo. |
+| Política de privacidad | `system:web` | ⚙ system | Opens the policy from the consent sheet. |
+| Juntar y respaldar | Changes state on this same screen | ↻ state | From pedir-codigo: opens the backup with the code, then pulls, merges and pushes → subiendo. A wrong code shows the error under the field (as elegir-cuenta#codigo-incorrecto). |
+| No tengo el código | [Elegir cuenta](../../../01-bienvenida/elegir-cuenta/) | ↪ link | Same sheet as elegir-cuenta#sin-codigo. |
+| Reintentar | Changes state on this same screen | ↻ state | From error → subiendo, continuing where it stopped. |

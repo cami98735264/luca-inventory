@@ -7,6 +7,10 @@
       "label": "Lista"
     },
     {
+      "id": "con-recordatorio",
+      "label": "Con recordatorios"
+    },
+    {
       "id": "con-cerrados",
       "label": "Con préstamos cerrados"
     },
@@ -28,7 +32,7 @@
     {
       "label": "Tienda Don José",
       "to": "02-inicio/prestamos/detalle-prestamo",
-      "note": "Same screen, direction Debes (state me-prestaron)."
+      "note": "Same screen, direction Debes. A fiado (bought on credit, no money received) opens state fiado; a money loan you owe opens me-prestaron."
     },
     {
       "label": "Camila",
@@ -44,6 +48,11 @@
       "label": "Deshacer",
       "to": "self",
       "note": "From eliminado (after Eliminar préstamo in the loan detail): restores the loan, its movement and its abonos as they were. Shows default."
+    },
+    {
+      "label": "Te avisamos el 22 dic",
+      "to": "02-inicio/prestamos/detalle-prestamo",
+      "note": "State con-recordatorio: an open loan with a reminder shows a second line with a bell, \"Te avisamos el 22 dic\" (next date, repeating ones included), or \"Venció el 14 dic\" in warning colour when a one-time date passed and something is still owed. Tapping the row opens the loan (state con-recordatorio)."
     },
     {
       "label": "Volver",
@@ -84,6 +93,21 @@
       "state": "con-cerrados",
       "match": "Andrés",
       "go": "02-inicio/prestamos/detalle-prestamo#pasado-a-gasto"
+    },
+    {
+      "state": "con-recordatorio",
+      "match": "Tu hermano",
+      "go": "02-inicio/prestamos/detalle-prestamo#con-recordatorio"
+    },
+    {
+      "state": "con-recordatorio",
+      "match": "Tienda Don José",
+      "go": "02-inicio/prestamos/detalle-prestamo#fiado"
+    },
+    {
+      "state": "default",
+      "match": "Tienda Don José",
+      "go": "02-inicio/prestamos/detalle-prestamo#fiado"
     }
   ]
 }

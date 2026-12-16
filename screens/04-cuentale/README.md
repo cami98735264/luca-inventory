@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Cuéntale a Luca**
 
-> Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest "conversation mode". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads "Lector de Luca · sin IA". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then.
+> Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest "conversation mode". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads "Lector de Luca · sin IA". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then. With the on-phone AI active (model downloaded, no own key), opening the screen loads the model and pre-reads its fixed instructions in the background (warm-up, audit AI-4), so the first sentence costs like the next ones; the engine label reads "IA en tu celular" (Luca's reader still runs first). When the reader left questions and the model is filling them, the screen shows entendiendo-ia: the sentence stays in the box, the send button is busy, and a status line says the AI is completing what was missing. Its second line depends on the warm-up: still preparing → "Se está preparando: la primera vez que abres Cuéntale tarda un poco más. Las siguientes son más rápidas."; already warm → "Tarda unos segundos.". Sentences the reader reads completely never wait for the model.
 
 - **Screen id:** `04-cuentale`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,7 @@
 | `escribiendo` | Escribiendo (por defecto) | <img src="states/escribiendo.png" width="160" alt="Cuéntale a Luca: Escribiendo (por defecto)"> |
 | `escuchando` | Escuchando (con motor de voz) | <img src="states/escuchando.png" width="160" alt="Cuéntale a Luca: Escuchando (con motor de voz)"> |
 | `sin-permiso-microfono` | Sin permiso de micrófono | <img src="states/sin-permiso-microfono.png" width="160" alt="Cuéntale a Luca: Sin permiso de micrófono"> |
+| `entendiendo-ia` | Entendiendo con la IA del celular | <img src="states/entendiendo-ia.png" width="160" alt="Cuéntale a Luca: Entendiendo con la IA del celular"> |
 | `no-entendi` | No entendió (texto) | <img src="states/no-entendi.png" width="160" alt="Cuéntale a Luca: No entendió (texto)"> |
 | `no-entendi-voz` | No entendió (voz) | <img src="states/no-entendi-voz.png" width="160" alt="Cuéntale a Luca: No entendió (voz)"> |
 | `sin-conexion` | Sin internet (voz con IA en la nube) | <img src="states/sin-conexion.png" width="160" alt="Cuéntale a Luca: Sin internet (voz con IA en la nube)"> |
@@ -28,6 +29,7 @@
 | --- | --- | --- | --- |
 | Enviar | [Revisión de lo que entendió](revision/) | ⤵ child | Luca's reader turns the text into drafts on the phone (decision 0011) and opens the review (con-pregunta when a datum is missing). If an AI engine is set and the reader left questions, the text goes to that provider first; if it fails, revision proveedor-fallo. Text the reader can't read at all → no-entendi. |
 | Terminar | [Revisión de lo que entendió](revision/) | ⤵ child | Only with a voice engine. The coral stop button: ends listening and opens the review. One way to finish. |
+| Seguir sin la IA | [Revisión de lo que entendió](revision/) | ⤵ child | From entendiendo-ia: stops waiting for the on-phone AI and opens the review with what Luca's reader understood; the fields it couldn't read stay as questions (state con-pregunta). The AI keeps its warm-up for the next sentence. |
 | Escribir | Changes state on this same screen | ↻ state | Switches to escribiendo. |
 | Lector de Luca · sin IA | [Inteligencia artificial](../06-perfil/inteligencia-artificial/) | ↪ link | Engine label (chip): shows the active engine and opens Perfil → Inteligencia artificial (state ajustes). With a voice engine it shows that engine (e.g. IA en tu celular). The AI wizard no longer opens by itself on the first tap (decision 0011). |
 | Escribirlo de nuevo | Changes state on this same screen | ↻ state | Switches to escribiendo, keeping the text so it can be fixed. |

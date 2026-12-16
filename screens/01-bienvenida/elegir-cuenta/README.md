@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Bienvenida](../) › **Elegir cuenta**
 
-> Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2).
+> Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2). Decision 0014: a new account is created only after the privacy-policy checkbox in consentimiento (Ley 1581; the server refuses to create one without the accepted policy version). Signing in to an existing account restores: restaurando (progress), with pedir-codigo first when this phone has no copy of the key; a wrong code stays on the field (codigo-incorrecto); sin-codigo explains that the backup can't be opened without it and offers Empezar de cero con esta cuenta, which deletes the old backup. no-disponible: this build has no API address, providers disabled with the reason.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -19,6 +19,11 @@
 | `texto-grande` | Texto grande (200 %) | <img src="states/texto-grande.png" width="160" alt="Elegir cuenta: Texto grande (200 %)"> |
 | `conectando` | Conectando con Google | <img src="states/conectando.png" width="160" alt="Elegir cuenta: Conectando con Google"> |
 | `error` | Error de conexión | <img src="states/error.png" width="160" alt="Elegir cuenta: Error de conexión"> |
+| `consentimiento` | Crear cuenta: aceptar la política | <img src="states/consentimiento.png" width="160" alt="Elegir cuenta: Crear cuenta: aceptar la política"> |
+| `restaurando` | Trayendo tus datos | <img src="states/restaurando.png" width="160" alt="Elegir cuenta: Trayendo tus datos"> |
+| `codigo-incorrecto` | Código incorrecto | <img src="states/codigo-incorrecto.png" width="160" alt="Elegir cuenta: Código incorrecto"> |
+| `sin-codigo` | No tengo el código | <img src="states/sin-codigo.png" width="160" alt="Elegir cuenta: No tengo el código"> |
+| `no-disponible` | Cuentas todavía no disponibles | <img src="states/no-disponible.png" width="160" alt="Elegir cuenta: Cuentas todavía no disponibles"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Elegir cuenta, modo oscuro">
 
@@ -26,14 +31,18 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Continuar con Google | [Conectar fuentes](conectar-fuentes/) | ⤵ child | After the system OAuth sheet succeeds. Provider sign-in buttons must follow each provider's branding rules. |
+| Continuar con Google | [Conectar fuentes](conectar-fuentes/) | ⤵ child | System OAuth (ID token) shows conectando, then POST /v1/session. No Luca account → consentimiento. New account → codigo-recuperacion#mostrar (the code is the only way into the backup until the platform key sync ships), then conectar-fuentes. Existing account → restaurando (pedir-codigo first if this phone lacks the key) → 02-inicio. Failure → error. Provider sign-in buttons must follow each provider's branding rules. |
 | Continuar con Apple | [Conectar fuentes](conectar-fuentes/) | ⤵ child | System OAuth (Sign in with Apple). |
-| Continuar con Microsoft | [Conectar fuentes](conectar-fuentes/) | ⤵ child | System OAuth (Microsoft account). |
+| Continuar con Microsoft | [Conectar fuentes](conectar-fuentes/) | ⤵ child | System OAuth (ID token) shows conectando, then POST /v1/session. No Luca account → consentimiento. New account → codigo-recuperacion#mostrar (the code is the only way into the backup until the platform key sync ships), then conectar-fuentes. Existing account → restaurando (pedir-codigo first if this phone lacks the key) → 02-inicio. Failure → error. Microsoft account. |
 | Usar sin cuenta | [Modo sin cuenta](sin-cuenta/) | ⤵ child |  |
 | Términos / Política de privacidad | `system:web` | ⚙ system | Opens the legal pages. |
 | Empezar de cero | Changes state on this same screen | ↻ state | From entrar: back to the default choice (account or offline). |
-| Abrir mi copia | [Inicio](../../02-inicio/) | ↪ link | From pedir-codigo: decrypts the backup on the phone and restores it. |
-| No tengo el código | `system:sheet` | ⚙ system | Explains honestly that without the code the backup cannot be opened; offers Empezar de cero with this account. |
+| Abrir mi copia | [Inicio](../../02-inicio/) | ↪ link | From pedir-codigo: opens the key with the code (a few seconds; button spinner), then restaurando → 02-inicio. Wrong code → codigo-incorrecto. |
+| No tengo el código | `system:sheet` | ⚙ system | Opens sin-codigo: without the code the backup cannot be opened; offers Empezar de cero con esta cuenta. |
+| Crear mi cuenta | [Código de recuperación](../../06-perfil/cuenta/codigo-recuperacion/) | ↪ link | From consentimiento, enabled only after ticking the checkbox: creates the account with the accepted policy version and the backup key → codigo-recuperacion (mostrar), whose Listo continues to conectar-fuentes. |
+| Cancelar | Changes state on this same screen | ↻ state | Closes the consent sheet → default; nothing is created. |
+| Empezar de cero con esta cuenta | [Conectar fuentes](conectar-fuentes/) | ⤵ child | From sin-codigo: deletes the old backup (log and key), makes a new key and shows the new code first (codigo-recuperacion#mostrar). |
+| Volver a intentar | Changes state on this same screen | ↻ state | Closes sin-codigo → pedir-codigo. |
 
 ## Child screens
 

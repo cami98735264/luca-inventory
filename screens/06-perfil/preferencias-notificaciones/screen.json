@@ -1,16 +1,26 @@
 {
   "title": "Notificaciones",
-  "summary": "Which notices Luca sends. Sync problems are always on because they affect data completeness.",
+  "summary": "Which notices Luca sends (decision 0013). Each switch applies at once (no Guardar) and turns its type off both on the phone and in the Notificaciones inbox. Sync problems are always on because they affect data completeness. Presupuestos follows each budget's own Avisarme al % (D-B-52) plus a notice when you pass the limit; Tarjetas sends one notice 3 days before the due day and one on the cut-off day (9:00 a. m.), only for cards with those days set; Préstamos sends one on the date given to each open loan. Defaults: Cada movimiento nuevo off, everything else on. The switches follow the user to another phone with the backup; what was already sent stays on this phone. When Android has Luca's notifications turned off (Android 13+ permission denied, or blocked in system settings), state bloqueadas shows a warning banner and *Activar en el celular*: it asks for the permission if Android still allows asking, otherwise opens Luca's notification settings; the switches still work and the inbox keeps filling (D-B-51). Turning a type on while the permission was never asked asks for it right then. Switches are focusable (role switch, aria-checked).",
   "states": [
     {
       "id": "default",
       "label": "Preferencias"
+    },
+    {
+      "id": "bloqueadas",
+      "label": "Apagadas en el celular"
     }
   ],
   "ctas": [
     {
       "label": "Interruptores",
-      "to": "self"
+      "to": "self",
+      "note": "Apply at once; a switch turned on while Android never asked for the permission asks for it."
+    },
+    {
+      "label": "Activar en el celular",
+      "to": "system:android-settings",
+      "note": "State bloqueadas: Android's permission dialog if it can still ask, else Luca's notification settings. Coming back with the permission granted removes the banner."
     },
     {
       "label": "Volver",
@@ -23,7 +33,7 @@
     }
   ],
   "render": {
-    "height": 960,
+    "height": 1100,
     "schemes": false
   }
 }

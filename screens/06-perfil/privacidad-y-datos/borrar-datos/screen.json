@@ -1,6 +1,6 @@
 {
   "title": "Borrar todos mis datos",
-  "summary": "Full deletion (this phone, backup and account; reached from Privacidad y datos or Eliminar mi cuenta → Todo) with the complete list of what is deleted (decision 0010 item 18: movements with their alert text, accounts, learned rules, budgets and goals, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions revoked, backup and account), a note that crash reports already sent stay at Sentry until its retention period deletes them, an export reminder, an acknowledgement and a final confirmation.",
+  "summary": "Full deletion (this phone, backup and account; reached from Privacidad y datos or Eliminar mi cuenta → Todo) with the complete list of what is deleted (decision 0010 item 18: movements with their alert text, accounts, learned rules, budgets and goals, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions revoked, backup and account), a note that crash reports already sent stay at Sentry until its retention period deletes them, an export reminder, an acknowledgement and a final confirmation. Without a Luca account (states sin-cuenta, borrado-sin-cuenta) everything lives only on this phone, so the list has no backup/account row and the done state says how to remove the SMS and notification permissions.",
   "states": [
     {
       "id": "confirmar",
@@ -9,6 +9,14 @@
     {
       "id": "borrado",
       "label": "Borrado"
+    },
+    {
+      "id": "sin-cuenta",
+      "label": "Confirmar, sin cuenta"
+    },
+    {
+      "id": "borrado-sin-cuenta",
+      "label": "Borrado, sin cuenta"
     }
   ],
   "ctas": [
@@ -29,6 +37,21 @@
     {
       "label": "Cancelar",
       "to": "back"
+    },
+    {
+      "label": "Entiendo que no se puede deshacer.",
+      "to": "self",
+      "note": "Checkbox, unticked when the screen opens; Borrar todo stays disabled until it is ticked (principle P2)."
+    },
+    {
+      "label": "Borrar todo (sin-cuenta)",
+      "to": "self",
+      "note": "Without a Luca account: deletes every row of the phone database (then VACUUM and a new database key), the secure-store items (document number, AI key, Outlook token), the downloaded AI model, the alerts queued by the SMS/notification readers, revokes Luca's Google access, and resets Apariencia. Shows borrado-sin-cuenta. Descargar mis datos appears only once export exists."
+    },
+    {
+      "label": "Abrir ajustes del celular",
+      "to": "system:android-settings",
+      "note": "State borrado-sin-cuenta: Android doesn't let an app drop its own SMS and notification-access permissions, so the user removes them in settings (or uninstalls)."
     }
   ],
   "render": {

@@ -1,6 +1,6 @@
 {
   "title": "Importar extracto",
-  "summary": "Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. A password-protected PDF asks with the same sheet as the scan (decision 0010 item 13; Recordarlo en este celular unticked here; a number already saved is tried first). After reading, the same review list as revisar-escaneo (item 14): all new movements ticked, editable, untick to leave out, with the leave-out confirmation; movements already saved are matched, not duplicated, and listed under Ya los tenías. Rejects scans/photos.",
+  "summary": "Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. A password-protected PDF asks with the same sheet as the scan (decision 0010 item 13; Recordarlo en este celular unticked here; a number already saved is tried first). After reading, the same review list as revisar-escaneo (item 14): all new movements ticked, editable, untick to leave out, with the leave-out confirmation; movements already saved are matched, not duplicated, and listed under Ya los tenías. Rejects scans/photos. Until statement movement readers exist, the app ships the balance-only version: elegir-saldo, then clave-pdf / procesando, and the result in Tus saldos de hoy (state certificado), sin-lector or saldo-mas-nuevo; the revision, confirmar-quitar and ya-los-tenias states wait for those readers.",
   "states": [
     {
       "id": "elegir",
@@ -29,6 +29,18 @@
     {
       "id": "error",
       "label": "Archivo no válido"
+    },
+    {
+      "id": "elegir-saldo",
+      "label": "Solo el saldo (por ahora)"
+    },
+    {
+      "id": "sin-lector",
+      "label": "Todavía no lo leemos"
+    },
+    {
+      "id": "saldo-mas-nuevo",
+      "label": "Ya tenías un saldo más nuevo"
     }
   ],
   "ctas": [
@@ -98,6 +110,21 @@
     {
       "label": "Cancelar",
       "to": "back"
+    },
+    {
+      "label": "Elegir archivo (elegir-saldo)",
+      "to": "system:file-picker",
+      "note": "Version the app ships until statement movement readers exist (luca-app reads balances only, packages/parsers statements.ts). Document picker filtered to PDF. Locked PDF → clave-pdf (saved number tried first) → procesando. A balance read and newer than the account's anchor (decision 0008 rule 4) → back to Tus saldos de hoy, state certificado (\"Leímos tu extracto de {banco}. Saldo al {fecha}: {monto}…\"; a card says \"Deuda al {fecha}\"); opened from Perfil it lands on Tus saldos too. No reader → sin-lector; only older balances → saldo-mas-nuevo; a file that doesn't open (scan, photo, not a PDF) → error. A wrong document number shows \"Ese número no abrió el extracto. Revísalo e inténtalo de nuevo.\" in the sheet (same line as the scan's). In this version the error state's first line reads \"Funciona: PDF descargado de la app o web del banco.\" (no Excel or CSV). Opened from Perfil → Tus saldos; the button sits above Guardar saldos."
+    },
+    {
+      "label": "Escribir mi saldo",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "State sin-lector: back to Tus saldos de hoy to type the balance by hand."
+    },
+    {
+      "label": "Volver a tus saldos",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "State saldo-mas-nuevo."
     }
   ],
   "render": {

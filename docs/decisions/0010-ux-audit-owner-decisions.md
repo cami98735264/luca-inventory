@@ -35,13 +35,13 @@ Copy is es-CO, "tú". Every removal offers *Deshacer* or asks first (P2).
 
 ### Account and privacy (P11)
 16. **Eliminar mi cuenta** (D-B-35). Two choices: *Solo la cuenta y el respaldo en la nube* (Luca keeps working on this phone, local-only) or *Todo* (goes to Borrar todos mis datos).
-17. **Código de recuperación** (D-B-36). Luca never stores the code, so it can't show it again. The screen says "Lo guardaste el 14 dic" and offers *Crear un código nuevo* (confirm; the old one stops working; the backup is re-encrypted).
+17. **Código de recuperación** (D-B-36). Luca never stores the code, so it can't show it again. The screen says "Lo guardaste el 14 dic" and offers *Crear un código nuevo* (confirm; the old one stops working; the backup is re-encrypted — until sync phase 3 only the key copy is re-wrapped, so the copy no longer promises re-encryption: [0014](0014-account-sign-in-and-sync.md) §9).
 18. **Borrar todos mis datos** (D-B-59). Lists everything: movements, accounts, rules, budgets, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions (revoked), backup. Says crash reports already sent stay at Sentry until its retention period deletes them.
 
 ## Details settled while designing
 - **Deleting a loan** turns its own movement into a plain *Gasto · Otros* / *Ingreso · Otros ingresos* and each abono into the opposite plain type; the confirmation points "won't be paid back" to *Ya no me lo va a pagar*. A loan entered by mistake leaves its movement, deleted from Movimientos.
 - **Deshacer on "Luca recordará"** removes only the rule; the movement keeps the category you picked.
-- **Fiado:** *Me prestaron* asks *¿Qué recibiste?* — *Plata* (the account it arrived in) or *Algo fiado* (no account, a category). Fiado saves an expense in that category today plus the debt; paying it later is an abono and isn't counted again (`agregar-movimiento#prestamo-fiado`).
+- **Fiado** (built 2026-12-16; storage in [0001](0001-loans-between-people.md), *Details settled while designing*): *Me prestaron* asks *¿Qué recibiste?* — *Plata* (the account it arrived in) or *Algo fiado* (no account, a category). Fiado saves an expense in that category today plus the debt; paying it later is an abono and isn't counted again (`agregar-movimiento#prestamo-fiado`).
 - **Hidden tip types** come back from Perfil → Notificaciones → *En Inicio* → *Consejos que ocultaste* → *Mostrar otra vez*; the *Consejos* switch turns every tip off.
 - **Reenvío a Luca** appears as a source row in Cuentas y fuentes once the forwarding address exists, and opens its Detalle de fuente.
 - **Recuperar** sends a movement removed from Por revisar back to Por revisar; one left out of a scan is saved and counts.
@@ -60,4 +60,12 @@ Copy is es-CO, "tú". Every removal offers *Deshacer* or asks first (P2).
 
 ## Implementation status update (luca-app, milestone 5, 2026-12-15)
 - **Now built:** Préstamos list and loan detail (§3: edit, delete, *Ya no me lo va a pagar*), Suscripciones list (§8: tile in Estadísticas, list with *No es una suscripción* + Deshacer; detection = same bank-alert merchant charged ≥3 times 24–38 days apart within ±15 %).
-- Still waiting: Inicio tips, Notificaciones, Apariencia, Importar extracto, forwarding address, account/backup, Borrar todos mis datos, Fiado, category learning.
+- Still waiting: Inicio tips, Notificaciones, Apariencia, Importar extracto, forwarding address, account/backup, Borrar todos mis datos, category learning.
+
+## Implementation status update (luca-app, notifications, 2026-12-16)
+- **Now built:** Inicio tips (§7: tip rule, Ver movimientos, Ponerme un límite / Cambiar mi límite, Ocultar este consejo and No mostrar este tipo with Deshacer, Consejos que ocultaste → Mostrar otra vez) and Notificaciones (§8) for budget, card and loan notices, local on the phone ([decision 0013](0013-local-notifications.md)).
+- Still waiting: the income, new-movement, subscription-renewal, weekly-summary and *Gmail se desconectó* notices.
+
+## Implementation status update (luca-app, Perfil screens, 2026-12-16)
+- **Now built:** Apariencia (§6 switch included: scheme, Claro/Oscuro/Automático, Ocultar montos; settings `ui.scheme`, `ui.mode`), Importar extracto in its balance-only version (§13 sheet; §14's review list waits for statement movement readers, see [0008](0008-statements-in-the-scan.md)), Borrar todos mis datos without an account (§18: `borrar-datos#sin-cuenta`, `#borrado-sin-cuenta`).
+- Still waiting: forwarding address, Descargar mis datos (export), the con-cuenta deletion (backup and account, with accounts in milestone 6), category learning, and the notices listed above.

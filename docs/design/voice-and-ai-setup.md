@@ -60,9 +60,11 @@ Each card shows two facts with icons (privacy, speed/requirement), no jargon. "�
 
 ### B2a. Local model download (`ia-descarga.png`)
 
-- Progress bar with size and remaining time, "Puedes seguir usando Luca mientras tanto".
-- Wi-Fi only by default (toggle to allow mobile data).
-- Done state: _"Listo. Ya puedes contarme tus movimientos."_ + button "Probar ahora".
+- Progress bar with size and remaining time, "Puedes seguir usando Luca mientras tanto. La descarga sigue aunque salgas de esta pantalla." (no finished notification is promised).
+- Wi-Fi only by default (toggle to allow mobile data); on mobile data it waits (esperando-wifi) and resumes by itself.
+- Pause / resume, cancel (deletes the partial file), not-enough-space and error states with *Intentar otra vez*.
+- Done state: _"Listo. Ya puedes contarme tus movimientos."_ + button "Probar ahora", and *Borrar la IA de este celular* (confirm sheet).
+- States: `screens/06-perfil/inteligencia-artificial/descarga-local` (audit AI-1…AI-3). While the on-phone AI fills what the reader left open, Cuéntale shows `04-cuentale#entendiendo-ia` with *Seguir sin la IA*; the screen warms the model up when it opens (audit AI-4).
 
 ### B2b. Cloud consent
 

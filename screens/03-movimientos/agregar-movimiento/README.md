@@ -14,9 +14,11 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Formulario vacío | <img src="states/default.png" width="160" alt="Agregar movimiento: Formulario vacío"> |
+| `con-tarjeta` | Gasto con tarjeta, a cuotas | <img src="states/con-tarjeta.png" width="160" alt="Agregar movimiento: Gasto con tarjeta, a cuotas"> |
 | `prestamo` | Préstamo: presté | <img src="states/prestamo.png" width="160" alt="Agregar movimiento: Préstamo: presté"> |
 | `prestamo-me-prestaron` | Préstamo: me prestaron | <img src="states/prestamo-me-prestaron.png" width="160" alt="Agregar movimiento: Préstamo: me prestaron"> |
 | `prestamo-fiado` | Préstamo: fiado | <img src="states/prestamo-fiado.png" width="160" alt="Agregar movimiento: Préstamo: fiado"> |
+| `elegir-fecha` | Fecha (calendario) | <img src="states/elegir-fecha.png" width="160" alt="Agregar movimiento: Fecha (calendario)"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Agregar movimiento, modo oscuro">
 
@@ -30,4 +32,6 @@
 | Presté | Changes state on this same screen | ↻ state | Shows prestamo. Saved as Te debe. |
 | Hablar (micrófono) | [Cuéntale a Luca](../../04-cuentale/) | ↪ link |  |
 | Cerrar | Back to the previous screen | ← back |  |
-| Algo fiado | Changes state on this same screen | ↻ state | Me prestaron → ¿Qué recibiste? Plata (asks the account it arrived in) or Algo fiado (no account; asks a category). Fiado saves an expense in that category today plus the debt; paying it later is an abono, not counted again (decision 0010, Fiado). |
+| Algo fiado | Changes state on this same screen | ↻ state | Me prestaron → ¿Qué recibiste? Plata (asks the account it arrived in) or Algo fiado (no account; ¿Qué te fiaron? asks a category, required: "Elige qué te fiaron"). Fiado saves a Gasto in that category on the chosen date that moves no account's balance, plus the debt (Debes, row "Fiado · 8 dic" in Préstamos, detail state fiado); paying it later is an abono that leaves an account and isn't counted again (decision 0010, Fiado). Voice/text: "Quedé debiendo 15 mil en la tienda". |
+| Fecha | Changes state on this same screen | ↻ state | Shows elegir-fecha: the DatePicker sheet (chips Hoy / Ayer, month calendar, nothing after today; earlier months with the arrows). Tapping a day picks it and closes the sheet; the field then reads Hoy, Ayer or "8 dic". |
+| Cuotas | Changes state on this same screen | ↻ state | con-tarjeta: only when the type is Gasto and Cuenta is a credit card (decision 0012). Chips Una sola (preselected) / 2 / 3 / 6 / 12 / 24 / 36 / Otra (number 2–48, "Escribe un número entre 2 y 48"); helper "{N} cuotas de {cuota}, sin intereses. Cuenta completa como gasto {fecha}." Changing Cuenta to a non-card hides the field and drops the choice. |

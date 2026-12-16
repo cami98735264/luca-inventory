@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Tu cuenta**
 
-> Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA.
+> Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA. Sync status (decision 0014): the backup card shows Última copia, Cambios sin respaldar when the outbox isn't empty, and one alert for the last error: sin-conexion (info, retried by itself), error-fecha (clock_skew: Revisa la fecha de tu celular, Reintentar), error-espacio (quota_exceeded, 50 MB). Respaldar ahora runs a sync round with a spinner and ends in a toast (Respaldado). A device removed elsewhere (device_revoked) shows sesion-cerrada. Este celular has no chevron; other devices open quitar-dispositivo. codigo-pendiente: the recovery-code row while the code was never confirmed.
 
 - **Screen id:** `06-perfil/cuenta`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -19,6 +19,14 @@
 | `eliminar-todo` | Eliminar: todo | <img src="states/eliminar-todo.png" width="160" alt="Tu cuenta: Eliminar: todo"> |
 | `sin-cuenta` | Sin cuenta | <img src="states/sin-cuenta.png" width="160" alt="Tu cuenta: Sin cuenta"> |
 | `cuenta-eliminada` | Cuenta eliminada | <img src="states/cuenta-eliminada.png" width="160" alt="Tu cuenta: Cuenta eliminada"> |
+| `quitar-dispositivo` | Quitar un dispositivo | <img src="states/quitar-dispositivo.png" width="160" alt="Tu cuenta: Quitar un dispositivo"> |
+| `codigo-pendiente` | Código sin guardar | <img src="states/codigo-pendiente.png" width="160" alt="Tu cuenta: Código sin guardar"> |
+| `sin-conexion` | Sin conexión | <img src="states/sin-conexion.png" width="160" alt="Tu cuenta: Sin conexión"> |
+| `error-fecha` | Error: fecha del celular | <img src="states/error-fecha.png" width="160" alt="Tu cuenta: Error: fecha del celular"> |
+| `error-espacio` | Error: copia llena | <img src="states/error-espacio.png" width="160" alt="Tu cuenta: Error: copia llena"> |
+| `cerrar-sin-respaldo` | Cerrar sesión con cambios sin respaldar | <img src="states/cerrar-sin-respaldo.png" width="160" alt="Tu cuenta: Cerrar sesión con cambios sin respaldar"> |
+| `sesion-cerrada` | Sesión cerrada | <img src="states/sesion-cerrada.png" width="160" alt="Tu cuenta: Sesión cerrada"> |
+| `no-disponible` | Cuentas todavía no disponibles | <img src="states/no-disponible.png" width="160" alt="Tu cuenta: Cuentas todavía no disponibles"> |
 
 **Dark mode** (first state): <img src="states/con-cuenta@dark.png" width="160" alt="Tu cuenta, modo oscuro">
 
@@ -27,7 +35,7 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Respaldar con una cuenta | [Respaldar con una cuenta](respaldar/) | ⤵ child | From sin-cuenta. |
-| Cerrar sesión | [Bienvenida](../../01-bienvenida/) | ↪ link | After confirming; local data is removed from this phone, the backup stays. |
+| Cerrar sesión | [Bienvenida](../../01-bienvenida/) | ↪ link | After confirming. Luca first runs a sync round; if changes stay unsent it shows cerrar-sin-respaldo instead. Then this device is revoked (POST /v1/session/logout) and local data is removed from this phone; the backup stays. |
 | Eliminar mi cuenta | Changes state on this same screen | ↻ state | → eliminar-cuenta: a sheet with two choices; Solo la cuenta y el respaldo en la nube is preselected. |
 | Solo la cuenta y el respaldo en la nube | Changes state on this same screen | ↻ state | → eliminar-cuenta. |
 | Todo | Changes state on this same screen | ↻ state | → eliminar-todo. |
@@ -36,8 +44,16 @@
 | Cancelar | Changes state on this same screen | ↻ state | Closes the sheet → con-cuenta. |
 | Volver | Back to the previous screen | ← back |  |
 | Código de recuperación | [Código de recuperación](codigo-recuperacion/) | ⤵ child | Decision A2 and 0010 item 17: Luca never stores the code, so it shows when it was saved and offers Crear un código nuevo. Opens state ya-guardado. |
+| Respaldar ahora | Changes state on this same screen | ↻ state | Runs a sync round now (spinner on the button); toast Respaldado ✓ or the matching error alert. Reintentar in error-fecha does the same. |
+| Galaxy Tab de Camilo | Changes state on this same screen | ↻ state | Any device other than this one → quitar-dispositivo. |
+| Quitar dispositivo | Changes state on this same screen | ↻ state | DELETE /v1/devices/:id; the device stops at once (its next request gets device_revoked → sesion-cerrada there). Toast Quitaste Galaxy Tab de Camilo. Confirmed, not undoable (P2): it can sign in again. |
+| Intentar otra vez | Changes state on this same screen | ↻ state | From cerrar-sin-respaldo: sync round again, then signs out if it worked. |
+| Cerrar sesión de todos modos | [Bienvenida](../../01-bienvenida/) | ↪ link | From cerrar-sin-respaldo: unsent changes are lost with the local data. |
+| Volver a entrar | [Respaldar con una cuenta](respaldar/) | ⤵ child | From sesion-cerrada: Respaldar in its volver mode ("Vuelve a entrar a tu cuenta"). With the same account and the key still on the phone it goes straight to subiendo, pushing what is pending; after Empezar de cero elsewhere it asks the new code (pedir-codigo). |
+| Seguir sin cuenta | Changes state on this same screen | ↻ state | From sesion-cerrada: leaves account mode on this phone (data stays) → sin-cuenta. |
+| Copia automática | Changes state on this same screen | ↻ state | On: Luca syncs when the app opens, every few minutes while open and when it goes to the background. Off: only Respaldar ahora. |
 
 ## Child screens
 
-- [Código de recuperación](codigo-recuperacion/): Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working and the backup is re-encrypted; the new code is shown once (mostrar). The acknowledgement starts unticked.
-- [Respaldar con una cuenta](respaldar/): Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2).
+- [Código de recuperación](codigo-recuperacion/): Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working (the key's server copy is re-wrapped with the new code; re-encrypting the whole backup under a new key comes later, decision 0014); the new code is shown once (mostrar). creando: the few seconds Argon2id takes on the phone. The acknowledgement starts unticked.
+- [Respaldar con una cuenta](respaldar/): Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2). Decision 0014: a new Luca account is created only after the privacy-policy checkbox (consentimiento; Ley 1581). If the account already has a backup, pedir-codigo asks the recovery code and merges this phone's data with it. error keeps what was uploaded (the next try continues); no-disponible when this build has no API address (buttons disabled, P10).

@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Inicio](../) › **Tarjeta de crédito**
 
-> One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans, and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show "—" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).
+> One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans (decision 0012: Debes hoy is the whole debt, like the statement's saldo total, with a line for the cuotas not billed yet; Tu próximo pago adds one-cuota purchases since the last cut-off and this cut's cuotas, sin intereses, only with a cut-off day; Compras a cuotas lists each plan with its cuota number and Te falta), and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show "—" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png).
 
 - **Screen id:** `02-inicio/tarjeta`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Resumen | <img src="states/default.png" width="160" alt="Tarjeta de crédito: Resumen"> |
+| `sin-cuotas` | Sin compras a cuotas | <img src="states/sin-cuotas.png" width="160" alt="Tarjeta de crédito: Sin compras a cuotas"> |
 | `registrar-pago` | Registrar pago | <img src="states/registrar-pago.png" width="160" alt="Tarjeta de crédito: Registrar pago"> |
 | `sin-datos` | Sin fechas, cupo ni deuda | <img src="states/sin-datos.png" width="160" alt="Tarjeta de crédito: Sin fechas, cupo ni deuda"> |
 | `fechas-tarjeta` | Fechas de tu tarjeta | <img src="states/fechas-tarjeta.png" width="160" alt="Tarjeta de crédito: Fechas de tu tarjeta"> |
@@ -37,3 +38,7 @@
 | Ver las 7 compras | [Movimientos](../../03-movimientos/) | ↪ link | From sin-datos: filtered to this card, this calendar month (no cut-off day yet). |
 | Organizar esta tarjeta | [Detalle de cuenta](../../06-perfil/cuentas-y-fuentes/detalle-cuenta/) | ↪ link | Same Organizar options as any account (decision 0009). |
 | Volver | Back to the previous screen | ← back |  |
+| Fila de Compras a cuotas | [Detalle de movimiento](../../03-movimientos/detalle-movimiento/) | ↪ link | Opens the purchase (state compra-a-cuotas) where the cuotas can be changed or removed. Rows: merchant, "Cuota {i} de {N} en este corte · {cuota} por cuota" and Te falta = amount − cuotas billed × cuota (decision 0012 §3). A plan with every cuota billed leaves the list. Without a cut-off day: "{fecha} · {N} cuotas de {cuota}", the right side shows Compra {monto}, and the line "Agrega tu fecha de corte para ver cuántas cuotas te faltan." (sin-datos). |
+| Incluye {monto} de compras a cuotas… | Changes state on this same screen | ↻ state | Line under Debes hoy, only when a plan still has cuotas to bill and the cut-off day is known: Σ Te falta. Scrolls to Compras a cuotas. Debes hoy itself is never reduced by plans (decision 0012 §2). |
+| Tu próximo pago | Changes state on this same screen | ↻ state | Only with a cut-off day. Compras de una cuota = purchases since the last cut-off without a plan; Cuotas de este corte = one cuota of every plan with cuotas left; Suma sin intereses = both. Never labelled Pago total / Pago mínimo (those come from the bank's statement). Hidden in sin-datos. |
+| ¿Compraste algo a cuotas? Ábrelo y elige a cuántas. | Changes state on this same screen | ↻ state | sin-cuotas: Compras a cuotas with no plan. The purchase rows above open the movement, where Cuotas is set. |

@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Importar extracto**
 
-> Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. A password-protected PDF asks with the same sheet as the scan (decision 0010 item 13; Recordarlo en este celular unticked here; a number already saved is tried first). After reading, the same review list as revisar-escaneo (item 14): all new movements ticked, editable, untick to leave out, with the leave-out confirmation; movements already saved are matched, not duplicated, and listed under Ya los tenías. Rejects scans/photos.
+> Imports a bank statement (PDF, Excel or CSV downloaded from the bank) on the phone: fills past months and covers banks that send no alerts, and is the main complement on iPhone. A password-protected PDF asks with the same sheet as the scan (decision 0010 item 13; Recordarlo en este celular unticked here; a number already saved is tried first). After reading, the same review list as revisar-escaneo (item 14): all new movements ticked, editable, untick to leave out, with the leave-out confirmation; movements already saved are matched, not duplicated, and listed under Ya los tenías. Rejects scans/photos. Until statement movement readers exist, the app ships the balance-only version: elegir-saldo, then clave-pdf / procesando, and the result in Tus saldos de hoy (state certificado), sin-lector or saldo-mas-nuevo; the revision, confirmar-quitar and ya-los-tenias states wait for those readers.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -20,6 +20,9 @@
 | `confirmar-quitar` | Confirmar quitar | <img src="states/confirmar-quitar.png" width="160" alt="Importar extracto: Confirmar quitar"> |
 | `ya-los-tenias` | Ya los tenías | <img src="states/ya-los-tenias.png" width="160" alt="Importar extracto: Ya los tenías"> |
 | `error` | Archivo no válido | <img src="states/error.png" width="160" alt="Importar extracto: Archivo no válido"> |
+| `elegir-saldo` | Solo el saldo (por ahora) | <img src="states/elegir-saldo.png" width="160" alt="Importar extracto: Solo el saldo (por ahora)"> |
+| `sin-lector` | Todavía no lo leemos | <img src="states/sin-lector.png" width="160" alt="Importar extracto: Todavía no lo leemos"> |
+| `saldo-mas-nuevo` | Ya tenías un saldo más nuevo | <img src="states/saldo-mas-nuevo.png" width="160" alt="Importar extracto: Ya tenías un saldo más nuevo"> |
 
 **Dark mode** (first state): <img src="states/elegir@dark.png" width="160" alt="Importar extracto, modo oscuro">
 
@@ -41,3 +44,6 @@
 | Revisar otra vez | Changes state on this same screen | ↻ state | → revision. |
 | Elegir otro archivo | `system:file-picker` | ⚙ system |  |
 | Cancelar | Back to the previous screen | ← back |  |
+| Elegir archivo (elegir-saldo) | `system:file-picker` | ⚙ system | Version the app ships until statement movement readers exist (luca-app reads balances only, packages/parsers statements.ts). Document picker filtered to PDF. Locked PDF → clave-pdf (saved number tried first) → procesando. A balance read and newer than the account's anchor (decision 0008 rule 4) → back to Tus saldos de hoy, state certificado ("Leímos tu extracto de {banco}. Saldo al {fecha}: {monto}…"; a card says "Deuda al {fecha}"); opened from Perfil it lands on Tus saldos too. No reader → sin-lector; only older balances → saldo-mas-nuevo; a file that doesn't open (scan, photo, not a PDF) → error. A wrong document number shows "Ese número no abrió el extracto. Revísalo e inténtalo de nuevo." in the sheet (same line as the scan's). In this version the error state's first line reads "Funciona: PDF descargado de la app o web del banco." (no Excel or CSV). Opened from Perfil → Tus saldos; the button sits above Guardar saldos. |
+| Escribir mi saldo | [Tus saldos de hoy](../saldos/) | ↪ link | State sin-lector: back to Tus saldos de hoy to type the balance by hand. |
+| Volver a tus saldos | [Tus saldos de hoy](../saldos/) | ↪ link | State saldo-mas-nuevo. |

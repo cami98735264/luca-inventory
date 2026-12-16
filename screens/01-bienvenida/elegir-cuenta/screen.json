@@ -1,6 +1,6 @@
 {
   "title": "Elegir cuenta",
-  "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2).",
+  "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2). Decision 0014: a new account is created only after the privacy-policy checkbox in consentimiento (Ley 1581; the server refuses to create one without the accepted policy version). Signing in to an existing account restores: restaurando (progress), with pedir-codigo first when this phone has no copy of the key; a wrong code stays on the field (codigo-incorrecto); sin-codigo explains that the backup can't be opened without it and offers Empezar de cero con esta cuenta, which deletes the old backup. no-disponible: this build has no API address, providers disabled with the reason.",
   "states": [
     {
       "id": "default",
@@ -25,13 +25,33 @@
     {
       "id": "error",
       "label": "Error de conexión"
+    },
+    {
+      "id": "consentimiento",
+      "label": "Crear cuenta: aceptar la política"
+    },
+    {
+      "id": "restaurando",
+      "label": "Trayendo tus datos"
+    },
+    {
+      "id": "codigo-incorrecto",
+      "label": "Código incorrecto"
+    },
+    {
+      "id": "sin-codigo",
+      "label": "No tengo el código"
+    },
+    {
+      "id": "no-disponible",
+      "label": "Cuentas todavía no disponibles"
     }
   ],
   "ctas": [
     {
       "label": "Continuar con Google",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
-      "note": "After the system OAuth sheet succeeds. Provider sign-in buttons must follow each provider's branding rules."
+      "note": "System OAuth (ID token) shows conectando, then POST /v1/session. No Luca account → consentimiento. New account → codigo-recuperacion#mostrar (the code is the only way into the backup until the platform key sync ships), then conectar-fuentes. Existing account → restaurando (pedir-codigo first if this phone lacks the key) → 02-inicio. Failure → error. Provider sign-in buttons must follow each provider's branding rules."
     },
     {
       "label": "Continuar con Apple",
@@ -41,7 +61,7 @@
     {
       "label": "Continuar con Microsoft",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
-      "note": "System OAuth (Microsoft account)."
+      "note": "System OAuth (ID token) shows conectando, then POST /v1/session. No Luca account → consentimiento. New account → codigo-recuperacion#mostrar (the code is the only way into the backup until the platform key sync ships), then conectar-fuentes. Existing account → restaurando (pedir-codigo first if this phone lacks the key) → 02-inicio. Failure → error. Microsoft account."
     },
     {
       "label": "Usar sin cuenta",
@@ -60,12 +80,32 @@
     {
       "label": "Abrir mi copia",
       "to": "02-inicio",
-      "note": "From pedir-codigo: decrypts the backup on the phone and restores it."
+      "note": "From pedir-codigo: opens the key with the code (a few seconds; button spinner), then restaurando → 02-inicio. Wrong code → codigo-incorrecto."
     },
     {
       "label": "No tengo el código",
       "to": "system:sheet",
-      "note": "Explains honestly that without the code the backup cannot be opened; offers Empezar de cero with this account."
+      "note": "Opens sin-codigo: without the code the backup cannot be opened; offers Empezar de cero con esta cuenta."
+    },
+    {
+      "label": "Crear mi cuenta",
+      "to": "06-perfil/cuenta/codigo-recuperacion",
+      "note": "From consentimiento, enabled only after ticking the checkbox: creates the account with the accepted policy version and the backup key → codigo-recuperacion (mostrar), whose Listo continues to conectar-fuentes."
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "Closes the consent sheet → default; nothing is created."
+    },
+    {
+      "label": "Empezar de cero con esta cuenta",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "note": "From sin-codigo: deletes the old backup (log and key), makes a new key and shows the new code first (codigo-recuperacion#mostrar)."
+    },
+    {
+      "label": "Volver a intentar",
+      "to": "self",
+      "note": "Closes sin-codigo → pedir-codigo."
     }
   ],
   "render": {
@@ -87,6 +127,21 @@
       "state": "entrar",
       "selector": ".provider",
       "go": "02-inicio#default"
+    },
+    {
+      "state": "pedir-codigo",
+      "match": "No tengo el código",
+      "go": "state:sin-codigo"
+    },
+    {
+      "state": "sin-codigo",
+      "match": "Volver a intentar",
+      "go": "state:pedir-codigo"
+    },
+    {
+      "state": "codigo-incorrecto",
+      "match": "No tengo el código",
+      "go": "state:sin-codigo"
     }
   ]
 }

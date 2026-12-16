@@ -1,6 +1,6 @@
 # 0004. App architecture: layers, ports and the alert pipeline
 
-- **Status:** Accepted by the owner on 2026-12-15
+- **Status:** Accepted by the owner on 2026-12-15. Addendum 2026-12-16 ([0014](0014-account-sign-in-and-sync.md)): ids of what the pipeline creates from alerts are derived, not random (see *Addendum* at the end).
 - **Affects:** `luca-app` (all packages), [architecture](../architecture/README.md), [launch drafts](../launch/README.md) (alert-text retention)
 
 ## Context
@@ -55,3 +55,7 @@ Processing happens on each phone. The Worker is stateless, D1 holds only the acc
 - Two new tables: `alert_inbox` (status `pending | saved | review | ignored | failed`, encrypted text, hash, received/processed times, parser id/version) and the movement → alert link.
 - The privacy policy and the Play declaration say that bank alert text stays on the phone, encrypted, for 30 days.
 - Resolves open question O4 in the architecture doc (was "7 days or never").
+
+## Addendum (2026-12-16, milestone 6, [0014](0014-account-sign-in-and-sync.md))
+- The movement an alert creates gets the id `am-<first 32 hex of the alert id>` and an account the pipeline detects gets `ad-<sha256(institution, product, last digits)[:32]>`. Two phones reading the same mailbox before they've synced therefore write the same records, and account sync collapses them instead of duplicating. Rows created earlier keep their random ids. Sync runs through the use cases' ports untouched: change capture is SQLite triggers (luca-app `docs/architecture/sync-protocol.md` §5).
+

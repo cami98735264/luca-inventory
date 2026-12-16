@@ -16,31 +16,147 @@
 
 </head>
 <body>
-<section class="screen " data-state="descargando" aria-label="Descargando">
+<section class="screen " data-height="900" data-state="descargando" aria-label="Descargando">
   <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
-  <div class="content" style="padding-bottom:150px">
+  <div class="content" style="padding-bottom:40px">
     <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-body-sm muted">Paso 2 de 2</span><span style="width:34px"></span></div>
     <div class="steps"><i class="on"></i><i class="on"></i></div>
     <div class="hero-ic" style="margin-top:36px"><i data-lucide="smartphone"></i></div>
     <h1 class="t-headline-lg" style="margin-top:24px">Descargando la IA a tu celular</h1>
-    <p class="t-body-md muted" style="margin-top:8px">Solo pasa una vez. Después, Luca te entiende sin internet y tus audios se quedan en tu teléfono.</p>
-
+    <p class="t-body-md muted" style="margin-top:8px">Solo pasa una vez. Después, Luca te entiende sin internet y lo que le cuentas se queda en tu teléfono.</p>
     <div class="card section">
       <div class="row between"><span class="t-amount-lg">62 %</span><span class="t-body-sm muted">faltan ~3 min</span></div>
-      <div class="progress" style="margin-top:12px" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i style="width:62%"></i></div>
-      <p class="t-body-sm muted" style="margin-top:10px">640 MB de 1 GB</p>
+      <div class="progress" style="margin-top:12px" role="progressbar" aria-label="Descarga de la IA" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i style="width:62%"></i></div>
+      <p class="t-body-sm muted" style="margin-top:10px">247 MB de 398 MB</p>
     </div>
     <div class="card" style="margin-top:12px">
       <div class="row between"><div><p class="t-label-lg">Solo con wifi</p><p class="t-body-sm muted">Para no gastar tus datos</p></div><span class="switch" role="switch" aria-checked="true" aria-label="Solo con wifi"></span></div>
     </div>
-    <div class="alert alert-info" style="margin-top:12px"><i data-lucide="info"></i><span>Puedes seguir usando Luca mientras tanto. Te avisamos cuando termine.</span></div>
+    <div class="alert alert-info" style="margin-top:12px"><i data-lucide="info"></i><span><b>Puedes seguir usando Luca mientras tanto.</b> La descarga sigue aunque salgas de esta pantalla.</span></div>
+    <div class="stack" style="margin-top:20px">
+    <button class="btn btn-secondary"><i data-lucide="pause"></i>Pausar</button>
+    <button class="btn btn-text">Seguir usando Luca</button>
+    <button class="btn btn-text">Cancelar descarga</button>
+    </div>
   </div>
-  <div class="bottom-bar">
+</section>
+<section class="screen " data-state="sin-descargar" aria-label="Sin descargar">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:40px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-body-sm muted">Paso 2 de 2</span><span style="width:34px"></span></div>
+    <div class="steps"><i class="on"></i><i class="on"></i></div>
+    <div class="hero-ic" style="margin-top:36px"><i data-lucide="smartphone"></i></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">Descarga la IA a tu celular</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Solo pasa una vez. Después, Luca te entiende sin internet y lo que le cuentas se queda en tu teléfono.</p>
+    <div class="card section">
+      <p class="t-label-lg">Tamaño: 398 MB</p>
+      <p class="t-body-sm muted">Necesitas ese espacio libre en tu celular.</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row between"><div><p class="t-label-lg">Solo con wifi</p><p class="t-body-sm muted">Para no gastar tus datos</p></div><span class="switch" role="switch" aria-checked="true" aria-label="Solo con wifi"></span></div>
+    </div>
+    <div class="alert alert-info" style="margin-top:12px"><i data-lucide="info"></i><span><b>Puedes seguir usando Luca mientras tanto.</b> La descarga sigue aunque salgas de esta pantalla.</span></div>
+    <div class="stack" style="margin-top:20px">
+    <button class="btn btn-primary"><i data-lucide="download"></i>Descargar (398 MB)</button>
+    </div>
+  </div>
+</section>
+<section class="screen " data-state="sin-espacio" aria-label="Sin espacio suficiente">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:40px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-body-sm muted">Paso 2 de 2</span><span style="width:34px"></span></div>
+    <div class="steps"><i class="on"></i><i class="on"></i></div>
+    <div class="hero-ic" style="margin-top:36px"><i data-lucide="smartphone"></i></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">Descarga la IA a tu celular</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Solo pasa una vez. Después, Luca te entiende sin internet y lo que le cuentas se queda en tu teléfono.</p>
+    <div class="card section">
+      <p class="t-label-lg">Tamaño: 398 MB</p>
+      <p class="t-body-sm muted">Necesitas ese espacio libre en tu celular.</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row between"><div><p class="t-label-lg">Solo con wifi</p><p class="t-body-sm muted">Para no gastar tus datos</p></div><span class="switch" role="switch" aria-checked="true" aria-label="Solo con wifi"></span></div>
+    </div>
+    <div class="alert alert-warning" style="margin-top:12px"><i data-lucide="triangle-alert"></i><span><b>Poco espacio.</b> Libera 398 MB en tu celular antes de descargar.</span></div>
+    <div class="stack" style="margin-top:20px">
+    <button class="btn btn-primary" disabled aria-disabled="true" style="opacity:.5"><i data-lucide="download"></i>Descargar (398 MB)</button>
+    </div>
+  </div>
+</section>
+<section class="screen " data-height="900" data-state="esperando-wifi" aria-label="Esperando wifi">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:40px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-body-sm muted">Paso 2 de 2</span><span style="width:34px"></span></div>
+    <div class="steps"><i class="on"></i><i class="on"></i></div>
+    <div class="hero-ic" style="margin-top:36px"><i data-lucide="smartphone"></i></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">Descargando la IA a tu celular</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Solo pasa una vez. Después, Luca te entiende sin internet y lo que le cuentas se queda en tu teléfono.</p>
+    <div class="card section">
+      <div class="row between"><span class="t-amount-lg">38 %</span><span class="t-body-sm muted">esperando wifi</span></div>
+      <div class="progress" style="margin-top:12px" role="progressbar" aria-label="Descarga de la IA" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><i style="width:38%"></i></div>
+      <p class="t-body-sm muted" style="margin-top:10px">151 MB de 398 MB</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row between"><div><p class="t-label-lg">Solo con wifi</p><p class="t-body-sm muted">Para no gastar tus datos</p></div><span class="switch" role="switch" aria-checked="true" aria-label="Solo con wifi"></span></div>
+    </div>
+    <div class="alert alert-warning" style="margin-top:12px"><i data-lucide="wifi-off"></i><span><b>Esperando wifi.</b> La descarga sigue sola cuando te conectes a una red wifi, o apaga «Solo con wifi».</span></div>
+    <div class="stack" style="margin-top:20px">
     <button class="btn btn-secondary">Seguir usando Luca</button>
+    <button class="btn btn-text">Cancelar descarga</button>
+    </div>
   </div>
-</section><section class="screen " data-state="listo" aria-label="Lista"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:120px;padding-top:8px"><div style="padding-top:110px" class="center"><div class="bigicon ok" style="margin:0 auto"><i data-lucide="check"></i></div><h1 class="t-headline-lg mt24">Listo. Ya puedes contarme tus movimientos.</h1><p class="t-body-md muted mt8">La IA quedó en tu celular y funciona sin internet.</p></div></div><div class="bottom-bar"><button class="btn btn-primary"><i data-lucide="mic"></i>Probar ahora</button><button class="btn btn-text">Después</button></div></section>
+</section>
+<section class="screen " data-height="900" data-state="en-pausa" aria-label="En pausa">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:40px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-body-sm muted">Paso 2 de 2</span><span style="width:34px"></span></div>
+    <div class="steps"><i class="on"></i><i class="on"></i></div>
+    <div class="hero-ic" style="margin-top:36px"><i data-lucide="smartphone"></i></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">Descargando la IA a tu celular</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Solo pasa una vez. Después, Luca te entiende sin internet y lo que le cuentas se queda en tu teléfono.</p>
+    <div class="card section">
+      <div class="row between"><span class="t-amount-lg">38 %</span><span class="t-body-sm muted">en pausa</span></div>
+      <div class="progress" style="margin-top:12px" role="progressbar" aria-label="Descarga de la IA" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><i style="width:38%"></i></div>
+      <p class="t-body-sm muted" style="margin-top:10px">151 MB de 398 MB</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row between"><div><p class="t-label-lg">Solo con wifi</p><p class="t-body-sm muted">Para no gastar tus datos</p></div><span class="switch" role="switch" aria-checked="true" aria-label="Solo con wifi"></span></div>
+    </div>
+    <div class="alert alert-info" style="margin-top:12px"><i data-lucide="info"></i><span><b>Puedes seguir usando Luca mientras tanto.</b> La descarga sigue aunque salgas de esta pantalla.</span></div>
+    <div class="stack" style="margin-top:20px">
+    <button class="btn btn-primary"><i data-lucide="play"></i>Seguir descargando</button>
+    <button class="btn btn-secondary">Seguir usando Luca</button>
+    <button class="btn btn-text">Cancelar descarga</button>
+    </div>
+  </div>
+</section>
+<section class="screen " data-height="900" data-state="error" aria-label="No se pudo descargar">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:40px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-body-sm muted">Paso 2 de 2</span><span style="width:34px"></span></div>
+    <div class="steps"><i class="on"></i><i class="on"></i></div>
+    <div class="hero-ic" style="margin-top:36px"><i data-lucide="smartphone"></i></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">Descargando la IA a tu celular</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Solo pasa una vez. Después, Luca te entiende sin internet y lo que le cuentas se queda en tu teléfono.</p>
+    <div class="card section">
+      <div class="row between"><span class="t-amount-lg">38 %</span><span class="t-body-sm muted">detenida</span></div>
+      <div class="progress" style="margin-top:12px" role="progressbar" aria-label="Descarga de la IA" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><i style="width:38%"></i></div>
+      <p class="t-body-sm muted" style="margin-top:10px">151 MB de 398 MB</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row between"><div><p class="t-label-lg">Solo con wifi</p><p class="t-body-sm muted">Para no gastar tus datos</p></div><span class="switch" role="switch" aria-checked="true" aria-label="Solo con wifi"></span></div>
+    </div>
+    <div class="alert alert-error" style="margin-top:12px"><i data-lucide="circle-alert"></i><span><b>No se pudo descargar.</b> No pudimos descargar la IA. Revisa tu conexión e inténtalo otra vez.</span></div>
+    <div class="stack" style="margin-top:20px">
+    <button class="btn btn-primary"><i data-lucide="rotate-ccw"></i>Intentar otra vez</button>
+    <button class="btn btn-secondary">Seguir usando Luca</button>
+    <button class="btn btn-text">Cancelar descarga</button>
+    </div>
+  </div>
+</section>
+<section class="screen " data-state="listo" aria-label="Lista"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:200px;padding-top:8px"><div style="padding-top:110px" class="center"><div class="bigicon ok" style="margin:0 auto"><i data-lucide="check"></i></div><h1 class="t-headline-lg mt24">Listo. Ya puedes contarme tus movimientos.</h1><p class="t-body-md muted mt8">La IA quedó en tu celular y funciona sin internet.</p></div></div><div class="bottom-bar"><button class="btn btn-primary"><i data-lucide="pen-line"></i>Probar ahora</button><button class="btn btn-text">Después</button><button class="btn btn-danger-text"><i data-lucide="trash-2"></i>Borrar la IA de este celular (398 MB)</button></div></section>
+<section class="screen " data-state="borrar" aria-label="Confirmar borrar"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:200px;padding-top:8px"><div style="padding-top:110px" class="center"><div class="bigicon ok" style="margin:0 auto"><i data-lucide="check"></i></div><h1 class="t-headline-lg mt24">Listo. Ya puedes contarme tus movimientos.</h1><p class="t-body-md muted mt8">La IA quedó en tu celular y funciona sin internet.</p></div></div><div class="bottom-bar"><button class="btn btn-primary"><i data-lucide="pen-line"></i>Probar ahora</button><button class="btn btn-text">Después</button><button class="btn btn-danger-text"><i data-lucide="trash-2"></i>Borrar la IA de este celular (398 MB)</button></div><div class="scrim"></div><div class="sheet" role="dialog" aria-label="Borrar la IA de este celular"><div class="grab"></div><h2 class="t-headline-md">¿Borrar la IA de este celular?</h2><p class="t-body-md muted mt8">Liberas 398 MB. Luca sigue entendiéndote con su lector, y puedes volver a descargarla cuando quieras.</p><div class="stack mt16"><button class="btn btn-destructive">Borrar</button><button class="btn btn-text">Cancelar</button></div></div></section>
 
-<script type="application/json" id="luca-proto">{"id":"06-perfil/inteligencia-artificial/descarga-local","states":["descargando","listo"],"tabs":{"Inicio":"../../../02-inicio/screen.html?proto#default","Movimientos":"../../../03-movimientos/screen.html?proto#default","Estadísticas":"../../../05-estadisticas/screen.html?proto#default","Perfil":"../../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../../04-cuentale/screen.html?proto#escribiendo"},"ctas":[{"label":"Seguir usando Luca","to":"back","note":"Download continues in the background.","href":null},{"label":"Probar ahora","to":"04-cuentale","note":"","href":"../../../04-cuentale/screen.html?proto#escribiendo"},{"label":"Volver","to":"back","note":"","href":null}],"hotspots":[]}</script>
+<script type="application/json" id="luca-proto">{"id":"06-perfil/inteligencia-artificial/descarga-local","states":["descargando","sin-descargar","sin-espacio","esperando-wifi","en-pausa","error","listo","borrar"],"tabs":{"Inicio":"../../../02-inicio/screen.html?proto#default","Movimientos":"../../../03-movimientos/screen.html?proto#default","Estadísticas":"../../../05-estadisticas/screen.html?proto#default","Perfil":"../../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../../04-cuentale/screen.html?proto#escribiendo"},"ctas":[{"label":"Descargar (398 MB)","to":"self","note":"From sin-descargar: starts the download (state descargando), or esperando-wifi when Solo con wifi is on and the phone isn't on Wi-Fi.","href":null},{"label":"Solo con wifi","to":"self","note":"Switch, on by default. Turning it off while esperando-wifi starts the download on mobile data at once.","href":null},{"label":"Pausar","to":"self","note":"From descargando: opens en-pausa; the downloaded part is kept.","href":null},{"label":"Seguir descargando","to":"self","note":"From en-pausa: back to descargando from where it stopped.","href":null},{"label":"Intentar otra vez","to":"self","note":"From error: resumes or restarts the download (descargando).","href":null},{"label":"Cancelar descarga","to":"self","note":"Stops the download and deletes the partial file; opens sin-descargar. Hidden while the file is being checked.","href":null},{"label":"Seguir usando Luca","to":"back","note":"The download continues while Luca is open; coming back here shows its progress.","href":null},{"label":"Probar ahora","to":"04-cuentale","note":"From listo: opens Cuéntale a Luca, which warms the AI up while the user types.","href":"../../../04-cuentale/screen.html?proto#escribiendo"},{"label":"Después","to":"back","note":"","href":null},{"label":"Borrar la IA de este celular (398 MB)","to":"self","note":"From listo (audit AI-1, P2/P11): opens the confirm sheet (state borrar).","href":null},{"label":"Borrar","to":"self","note":"From borrar: releases the model and deletes the file, then shows sin-descargar (\"Descarga la IA a tu celular\") so it can be downloaded again; Luca's reader keeps working.","href":null},{"label":"Cancelar","to":"self","note":"Closes the sheet (state listo). Android back does the same.","href":null},{"label":"Volver","to":"back","note":"","href":null}],"hotspots":[]}</script>
 <script src="../../../_kit/kit.js"></script>
 </body>
 </html>

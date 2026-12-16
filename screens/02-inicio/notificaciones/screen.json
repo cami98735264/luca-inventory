@@ -1,6 +1,6 @@
 {
   "title": "Notificaciones",
-  "summary": "Inbox of in-app notices. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget warning → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment due → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notice types without a screen are not sent; with Suscripciones designed, every type in Perfil → Notificaciones now has one.",
+  "summary": "Inbox of in-app notices, grouped Hoy / Ayer / Antes, the last 30 days. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget notice → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment or cut-off → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notices newer than the last visit are bold with a coral dot; opening the screen marks them read and clears the dot on Inicio's bell. A type switched off in Perfil → Notificaciones is neither sent to the phone nor listed here. Phone notifications are local (scheduled on the phone, never by a server; decision 0013) and use the same copy; with Ocultar montos on they carry no amounts (state sin-montos). WHEN EACH IS SENT: budget — once per budget and period when spent reaches its Avisarme al threshold (\"Vas en el {pct} % de tu presupuesto de {categoría}\" · \"Te quedan {resto} para {n} días.\") and once when it passes the limit (\"Te pasaste por {exceso} en {categoría}\" · \"Tu límite del mes es {límite}.\" / \"Tu límite de la semana es {límite}.\"; if both happen before Luca notices, only this one), checked whenever Luca has new movements; card payment — 9:00 a. m. three days before the due day (\"Paga tu {tarjeta} antes del {fecha}\" · \"Debes {deuda}.\", or \"Agrega lo que debes para saber cuánto pagar.\" when the debt is unknown; not sent when the card owes nothing); card cut-off — 9:00 a. m. on the cut-off day (\"Hoy es el corte de tu {tarjeta}\" · \"Lo que compres desde mañana va en tu próximo extracto.\"); loan — 9:00 a. m. on the Recordarme day of an open loan that still owes something, and on each repetition (Cada semana / Cada mes) (\"¿Ya te pagó {persona}?\" · \"Te debe {resto}. Si ya te pagó, registra el abono.\"; Me prestaron: \"Recuerda pagarle a {persona}\" · \"Le debes {resto}.\"; fiado: \"Recuerda pagar el fiado en {tienda}\" · \"Le debes {resto}.\"). With Ocultar montos the phone copy drops every figure: \"Te pasaste de tu presupuesto de {categoría}\" · \"Toca para verlo en Luca.\"; budget alert body \"Toca para ver cuánto te queda.\"; card payment body \"Toca para ver cuánto debes.\"; loan body \"Si ya te pagó, registra el abono.\" (Presté) / \"Toca para ver lo que debes.\" (Me prestaron, fiado) Example on 15 dic matches 06-perfil/presupuestos-y-metas (Transporte $265.400 of $250.000 → over by $15.400; Compras $98.000 of $120.000 = 82 %, 18 days left yesterday), Inicio (Nómina Acme yesterday, RappiCard $1.230.000 due 5 de enero, cut-off 20 dic) and Préstamos (tu hermano owes $50.000).",
   "states": [
     {
       "id": "default",
@@ -9,6 +9,14 @@
     {
       "id": "vacio",
       "label": "Sin avisos"
+    },
+    {
+      "id": "en-el-celular",
+      "label": "En el celular"
+    },
+    {
+      "id": "sin-montos",
+      "label": "En el celular, montos ocultos"
     }
   ],
   "ctas": [
@@ -18,9 +26,9 @@
       "note": "Income and new-movement notices open that movement."
     },
     {
-      "label": "Vas en el 80 % de tu presupuesto",
+      "label": "Te pasaste por $15.400 en Transporte",
       "to": "06-perfil/presupuestos-y-metas",
-      "note": "Budget notices (80 % and over) open Presupuestos y metas on that budget."
+      "note": "Budget notices (the budget's Avisarme al % and over the limit) open Presupuestos y metas, tab Presupuestos."
     },
     {
       "label": "Spotify se renueva mañana",
@@ -38,18 +46,23 @@
       "note": "Sync problems open Cuentas y fuentes in its fuente-con-error state, with Reconectar Gmail."
     },
     {
-      "label": "Paga tu RappiCard (aviso)",
+      "label": "Paga tu RappiCard / Hoy es el corte",
       "to": "02-inicio/tarjeta",
-      "note": "Card-payment notices (3 days before the due date) open the card. Not in this mockup."
+      "note": "Card-payment (3 days before the due date, 9:00 a. m.) and cut-off (that day, 9:00 a. m.) notices open the card. Shown in en-el-celular."
     },
     {
-      "label": "Préstamo con fecha (aviso)",
+      "label": "¿Ya te pagó tu hermano?",
       "to": "02-inicio/prestamos/detalle-prestamo",
-      "note": "Loan reminders (only for loans with a date) open that loan. Not in this mockup."
+      "note": "Loan reminders (open loans with a Recordarme day, at 9:00 a. m. that day and on each repetition) open that loan."
     },
     {
       "label": "Ajustes (engranaje)",
       "to": "06-perfil/preferencias-notificaciones"
+    },
+    {
+      "label": "Elegir qué avisos recibo",
+      "to": "06-perfil/preferencias-notificaciones",
+      "note": "From the empty state."
     },
     {
       "label": "Volver",
@@ -57,19 +70,34 @@
     }
   ],
   "render": {
-    "height": 844,
+    "height": 960,
     "schemes": false
   },
   "prototype": [
     {
       "state": "default",
-      "match": "Vas en el 80 %",
+      "match": "Te pasaste por $15.400",
       "go": "06-perfil/presupuestos-y-metas#presupuestos"
+    },
+    {
+      "state": "default",
+      "match": "Vas en el 82 %",
+      "go": "06-perfil/presupuestos-y-metas#presupuestos"
+    },
+    {
+      "state": "default",
+      "match": "¿Ya te pagó tu hermano?",
+      "go": "02-inicio/prestamos/detalle-prestamo#abierto"
     },
     {
       "state": "default",
       "match": "Gmail se desconectó",
       "go": "06-perfil/cuentas-y-fuentes#fuente-con-error"
+    },
+    {
+      "state": "vacio",
+      "match": "Elegir qué avisos recibo",
+      "go": "06-perfil/preferencias-notificaciones#default"
     }
   ]
 }

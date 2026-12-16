@@ -14,9 +14,11 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `con-pregunta` | Falta un dato | <img src="states/con-pregunta.png" width="160" alt="Revisión de lo que entendió: Falta un dato"> |
+| `fiado-y-abono` | Fiado y abono sin préstamo | <img src="states/fiado-y-abono.png" width="160" alt="Revisión de lo que entendió: Fiado y abono sin préstamo"> |
 | `listo-para-guardar` | Todo completo | <img src="states/listo-para-guardar.png" width="160" alt="Revisión de lo que entendió: Todo completo"> |
 | `guardado` | Guardado | <img src="states/guardado.png" width="160" alt="Revisión de lo que entendió: Guardado"> |
 | `proveedor-fallo` | No pudimos usar la IA | <img src="states/proveedor-fallo.png" width="160" alt="Revisión de lo que entendió: No pudimos usar la IA"> |
+| `compra-a-cuotas` | Compra a cuotas | <img src="states/compra-a-cuotas.png" width="160" alt="Revisión de lo que entendió: Compra a cuotas"> |
 
 **Dark mode** (first state): <img src="states/con-pregunta@dark.png" width="160" alt="Revisión de lo que entendió, modo oscuro">
 
@@ -29,3 +31,6 @@
 | Contarle otro | [Cuéntale a Luca](../) | ↪ link | Opens Cuéntale a Luca in escribiendo (decision 0011). |
 | Ver mis movimientos | [Movimientos](../../03-movimientos/) | ↪ link |  |
 | Descartar | Back to the previous screen | ← back |  |
+| Fiado (borrador) | Changes state on this same screen | ↻ state | State fiado-y-abono. "Quedé debiendo 15 mil en la tienda" / "me fiaron…" / "saqué fiado…" is a Fiado draft: no account (no money moved), "Qué te fiaron" = the category the purchase counts in (from the words, e.g. tienda → Mercado; asked as "¿Qué te fiaron?" with category chips when unknown). Saved like Agregar movimiento → Algo fiado. Choosing an account by hand turns it into a money loan (Me prestaron). |
+| ¿De cuál es este abono? | Changes state on this same screen | ↻ state | An abono ("me devolvió…", "le aboné…") whose person has no open loan in that direction asks this, with one chip per open loan in that direction ("Tu hermano · te debe $30.000"; up to 4, newest first), "Le presté antes de usar Luca" / "Me prestó antes de usar Luca" (saves a loan from before Luca for that amount, already paid, under Cerrados; it has no own movement, so no balance changes except the abono) and "No era un abono" (becomes a plain Ingreso / Gasto; its category is then chosen on the card before saving). Saving stays blocked until answered. |
+| Cuotas (campo / pregunta) | Changes state on this same screen | ↻ state | decision 0012: the reader reads "a 3 cuotas", "en 6 cuotas", "a 12 meses", "a una cuota", "de contado". "a cuotas" without a number asks ¿A cuántas cuotas? (2, 3, 6, 12, Otra); a draft without its own account takes the one named earlier in the sentence (here RappiCard). Cuotas only exist on a credit card: when the account is missing or isn't a card, the account question becomes "¿Con qué tarjeta?" with the user's cards. The Cuotas field edits with the same chips as Detalle de movimiento; Una sola removes it. |

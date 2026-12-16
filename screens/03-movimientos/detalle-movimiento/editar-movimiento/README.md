@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `default` | Editar | <img src="states/default.png" width="160" alt="Editar movimiento: Editar"> |
 | `confirmar-eliminar` | Confirmar eliminación | <img src="states/confirmar-eliminar.png" width="160" alt="Editar movimiento: Confirmar eliminación"> |
+| `compra-a-cuotas` | Compra a cuotas | <img src="states/compra-a-cuotas.png" width="160" alt="Editar movimiento: Compra a cuotas"> |
+| `cuotas-otra-cuenta` | Cuotas al cambiar de cuenta | <img src="states/cuotas-otra-cuenta.png" width="160" alt="Editar movimiento: Cuotas al cambiar de cuenta"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Editar movimiento, modo oscuro">
 
@@ -26,3 +28,5 @@
 | Eliminar movimiento | Changes state on this same screen | ↻ state | Opens confirmar-eliminar. |
 | Eliminar (confirmación) | [Movimientos](../../) | ↪ link | Back to the list with an undo toast. |
 | Cerrar | Back to the previous screen | ← back |  |
+| Cuotas | [Detalle de movimiento](../) | ↪ link | Only for an expense on a credit card (decision 0012). Opens the same sheet as detalle-movimiento#elegir-cuotas; changing the amount re-computes the cuota. |
+| Cuenta (a una cuenta que no es tarjeta) | Changes state on this same screen | ↻ state | cuotas-otra-cuenta: the Cuotas field disappears and a helper says the plan is removed on save. Deleting the movement deletes its plan; the list's Deshacer restores both. |

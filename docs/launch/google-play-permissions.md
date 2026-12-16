@@ -189,6 +189,13 @@ Video requirements come from https://support.google.com/googleplay/android-devel
 - **Restricted settings:** for sideloaded APKs, Android blocks enabling notification access until the user allows "restricted settings". Play-installed apps are not affected. This only matters for beta testers who get a sideloaded APK.
 - Declare in the Data safety form that the app accesses notification content **only on device** (see §6).
 
+### 5.1 Luca's own notifications (POST_NOTIFICATIONS, no exact alarms)
+
+- Luca's notices (budget past its alert or limit, card payment and cut-off, loan reminders; [decision 0013](../decisions/0013-local-notifications.md)) are **local notifications** built and scheduled on the phone. No push server, no Firebase Cloud Messaging, nothing leaves the phone.
+- Permissions in the manifest (merged from expo-notifications): `POST_NOTIFICATIONS` (Android 13+ runtime permission; Luca asks only when the user turns on a notice type or a budget alert, or when a scan goes to the background) and `RECEIVE_BOOT_COMPLETED` (keeps scheduled reminders after a restart). Neither has a Play declaration form.
+- **No `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM`:** reminders are scheduled best effort (inexact), so the *Exact alarm* policy section doesn't apply. Requesting either later would need the Play declaration (only alarm/calendar apps qualify for `USE_EXACT_ALARM`). Keep them out of the final manifest (`tools:node="remove"` if an SDK adds them).
+- Data safety: nothing to declare for notifications (processed on the device only).
+
 ---
 
 ## 6. Draft Data safety form answers

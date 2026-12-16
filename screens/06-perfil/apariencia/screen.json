@@ -19,12 +19,12 @@
     {
       "label": "Esquema (fila)",
       "to": "self",
-      "note": "Applies the scheme instantly, no save button."
+      "note": "Applies the scheme instantly, no save button; persists (setting ui.scheme, default Bosque). The Perfil row shows the scheme's name."
     },
     {
       "label": "Claro / Oscuro / Automático",
       "to": "self",
-      "note": "Applies instantly; Automático follows the system setting."
+      "note": "Applies instantly and persists (setting ui.mode, default Automático); Automático follows the system setting. The status bar follows Luca's mode."
     },
     {
       "label": "Ocultar montos",

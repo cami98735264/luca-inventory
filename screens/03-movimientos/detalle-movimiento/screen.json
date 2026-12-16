@@ -1,6 +1,6 @@
 {
   "title": "Detalle de movimiento",
-  "summary": "One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003).",
+  "summary": "One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003). A credit-card purchase has a Cuotas row (decision 0012): the purchase counts in full on its date; choosing cuotas only changes how the bank bills it.",
   "states": [
     {
       "id": "gasto",
@@ -25,6 +25,22 @@
     {
       "id": "categoria-cambiada",
       "label": "Categoría cambiada: Luca recordará"
+    },
+    {
+      "id": "compra-tarjeta",
+      "label": "Compra con tarjeta (una cuota)"
+    },
+    {
+      "id": "elegir-cuotas",
+      "label": "¿A cuántas cuotas?"
+    },
+    {
+      "id": "cuotas-otra",
+      "label": "Otra cantidad de cuotas"
+    },
+    {
+      "id": "compra-a-cuotas",
+      "label": "Compra a cuotas"
     }
   ],
   "ctas": [
@@ -80,6 +96,26 @@
       "label": "No, es un gasto",
       "to": "self",
       "note": "Keeps it as an expense on Lulo Bank and asks for a category."
+    },
+    {
+      "label": "Cuotas",
+      "to": "self",
+      "note": "Only on an expense whose account is a credit card. Shows elegir-cuotas (sheet ¿A cuántas cuotas?, current value selected)."
+    },
+    {
+      "label": "Una sola / 2 / 3 / 6 / 12 / 24 / 36",
+      "to": "self",
+      "note": "Applies at once, closes the sheet and shows compra-a-cuotas with the toast \"Compra a {N} cuotas · Deshacer\" (8 s); Una sola removes the plan with \"Compra de una sola cuota · Deshacer\". The helper shows {N} cuotas de {monto ÷ N}, sin intereses, and updates with the selection. A plan a statement created can be changed the same way; the user's choice is kept over later statements (P12)."
+    },
+    {
+      "label": "Otra",
+      "to": "self",
+      "note": "Shows cuotas-otra: a number field (2–48, number pad) with Guardar; outside the range: \"Escribe un número entre 2 y 48\" under the field and Guardar disabled with that reason."
+    },
+    {
+      "label": "Deshacer (cuotas)",
+      "to": "self",
+      "note": "Restores the previous plan (or none). Shows compra-tarjeta when there was none."
     }
   ],
   "render": {
@@ -126,6 +162,41 @@
       "state": "categoria-cambiada",
       "match": "Domicilios",
       "go": "state:elegir-categoria"
+    },
+    {
+      "state": "compra-tarjeta",
+      "match": "Una sola",
+      "go": "state:elegir-cuotas"
+    },
+    {
+      "state": "elegir-cuotas",
+      "selector": ".sheet [role=radio][aria-checked=true]",
+      "go": "state:compra-a-cuotas"
+    },
+    {
+      "state": "elegir-cuotas",
+      "match": "Otra",
+      "go": "state:cuotas-otra"
+    },
+    {
+      "state": "elegir-cuotas",
+      "match": "Cancelar",
+      "go": "state:compra-tarjeta"
+    },
+    {
+      "state": "cuotas-otra",
+      "match": "Cancelar",
+      "go": "state:compra-tarjeta"
+    },
+    {
+      "state": "compra-a-cuotas",
+      "selector": ".toast .undo",
+      "go": "state:compra-tarjeta"
+    },
+    {
+      "state": "compra-a-cuotas",
+      "match": "3 cuotas de $150.000",
+      "go": "state:elegir-cuotas"
     }
   ]
 }

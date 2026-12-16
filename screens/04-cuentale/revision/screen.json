@@ -7,6 +7,10 @@
       "label": "Falta un dato"
     },
     {
+      "id": "fiado-y-abono",
+      "label": "Fiado y abono sin préstamo"
+    },
+    {
       "id": "listo-para-guardar",
       "label": "Todo completo"
     },
@@ -17,6 +21,10 @@
     {
       "id": "proveedor-fallo",
       "label": "No pudimos usar la IA"
+    },
+    {
+      "id": "compra-a-cuotas",
+      "label": "Compra a cuotas"
     }
   ],
   "ctas": [
@@ -42,6 +50,21 @@
     {
       "label": "Descartar",
       "to": "back"
+    },
+    {
+      "label": "Fiado (borrador)",
+      "to": "self",
+      "note": "State fiado-y-abono. \"Quedé debiendo 15 mil en la tienda\" / \"me fiaron…\" / \"saqué fiado…\" is a Fiado draft: no account (no money moved), \"Qué te fiaron\" = the category the purchase counts in (from the words, e.g. tienda → Mercado; asked as \"¿Qué te fiaron?\" with category chips when unknown). Saved like Agregar movimiento → Algo fiado. Choosing an account by hand turns it into a money loan (Me prestaron)."
+    },
+    {
+      "label": "¿De cuál es este abono?",
+      "to": "self",
+      "note": "An abono (\"me devolvió…\", \"le aboné…\") whose person has no open loan in that direction asks this, with one chip per open loan in that direction (\"Tu hermano · te debe $30.000\"; up to 4, newest first), \"Le presté antes de usar Luca\" / \"Me prestó antes de usar Luca\" (saves a loan from before Luca for that amount, already paid, under Cerrados; it has no own movement, so no balance changes except the abono) and \"No era un abono\" (becomes a plain Ingreso / Gasto; its category is then chosen on the card before saving). Saving stays blocked until answered."
+    },
+    {
+      "label": "Cuotas (campo / pregunta)",
+      "to": "self",
+      "note": "decision 0012: the reader reads \"a 3 cuotas\", \"en 6 cuotas\", \"a 12 meses\", \"a una cuota\", \"de contado\". \"a cuotas\" without a number asks ¿A cuántas cuotas? (2, 3, 6, 12, Otra); a draft without its own account takes the one named earlier in the sentence (here RappiCard). Cuotas only exist on a credit card: when the account is missing or isn't a card, the account question becomes \"¿Con qué tarjeta?\" with the user's cards. The Cuotas field edits with the same chips as Detalle de movimiento; Una sola removes it."
     }
   ],
   "render": {
@@ -63,6 +86,11 @@
       "state": "proveedor-fallo",
       "selector": ".question .chip",
       "go": "state:listo-para-guardar"
+    },
+    {
+      "state": "fiado-y-abono",
+      "match": "Descartar",
+      "go": "04-cuentale#escribiendo"
     }
   ]
 }

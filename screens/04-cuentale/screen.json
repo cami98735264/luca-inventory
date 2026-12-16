@@ -1,6 +1,6 @@
 {
   "title": "Cuéntale a Luca",
-  "summary": "Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads \"Lector de Luca · sin IA\". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then.",
+  "summary": "Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads \"Lector de Luca · sin IA\". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then. With the on-phone AI active (model downloaded, no own key), opening the screen loads the model and pre-reads its fixed instructions in the background (warm-up, audit AI-4), so the first sentence costs like the next ones; the engine label reads \"IA en tu celular\" (Luca's reader still runs first). When the reader left questions and the model is filling them, the screen shows entendiendo-ia: the sentence stays in the box, the send button is busy, and a status line says the AI is completing what was missing. Its second line depends on the warm-up: still preparing → \"Se está preparando: la primera vez que abres Cuéntale tarda un poco más. Las siguientes son más rápidas.\"; already warm → \"Tarda unos segundos.\". Sentences the reader reads completely never wait for the model.",
   "states": [
     {
       "id": "escribiendo",
@@ -13,6 +13,10 @@
     {
       "id": "sin-permiso-microfono",
       "label": "Sin permiso de micrófono"
+    },
+    {
+      "id": "entendiendo-ia",
+      "label": "Entendiendo con la IA del celular"
     },
     {
       "id": "no-entendi",
@@ -37,6 +41,11 @@
       "label": "Terminar",
       "to": "04-cuentale/revision",
       "note": "Only with a voice engine. The coral stop button: ends listening and opens the review. One way to finish."
+    },
+    {
+      "label": "Seguir sin la IA",
+      "to": "04-cuentale/revision",
+      "note": "From entendiendo-ia: stops waiting for the on-phone AI and opens the review with what Luca's reader understood; the fields it couldn't read stay as questions (state con-pregunta). The AI keeps its warm-up for the next sentence."
     },
     {
       "label": "Escribir",

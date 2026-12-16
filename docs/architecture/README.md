@@ -62,12 +62,13 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
   - Transfers between your own accounts are paired, including **card payments** (e.g. Lulo → RappiCard), which are never counted as spending ([0003](../decisions/0003-credit-cards.md)). A credit card's balance is debt, shown apart from the money you have.
   - Loan repayments are suggested, never applied automatically ([0001](../decisions/0001-loans-between-people.md)).
 - **Database:** SQLite encrypted with SQLCipher, with the key in the Keychain or Keystore. Typed queries and migrations go through an ORM.
-- **Sync engine** (account mode): every change is written to a local outbox, encrypted on the phone and pushed. On pull, changes are decrypted and merged last-writer-wins per record, using a hybrid logical clock. Personal finance data is rarely edited on two phones at once, so this is enough. No CRDT library is needed.
+- **Sync engine** (account mode): every change is written to a local outbox, encrypted on the phone and pushed. On pull, changes are decrypted and merged last-writer-wins per record, using a hybrid logical clock. Personal finance data is rarely edited on two phones at once, so this is enough. No CRDT library is needed. Rows Luca creates from alerts (movements, detected accounts) get ids derived from the alert, so two phones reading the same mailbox before syncing write the same record. Sync runs when the app opens, returns to the foreground or goes to the background, every few minutes while open, and on *Respaldar ahora* ([0014](../decisions/0014-account-sign-in-and-sync.md)).
 
 ### Cloud (account mode only)
 - **Worker API:**
   - Verifies Google, Apple and Microsoft ID tokens against each provider's published keys, then issues Luca's own short-lived session token.
-  - Endpoints: `POST /session`, `GET/POST /sync`, `GET /devices`, `DELETE /account`.
+  - Endpoints: `POST /v1/session` (+ `/refresh`, `/logout`), `POST /v1/sync/push`, `GET /v1/sync/pull`, `GET|PUT /v1/keys`, `POST /v1/sync/reset` (Empezar de cero), `GET /v1/devices`, `DELETE /v1/devices/:id`, `DELETE /v1/account` (luca-app `docs/architecture/sync-protocol.md`).
+  - An account is created only with the accepted privacy-policy version (the phone's consent checkbox, [0014](../decisions/0014-account-sign-in-and-sync.md)); the directory keeps no email or name.
 - **D1:** small directory tables (`user`, `device`, `identity`, `forwarding_address`). No money data.
 - **Durable Object per user:** the encrypted change log (opaque blobs with sequence numbers) and the queue of forwarded alerts. One object per user also isolates users from each other and keeps every user's writes in order.
 - **Forwarding inbox:**
@@ -88,7 +89,9 @@ account(id, institution, kind: savings|checking|wallet|credit_card|cash, name, l
         balance_anchor_cents, balance_anchor_at, balance_source,  -- decision 0005: user | certificate | statement; null = unknown, never invented
         merged_into_id, unfollowed_at)  -- decision 0009: merged alias (alerts with its digits land in the target) / stopped following (hidden, never recreated)
 credit_card(account_id, cutoff_day, due_day, limit_cents?)   -- see decisions/0003
-statement(…)  installment_plan(…)                              -- see decisions/0003
+statement(…)                                                   -- see decisions/0003 (not built)
+installment_plan(movement_id PK → movement, count 2..48, cuota_cents?, source: user|statement)   -- decisions/0012: a card purchase a N cuotas;
+                                       -- spending and debt keep the full amount; cuotas billed and "te falta" are derived from the card's cut-off day
 source(id, kind: gmail|outlook|sms|notification|statement|forwarding|voice|manual, status, last_seen_at)
 movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amount_cents (> 0), account_id,
          to_account_id? (transfer, card_payment), title, counterparty?, merchant?, category_id?, refund_of_category_id?,
@@ -96,11 +99,18 @@ movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amo
          status: draft|confirmed|pending_review|dismissed, scan_id?, loan_id?, note?, alert_id?, parser_id?, parser_version?, created_at, updated_at, hlc)
                                        -- pending_review/scan_id: first-scan review, dismissed = left out, never re-imported (decisions/0006)
 category(…)  category_rule(…)          -- see decisions/0002
-loan(…)                                -- see decisions/0001
+loan(id, direction: lent|borrowed, kind: money|fiado|earlier, counterparty_name, principal_cents, opened_at,
+     due_on? (Recordarme day, local YYYY-MM-DD), remind_every?: week|month, status: open|closed|forgiven, sender_alias?, note?)
+                                       -- decisions/0001: money = has its own `loan` movement; fiado = the purchase is an expense
+                                       -- with loan_id that moves no balance (no account); earlier = from before Luca, no own movement.
+                                       -- outstanding = principal − Σ confirmed loan_repayment (derived); reminders: loanReminders()
 budget(id, category_id, period: week|month, limit_cents, alert_pct?)   -- one per expense category (checked on save); spent = Estadísticas
 goal(id, name, icon, target_cents, target_month, account_id?, start_cents?)   -- saved = account balance, else Σ goal_contribution
 goal_contribution(id, goal_id, amount_cents, occurred_at)                   -- "Lo anoto yo en Luca"
-setting(key, value)                    -- appearance, scheme, AI choice, notifications
+setting(key, value)                    -- appearance, scheme, AI choice; notify.pref.<budgets|cards|loans|tips> and tip.* (hidden tips) sync,
+                                       -- notice.seen_at stays on the phone (decision 0013)
+notice(id, kind: budget_alert|budget_over|card_due|card_cutoff|loan, at, data)   -- decision 0013: Notificaciones inbox, device-local
+                                       -- (never synced; each phone derives its own), id = idempotency key (e.g. budget_over:<budget>:<period>)
 outbox(seq, record_table, record_id, op, hlc)   -- account mode only
 alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subject?, text, received_at,
             status: pending|saved|review|ignored|failed, reason?, parser_id?, parser_version?, processed_at?)
@@ -116,8 +126,8 @@ alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subje
 - **Backup scope ([0007](../decisions/0007-crash-reports-and-backup-scope.md)):** every movement goes into the end-to-end encrypted backup, Gmail-derived ones included; alert text and OAuth tokens never leave the phone.
 - **In the cloud:** only ciphertext, plus the minimum metadata needed to route it (user id, device ids, sizes, timestamps).
 - **Key management for backups (decision A2, accepted):** the approach, which keeps "Luca can't read your backup" true:
-  1. A random **data key** is created when the first backup is made. It encrypts everything (XChaCha20-Poly1305, libsodium).
-  2. The data key is kept in the platform's end-to-end encrypted key sync: **iCloud Keychain** on iPhone, **Android Block Store** on Android. That way, signing in on a new phone **of the same platform** restores everything with no extra step, which matches the current `entrar` screen.
+  1. A random **data key** is created when the first backup is made. It encrypts everything (XChaCha20-Poly1305 via `@noble/ciphers` on the phone, which also reads AES-256-GCM records from the web build; [0014](../decisions/0014-account-sign-in-and-sync.md)).
+  2. The data key is kept in the platform's end-to-end encrypted key sync: **iCloud Keychain** on iPhone, **Android Block Store** on Android. That way, signing in on a new phone **of the same platform** restores everything with no extra step, which matches the current `entrar` screen. *Implementation status (2026-12-16):* Block Store isn't built yet; the key sits in the phone's secure store only, so every new phone asks for the recovery code and the app copy says so (0014).
   3. A **recovery code** shown once, when the backup is created, covers moving between iPhone and Android, or a phone without key sync. The server stores the data key encrypted with a key derived from that code (Argon2id, computed on the phone).
   4. **Screens:** `06-perfil/cuenta/codigo-recuperacion` (offered right after the first backup, and kept as a row in Tu cuenta) and `elegir-cuenta` state `pedir-codigo` (restore when the key isn't on the phone). The rejected alternative was Luca holding the keys.
   5. **Android first (A3):** at launch only Android Block Store is needed. iCloud Keychain is added with the iPhone version.
@@ -128,7 +138,7 @@ alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subje
 | # | Question | Blocks |
 | --- | --- | --- |
 | O1 | Do iOS Shortcuts automations still pass bank SMS text to apps reliably? (half-day spike; deferred to the iPhone phase, A3) | iPhone SMS screen |
-| O2 | Can a ~1B-parameter local model on a mid-range Android phone (4 GB RAM) parse Colombian voice notes in under 3 s? | "Local" AI option and its default. **Partial (2026-12-16, emulator on the owner's PC):** llama.rn + Qwen2.5 0.5B/1.5B Q4_K_M work; ~6 s per sentence after a 41–44 s cold first prompt, 0.6/1.3 GB RAM; with Luca's reader first (decision 0011) 29/30 bench sentences right, no new unsafe drafts. Real-phone speed still unmeasured (luca-app `docs/research/on-phone-ai-spike.md`) |
+| O2 | Can a ~1B-parameter local model on a mid-range Android phone (4 GB RAM) parse Colombian voice notes in under 3 s? | "Local" AI option and its default. **Partial (2026-12-16, emulator on the owner's PC):** llama.rn + Qwen2.5 0.5B/1.5B Q4_K_M work; ~6 s per sentence after a 41–44 s cold first prompt, 0.6/1.3 GB RAM; with Luca's reader first (decision 0011) 29/30 bench sentences right, no new unsafe drafts. Warm-up when Cuéntale opens (2026-12-16) removes the cold first prompt (first sentence 44 s → 4 s on the emulator: 825 → 19 prompt tokens), and the native libraries are trimmed to 3 arm64 CPU builds (+44 MB APK instead of ~115 MB). Real-phone speed still unmeasured; the arm64 test APK is ready (luca-app `docs/research/on-phone-ai-spike.md`) |
 | O3 | Does a typical HTML bank email parse within the Workers Free plan's **10 ms CPU** limit? If not, forwarding needs Workers Paid (USD 5/month) | Free-only forwarding |
 | O4 | ~~Keep raw alert text for 7 days or never?~~ **Resolved by 0004:** 30 days, encrypted, phone only | Privacy copy |
 | O5 | Groq's free tier is shared by every user of the free cloud AI option. At what usage does it run out, and what's the fallback? | "Gratis en la nube" |

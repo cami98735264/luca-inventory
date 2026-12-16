@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Inteligencia artificial](../) › **Descarga de la IA local**
 
-> One-time download of the on-device model, Wi-Fi only by default, usable in the background; then a ready state that invites a first try.
+> One-time download of the on-device model (decision 0011 "En tu celular"; default Qwen2.5 0.5B, 398 MB), Wi-Fi only by default. The download runs in the app, not tied to this screen: leaving with Seguir usando Luca or back keeps it going while Luca is open, and an interrupted download resumes where it stopped. There is no download-finished notification (audit AI-3): the copy says "La descarga sigue aunque salgas de esta pantalla", never "Te avisamos cuando termine". States: sin-descargar (size + Descargar), sin-espacio (Descargar disabled, the warning says why), descargando (progress, time left, Pausar), esperando-wifi (Wi-Fi only and the phone is on mobile data: it waits and resumes by itself, or the user turns the switch off), en-pausa, error (other error copy in the same alert: "La descarga llegó incompleta. Inténtalo otra vez." when the checksum fails, "No hay espacio suficiente en tu celular. Libera espacio e inténtalo otra vez." when space ran out), listo (with Borrar la IA de este celular, audit AI-1) and borrar (confirm sheet). While the file is checked after the download the progress line reads "revisando el archivo…" and no buttons but Seguir usando Luca show. The same screen opened when the model is already on the phone shows listo.
 
 - **Screen id:** `06-perfil/inteligencia-artificial/descarga-local`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,7 +14,13 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `descargando` | Descargando | <img src="states/descargando.png" width="160" alt="Descarga de la IA local: Descargando"> |
+| `sin-descargar` | Sin descargar | <img src="states/sin-descargar.png" width="160" alt="Descarga de la IA local: Sin descargar"> |
+| `sin-espacio` | Sin espacio suficiente | <img src="states/sin-espacio.png" width="160" alt="Descarga de la IA local: Sin espacio suficiente"> |
+| `esperando-wifi` | Esperando wifi | <img src="states/esperando-wifi.png" width="160" alt="Descarga de la IA local: Esperando wifi"> |
+| `en-pausa` | En pausa | <img src="states/en-pausa.png" width="160" alt="Descarga de la IA local: En pausa"> |
+| `error` | No se pudo descargar | <img src="states/error.png" width="160" alt="Descarga de la IA local: No se pudo descargar"> |
 | `listo` | Lista | <img src="states/listo.png" width="160" alt="Descarga de la IA local: Lista"> |
+| `borrar` | Confirmar borrar | <img src="states/borrar.png" width="160" alt="Descarga de la IA local: Confirmar borrar"> |
 
 **Dark mode** (first state): <img src="states/descargando@dark.png" width="160" alt="Descarga de la IA local, modo oscuro">
 
@@ -22,6 +28,16 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Seguir usando Luca | Back to the previous screen | ← back | Download continues in the background. |
-| Probar ahora | [Cuéntale a Luca](../../../04-cuentale/) | ↪ link |  |
+| Descargar (398 MB) | Changes state on this same screen | ↻ state | From sin-descargar: starts the download (state descargando), or esperando-wifi when Solo con wifi is on and the phone isn't on Wi-Fi. |
+| Solo con wifi | Changes state on this same screen | ↻ state | Switch, on by default. Turning it off while esperando-wifi starts the download on mobile data at once. |
+| Pausar | Changes state on this same screen | ↻ state | From descargando: opens en-pausa; the downloaded part is kept. |
+| Seguir descargando | Changes state on this same screen | ↻ state | From en-pausa: back to descargando from where it stopped. |
+| Intentar otra vez | Changes state on this same screen | ↻ state | From error: resumes or restarts the download (descargando). |
+| Cancelar descarga | Changes state on this same screen | ↻ state | Stops the download and deletes the partial file; opens sin-descargar. Hidden while the file is being checked. |
+| Seguir usando Luca | Back to the previous screen | ← back | The download continues while Luca is open; coming back here shows its progress. |
+| Probar ahora | [Cuéntale a Luca](../../../04-cuentale/) | ↪ link | From listo: opens Cuéntale a Luca, which warms the AI up while the user types. |
+| Después | Back to the previous screen | ← back |  |
+| Borrar la IA de este celular (398 MB) | Changes state on this same screen | ↻ state | From listo (audit AI-1, P2/P11): opens the confirm sheet (state borrar). |
+| Borrar | Changes state on this same screen | ↻ state | From borrar: releases the model and deletes the file, then shows sin-descargar ("Descarga la IA a tu celular") so it can be downloaded again; Luca's reader keeps working. |
+| Cancelar | Changes state on this same screen | ↻ state | Closes the sheet (state listo). Android back does the same. |
 | Volver | Back to the previous screen | ← back |  |

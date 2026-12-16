@@ -58,7 +58,7 @@ Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan 
 1. **Tu correo (Gmail u Outlook/Hotmail).** La app, **desde tu celular**, se conecta a tu correo con permiso de solo lectura (Gmail: `gmail.readonly`; Microsoft: `Mail.Read`). Solo procesa los mensajes que vienen de remitentes financieros conocidos, incluidos los **extractos en PDF** que tus bancos te envían: la app los abre en tu celular para leer tu saldo y no guarda ni el PDF ni su texto. Como los bancos les ponen de clave tu **número de documento**, la app te lo pide una vez y lo guarda **cifrado solo en tu celular** (puedes borrarlo en *Privacidad y datos*); nunca sale de ahí. Tus correos **no pasan por los servidores de Luca**. Los tokens de acceso se guardan en el almacén seguro de tu celular (Android Keystore).
 2. **Tus SMS bancarios.** Con tu permiso, la app lee los SMS que llegan de tus bancos para registrar cada movimiento. Esto pasa **solo en tu celular**.
 3. **Notificaciones de tus apps de billetera.** Con tu permiso de "acceso a notificaciones", la app lee las notificaciones de las apps financieras que reconoce (por ejemplo, Nequi o DaviPlata). Ignora las demás. Todo pasa **solo en tu celular**.
-4. **Extractos bancarios** que tú importas (PDF, Excel o CSV). Se leen **en tu celular**.
+4. **Extractos y certificados bancarios** que tú importas (por ahora en PDF, para leer tu saldo). Se leen **en tu celular** y el archivo no se guarda.
 5. **Lo que tú le digas o escribas** ("gasté 20 mil en el almuerzo"). Una IA lo convierte en un movimiento. Tú eliges dónde corre esa IA (sección 6).
 
 ## 3. Los dos modos de uso y qué datos se tratan en cada uno
@@ -78,12 +78,14 @@ Te registras con Google o Microsoft (más adelante, Apple). Además de lo anteri
 |---|---|---|
 | Identificador interno de usuario y el identificador que te da Google/Microsoft ("subject") | Saber que eres tú cuando entras y en tus otros dispositivos | Directorio de cuentas en Cloudflare (D1) |
 | Un identificador de tu cuenta de Google o Microsoft (no guardamos tu correo ni tu nombre) | Saber que eres tú cuando entras desde otro celular | Directorio de cuentas |
-| Lista de tus dispositivos y la **llave pública** de cada uno | Sincronizar y sellar información para tus dispositivos | Directorio de cuentas |
+| Lista de tus dispositivos: el nombre y modelo que le pone tu celular (por ejemplo "Galaxy Tab"), el sistema, cuándo entró y cuándo se conectó por última vez, y la **llave pública** de cada uno cuando el buzón de reenvío la necesite | Mostrarte tus dispositivos en *Tu cuenta* para que puedas quitar uno, sincronizar y sellar información para ellos | Directorio de cuentas |
 | **Copia de seguridad cifrada de extremo a extremo** (registro de cambios de tus movimientos) | Que no pierdas tus datos si cambias o pierdes el celular | Cloudflare (Durable Objects). **Luca no la puede leer** |
 | Registro de tu autorización (versión de esta política, fecha y hora) | Probar que nos diste autorización, como exige la ley | Directorio de cuentas |
 | Datos técnicos mínimos de seguridad (por ejemplo, la dirección IP de la conexión, en registros de corta duración) [CONFIRMAR CONFIGURACIÓN DE LOGS] | Proteger el servicio contra abuso y ataques | Cloudflare |
 
-**Llaves:** la llave que abre tu copia de seguridad se guarda en tu celular. Además se respalda en tu cuenta de Google mediante Android Block Store, cifrada de extremo a extremo cuando tu celular tiene bloqueo de pantalla. Para otras plataformas te damos un **código de recuperación de un solo uso**. Guárdalo bien: **Luca no tiene tus llaves**. Si pierdes el código y tus dispositivos, no podemos recuperar tu copia.
+**Llaves:** la llave que abre tu copia de seguridad se guarda en tu celular, en su almacén seguro. Además te damos un **código de recuperación**, que se muestra una sola vez: con él abres tu copia en otro celular. Guárdalo bien: **Luca no tiene tus llaves ni tu código**. Si pierdes el código y tus dispositivos, no podemos recuperar tu copia. [CUANDO EXISTA (decisión A2): la llave también se respalda en tu cuenta de Google mediante Android Block Store, cifrada de extremo a extremo cuando tu celular tiene bloqueo de pantalla, y un celular Android nuevo abre tu copia sin el código. Hasta entonces, todo celular nuevo pide el código.]
+
+**Tu correo:** el celular lo lee de Google o Microsoft al entrar, solo para mostrártelo en *Tu cuenta*; se queda en tu celular y no lo guardamos en nuestros servidores.
 
 ### 3.3 Buzón de reenvío (opcional, solo con cuenta)
 
@@ -210,7 +212,7 @@ Según el artículo 8 de la Ley 1581 de 2012, tienes derecho a:
 5. **Revocar la autorización y/o pedir que borremos** tus datos cuando no se respeten los principios, derechos y garantías legales. También puedes hacerlo en cualquier momento siempre que no tengas un deber legal o contractual de permanecer en la base de datos (Decreto 1377, art. 9).
 6. **Acceder gratis** a tus datos.
 
-**En la app puedes hacerlo tú mismo:** *Ajustes > Mis datos > Exportar* (descarga tus movimientos) y *Ajustes > Mis datos > Borrar todo* (borra los datos del celular, tu copia de seguridad y tu cuenta). También puedes pedir que borremos tu cuenta desde [URL DE ELIMINACIÓN DE CUENTA].
+**En la app puedes hacerlo tú mismo:** *Perfil > Privacidad y datos > Descargar mis datos* (descarga tus movimientos) [CONFIRMAR: la descarga aún no existe en la app] y *Perfil > Privacidad y datos > Borrar todos mis datos* (borra los datos de tu celular; si tienes cuenta, también tu copia de seguridad y tu cuenta). También puedes pedir que borremos tu cuenta desde [URL DE ELIMINACIÓN DE CUENTA].
 
 Ten en cuenta que no podemos ver ni corregir datos que solo existen en tu celular o que están cifrados en tu copia de seguridad. Esos los controlas tú directamente desde la app.
 

@@ -9,6 +9,14 @@
     {
       "id": "confirmar-eliminar",
       "label": "Confirmar eliminación"
+    },
+    {
+      "id": "compra-a-cuotas",
+      "label": "Compra a cuotas"
+    },
+    {
+      "id": "cuotas-otra-cuenta",
+      "label": "Cuotas al cambiar de cuenta"
     }
   ],
   "ctas": [
@@ -29,6 +37,16 @@
     {
       "label": "Cerrar",
       "to": "back"
+    },
+    {
+      "label": "Cuotas",
+      "to": "03-movimientos/detalle-movimiento",
+      "note": "Only for an expense on a credit card (decision 0012). Opens the same sheet as detalle-movimiento#elegir-cuotas; changing the amount re-computes the cuota."
+    },
+    {
+      "label": "Cuenta (a una cuenta que no es tarjeta)",
+      "to": "self",
+      "note": "cuotas-otra-cuenta: the Cuotas field disappears and a helper says the plan is removed on save. Deleting the movement deletes its plan; the list's Deshacer restores both."
     }
   ],
   "render": {

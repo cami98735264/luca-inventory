@@ -1,6 +1,6 @@
 {
   "title": "Inicio",
-  "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7).",
+  "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7). TIP RULE (type \"Cuando un gasto sube frente a la semana pasada\", the only tip type so far): for each expense category (not Sin categoría), compare what it spent this week so far (Monday to today, the Estadísticas numbers) with the whole previous week; a tip appears when this week is at least $50.000 and at least twice last week (last week above $0). Of those, the one with the largest increase is shown: \"Esta semana gastaste {monto} en {categoría}, el doble que la semana pasada.\" (\"el triple\" from 3 times). No tip when none qualifies, when the Consejos switch in Perfil → Notificaciones is off, when this type is hidden, or when this tip (type + category + week) was hidden. If the category already has a budget, the second action reads \"Cambiar mi límite\" and opens that budget's edit form (nuevo-presupuesto#editar).",
   "states": [
     {
       "id": "default",
@@ -46,7 +46,8 @@
   "ctas": [
     {
       "label": "Campana",
-      "to": "02-inicio/notificaciones"
+      "to": "02-inicio/notificaciones",
+      "note": "Opens Notificaciones. A coral dot on the bell (aria-label \"Notificaciones, tienes avisos sin leer\") while there are notices newer than the last visit."
     },
     {
       "label": "Avatar",
@@ -55,7 +56,7 @@
     {
       "label": "Ponerme un límite",
       "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
-      "note": "Prefilled with the insight category."
+      "note": "Opens Nuevo presupuesto with the tip's category selected and the Límite field focused. When that category already has a budget the action reads \"Cambiar mi límite\" and opens it in nuevo-presupuesto#editar."
     },
     {
       "label": "Ver movimientos",
@@ -75,12 +76,12 @@
     {
       "label": "No mostrar este tipo",
       "to": "self",
-      "note": "Stops this kind of tip (spending that went up against last week); toast \"No te mostraremos más consejos como este · Deshacer\". Where to turn a tip type back on is not defined yet (proposal: Perfil → Notificaciones → Consejos en Inicio)."
+      "note": "Stops this kind of tip (spending that went up against last week); toast \"No te mostraremos más consejos como este · Deshacer\". It comes back from Perfil → Notificaciones → En Inicio → Consejos que ocultaste → Mostrar otra vez."
     },
     {
       "label": "Deshacer (toast)",
       "to": "self",
-      "note": "Brings the tip (or the tip type) back for 6 s (principle P2)."
+      "note": "Brings the tip (or the tip type) back; the toast stays 8 s (principle P2)."
     },
     {
       "label": "Ojo (Ocultar montos / Mostrar montos)",

@@ -1,6 +1,6 @@
 {
   "title": "Detalle de préstamo",
-  "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; a lender who forgives the debt is not defined yet (proposal: \"Ya no tengo que pagarlo\" → the rest becomes Otros ingresos). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010). The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
+  "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; a lender who forgives the debt is not defined yet (proposal: \"Ya no tengo que pagarlo\" → the rest becomes Otros ingresos). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010): state fiado reads \"Le debes a Tienda Don José\", Te fiaron, Qué fue (the category the purchase counts in; no account, because no money moved) and \"Ya cuenta como gasto en Mercado\"; its abonos leave an account and aren't counted again. Recordarme (recordarme, con-recordatorio, editar-recordatorio) stores a date and an optional repeat on the loan; the phone notification itself belongs to Notificaciones. The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
   "states": [
     {
       "id": "abierto",
@@ -9,6 +9,18 @@
     {
       "id": "vincular-remitente",
       "label": "Nombre en tus alertas"
+    },
+    {
+      "id": "recordarme",
+      "label": "Recordarme (poner fecha)"
+    },
+    {
+      "id": "con-recordatorio",
+      "label": "Con recordatorio"
+    },
+    {
+      "id": "editar-recordatorio",
+      "label": "Cambiar o quitar el recordatorio"
     },
     {
       "id": "sugerencia-abono",
@@ -21,6 +33,10 @@
     {
       "id": "registrar-abono",
       "label": "Registrar abono"
+    },
+    {
+      "id": "elegir-fecha",
+      "label": "Fecha del abono (calendario)"
     },
     {
       "id": "abono-de-mas",
@@ -55,6 +71,14 @@
       "label": "Me prestaron (Debes)"
     },
     {
+      "id": "fiado",
+      "label": "Fiado (Debes, sin cuenta)"
+    },
+    {
+      "id": "eliminar-fiado",
+      "label": "Eliminar un fiado"
+    },
+    {
       "id": "editar",
       "label": "Editar préstamo"
     },
@@ -71,7 +95,7 @@
     {
       "label": "Registrar abono",
       "to": "self",
-      "note": "Shows registrar-abono: amount (number pad, formatted as you type) with what would be left (\"Quedarían $20.000.\"), account chips (the loan's account preselected; credit cards excluded), Fecha (Hoy, Ayer, Anteayer or a date picker; not before the loan date). Partial payments allowed. Hidden when the loan is closed."
+      "note": "Shows registrar-abono: amount (number pad, formatted as you type) with what would be left (\"Quedarían $20.000.\"), account chips (the loan's account preselected; credit cards excluded; for a fiado: ¿De qué cuenta salió?, Efectivo preselected), Fecha (opens the DatePicker, state elegir-fecha; not before the loan date, not after today). Partial payments allowed. Hidden when the loan is closed."
     },
     {
       "label": "Sí, es un abono",
@@ -130,8 +154,8 @@
     },
     {
       "label": "Poner fecha",
-      "to": "system:date-picker",
-      "note": "Optional reminder; Luca only notifies the user, never the other person."
+      "to": "self",
+      "note": "Recordarme row (open loans only, both directions and fiado). Shows recordarme: a sheet with quick chips (En una semana, En 15 días, En un mes), the month calendar (DatePicker; from today on) and Repetir (Solo una vez, Cada semana, Cada mes; default Solo una vez). Luca notifies only the user, at 9:00 a. m. of that day (Notificaciones); never the other person. No reminder once the loan is closed (paid, pasado a gasto) — the row is hidden then."
     },
     {
       "label": "Editar",
@@ -157,6 +181,31 @@
       "label": "Cancelar",
       "to": "self",
       "note": "Closes the open sheet without changes; Android back does the same."
+    },
+    {
+      "label": "Guardar (recordatorio)",
+      "to": "self",
+      "note": "Saves the date (and repeat) on the loan and shows con-recordatorio: the row reads \"22 dic · cada semana\" (or just \"22 dic\") with a bell; toast \"Te avisamos el 22 dic\" with Deshacer (8 s; restores the previous reminder or none). Disabled until a date is picked (\"Elige una fecha\")."
+    },
+    {
+      "label": "Recordarme (con fecha)",
+      "to": "self",
+      "note": "Tapping a saved reminder shows editar-recordatorio: the same sheet prefilled, plus Quitar recordatorio (toast \"Quitaste el recordatorio\" with Deshacer). A reminder whose day passed while the loan is still open reads \"Venció el 22 dic\" in warning colour until changed (one-time) or moves to the next week/month (repeating)."
+    },
+    {
+      "label": "Fecha (en Registrar abono)",
+      "to": "self",
+      "note": "Shows elegir-fecha: the DatePicker sheet \"Fecha del abono\" with chips Hoy / Ayer and the month calendar; days before the loan date and after today are disabled (read as \"no disponible\" by screen readers). Tapping a day or chip picks it and goes back to the abono sheet with what was typed kept. Same picker for Editar abono and Editar préstamo's Fecha (no later than today)."
+    },
+    {
+      "label": "Qué fue (fiado)",
+      "to": "03-movimientos/detalle-movimiento",
+      "note": "From fiado: opens the Gasto in that category that the fiado created (dated the day of the fiado; it doesn't move any account's balance, the abonos do). Its category can be changed there."
+    },
+    {
+      "label": "Eliminar préstamo (fiado)",
+      "to": "self",
+      "note": "From fiado shows eliminar-fiado: the purchase (a Gasto that never left an account) is deleted, and each abono becomes a plain Gasto in the fiado's category on the day it was paid, so spending is counted once, when the money left. Confirming lands on Préstamos#eliminado with Deshacer."
     },
     {
       "label": "Volver",
@@ -307,6 +356,81 @@
       "state": "pasado-a-gasto",
       "selector": ".menu .mi",
       "go": "state:editar-abono"
+    },
+    {
+      "state": "abierto",
+      "match": "Poner fecha",
+      "go": "state:recordarme"
+    },
+    {
+      "state": "recordarme",
+      "match": "Guardar",
+      "go": "state:con-recordatorio"
+    },
+    {
+      "state": "recordarme",
+      "match": "Cancelar",
+      "go": "state:abierto"
+    },
+    {
+      "state": "con-recordatorio",
+      "match": "22 dic · cada semana",
+      "go": "state:editar-recordatorio"
+    },
+    {
+      "state": "con-recordatorio",
+      "match": "Deshacer",
+      "go": "state:abierto"
+    },
+    {
+      "state": "editar-recordatorio",
+      "match": "Quitar recordatorio",
+      "go": "state:abierto"
+    },
+    {
+      "state": "editar-recordatorio",
+      "match": "Guardar",
+      "go": "state:con-recordatorio"
+    },
+    {
+      "state": "editar-recordatorio",
+      "match": "Cancelar",
+      "go": "state:con-recordatorio"
+    },
+    {
+      "state": "registrar-abono",
+      "match": "Hoy",
+      "go": "state:elegir-fecha"
+    },
+    {
+      "state": "elegir-fecha",
+      "match": "Cancelar",
+      "go": "state:registrar-abono"
+    },
+    {
+      "state": "elegir-fecha",
+      "selector": ".cal-grid button.on",
+      "go": "state:registrar-abono"
+    },
+    {
+      "state": "fiado",
+      "match": "Eliminar préstamo",
+      "go": "state:eliminar-fiado"
+    },
+    {
+      "state": "eliminar-fiado",
+      "match": "Cancelar",
+      "go": "state:fiado"
+    },
+    {
+      "state": "eliminar-fiado",
+      "selector": ".sheet .btn-destructive",
+      "go": "02-inicio/prestamos#eliminado"
+    },
+    {
+      "state": "fiado",
+      "match": "Registrar abono",
+      "go": "state:registrar-abono"
     }
   ]
 }

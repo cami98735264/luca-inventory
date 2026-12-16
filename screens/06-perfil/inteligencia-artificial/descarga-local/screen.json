@@ -1,25 +1,99 @@
 {
   "title": "Descarga de la IA local",
-  "summary": "One-time download of the on-device model, Wi-Fi only by default, usable in the background; then a ready state that invites a first try.",
+  "summary": "One-time download of the on-device model (decision 0011 \"En tu celular\"; default Qwen2.5 0.5B, 398 MB), Wi-Fi only by default. The download runs in the app, not tied to this screen: leaving with Seguir usando Luca or back keeps it going while Luca is open, and an interrupted download resumes where it stopped. There is no download-finished notification (audit AI-3): the copy says \"La descarga sigue aunque salgas de esta pantalla\", never \"Te avisamos cuando termine\". States: sin-descargar (size + Descargar), sin-espacio (Descargar disabled, the warning says why), descargando (progress, time left, Pausar), esperando-wifi (Wi-Fi only and the phone is on mobile data: it waits and resumes by itself, or the user turns the switch off), en-pausa, error (other error copy in the same alert: \"La descarga llegó incompleta. Inténtalo otra vez.\" when the checksum fails, \"No hay espacio suficiente en tu celular. Libera espacio e inténtalo otra vez.\" when space ran out), listo (with Borrar la IA de este celular, audit AI-1) and borrar (confirm sheet). While the file is checked after the download the progress line reads \"revisando el archivo…\" and no buttons but Seguir usando Luca show. The same screen opened when the model is already on the phone shows listo.",
   "states": [
     {
       "id": "descargando",
       "label": "Descargando"
     },
     {
+      "id": "sin-descargar",
+      "label": "Sin descargar"
+    },
+    {
+      "id": "sin-espacio",
+      "label": "Sin espacio suficiente"
+    },
+    {
+      "id": "esperando-wifi",
+      "label": "Esperando wifi"
+    },
+    {
+      "id": "en-pausa",
+      "label": "En pausa"
+    },
+    {
+      "id": "error",
+      "label": "No se pudo descargar"
+    },
+    {
       "id": "listo",
       "label": "Lista"
+    },
+    {
+      "id": "borrar",
+      "label": "Confirmar borrar"
     }
   ],
   "ctas": [
     {
+      "label": "Descargar (398 MB)",
+      "to": "self",
+      "note": "From sin-descargar: starts the download (state descargando), or esperando-wifi when Solo con wifi is on and the phone isn't on Wi-Fi."
+    },
+    {
+      "label": "Solo con wifi",
+      "to": "self",
+      "note": "Switch, on by default. Turning it off while esperando-wifi starts the download on mobile data at once."
+    },
+    {
+      "label": "Pausar",
+      "to": "self",
+      "note": "From descargando: opens en-pausa; the downloaded part is kept."
+    },
+    {
+      "label": "Seguir descargando",
+      "to": "self",
+      "note": "From en-pausa: back to descargando from where it stopped."
+    },
+    {
+      "label": "Intentar otra vez",
+      "to": "self",
+      "note": "From error: resumes or restarts the download (descargando)."
+    },
+    {
+      "label": "Cancelar descarga",
+      "to": "self",
+      "note": "Stops the download and deletes the partial file; opens sin-descargar. Hidden while the file is being checked."
+    },
+    {
       "label": "Seguir usando Luca",
       "to": "back",
-      "note": "Download continues in the background."
+      "note": "The download continues while Luca is open; coming back here shows its progress."
     },
     {
       "label": "Probar ahora",
-      "to": "04-cuentale"
+      "to": "04-cuentale",
+      "note": "From listo: opens Cuéntale a Luca, which warms the AI up while the user types."
+    },
+    {
+      "label": "Después",
+      "to": "back"
+    },
+    {
+      "label": "Borrar la IA de este celular (398 MB)",
+      "to": "self",
+      "note": "From listo (audit AI-1, P2/P11): opens the confirm sheet (state borrar)."
+    },
+    {
+      "label": "Borrar",
+      "to": "self",
+      "note": "From borrar: releases the model and deletes the file, then shows sin-descargar (\"Descarga la IA a tu celular\") so it can be downloaded again; Luca's reader keeps working."
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "Closes the sheet (state listo). Android back does the same."
     },
     {
       "label": "Volver",

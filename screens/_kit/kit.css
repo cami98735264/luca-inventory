@@ -350,3 +350,12 @@
   .code-input{font:700 calc(.9375rem*var(--ts,1)) ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0;white-space:nowrap}
   .cupo{height:8px;border-radius:var(--rounded-full);background:var(--color-surface-sunken);overflow:hidden;margin-top:12px}
   .cupo i{display:block;height:100%;background:var(--color-primary-strong);border-radius:inherit}
+  /* DatePicker (Fiado + loan reminders, decision 0001): month grid inside a sheet; Monday first, es-CO */
+  .cal-head{display:flex;align-items:center;gap:4px;margin-top:12px}
+  .cal-head p{flex:1;text-align:center;font:700 calc(.9375rem*var(--ts,1)) var(--ff);color:var(--color-ink)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px;text-align:center}
+  .cal-grid .wd{font:700 calc(.75rem*var(--ts,1)) var(--ff);color:var(--color-ink-subtle);height:28px;line-height:28px}
+  .cal-grid button{height:44px;border-radius:var(--rounded-full);background:none;border:0;font:600 calc(.9375rem*var(--ts,1)) var(--ff);color:var(--color-ink);font-variant-numeric:tabular-nums}
+  .cal-grid button.today{box-shadow:inset 0 0 0 1.5px var(--color-ink-subtle)}
+  .cal-grid button.on{background:var(--color-ink);color:var(--color-surface);box-shadow:none}
+  .cal-grid button[disabled]{color:var(--color-ink-subtle);opacity:.45}

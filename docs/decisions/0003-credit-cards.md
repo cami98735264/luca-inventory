@@ -32,9 +32,10 @@ With this, **budgets and charts reflect the day you spent**, not the day you pai
 ### 2. Cuotas (installments)
 
 Colombian cards ask "¿a cuántas cuotas?" at checkout.
-- **Default:** the full purchase counts as spending on the purchase date, because that's when the decision was made. Card debt follows the installment plan.
-- **Option** (Preferencias): "Contar compras a cuotas mes a mes" spreads it, so each month counts its own *cuota*.
+- **Default:** the full purchase counts as spending on the purchase date, because that's when the decision was made. Card debt holds the whole purchase (the statement's *saldo total*); the installment plan only sets what each cut-off bills (refined in [0012](0012-installment-purchases.md), 2026-12-16).
+- **Option** (Preferencias): "Contar compras a cuotas mes a mes" spreads it, so each month counts its own *cuota*. *(2026-12-16: not designed or built; whether to keep it is an owner question in [0012](0012-installment-purchases.md).)*
 - Interest on installments is its own *Gasto · Bancos y créditos* when the statement shows it.
+- Details (marking a purchase *a N cuotas*, Debes hoy vs. *Tu próximo pago*, *Compras a cuotas*, which cuota is billed when, data model): [0012](0012-installment-purchases.md).
 
 ### 3. Matching the payment (the RappiCard ← Lulo case)
 
@@ -75,7 +76,7 @@ Colombian cards ask "¿a cuántas cuotas?" at checkout.
 account.kind = credit_card
 credit_card(account_id, cutoff_day, due_day, limit_cents?, last4?)
 statement(id, account_id, period_end, due_on, total_cents, minimum_cents, source: import|alert|manual)
-installment_plan(id, movement_id, count, amount_per_cents, first_due_on)
+installment_plan(movement_id, count, cuota_cents?, source: user|statement)   -- as built, see 0012 (first cuota = first cut-off on/after the purchase, derived)
 movement.type ∈ {expense, income, transfer, card_payment, loan, loan_repayment}
 card_payment: from_account_id (Lulo) → to_account_id (card); excluded from spending/income
 card_debt = Σ purchases + charges − Σ card_payments − Σ refunds   (derived)
@@ -87,5 +88,6 @@ One anonymized example each of: a RappiCard purchase alert (push, email or SMS, 
 
 ## Implementation status (luca-app, 2026-12-15, milestone 5)
 - **Built:** the Tarjeta screen: *Debes hoy* with its source (0005 anchor + movements after it), cupo meter, Próximo corte / Fecha límite de pago (amber when due soon) / Último pago, purchases since the last cut-off, Registrar pago (card_payment, never spending, Deshacer). Unknown dates and cupo show "—" with a way to add them (P7). Opened from Cuentas y fuentes and from Inicio's Tarjetas line when there is one card.
-- **Not built (no data yet):** installment plans (*Compras a cuotas*, "· 3 cuotas"), statement figures (pago total, pago mínimo) as their own table.
+- **Installment plans built 2026-12-16 ([0012](0012-installment-purchases.md)):** `installment_plan` (one per card purchase, set by the user), the Tarjeta hero line "Incluye {monto} de compras a cuotas…", *Tu próximo pago* (sin intereses, only with a cut-off day), *Compras a cuotas* with cuota number and *Te falta*, the *Cuotas* row/sheet with Deshacer in Editar movimiento, the field in Agregar movimiento and the Cuéntale reader. Spending is unchanged: the full purchase counts on its date.
+- **Not built (no data yet):** statement figures (pago total, pago mínimo) as their own table; plans prefilled from statements (no real statement sample with installment rows).
 - **Design gaps M5-6…M5-9 designed (2026-12-15), app to follow:** unknown debt, cupo and dates with the *Fechas de tu tarjeta* sheet and this month's purchases (`tarjeta#sin-datos`, `#fechas-tarjeta`, `#fechas-guardadas`, *Cambiar fechas o cupo* in `#default`), *Desde* as account chips in `#registrar-pago`, and several cards on Inicio (`02-inicio#varias-tarjetas` → sheet *Tus tarjetas* `#elegir-tarjeta`, instead of Tus saldos / Cuentas y fuentes). Copy changes are listed in the audit (*Copy the app must adopt*).

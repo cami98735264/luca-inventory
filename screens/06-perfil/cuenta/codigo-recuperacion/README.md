@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Tu cuenta](../) › **Código de recuperación**
 
-> Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working and the backup is re-encrypted; the new code is shown once (mostrar). The acknowledgement starts unticked.
+> Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working (the key's server copy is re-wrapped with the new code; re-encrypting the whole backup under a new key comes later, decision 0014); the new code is shown once (mostrar). creando: the few seconds Argon2id takes on the phone. The acknowledgement starts unticked.
 
 - **Screen id:** `06-perfil/cuenta/codigo-recuperacion`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -17,6 +17,7 @@
 | `confirmado` | Confirmado | <img src="states/confirmado.png" width="160" alt="Código de recuperación: Confirmado"> |
 | `ya-guardado` | Ya guardado | <img src="states/ya-guardado.png" width="160" alt="Código de recuperación: Ya guardado"> |
 | `confirmar-nuevo` | Confirmar código nuevo | <img src="states/confirmar-nuevo.png" width="160" alt="Código de recuperación: Confirmar código nuevo"> |
+| `creando` | Creando el código | <img src="states/creando.png" width="160" alt="Código de recuperación: Creando el código"> |
 
 **Dark mode** (first state): <img src="states/mostrar@dark.png" width="160" alt="Código de recuperación, modo oscuro">
 
@@ -27,8 +28,8 @@
 | Copiar | `system:clipboard` | ⚙ system |  |
 | Compartir | `system:share` | ⚙ system | Share sheet, e.g. to a password manager. |
 | Lo guardé en un lugar seguro. | Changes state on this same screen | ↻ state | Shows confirmado. |
-| Listo | [Tu cuenta](../) | ↪ link | Enabled only after ticking the acknowledgement. |
+| Listo | [Tu cuenta](../) | ↪ link | Enabled only after ticking the acknowledgement. Records the date shown in ya-guardado and Tu cuenta. Opened from onboarding (new account), continues to conectar-fuentes instead. |
 | Crear un código nuevo | Changes state on this same screen | ↻ state | From ya-guardado → confirmar-nuevo. |
-| Crear código nuevo | Changes state on this same screen | ↻ state | Invalidates the old code, re-encrypts the backup with a new one → mostrar (acknowledgement unticked). |
+| Crear código nuevo | Changes state on this same screen | ↻ state | Invalidates the old code (the server's key copy is re-wrapped with a new one) → creando → mostrar (acknowledgement unticked). |
 | Cancelar | Changes state on this same screen | ↻ state | Closes the sheet → ya-guardado. |
 | Volver | Back to the previous screen | ← back |  |

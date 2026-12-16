@@ -1,6 +1,6 @@
 {
   "title": "Código de recuperación",
-  "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working and the backup is re-encrypted; the new code is shown once (mostrar). The acknowledgement starts unticked.",
+  "summary": "Decision A2: backups are end-to-end encrypted. The data key syncs through the platform (Android Block Store, later iCloud Keychain), so a new phone of the same platform restores with sign-in only. This one-time code opens the backup on another platform or without key sync. Luca never sees or stores it, so from Tu cuenta it only says when it was saved (ya-guardado) and offers Crear un código nuevo behind a confirmation (decision 0010 item 17): the old code stops working (the key's server copy is re-wrapped with the new code; re-encrypting the whole backup under a new key comes later, decision 0014); the new code is shown once (mostrar). creando: the few seconds Argon2id takes on the phone. The acknowledgement starts unticked.",
   "states": [
     {
       "id": "mostrar",
@@ -17,6 +17,10 @@
     {
       "id": "confirmar-nuevo",
       "label": "Confirmar código nuevo"
+    },
+    {
+      "id": "creando",
+      "label": "Creando el código"
     }
   ],
   "ctas": [
@@ -37,7 +41,7 @@
     {
       "label": "Listo",
       "to": "06-perfil/cuenta",
-      "note": "Enabled only after ticking the acknowledgement."
+      "note": "Enabled only after ticking the acknowledgement. Records the date shown in ya-guardado and Tu cuenta. Opened from onboarding (new account), continues to conectar-fuentes instead."
     },
     {
       "label": "Crear un código nuevo",
@@ -47,7 +51,7 @@
     {
       "label": "Crear código nuevo",
       "to": "self",
-      "note": "Invalidates the old code, re-encrypts the backup with a new one → mostrar (acknowledgement unticked)."
+      "note": "Invalidates the old code (the server's key copy is re-wrapped with a new one) → creando → mostrar (acknowledgement unticked)."
     },
     {
       "label": "Cancelar",

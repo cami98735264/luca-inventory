@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Inicio](../) › **Notificaciones**
 
-> Inbox of in-app notices. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget warning → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment due → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notice types without a screen are not sent; with Suscripciones designed, every type in Perfil → Notificaciones now has one.
+> Inbox of in-app notices, grouped Hoy / Ayer / Antes, the last 30 days. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget notice → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment or cut-off → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notices newer than the last visit are bold with a coral dot; opening the screen marks them read and clears the dot on Inicio's bell. A type switched off in Perfil → Notificaciones is neither sent to the phone nor listed here. Phone notifications are local (scheduled on the phone, never by a server; decision 0013) and use the same copy; with Ocultar montos on they carry no amounts (state sin-montos). WHEN EACH IS SENT: budget — once per budget and period when spent reaches its Avisarme al threshold ("Vas en el {pct} % de tu presupuesto de {categoría}" · "Te quedan {resto} para {n} días.") and once when it passes the limit ("Te pasaste por {exceso} en {categoría}" · "Tu límite del mes es {límite}." / "Tu límite de la semana es {límite}."; if both happen before Luca notices, only this one), checked whenever Luca has new movements; card payment — 9:00 a. m. three days before the due day ("Paga tu {tarjeta} antes del {fecha}" · "Debes {deuda}.", or "Agrega lo que debes para saber cuánto pagar." when the debt is unknown; not sent when the card owes nothing); card cut-off — 9:00 a. m. on the cut-off day ("Hoy es el corte de tu {tarjeta}" · "Lo que compres desde mañana va en tu próximo extracto."); loan — 9:00 a. m. on the Recordarme day of an open loan that still owes something, and on each repetition (Cada semana / Cada mes) ("¿Ya te pagó {persona}?" · "Te debe {resto}. Si ya te pagó, registra el abono."; Me prestaron: "Recuerda pagarle a {persona}" · "Le debes {resto}."; fiado: "Recuerda pagar el fiado en {tienda}" · "Le debes {resto}."). With Ocultar montos the phone copy drops every figure: "Te pasaste de tu presupuesto de {categoría}" · "Toca para verlo en Luca."; budget alert body "Toca para ver cuánto te queda."; card payment body "Toca para ver cuánto debes."; loan body "Si ya te pagó, registra el abono." (Presté) / "Toca para ver lo que debes." (Me prestaron, fiado) Example on 15 dic matches 06-perfil/presupuestos-y-metas (Transporte $265.400 of $250.000 → over by $15.400; Compras $98.000 of $120.000 = 82 %, 18 days left yesterday), Inicio (Nómina Acme yesterday, RappiCard $1.230.000 due 5 de enero, cut-off 20 dic) and Préstamos (tu hermano owes $50.000).
 
 - **Screen id:** `02-inicio/notificaciones`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `default` | Con avisos | <img src="states/default.png" width="160" alt="Notificaciones: Con avisos"> |
 | `vacio` | Sin avisos | <img src="states/vacio.png" width="160" alt="Notificaciones: Sin avisos"> |
+| `en-el-celular` | En el celular | <img src="states/en-el-celular.png" width="160" alt="Notificaciones: En el celular"> |
+| `sin-montos` | En el celular, montos ocultos | <img src="states/sin-montos.png" width="160" alt="Notificaciones: En el celular, montos ocultos"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Notificaciones, modo oscuro">
 
@@ -23,11 +25,12 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | ¡Te llegó plata! | [Detalle de movimiento](../../03-movimientos/detalle-movimiento/) | ↪ link | Income and new-movement notices open that movement. |
-| Vas en el 80 % de tu presupuesto | [Presupuestos y metas](../../06-perfil/presupuestos-y-metas/) | ↪ link | Budget notices (80 % and over) open Presupuestos y metas on that budget. |
+| Te pasaste por $15.400 en Transporte | [Presupuestos y metas](../../06-perfil/presupuestos-y-metas/) | ↪ link | Budget notices (the budget's Avisarme al % and over the limit) open Presupuestos y metas, tab Presupuestos. |
 | Spotify se renueva mañana | [Suscripciones](../../05-estadisticas/suscripciones/) | ↪ link | Renewal notices open the list of detected subscriptions. |
 | Tu resumen semanal está listo | [Estadísticas](../../05-estadisticas/) | ↪ link | Opens Estadísticas with the period Semana selected (last full week). |
 | Gmail se desconectó | [Cuentas y fuentes](../../06-perfil/cuentas-y-fuentes/) | ↪ link | Sync problems open Cuentas y fuentes in its fuente-con-error state, with Reconectar Gmail. |
-| Paga tu RappiCard (aviso) | [Tarjeta de crédito](../tarjeta/) | ↪ link | Card-payment notices (3 days before the due date) open the card. Not in this mockup. |
-| Préstamo con fecha (aviso) | [Detalle de préstamo](../prestamos/detalle-prestamo/) | ↪ link | Loan reminders (only for loans with a date) open that loan. Not in this mockup. |
+| Paga tu RappiCard / Hoy es el corte | [Tarjeta de crédito](../tarjeta/) | ↪ link | Card-payment (3 days before the due date, 9:00 a. m.) and cut-off (that day, 9:00 a. m.) notices open the card. Shown in en-el-celular. |
+| ¿Ya te pagó tu hermano? | [Detalle de préstamo](../prestamos/detalle-prestamo/) | ↪ link | Loan reminders (open loans with a Recordarme day, at 9:00 a. m. that day and on each repetition) open that loan. |
 | Ajustes (engranaje) | [Notificaciones](../../06-perfil/preferencias-notificaciones/) | ↪ link |  |
+| Elegir qué avisos recibo | [Notificaciones](../../06-perfil/preferencias-notificaciones/) | ↪ link | From the empty state. |
 | Volver | Back to the previous screen | ← back |  |

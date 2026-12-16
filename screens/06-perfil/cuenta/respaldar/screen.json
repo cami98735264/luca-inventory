@@ -1,6 +1,6 @@
 {
   "title": "Respaldar con una cuenta",
-  "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2).",
+  "summary": "Moves an offline user to an account: pick an OAuth provider, upload an encrypted copy of local data, confirm. On Android v1 (decision A3) only Google and Microsoft are offered. After the first backup, Luca offers the recovery code (decision A2). Decision 0014: a new Luca account is created only after the privacy-policy checkbox (consentimiento; Ley 1581). If the account already has a backup, pedir-codigo asks the recovery code and merges this phone's data with it. error keeps what was uploaded (the next try continues); no-disponible when this build has no API address (buttons disabled, P10).",
   "states": [
     {
       "id": "default",
@@ -13,13 +13,29 @@
     {
       "id": "listo",
       "label": "Respaldado"
+    },
+    {
+      "id": "consentimiento",
+      "label": "Crear cuenta: aceptar la política"
+    },
+    {
+      "id": "pedir-codigo",
+      "label": "La cuenta ya tiene una copia"
+    },
+    {
+      "id": "error",
+      "label": "No se pudo respaldar"
+    },
+    {
+      "id": "no-disponible",
+      "label": "Cuentas todavía no disponibles"
     }
   ],
   "ctas": [
     {
       "label": "Continuar con Google / Apple / Microsoft",
       "to": "system:oauth",
-      "note": "System OAuth, then subiendo."
+      "note": "System OAuth (ID token) → POST /v1/session. No account yet → consentimiento; account with a backup → pedir-codigo (unless this phone already has the key); else subiendo."
     },
     {
       "label": "Volver",
@@ -34,6 +50,31 @@
       "label": "Más tarde",
       "to": "06-perfil",
       "note": "Tu cuenta keeps a reminder row."
+    },
+    {
+      "label": "Crear mi cuenta",
+      "to": "self",
+      "note": "From consentimiento, enabled only after ticking the checkbox; sends the policy version with the sign-in → subiendo."
+    },
+    {
+      "label": "Política de privacidad",
+      "to": "system:web",
+      "note": "Opens the policy from the consent sheet."
+    },
+    {
+      "label": "Juntar y respaldar",
+      "to": "self",
+      "note": "From pedir-codigo: opens the backup with the code, then pulls, merges and pushes → subiendo. A wrong code shows the error under the field (as elegir-cuenta#codigo-incorrecto)."
+    },
+    {
+      "label": "No tengo el código",
+      "to": "01-bienvenida/elegir-cuenta",
+      "note": "Same sheet as elegir-cuenta#sin-codigo."
+    },
+    {
+      "label": "Reintentar",
+      "to": "self",
+      "note": "From error → subiendo, continuing where it stopped."
     }
   ],
   "render": {

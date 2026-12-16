@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Movimientos](../) › **Detalle de movimiento**
 
-> One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003).
+> One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003). A credit-card purchase has a Cuotas row (decision 0012): the purchase counts in full on its date; choosing cuotas only changes how the bank bills it.
 
 - **Screen id:** `03-movimientos/detalle-movimiento`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -19,6 +19,10 @@
 | `confirmar-pago-tarjeta` | Primer pago: ¿es tu tarjeta? | <img src="states/confirmar-pago-tarjeta.png" width="160" alt="Detalle de movimiento: Primer pago: ¿es tu tarjeta?"> |
 | `elegir-categoria` | Elegir categoría | <img src="states/elegir-categoria.png" width="160" alt="Detalle de movimiento: Elegir categoría"> |
 | `categoria-cambiada` | Categoría cambiada: Luca recordará | <img src="states/categoria-cambiada.png" width="160" alt="Detalle de movimiento: Categoría cambiada: Luca recordará"> |
+| `compra-tarjeta` | Compra con tarjeta (una cuota) | <img src="states/compra-tarjeta.png" width="160" alt="Detalle de movimiento: Compra con tarjeta (una cuota)"> |
+| `elegir-cuotas` | ¿A cuántas cuotas? | <img src="states/elegir-cuotas.png" width="160" alt="Detalle de movimiento: ¿A cuántas cuotas?"> |
+| `cuotas-otra` | Otra cantidad de cuotas | <img src="states/cuotas-otra.png" width="160" alt="Detalle de movimiento: Otra cantidad de cuotas"> |
+| `compra-a-cuotas` | Compra a cuotas | <img src="states/compra-a-cuotas.png" width="160" alt="Detalle de movimiento: Compra a cuotas"> |
 
 **Dark mode** (first state): <img src="states/gasto@dark.png" width="160" alt="Detalle de movimiento, modo oscuro">
 
@@ -37,6 +41,10 @@
 | Ver mi tarjeta | [Tarjeta de crédito](../../02-inicio/tarjeta/) | ↪ link | From pago-tarjeta. |
 | Sí, es mi tarjeta | Changes state on this same screen | ↻ state | Shows pago-tarjeta. Creates the card account; later payments to the same payee match automatically (undo from the movement). |
 | No, es un gasto | Changes state on this same screen | ↻ state | Keeps it as an expense on Lulo Bank and asks for a category. |
+| Cuotas | Changes state on this same screen | ↻ state | Only on an expense whose account is a credit card. Shows elegir-cuotas (sheet ¿A cuántas cuotas?, current value selected). |
+| Una sola / 2 / 3 / 6 / 12 / 24 / 36 | Changes state on this same screen | ↻ state | Applies at once, closes the sheet and shows compra-a-cuotas with the toast "Compra a {N} cuotas · Deshacer" (8 s); Una sola removes the plan with "Compra de una sola cuota · Deshacer". The helper shows {N} cuotas de {monto ÷ N}, sin intereses, and updates with the selection. A plan a statement created can be changed the same way; the user's choice is kept over later statements (P12). |
+| Otra | Changes state on this same screen | ↻ state | Shows cuotas-otra: a number field (2–48, number pad) with Guardar; outside the range: "Escribe un número entre 2 y 48" under the field and Guardar disabled with that reason. |
+| Deshacer (cuotas) | Changes state on this same screen | ↻ state | Restores the previous plan (or none). Shows compra-tarjeta when there was none. |
 
 ## Child screens
 

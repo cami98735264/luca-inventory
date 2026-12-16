@@ -1,0 +1,26 @@
+# 0013. Notifications are local: derived on the phone, scheduled by the phone
+
+- **Status:** Recorded 2026-12-16 while building Notificaciones (implements [0010](0010-ux-audit-owner-decisions.md) §8 within [0004](0004-app-architecture.md)'s "money data stays on the phone"); owner review pending, nothing in it needs a new account or permission.
+- **Affects:** `02-inicio/notificaciones` (states default, vacio, en-el-celular, sin-montos), `06-perfil/preferencias-notificaciones` (default, bloqueadas), `02-inicio` (bell dot, tip rule), `06-perfil/presupuestos-y-metas/nuevo-presupuesto` (*Avisarme al 80 %* helper), the data model, [Google Play permissions](../launch/google-play-permissions.md), `luca-app` (`@luca/db` notices.ts and tips.ts, `apps/mobile/src/notifications/local.ts`).
+- **Principles:** [UX principles](../design/ux-principles.md) P4 (honest states: the permission-off banner), P7 (never invent: a card with unknown debt says so), P8 (offline first), P12 (every notice opens its screen).
+
+## Context
+Budgets have *Avisarme al 80 %*, cards have cut-off and due days, loans have *Recordarme*, and Notificaciones was designed as an inbox, but nothing produced a notice. Luca has no server that sees money data (decision 0004, the backup is end-to-end encrypted), so a push service can't know that a budget passed 80 %.
+
+## Decision
+1. **Every notice is derived on the phone from the data it already has.** Kinds built now: budget past its *Avisarme al* % (once per budget and period), budget over its limit (once per period; if both thresholds pass before Luca notices, only this one), card payment (9:00 a. m., 3 days before the due day, not when the card owes nothing; "Agrega lo que debes…" when the debt is unknown), card cut-off (9:00 a. m. that day), loan reminder (9:00 a. m. on the *Recordarme* day and each repetition, open loans that still owe). Copy: [notificaciones/screen.json](../../screens/02-inicio/notificaciones/screen.json).
+2. **The phone schedules them (local notifications, no push server).** Budget notices go out when Luca sees the movement that crossed the line (at start, after every write such as an alert being read, and when the app comes back to the foreground). Date notices are scheduled ahead with the phone's alarm service (Android keeps them across reboots: `RECEIVE_BOOT_COMPLETED`, added by expo-notifications), best effort, **no exact-alarm permission** (`SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` not requested): a reminder may arrive a few minutes late. Android 13+ asks for `POST_NOTIFICATIONS` the first time a notice type or budget alert is turned on, never at app start.
+3. **Idempotent by construction.** Each notice has a stable id (`budget_over:<budget>:<period start>`, `card_due:<card>:<due day>`, `loan:<loan>:<day>` …). The inbox stores each id once; scheduled phone notifications use the same id, are replaced only when their text changed (debt changed, Ocultar montos toggled) and cancelled when no longer due or switched off. App starts never duplicate a notice.
+4. **The inbox and the scheduling state are device-local**: table `notice` (id, kind, at, data) and setting `notice.seen_at` are never synced; each phone derives its own notices from the synced data. **The switches follow the user**: settings `notify.pref.<budgets|cards|loans|tips>` and hidden tips `tip.*` join the sync allowlist. A switched-off type is neither sent nor listed; notices older than 30 days leave the inbox (rows are deleted after 60).
+5. **Ocultar montos covers the lock screen.** With it on, phone notifications carry no figures at all ("Te pasaste de tu presupuesto de Transporte · Toca para verlo en Luca."); inside Luca the inbox masks amounts as everywhere else ($ •••••).
+6. **Inicio tips are local too** (tip rule in [02-inicio/screen.json](../../screens/02-inicio/screen.json)): one type so far, a category whose spending this week is ≥ $50.000 and at least twice last week; hidden per tip (type + category + week) or per type, with Deshacer; *Ponerme un límite* opens Nuevo presupuesto with the category, or *Cambiar mi límite* when it already has a budget.
+
+## Consequences
+- No server, account or network is needed for any notice; they work offline and in offline mode.
+- A budget notice can't fire while Luca's process is not running: it goes out the next time Luca runs (the Android alert readers queue movements in the background, but the budget check runs in the app). A background task is a later option.
+- Notice types designed but not built yet (each movement, money in, subscription renewal, weekly summary, sync problems) are not listed in Perfil → Notificaciones until they exist.
+- Erasing all data also removes the inbox (the wipe reads every table); scheduled phone notifications are cancelled on the next pass.
+
+## Implementation status (luca-app, 2026-12-16)
+- **Built:** inbox `app/notificaciones.tsx`, Perfil → Notificaciones `app/preferencias-notificaciones.tsx` (Presupuestos, Tarjetas, Préstamos, Consejos, Consejos que ocultaste; banner when Android has them off), bell with unread dot and tip on Inicio, Ponerme un límite prefill, Nuevo presupuesto's final helper copy, `@luca/db` notices.ts/tips.ts (+ migration `notice`), `apps/mobile/src/notifications/local.ts`.
+- **Not built:** the other notice types (see Consequences); the weekly-summary time picker (audit D-B-52).

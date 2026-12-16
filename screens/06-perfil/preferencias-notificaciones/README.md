@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Notificaciones**
 
-> Which notices Luca sends. Sync problems are always on because they affect data completeness.
+> Which notices Luca sends (decision 0013). Each switch applies at once (no Guardar) and turns its type off both on the phone and in the Notificaciones inbox. Sync problems are always on because they affect data completeness. Presupuestos follows each budget's own Avisarme al % (D-B-52) plus a notice when you pass the limit; Tarjetas sends one notice 3 days before the due day and one on the cut-off day (9:00 a. m.), only for cards with those days set; Préstamos sends one on the date given to each open loan. Defaults: Cada movimiento nuevo off, everything else on. The switches follow the user to another phone with the backup; what was already sent stays on this phone. When Android has Luca's notifications turned off (Android 13+ permission denied, or blocked in system settings), state bloqueadas shows a warning banner and *Activar en el celular*: it asks for the permission if Android still allows asking, otherwise opens Luca's notification settings; the switches still work and the inbox keeps filling (D-B-51). Turning a type on while the permission was never asked asks for it right then. Switches are focusable (role switch, aria-checked).
 
 - **Screen id:** `06-perfil/preferencias-notificaciones`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Preferencias | <img src="states/default.png" width="160" alt="Notificaciones: Preferencias"> |
+| `bloqueadas` | Apagadas en el celular | <img src="states/bloqueadas.png" width="160" alt="Notificaciones: Apagadas en el celular"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Notificaciones, modo oscuro">
 
@@ -21,6 +22,7 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Interruptores | Changes state on this same screen | ↻ state |  |
+| Interruptores | Changes state on this same screen | ↻ state | Apply at once; a switch turned on while Android never asked for the permission asks for it. |
+| Activar en el celular | `system:android-settings` | ⚙ system | State bloqueadas: Android's permission dialog if it can still ask, else Luca's notification settings. Coming back with the permission granted removes the banner. |
 | Volver | Back to the previous screen | ← back |  |
 | Mostrar otra vez | Changes state on this same screen | ↻ state | Brings back a tip type hidden with No mostrar este tipo on Inicio (decision 0010 §7); the row disappears when no type is hidden. The Consejos switch turns every tip off. |

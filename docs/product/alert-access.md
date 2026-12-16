@@ -52,7 +52,7 @@
 
 - iOS doesn't let third-party apps read SMS, other apps' notifications or the Mail app. On iPhone, Luca relies on:
   1. **Email** (recommended row).
-  2. **Statement import** from PDF, Excel or CSV. Screen: [`importar-extracto`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/), including password-protected PDFs (Colombian banks often use the cédula). The copy says it's the file's password, used once and never stored.
+  2. **Statement import** from PDF, Excel or CSV (the app reads the balance of a PDF for now: `importar-extracto#elegir-saldo`, decision 0008). Screen: [`importar-extracto`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/importar-extracto/), including password-protected PDFs (Colombian banks often use the cédula). The copy says it's the file's password, used once and never stored.
   3. **Bank SMS through Apple Shortcuts** (personal automation, "Message" trigger filtered by the bank's sender, "Run immediately", passing the text to a Luca App Intent). Screen: [`atajo-iphone`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone/).
 - ⚠️ **The Shortcuts route needs a technical spike before it's promised.** Confirm on current iOS that the Message trigger runs without asking each time, that the App Intent receives the message text, and that it holds up in App Review. If it fails, drop the row; email and import still cover the iPhone.
 

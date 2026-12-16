@@ -1,6 +1,6 @@
 # 0001 · Loans between people
 
-- **Status:** Accepted by the owner on 2026-12-14. Applied to the screens, DESIGN.md and docs.
+- **Status:** Accepted by the owner on 2026-12-14. Applied to the screens, DESIGN.md and docs. Fiado, *Recordarme* and abonos without an open loan settled while designing on 2026-12-16 (below).
 - **Raised by:** [expert review round 1](../research/expert-review-round-1.md), finding #6
 - **Affects:** data model, voice parsing, Inicio, Movimientos, Estadísticas, budgets
 
@@ -48,10 +48,10 @@ Add **Préstamo** as its own movement type, alongside *Gasto*, *Ingreso* and *Tr
 ## Data model
 
 ```
-loan(id, direction: lent|borrowed, counterparty_name, principal_cents,
-     opened_at, due_on?, status: open|closed|forgiven, note?)
+loan(id, direction: lent|borrowed, kind: money|fiado|earlier, counterparty_name, principal_cents,
+     opened_at, due_on?, remind_every?: week|month, status: open|closed|forgiven, sender_alias?, note?)
 movement.type ∈ {expense, income, transfer, loan, loan_repayment}
-movement.loan_id → loan.id   (for type loan and loan_repayment)
+movement.loan_id → loan.id   (loan and loan_repayment; also the forgiven rest and a fiado's purchase, both expense)
 outstanding = principal − Σ repayments   (derived, never stored)
 ```
 
@@ -59,7 +59,17 @@ outstanding = principal − Σ repayments   (derived, never stored)
 
 Keep *Préstamos* as an expense category. It's simpler, but it distorts every total, budget and chart, and it's the main source of the finding. **Not recommended.**
 
+## Details settled while designing (2026-12-16)
+
+- **Fiado** (buying on credit at the tienda, decision 0010 *Fiado*): a `loan` with `direction = borrowed`, `kind = fiado`, and **no `loan` movement** (no money arrived). The purchase is one *Gasto* in the chosen category (*¿Qué te fiaron?*), dated the day of the fiado and tied to the loan (`loan_id`), so it counts as spending once but moves no account balance (it sits on Efectivo only because a movement needs an account). Paying it is a normal abono (`loan_repayment`) out of an account: money leaves, nothing is counted as spending again. Shown in Préstamos under *Debes* as "Fiado · 8 dic" with a store icon; detail `detalle-prestamo#fiado` (Te fiaron, Qué fue, Abonos, Recordarme; no *Ya no me lo va a pagar*). Editing changes the purchase too (person, amount, date, category; never an account or the direction). *Eliminar* (`#eliminar-fiado`) deletes the purchase and turns each abono into a plain *Gasto* in the fiado's category on the day it was paid, so spending moves to when the money really left.
+- **Loans from before Luca** (`kind = earlier`): "le debo 50 mil a mi tía" in Cuéntale, or *Le presté / Me prestó antes de usar Luca* for an abono with no open loan. No own movement, so no balance changes; only its abonos move money. Reads "antes de Luca" instead of a date.
+- **Recordarme** (`#recordarme`, `#con-recordatorio`, `#editar-recordatorio`): one local day per loan (`due_on`, "YYYY-MM-DD") and an optional repeat (`remind_every`: week | month, until nothing is owed); quick chips *En una semana / En 15 días / En un mes*, a month calendar (from today on), *Repetir* (Solo una vez / Cada semana / Cada mes), *Quitar recordatorio*, Deshacer on both. Only open loans with something owed remind; a one-time day that passed reads "Venció el {día}" until changed. Luca notifies only the user, at 9:00 a. m. local; the copy is in voice-and-tone (*Loan reminder*). The data API is `@luca/db` `loanReminders(db, now, { days })` (due + upcoming, soonest first, with `fireAt`, title/body/bodyHidden and route); scheduling the phone notification belongs to Notificaciones (decision 0013).
+- **Date picker** (`detalle-prestamo#elegir-fecha`, `agregar-movimiento#elegir-fecha`): one sheet for every *Fecha* — chips *Hoy / Ayer*, month grid Monday first, out-of-range days disabled ("no disponible" for screen readers): an abono from the loan's day to today; a movement, a loan or a fiado up to today.
+- **Cuéntale** (`04-cuentale/revision#fiado-y-abono`): "Quedé debiendo 15 mil en la tienda" is a fiado draft (no account; category from the words, e.g. tienda → Mercado, else *¿Qué te fiaron?*). An abono whose person has no open loan in that direction asks *¿De cuál es este abono?*: one chip per open loan, *Le presté / Me prestó antes de usar Luca* (saved as a loan from before, closed by that abono), or *No era un abono* (plain Ingreso / Gasto; its category is then chosen on the card).
+- **Still not defined:** forgiving a debt the user owes (proposal unchanged: *Ya no tengo que pagarlo* → the rest becomes Otros ingresos); a fiado that charged interest.
+
 ## Implementation status (luca-app, 2026-12-15, milestone 5)
 - **Built:** Préstamos list (Te deben / Debes, empty state, delete with Deshacer) and Detalle de préstamo (progress, Registrar abono with Deshacer, *Ya no me lo va a pagar* → expense in Otros for what's left, Editar, Eliminar with the consequences listed), repayment suggestions when an incoming movement names the person. Loan and abono rows in Movimientos open the loan. Tested on the emulator (lend $50.000, abono $20.000 → "Juan te debe $30.000", delete + undo).
-- **Not built:** *Recordarme · Poner fecha* (no date picker or reminders yet), Fiado.
+- **Built 2026-12-16 (migration 0010 `loan_fiado_reminder`: `loan.kind`, `loan.remind_every`):** Fiado (Agregar movimiento → Me prestaron → Algo fiado, Cuéntale "quedé debiendo…", detail state fiado, edit, delete), loans from before Luca, Recordarme (sheet, row, Préstamos line, `loanReminders` for Notificaciones), the DatePicker in Registrar/Editar abono, Editar préstamo and Agregar movimiento, and *¿De cuál es este abono?* in Cuéntale. The phone notification itself is scheduled by Notificaciones (decision 0013).
+- **Not built yet:** a fiado's purchase can still be edited or deleted on its own from Movimientos (amount/account), which would no longer match the debt; Movimientos lists it as a Gasto without a *Debes* tag.
 - **Design gaps M5-1…M5-5 designed (2026-12-15), app to follow:** closed loans (`detalle-prestamo#pagado`, `#pasado-a-gasto` with *Volver a abrir el préstamo*, Préstamos `#con-cerrados`), the *Registrar abono* sheet with a date and what would be left (`#registrar-abono`, `#abono-de-mas`, `#abono-registrado`), the *Abonos* list with *Editar abono* / *Eliminar abono* / *No era un abono* (`#editar-abono`, `#abono-eliminado`), *Me prestaron* copy (`#me-prestaron`), and *Nombre en tus alertas* (`#vincular-remitente`). Copy changes are listed in the audit (*Copy the app must adopt*). Forgiving a debt the user owes is still not defined (proposal: *Ya no tengo que pagarlo* → the rest becomes Otros ingresos).
