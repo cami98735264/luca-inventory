@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luca · Inteligencia artificial</title>
-<meta name="luca-screen-height" content="1000">
+<meta name="luca-screen-height" content="1180">
 <!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
      #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,112 @@
   <div class="bottom-bar">
     <button class="btn btn-text">¿Qué significa esto?</button>
   </div>
-</section><section class="screen " data-state="asistente" aria-label="Asistente para sumar una IA">
+</section><section class="screen " data-state="con-clave" aria-label="Con tu propia clave">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:120px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-title">Inteligencia artificial</span><span style="width:34px"></span></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">Cómo te entiende Luca</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Luca entiende lo que escribes con su propio lector, sin IA y sin internet. Si quieres, puedes sumarle una IA para las frases que no entienda.</p>
+
+    <p class="group-title">En uso</p>
+    <div class="opt on">
+      <div class="ic"><i data-lucide="scan-text"></i></div>
+      <div class="grow"><p class="t-title">Lector de Luca + OpenRouter <span class="badge-rec">En uso</span></p>
+        <div class="facts"><span><i data-lucide="scan-text"></i>Primero lee el lector de Luca. Solo si algo le falta, enviamos tu mensaje a OpenRouter (gpt-4o-mini).</span></div></div>
+    </div>
+
+    <p class="group-title">Mejóralo con IA (opcional)</p>
+      <div class="opt" aria-disabled="true">
+        <div class="ic"><i data-lucide="smartphone"></i></div>
+        <div class="grow"><p class="t-title">En tu celular <span class="tag">Todavía no disponible</span></p>
+          <div class="facts"><span><i data-lucide="clock"></i>Primero tenemos que probar que funcione rápido en celulares comunes.</span><span><i data-lucide="mic"></i>Con ella también podrás hablarle a Luca</span></div></div>
+      </div>
+      <div class="opt" aria-disabled="true">
+        <div class="ic"><i data-lucide="cloud"></i></div>
+        <div class="grow"><p class="t-title">Gratis en la nube <span class="tag">Todavía no disponible</span></p>
+          <div class="facts"><span><i data-lucide="clock"></i>Aún estamos preparando el servicio gratuito.</span></div></div>
+      </div>
+      <div class="opt" role="button" tabindex="0">
+        <div class="ic"><i data-lucide="key-round"></i></div>
+        <div class="grow"><p class="t-title">Tu propia clave <span class="badge-rec">Conectada</span></p>
+          <div class="facts"><span><i data-lucide="settings-2"></i>OpenRouter · gpt-4o-mini. Toca para cambiar el proveedor, el modelo o la clave.</span></div></div>
+        <span class="end" style="color:var(--color-ink-muted)"><i data-lucide="chevron-right"></i></span>
+      </div><p class="group-title">Tu clave</p><div class="menu"><div class="mi"><div class="grow"><p class="t-label-lg" style="font-weight:700">Permiso para usar OpenRouter</p><p class="t-body-sm muted">Aceptado el 14 dic</p></div><span class="end"><button class="link" style="min-height:44px">Retirar</button></span></div><div class="mi"><div class="grow"><p class="t-label-lg" style="font-weight:700;color:var(--color-error)">Dejar de usar tu clave</p><p class="t-body-sm muted">La borramos de este celular</p></div></div></div><p class="t-body-sm muted" style="margin:8px 4px 0">La IA descargada en tu celular se borra desde En tu celular.</p>
+  </div>
+  <div class="bottom-bar">
+    <button class="btn btn-text">¿Qué significa esto?</button>
+  </div>
+</section><section class="screen " data-state="permiso-retirado" aria-label="Permiso retirado">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:120px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-title">Inteligencia artificial</span><span style="width:34px"></span></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">Cómo te entiende Luca</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Luca entiende lo que escribes con su propio lector, sin IA y sin internet. Si quieres, puedes sumarle una IA para las frases que no entienda.</p>
+
+    <p class="group-title">En uso</p>
+    <div class="opt on">
+      <div class="ic"><i data-lucide="scan-text"></i></div>
+      <div class="grow"><p class="t-title">Lector de Luca + OpenRouter <span class="badge-rec">En uso</span></p>
+        <div class="facts"><span><i data-lucide="scan-text"></i>Primero lee el lector de Luca. Solo si algo le falta, enviamos tu mensaje a OpenRouter (gpt-4o-mini).</span></div></div>
+    </div>
+
+    <p class="group-title">Mejóralo con IA (opcional)</p>
+      <div class="opt" aria-disabled="true">
+        <div class="ic"><i data-lucide="smartphone"></i></div>
+        <div class="grow"><p class="t-title">En tu celular <span class="tag">Todavía no disponible</span></p>
+          <div class="facts"><span><i data-lucide="clock"></i>Primero tenemos que probar que funcione rápido en celulares comunes.</span><span><i data-lucide="mic"></i>Con ella también podrás hablarle a Luca</span></div></div>
+      </div>
+      <div class="opt" aria-disabled="true">
+        <div class="ic"><i data-lucide="cloud"></i></div>
+        <div class="grow"><p class="t-title">Gratis en la nube <span class="tag">Todavía no disponible</span></p>
+          <div class="facts"><span><i data-lucide="clock"></i>Aún estamos preparando el servicio gratuito.</span></div></div>
+      </div>
+      <div class="opt" role="button" tabindex="0">
+        <div class="ic"><i data-lucide="key-round"></i></div>
+        <div class="grow"><p class="t-title">Tu propia clave <span class="badge-rec">Conectada</span></p>
+          <div class="facts"><span><i data-lucide="settings-2"></i>OpenRouter · gpt-4o-mini. Toca para cambiar el proveedor, el modelo o la clave.</span></div></div>
+        <span class="end" style="color:var(--color-ink-muted)"><i data-lucide="chevron-right"></i></span>
+      </div><p class="group-title">Tu clave</p><div class="menu"><div class="mi"><div class="grow"><p class="t-label-lg" style="font-weight:700">Permiso para usar OpenRouter</p><p class="t-body-sm muted">Sin permiso: te lo pediremos antes de enviar algo</p></div><span class="end"><button class="link" style="min-height:44px">Dar permiso</button></span></div><div class="mi"><div class="grow"><p class="t-label-lg" style="font-weight:700;color:var(--color-error)">Dejar de usar tu clave</p><p class="t-body-sm muted">La borramos de este celular</p></div></div></div><p class="t-body-sm muted" style="margin:8px 4px 0">La IA descargada en tu celular se borra desde En tu celular.</p>
+  </div>
+  <div class="bottom-bar">
+    <button class="btn btn-text">¿Qué significa esto?</button>
+  </div>
+<div class="toast" style="bottom:96px"><i data-lucide="check"></i>Retiraste el permiso. No enviaremos nada a OpenRouter sin preguntarte.</div></section><section class="screen " data-state="quitar-clave" aria-label="Quitar tu clave">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:120px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-title">Inteligencia artificial</span><span style="width:34px"></span></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">Cómo te entiende Luca</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Luca entiende lo que escribes con su propio lector, sin IA y sin internet. Si quieres, puedes sumarle una IA para las frases que no entienda.</p>
+
+    <p class="group-title">En uso</p>
+    <div class="opt on">
+      <div class="ic"><i data-lucide="scan-text"></i></div>
+      <div class="grow"><p class="t-title">Lector de Luca + OpenRouter <span class="badge-rec">En uso</span></p>
+        <div class="facts"><span><i data-lucide="scan-text"></i>Primero lee el lector de Luca. Solo si algo le falta, enviamos tu mensaje a OpenRouter (gpt-4o-mini).</span></div></div>
+    </div>
+
+    <p class="group-title">Mejóralo con IA (opcional)</p>
+      <div class="opt" aria-disabled="true">
+        <div class="ic"><i data-lucide="smartphone"></i></div>
+        <div class="grow"><p class="t-title">En tu celular <span class="tag">Todavía no disponible</span></p>
+          <div class="facts"><span><i data-lucide="clock"></i>Primero tenemos que probar que funcione rápido en celulares comunes.</span><span><i data-lucide="mic"></i>Con ella también podrás hablarle a Luca</span></div></div>
+      </div>
+      <div class="opt" aria-disabled="true">
+        <div class="ic"><i data-lucide="cloud"></i></div>
+        <div class="grow"><p class="t-title">Gratis en la nube <span class="tag">Todavía no disponible</span></p>
+          <div class="facts"><span><i data-lucide="clock"></i>Aún estamos preparando el servicio gratuito.</span></div></div>
+      </div>
+      <div class="opt" role="button" tabindex="0">
+        <div class="ic"><i data-lucide="key-round"></i></div>
+        <div class="grow"><p class="t-title">Tu propia clave <span class="badge-rec">Conectada</span></p>
+          <div class="facts"><span><i data-lucide="settings-2"></i>OpenRouter · gpt-4o-mini. Toca para cambiar el proveedor, el modelo o la clave.</span></div></div>
+        <span class="end" style="color:var(--color-ink-muted)"><i data-lucide="chevron-right"></i></span>
+      </div><p class="group-title">Tu clave</p><div class="menu"><div class="mi"><div class="grow"><p class="t-label-lg" style="font-weight:700">Permiso para usar OpenRouter</p><p class="t-body-sm muted">Aceptado el 14 dic</p></div><span class="end"><button class="link" style="min-height:44px">Retirar</button></span></div><div class="mi"><div class="grow"><p class="t-label-lg" style="font-weight:700;color:var(--color-error)">Dejar de usar tu clave</p><p class="t-body-sm muted">La borramos de este celular</p></div></div></div><p class="t-body-sm muted" style="margin:8px 4px 0">La IA descargada en tu celular se borra desde En tu celular.</p>
+  </div>
+  <div class="bottom-bar">
+    <button class="btn btn-text">¿Qué significa esto?</button>
+  </div>
+<div class="scrim"></div><div class="sheet"><div class="grab"></div><h2 class="t-headline-md">¿Dejar de usar tu clave?</h2><p class="t-body-md muted mt8">Borramos tu clave de OpenRouter de este celular. Luca sigue entendiéndote con su lector, sin IA.</p><div class="stack mt24"><button class="btn btn-destructive">Dejar de usarla</button><button class="btn btn-text">Cancelar</button></div></div></section><section class="screen " data-state="asistente" aria-label="Asistente para sumar una IA">
   <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
   <div class="content" style="padding-bottom:150px">
     <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Cerrar" style="background:none;margin-left:-10px"><i data-lucide="x"></i></button><span class="t-body-sm muted">Paso 1 de 2</span><span style="width:34px"></span></div>
@@ -84,7 +189,7 @@
   </div>
 </section>
 
-<script type="application/json" id="luca-proto">{"id":"06-perfil/inteligencia-artificial","states":["ajustes","asistente"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../04-cuentale/screen.html?proto#escribiendo"},"ctas":[{"label":"Tu propia clave","to":"06-perfil/inteligencia-artificial/tu-propia-clave","note":"From ajustes (the card) and from asistente (Continuar with it selected). Consent is asked before the first use.","href":"tu-propia-clave/screen.html?proto#conectado"},{"label":"Continuar · En tu celular","to":"06-perfil/inteligencia-artificial/descarga-local","note":"Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test.","href":"descarga-local/screen.html?proto#descargando"},{"label":"Continuar · Gratis en la nube","to":"06-perfil/inteligencia-artificial/consentimiento-nube","note":"Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the free cloud service exists.","href":"consentimiento-nube/screen.html?proto#default"},{"label":"¿Qué significa esto?","to":"system:sheet","note":"Plain-language explainer sheet.","href":null},{"label":"Cerrar / Volver","to":"back","note":"","href":null}],"hotspots":[{"state":"ajustes","match":"Tu propia clave","go":"06-perfil/inteligencia-artificial/tu-propia-clave","href":"tu-propia-clave/screen.html?proto#conectado"},{"state":"asistente","match":"Continuar","go":"06-perfil/inteligencia-artificial/tu-propia-clave","href":"tu-propia-clave/screen.html?proto#conectado"}]}</script>
+<script type="application/json" id="luca-proto">{"id":"06-perfil/inteligencia-artificial","states":["ajustes","con-clave","permiso-retirado","quitar-clave","asistente"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../04-cuentale/screen.html?proto#escribiendo"},"ctas":[{"label":"Tu propia clave","to":"06-perfil/inteligencia-artificial/tu-propia-clave","note":"From ajustes (the card) and from asistente (Continuar with it selected). Consent is asked before the first use.","href":"tu-propia-clave/screen.html?proto#conectado"},{"label":"Continuar · En tu celular","to":"06-perfil/inteligencia-artificial/descarga-local","note":"Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test.","href":"descarga-local/screen.html?proto#descargando"},{"label":"Continuar · Gratis en la nube","to":"06-perfil/inteligencia-artificial/consentimiento-nube","note":"Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the free cloud service exists.","href":"consentimiento-nube/screen.html?proto#default"},{"label":"¿Qué significa esto?","to":"system:sheet","note":"Plain-language explainer sheet.","href":null},{"label":"Cerrar / Volver","to":"back","note":"","href":null},{"label":"Retirar","to":"self","note":"Withdraws the AI consent at once (→ permiso-retirado); reversible with Dar permiso, which asks the consent again.","href":null},{"label":"Dejar de usar tu clave","to":"self","note":"→ quitar-clave; Dejar de usarla deletes the key from the secure store and shows a toast with Deshacer (8 s).","href":null}],"hotspots":[{"state":"ajustes","match":"Tu propia clave","go":"06-perfil/inteligencia-artificial/tu-propia-clave","href":"tu-propia-clave/screen.html?proto#conectado"},{"state":"asistente","match":"Continuar","go":"06-perfil/inteligencia-artificial/tu-propia-clave","href":"tu-propia-clave/screen.html?proto#conectado"}]}</script>
 <script src="../../_kit/kit.js"></script>
 </body>
 </html>

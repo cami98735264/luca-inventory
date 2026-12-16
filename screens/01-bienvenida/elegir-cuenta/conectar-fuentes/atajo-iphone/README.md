@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | `pasos` | Guía de 3 pasos | <img src="states/pasos.png" width="160" alt="SMS en iPhone (Atajos): Guía de 3 pasos"> |
 | `esperando` | Esperando prueba | <img src="states/esperando.png" width="160" alt="SMS en iPhone (Atajos): Esperando prueba"> |
+| `no-llega` | No llega la prueba | <img src="states/no-llega.png" width="160" alt="SMS en iPhone (Atajos): No llega la prueba"> |
 | `listo` | Funcionando | <img src="states/listo.png" width="160" alt="SMS en iPhone (Atajos): Funcionando"> |
 
 **Dark mode** (first state): <img src="states/pasos@dark.png" width="160" alt="SMS en iPhone (Atajos), modo oscuro">
@@ -28,3 +29,4 @@
 | Ya lo hice | Changes state on this same screen | ↻ state | Re-checks; stays in esperando until a test arrives. |
 | Continuar | Back to the previous screen | ← back | Back to Conectar fuentes, SMS row marked Listo. |
 | Hacerlo después | Back to the previous screen | ← back |  |
+| Ver los pasos otra vez | Changes state on this same screen | ↻ state | State no-llega (shown after 2 minutes without the test SMS): back to pasos. The spinner keeps waiting meanwhile. |

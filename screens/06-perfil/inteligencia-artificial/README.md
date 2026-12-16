@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Inteligencia artificial**
 
-> How Luca understands what you tell it (decision 0011). Luca's own reader ("Lector de Luca · sin IA", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show "Todavía no disponible" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap.
+> How Luca understands what you tell it (decision 0011). Luca's own reader ("Lector de Luca · sin IA", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show "Todavía no disponible" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap. With a key saved (con-clave): En uso reads "Lector de Luca + {proveedor}" and a Tu clave group holds the consent (Retirar → permiso-retirado: nothing is sent until the user gives permission again; Dar permiso reopens the consent sheet) and Dejar de usar tu clave (quitar-clave: confirm, then toast "Borramos tu clave. Luca usa solo su lector." with Deshacer, 8 s). This is where Privacidad y datos → Consentimientos de IA leads (audit D-B-46). The downloaded on-phone model is removed in descarga-local#listo → #borrar (audit D-B-47, AI-1).
 
 - **Screen id:** `06-perfil/inteligencia-artificial`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,9 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `ajustes` | Desde Perfil (Lector de Luca en uso) | <img src="states/ajustes.png" width="160" alt="Inteligencia artificial: Desde Perfil (Lector de Luca en uso)"> |
+| `con-clave` | Con tu propia clave | <img src="states/con-clave.png" width="160" alt="Inteligencia artificial: Con tu propia clave"> |
+| `permiso-retirado` | Permiso retirado | <img src="states/permiso-retirado.png" width="160" alt="Inteligencia artificial: Permiso retirado"> |
+| `quitar-clave` | Quitar tu clave | <img src="states/quitar-clave.png" width="160" alt="Inteligencia artificial: Quitar tu clave"> |
 | `asistente` | Asistente para sumar una IA | <img src="states/asistente.png" width="160" alt="Inteligencia artificial: Asistente para sumar una IA"> |
 
 **Dark mode** (first state): <img src="states/ajustes@dark.png" width="160" alt="Inteligencia artificial, modo oscuro">
@@ -27,9 +30,11 @@
 | Continuar · Gratis en la nube | [Consentimiento IA en la nube](consentimiento-nube/) | ⤵ child | Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the free cloud service exists. |
 | ¿Qué significa esto? | `system:sheet` | ⚙ system | Plain-language explainer sheet. |
 | Cerrar / Volver | Back to the previous screen | ← back |  |
+| Retirar | Changes state on this same screen | ↻ state | Withdraws the AI consent at once (→ permiso-retirado); reversible with Dar permiso, which asks the consent again. |
+| Dejar de usar tu clave | Changes state on this same screen | ↻ state | → quitar-clave; Dejar de usarla deletes the key from the secure store and shows a toast with Deshacer (8 s). |
 
 ## Child screens
 
 - [Consentimiento IA en la nube](consentimiento-nube/): Explicit consent before the first cloud use: names the provider, what is sent and what never is, limits, and how to revoke. The provider name is a placeholder.
 - [Descarga de la IA local](descarga-local/): One-time download of the on-device model (decision 0011 "En tu celular"; default Qwen2.5 0.5B, 398 MB), Wi-Fi only by default. The download runs in the app, not tied to this screen: leaving with Seguir usando Luca or back keeps it going while Luca is open, and an interrupted download resumes where it stopped. There is no download-finished notification (audit AI-3): the copy says "La descarga sigue aunque salgas de esta pantalla", never "Te avisamos cuando termine". States: sin-descargar (size + Descargar), sin-espacio (Descargar disabled, the warning says why), descargando (progress, time left, Pausar), esperando-wifi (Wi-Fi only and the phone is on mobile data: it waits and resumes by itself, or the user turns the switch off), en-pausa, error (other error copy in the same alert: "La descarga llegó incompleta. Inténtalo otra vez." when the checksum fails, "No hay espacio suficiente en tu celular. Libera espacio e inténtalo otra vez." when space ran out), listo (with Borrar la IA de este celular, audit AI-1) and borrar (confirm sheet). While the file is checked after the download the progress line reads "revisando el archivo…" and no buttons but Seguir usando Luca show. The same screen opened when the model is already on the phone shows listo.
-- [Tu propia clave](tu-propia-clave/): Advanced option: provider, API key (masked, stored encrypted on the device), connection test, model picker.
+- [Tu propia clave](tu-propia-clave/): Advanced option: provider, API key (masked, stored encrypted on the device), connection test, model picker. In error, Guardar y continuar is disabled with the reason above it ("Primero prueba una clave que funcione") and the model picker is disabled until a test succeeds (audit D-B-50).

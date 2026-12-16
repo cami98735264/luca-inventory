@@ -7,6 +7,10 @@
       "label": "Formulario vacío"
     },
     {
+      "id": "incompleto",
+      "label": "Falta el monto y la categoría"
+    },
+    {
       "id": "con-tarjeta",
       "label": "Gasto con tarjeta, a cuotas"
     },
@@ -25,13 +29,17 @@
     {
       "id": "elegir-fecha",
       "label": "Fecha (calendario)"
+    },
+    {
+      "id": "salir-sin-guardar",
+      "label": "Salir sin guardar"
     }
   ],
   "ctas": [
     {
       "label": "Guardar",
       "to": "back",
-      "note": "Back to where the form was opened. A Préstamo also creates the loan in 02-inicio/prestamos (Te debe / Debes). Disabled until amount (and person for a Préstamo) are filled."
+      "note": "Back to where the form was opened, which shows the toast \"Guardamos {descripción} · {monto}\" with Deshacer for 8 s (03-movimientos#agregado; audit A-36). A Préstamo also creates the loan in 02-inicio/prestamos (Te debe / Debes). Disabled until the form is complete; the line under it names everything missing at once (incompleto: \"Escribe el monto y elige una categoría para guardar\"; for a transfer \"…y elige a qué cuenta\", for a Préstamo \"…y escribe el nombre\"). The keyboard never covers Guardar."
     },
     {
       "label": "Préstamo",
@@ -54,7 +62,8 @@
     },
     {
       "label": "Cerrar",
-      "to": "back"
+      "to": "back",
+      "note": "Leaves at once on an empty form; once an amount, description or person is typed (X or Android back) shows salir-sin-guardar (audit A-37, D-B-08)."
     },
     {
       "label": "Algo fiado",
@@ -126,6 +135,11 @@
       "state": "prestamo-fiado",
       "match": "Plata",
       "go": "state:prestamo-me-prestaron"
+    },
+    {
+      "state": "salir-sin-guardar",
+      "match": "Seguir editando",
+      "go": "state:default"
     }
   ]
 }

@@ -11,6 +11,10 @@
       "label": "Esperando prueba"
     },
     {
+      "id": "no-llega",
+      "label": "No llega la prueba"
+    },
+    {
       "id": "listo",
       "label": "Funcionando"
     }
@@ -39,6 +43,11 @@
     {
       "label": "Hacerlo después",
       "to": "back"
+    },
+    {
+      "label": "Ver los pasos otra vez",
+      "to": "self",
+      "note": "State no-llega (shown after 2 minutes without the test SMS): back to pasos. The spinner keeps waiting meanwhile."
     }
   ],
   "render": {

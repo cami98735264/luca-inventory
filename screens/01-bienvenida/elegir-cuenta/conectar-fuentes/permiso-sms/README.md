@@ -23,5 +23,5 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Permitir | `system:permission-dialog` | ⚙ system | Opens the Android permission dialog; on success returns to Conectar fuentes, on refusal shows denegado. |
-| Ahora no | Back to the previous screen | ← back |  |
+| Ahora no | Back to the previous screen | ← back | Same label in both states (default and denegado). |
 | Abrir ajustes | `system:android-settings` | ⚙ system | From the denegado state. |

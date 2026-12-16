@@ -160,7 +160,7 @@
     {
       "label": "Editar",
       "to": "self",
-      "note": "Pencil in the top bar. Shows editar: direction (Presté / Me prestaron), person, amount, date, account. Changing the amount or account also changes the loan movement and that account's balance; abonos stay."
+      "note": "Pencil in the top bar. Shows editar: direction (Presté / Me prestaron), person, amount, date, account. Changing the amount or account also changes the loan movement and that account's balance; abonos stay. For a fiado the sheet is Editar fiado: ¿Quién te fió?, Monto, ¿Qué te fiaron? (expense category chips) and Fecha (no direction, no account); the purchase follows every change (\"Si cambias el monto o lo que te fiaron, también cambia el gasto de la compra.\")."
     },
     {
       "label": "Guardar cambios",
@@ -199,8 +199,8 @@
     },
     {
       "label": "Qué fue (fiado)",
-      "to": "03-movimientos/detalle-movimiento",
-      "note": "From fiado: opens the Gasto in that category that the fiado created (dated the day of the fiado; it doesn't move any account's balance, the abonos do). Its category can be changed there."
+      "to": "self",
+      "note": "From fiado: shows Editar fiado with ¿Qué te fiaron? (the category of the purchase). The purchase is the Gasto in that category that the fiado created (dated the day of the fiado; it doesn't move any account's balance, the abonos do); it is never edited or deleted on its own, so it always matches the debt (audit L-5): its amount, date and category change only here (Editar fiado) and it goes away only with Eliminar préstamo (eliminar-fiado). In Movimientos it carries the tag Fiado and opens this screen."
     },
     {
       "label": "Eliminar préstamo (fiado)",
@@ -431,6 +431,11 @@
       "state": "fiado",
       "match": "Registrar abono",
       "go": "state:registrar-abono"
+    },
+    {
+      "state": "fiado",
+      "match": "Qué fue",
+      "go": "state:editar"
     }
   ]
 }

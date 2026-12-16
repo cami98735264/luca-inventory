@@ -1,6 +1,6 @@
 {
   "title": "Estadísticas",
-  "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003). Refunds lower spending: they have no category, so the footnote says how much was subtracted and the table lists them as Devoluciones (sum of categories − Devoluciones = total). A period with no spending says so (periodo-vacio), and spending Luca can't categorize yet shows honestly as Sin categoría (mucho-sin-categoria), never spread over other categories.",
+  "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003). Refunds lower spending: they have no category, so the footnote says how much was subtracted and the table lists them as Devoluciones (sum of categories − Devoluciones = total). A period with no spending says so (periodo-vacio), and spending Luca can't categorize yet shows honestly as Sin categoría (mucho-sin-categoria), never spread over other categories. There are no filters here: the Semana / Mes / Año switch is the period (audit D-B-13). Data is on the phone, so there is no loading state. Gasto diario promedio divides by the days that have passed in the current period (\"en 15 días de diciembre\" under the amount), and the previous period by all its days (audit D-B-22).",
   "states": [
     {
       "id": "default",
@@ -69,10 +69,6 @@
       "note": "Previous period. A period with no spending shows periodo-vacio: \"$0\", \"no hubo ingresos ni gastos en {periodo}\", \"No hay gastos en {periodo}.\" and, when the period is before the first movement Luca has, \"Luca tiene tus movimientos desde el {fecha}.\" The next arrow is hidden on the current period."
     },
     {
-      "label": "Filtros",
-      "to": "03-movimientos/filtros"
-    },
-    {
       "label": "Suscripciones",
       "to": "05-estadisticas/suscripciones",
       "note": "The tile opens the list of detected subscriptions ($89.700 · 4 activas), each with No es una suscripción (decision 0010 §9, D-B-24)."
@@ -85,10 +81,25 @@
       "label": "Gasto diario promedio",
       "to": "03-movimientos",
       "note": "Opens Movimientos filtered to Gastos in the selected period (audit D-B-24)."
+    },
+    {
+      "label": "Tampoco incluye N movimientos por revisar · Revisar",
+      "to": "02-inicio/por-revisar",
+      "note": "Only when the period has drafts waiting (decision 0005): they count in no total until answered (audit D-B-23). Movements with Contar en estadísticas off get the same kind of line once that switch exists in the app."
+    },
+    {
+      "label": "Agregar un movimiento",
+      "to": "03-movimientos/agregar-movimiento",
+      "note": "vacio (audit D-B-26)."
+    },
+    {
+      "label": "Conectar fuentes",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "note": "vacio: only while no source is connected."
     }
   ],
   "render": {
-    "height": 1250,
+    "height": 1300,
     "schemes": false
   },
   "prototype": [
@@ -121,6 +132,16 @@
       "state": "tabla",
       "selector": ".kv .r:nth-last-child(-n+2)",
       "go": "03-movimientos#default"
+    },
+    {
+      "state": "default",
+      "match": "Revisar",
+      "go": "02-inicio/por-revisar#default"
+    },
+    {
+      "state": "vacio",
+      "match": "Agregar un movimiento",
+      "go": "03-movimientos/agregar-movimiento#default"
     }
   ]
 }

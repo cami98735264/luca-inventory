@@ -21,9 +21,11 @@
 ## Implementation status (luca-app, 2026-12-16)
 - Built and tested against the Worker running locally (`wrangler dev --local`, dev config with a local ID-token issuer; web export with two browser profiles). Not deployed: deploy needs the owner's Cloudflare login.
 - **Interim, differs from the mockups until Android Block Store exists:** the data key is kept in the phone's secure store only, so *every* new phone asks for the recovery code. The app's copy says "Para abrir tu copia en otro celular vas a necesitar este código" (mockup: "En un celular nuevo de la misma marca, tu copia se abre sola…") and respaldar#listo says "Sin él, tu copia no se abre en otro celular" instead of "por si algún día cambias a un celular de otra marca". Audit M6-1.
-- The account card shows the provider mark and the email read from the ID token on the phone; the 06-perfil mockup's name/avatar card is a plain "Tu cuenta" row with the status line (the server keeps no name or email). Audit M6-2.
+- The account card shows the provider mark and the email read from the ID token on the phone (the server keeps no name or email). The 06-perfil mockup now draws exactly that card ("Tu cuenta", email, backup status; audit M6-2, 2026-12-16).
 - Background: sync runs on app open/foreground/background and every 3 minutes while open; an OS-scheduled background task is not built. Audit M6-3.
-- Eliminar mi cuenta → *Todo* opens Borrar todos mis datos, whose con-cuenta states must delete the account and backup before wiping (`accountService().deleteAccount()`); not wired yet. Audit M6-4.
+- Eliminar mi cuenta → *Todo* opens Borrar todos mis datos, whose con-cuenta states delete the account and backup (`accountService().deleteAccount()`) before wiping the phone; if the server call fails nothing is wiped (`borrar-datos#error`). Built 2026-12-16, audit M6-4; not yet exercised against the local Worker.
+- A backup this phone can't decrypt (`SyncError`, key changed elsewhere) is designed as `cuenta#error-llave` (audit M6-5).
+- *Empezar de cero con esta cuenta* (sin-codigo, also in Respaldar) is enabled only after ticking "Entiendo que mi copia anterior se borra para siempre." (audit D-A-55, 2026-12-16). Signing in to an account with no backup yet follows the new-account path: key, code shown, Conectar fuentes (D-A-56).
 
 ## Open (owner)
 - Whether the recovery code should be mandatory (no *Más tarde*) while Block Store is missing, since without it a lost phone means a lost backup.

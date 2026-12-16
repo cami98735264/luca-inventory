@@ -1,6 +1,6 @@
 {
   "title": "Inicio",
-  "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7). TIP RULE (type \"Cuando un gasto sube frente a la semana pasada\", the only tip type so far): for each expense category (not Sin categoría), compare what it spent this week so far (Monday to today, the Estadísticas numbers) with the whole previous week; a tip appears when this week is at least $50.000 and at least twice last week (last week above $0). Of those, the one with the largest increase is shown: \"Esta semana gastaste {monto} en {categoría}, el doble que la semana pasada.\" (\"el triple\" from 3 times). No tip when none qualifies, when the Consejos switch in Perfil → Notificaciones is off, when this type is hidden, or when this tip (type + category + week) was hidden. If the category already has a budget, the second action reads \"Cambiar mi límite\" and opens that budget's edit form (nuevo-presupuesto#editar).",
+  "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7). TIP RULE (type \"Cuando un gasto sube frente a la semana pasada\", the only tip type so far): for each expense category (not Sin categoría), compare what it spent this week so far (Monday to today, the Estadísticas numbers) with the whole previous week; a tip appears when this week is at least $50.000 and at least twice last week (last week above $0). Of those, the one with the largest increase is shown: \"Esta semana gastaste {monto} en {categoría}, el doble que la semana pasada.\" (\"el triple\" from 3 times). No tip when none qualifies, when the Consejos switch in Perfil → Notificaciones is off, when this type is hidden, or when this tip (type + category + week) was hidden. If the category already has a budget, the second action reads \"Cambiar mi límite\" and opens that budget's edit form (nuevo-presupuesto#editar). Headline figures explain themselves (audit D-A-03): Saldo total and the pill open Cuentas y fuentes, Entró / Salió open Movimientos filtered to this month's Ingresos / Gastos. A scan left running in the background shows its progress, then its review, as a banner above Saldo total (escaneando, escaneo-listo; D-A-01). At 200 % text the tab labels stay (capped at 150 %, up to two lines; D-A-08).",
   "states": [
     {
       "id": "default",
@@ -11,12 +11,24 @@
       "label": "Saldos incompletos y por revisar"
     },
     {
+      "id": "sin-saldos",
+      "label": "Sin saldos todavía"
+    },
+    {
       "id": "vacio",
       "label": "Sin movimientos"
     },
     {
       "id": "error-sincronizacion",
       "label": "Fuente con error"
+    },
+    {
+      "id": "escaneando",
+      "label": "Leyendo tus alertas"
+    },
+    {
+      "id": "escaneo-listo",
+      "label": "Lectura terminada"
     },
     {
       "id": "varias-tarjetas",
@@ -89,6 +101,36 @@
       "note": "Toggle button (aria-pressed). Hides every amount in the app as \"$ •••••\" (sign kept: +, −, ⇄) until tapped again; the choice persists (setting ui.hide_amounts) and is the same switch as Perfil → Apariencia → Ocultar montos (decision 0010 §6, D-A-02). State montos-ocultos."
     },
     {
+      "label": "Saldo total / N cuentas conectadas",
+      "to": "06-perfil/cuentas-y-fuentes",
+      "note": "The total and the pill open Cuentas y fuentes: each account with its balance and where it comes from (audit D-A-03). When some balance is missing the pill reads \"Sin contar N cuentas · Agregar\" or \"Agrega tus saldos para ver tu total\" and opens Tus saldos instead."
+    },
+    {
+      "label": "Entró en diciembre",
+      "to": "03-movimientos",
+      "note": "Opens Movimientos filtered to Ingresos · this month (chips Diciembre 2026 · Ingresos, each clears its filter), audit D-A-03."
+    },
+    {
+      "label": "Salió en diciembre",
+      "to": "03-movimientos",
+      "note": "Opens Movimientos filtered to Gastos · this month, audit D-A-03."
+    },
+    {
+      "label": "Ver (escaneando)",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
+      "note": "State escaneando (audit D-A-01): after Seguir en segundo plano, Inicio shows \"Leyendo tus alertas… {n} movimientos encontrados hasta ahora. Ver\" above Saldo total until the scan ends; Ver goes back to the scan. On a first scan Inicio has no movements yet: the empty card (Conectar una fuente) is hidden while the banner shows."
+    },
+    {
+      "label": "Revisar (escaneo-listo)",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
+      "note": "State escaneo-listo: when the scan ends the banner turns into \"Terminamos de leer tus alertas. {n} movimientos para revisar antes de guardarlos. Revisar\" (same text as the system notification) and stays until the review is opened."
+    },
+    {
+      "label": "Agrega tus saldos para ver tu total",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "State sin-saldos (audit D-A-06): connected, with movements, but no balance given yet (Ahora no in Tus saldos). Saldo total \"—\", the pill opens Tus saldos; Entró / Salió show their real values; cards read \"{tarjeta} · Agrega lo que debes\"."
+    },
+    {
       "label": "Ver todo",
       "to": "03-movimientos"
     },
@@ -99,7 +141,7 @@
     {
       "label": "Reconectar",
       "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
-      "note": "From the error state."
+      "note": "From error-sincronizacion: opens the source (detalle-fuente, state desconectada) whose Reconectar Gmail goes to the Google consent (conectar-correo#antes-de-google), audit D-A-05. The banner appears when a source failed in the last scan (a revoked or expired permission, no connection); the app opens Conecta tu correo directly."
     },
     {
       "label": "Conectar una fuente",
@@ -200,6 +242,41 @@
       "state": "elegir-tarjeta",
       "selector": ".sheet .mi",
       "go": "02-inicio/tarjeta#default"
+    },
+    {
+      "state": "escaneando",
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo#escaneando",
+      "selector": ".alert .alink"
+    },
+    {
+      "state": "escaneo-listo",
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo#default",
+      "selector": ".alert .alink"
+    },
+    {
+      "state": "error-sincronizacion",
+      "go": "06-perfil/cuentas-y-fuentes/detalle-fuente#desconectada",
+      "selector": ".alert .alink"
+    },
+    {
+      "state": "sin-saldos",
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos#default",
+      "selector": ".balance .pill"
+    },
+    {
+      "state": "default",
+      "selector": ".balance .split > div:first-child",
+      "go": "03-movimientos#default"
+    },
+    {
+      "state": "default",
+      "selector": ".balance .split > div:last-child",
+      "go": "03-movimientos#default"
+    },
+    {
+      "state": "default",
+      "selector": ".balance .pill",
+      "go": "06-perfil/cuentas-y-fuentes#default"
     }
   ]
 }

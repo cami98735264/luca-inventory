@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Privacidad y datos](../) › **Borrar todos mis datos**
 
-> Full deletion (this phone, backup and account; reached from Privacidad y datos or Eliminar mi cuenta → Todo) with the complete list of what is deleted (decision 0010 item 18: movements with their alert text, accounts, learned rules, budgets and goals, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions revoked, backup and account), a note that crash reports already sent stay at Sentry until its retention period deletes them, an export reminder, an acknowledgement and a final confirmation. Without a Luca account (states sin-cuenta, borrado-sin-cuenta) everything lives only on this phone, so the list has no backup/account row and the done state says how to remove the SMS and notification permissions.
+> Full deletion (this phone, backup and account; reached from Privacidad y datos or Eliminar mi cuenta → Todo) with the complete list of what is deleted (decision 0010 item 18: movements with their alert text, accounts, learned rules, budgets and goals, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions revoked, backup and account), a note that crash reports already sent stay at Sentry until its retention period deletes them, an export reminder, an acknowledgement and a final confirmation. Without a Luca account (states sin-cuenta, borrado-sin-cuenta) everything lives only on this phone, so the list has no backup/account row and the done state says how to remove the SMS and notification permissions. With an account, Borrar todo first deletes the Luca account and its backup on the server (DELETE /v1/account) and only then wipes this phone; if the server call fails nothing is deleted and error explains it (Intentar otra vez repeats both steps).
 
 - **Screen id:** `06-perfil/privacidad-y-datos/borrar-datos`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | `confirmar` | Confirmar | <img src="states/confirmar.png" width="160" alt="Borrar todos mis datos: Confirmar"> |
 | `borrado` | Borrado | <img src="states/borrado.png" width="160" alt="Borrar todos mis datos: Borrado"> |
+| `error` | No se pudo borrar la cuenta | <img src="states/error.png" width="160" alt="Borrar todos mis datos: No se pudo borrar la cuenta"> |
 | `sin-cuenta` | Confirmar, sin cuenta | <img src="states/sin-cuenta.png" width="160" alt="Borrar todos mis datos: Confirmar, sin cuenta"> |
 | `borrado-sin-cuenta` | Borrado, sin cuenta | <img src="states/borrado-sin-cuenta.png" width="160" alt="Borrar todos mis datos: Borrado, sin cuenta"> |
 
@@ -29,5 +30,5 @@
 | Salir | [Bienvenida](../../../01-bienvenida/) | ↪ link | The app returns to its first-run state. |
 | Cancelar | Back to the previous screen | ← back |  |
 | Entiendo que no se puede deshacer. | Changes state on this same screen | ↻ state | Checkbox, unticked when the screen opens; Borrar todo stays disabled until it is ticked (principle P2). |
-| Borrar todo (sin-cuenta) | Changes state on this same screen | ↻ state | Without a Luca account: deletes every row of the phone database (then VACUUM and a new database key), the secure-store items (document number, AI key, Outlook token), the downloaded AI model, the alerts queued by the SMS/notification readers, revokes Luca's Google access, and resets Apariencia. Shows borrado-sin-cuenta. Descargar mis datos appears only once export exists. |
+| Borrar todo (sin-cuenta) | Changes state on this same screen | ↻ state | Without a Luca account: deletes every row of the phone database (then VACUUM and a new database key), the secure-store items (document number, AI key, Outlook token), the downloaded AI model, the alerts queued by the SMS/notification readers, revokes Luca's Google access, and resets Apariencia. Shows borrado-sin-cuenta. Descargar mis datos opens the export first (both modes). |
 | Abrir ajustes del celular | `system:android-settings` | ⚙ system | State borrado-sin-cuenta: Android doesn't let an app drop its own SMS and notification-access permissions, so the user removes them in settings (or uninstalls). |

@@ -15,6 +15,10 @@
       "label": "Pagó desde otra cuenta"
     },
     {
+      "id": "elegir-categoria",
+      "label": "Gasto: elegir categoría"
+    },
+    {
       "id": "opciones",
       "label": "Opciones de un movimiento"
     },
@@ -31,22 +35,22 @@
     {
       "label": "Sí, es mi RappiCard",
       "to": "self",
-      "note": "Confirms the card payment; the route Lulo → RappiCard is remembered and later payments are recorded automatically (decision 0003)."
+      "note": "Confirms the card payment; the route Lulo → RappiCard is remembered and later payments are recorded automatically (decision 0003). Wording rule (decision 0005, audit D-A-14): \"Sí, es mi {tarjeta}\" with the card's name when Luca knows which card it is (here RappiCard, from its receipt), \"Sí, es mi tarjeta\" otherwise (as in detalle-movimiento#confirmar-pago-tarjeta, where the payee is only Banco Davivienda)."
     },
     {
       "label": "No, es un gasto",
       "to": "self",
-      "note": "Saved as an expense; category asked inline."
+      "note": "Saved as an expense at once; the item stays open with \"Guardado como gasto. ¿En qué categoría?\" and the expense category chips (state elegir-categoria, audit A-26). Picking one applies it (Deshacer not needed: it can be changed in the movement); Ahora no leaves it Sin categoría (Estadísticas lists it there to fix later). The item leaves the list when a category is picked, Ahora no is tapped, or the user leaves the screen."
     },
     {
       "label": "A otra persona",
       "to": "self",
-      "note": "Expense; category asked inline."
+      "note": "Expense; the item stays open asking the category, same as No, es un gasto (state elegir-categoria)."
     },
     {
       "label": "A otra cuenta mía",
       "to": "system:sheet",
-      "note": "Opens the sheet \"¿A cuál de tus cuentas?\" (state elegir-cuenta; the source account is not listed); saved as a transfer between own accounts, or a card payment if a card is picked, and the route is learned. Accepted by the owner 2026-12-16."
+      "note": "Opens the sheet \"¿A cuál de tus cuentas?\" (state elegir-cuenta; the source account is not listed); saved as a transfer between own accounts, or a card payment if a card is picked, and the route is learned. Accepted by the owner 2026-12-16. The sheet also lists \"Otra cuenta que Luca no sigue · No cuenta como gasto\" (saved as a transfer to an account Luca doesn't follow: the source account goes down, it isn't spending, and no route is learned) and Cancelar; Cancelar, tapping outside or Android back closes it without answering (audit D-A-17)."
     },
     {
       "label": "Se la presté",
@@ -61,7 +65,7 @@
     {
       "label": "Desde qué cuenta pagaste (chips)",
       "to": "self",
-      "note": "Sets the source account of the card payment and learns the route. \"Otra\" (owner, 2026-12-16) = an account Luca doesn't track: the payment is saved, the card debt goes down, no tracked account loses money (state otra-cuenta)."
+      "note": "Sets the source account of the card payment and learns the route. \"Otra\" (owner, 2026-12-16) = an account Luca doesn't track: the payment is saved, the card debt goes down, no tracked account loses money (state otra-cuenta). After Otra the item stays visible with that explanation until the user leaves the screen, and the footer reads \"Como fue desde una cuenta que Luca no sigue, te volveremos a preguntar la próxima vez.\" (no route is learned). Otherwise the footer reads \"Cuando respondes, Luca aprende y la próxima vez lo registra solo.\" (audit D-A-13), shown when the list has a card payment or transfer question."
     },
     {
       "label": "Más opciones (⋮)",
@@ -100,8 +104,13 @@
   "prototype": [
     {
       "state": "default",
-      "selector": ".question .chip",
-      "go": "state:vacio"
+      "match": "A otra persona",
+      "go": "state:elegir-categoria"
+    },
+    {
+      "state": "default",
+      "match": "No, es un gasto",
+      "go": "state:elegir-categoria"
     },
     {
       "state": "default",
@@ -137,6 +146,21 @@
       "state": "quitado",
       "match": "Deshacer",
       "go": "state:default"
+    },
+    {
+      "state": "elegir-categoria",
+      "selector": ".question .chips .chip",
+      "go": "state:vacio"
+    },
+    {
+      "state": "elegir-cuenta",
+      "match": "Cancelar",
+      "go": "state:default"
+    },
+    {
+      "state": "default",
+      "selector": ".question .chip",
+      "go": "state:vacio"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "title": "Conectar fuentes",
-  "summary": "Hub where the user connects the sources Luca reads: email (all platforms), SMS and app notifications (Android only). Reached after signing in or choosing offline mode, and later from Perfil → Cuentas y fuentes.",
+  "summary": "Hub where the user connects the sources Luca reads: email (all platforms), SMS and app notifications (Android only). Reached after signing in or choosing offline mode, and later from Perfil → Cuentas y fuentes. No step counter: the onboarding has a variable number of steps (scan, review and balances follow), so a \"Paso n de m\" count would be wrong. State fuentes-conectadas shows Correo and SMS connected and Notificaciones still without permission. On iPhone the statement row says Importar (a one-off file, not a connection).",
   "states": [
     {
       "id": "default",
@@ -9,6 +9,10 @@
     {
       "id": "correo-conectado",
       "label": "Correo conectado"
+    },
+    {
+      "id": "fuentes-conectadas",
+      "label": "Correo y SMS conectados"
     },
     {
       "id": "ios",
@@ -48,6 +52,11 @@
       "label": "Hacerlo después",
       "to": "02-inicio",
       "note": "Lands on Inicio in its empty state."
+    },
+    {
+      "label": "Conectado",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
+      "note": "A granted source shows Conectado (state fuentes-conectadas); tapping it opens its screen again (Conecta tu correo, or the permission screen). A permission the user refused leaves the row on Conectar with \"Sin permiso todavía\"; tapping it opens the permission screen (state denegado after a refusal in the system dialog)."
     }
   ],
   "render": {

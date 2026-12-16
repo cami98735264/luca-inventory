@@ -1,6 +1,6 @@
 {
   "title": "Detalle de fuente",
-  "summary": "One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15).",
+  "summary": "One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15). Buscar movimientos nuevos (was Sincronizar ahora) opens the scan range, like Cuentas y fuentes: the scan screen shows progress and the result (audit D-B-44). desconectada: the mailbox lost its permission or was disconnected; Reconectar opens the provider's consent again. sms / notificaciones (audit D-B-41): Android sources; what Luca reads (SMS recognised by the bank's name, never people, promotions or verification codes; notifications only from the listed bank apps), this month's counts, and Dejar de leer behind the same confirmation sheet as Cuentas y fuentes (Dejar de leer / Abrir ajustes / Cancelar).",
   "states": [
     {
       "id": "default",
@@ -13,6 +13,18 @@
     {
       "id": "desconectar-y-borrar",
       "label": "Desconectar y borrar movimientos"
+    },
+    {
+      "id": "desconectada",
+      "label": "Gmail desconectado"
+    },
+    {
+      "id": "sms",
+      "label": "SMS"
+    },
+    {
+      "id": "notificaciones",
+      "label": "Notificaciones"
     },
     {
       "id": "remitente-apagado",
@@ -34,8 +46,9 @@
       "note": "One switch per sender, aria-label Leer correos de {banco} (source_sender_setting, per mailbox). Off: the next scans and syncs skip that sender; saved movements stay. Snackbar with Deshacer (state remitente-apagado)."
     },
     {
-      "label": "Sincronizar ahora",
-      "to": "self"
+      "label": "Buscar movimientos nuevos",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
+      "note": "Opens the scan range for a new read of this and the other connected sources (audit D-B-44)."
     },
     {
       "label": "Desconectar Gmail",
@@ -70,6 +83,16 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Reconectar Gmail",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+      "note": "State desconectada: opens antes-de-google, then Google's consent."
+    },
+    {
+      "label": "Dejar de leer SMS",
+      "to": "self",
+      "note": "States sms / notificaciones: confirmation sheet ¿Dejar de leer tus SMS? with Dejar de leer (saved movements stay), Abrir ajustes and Cancelar; then back to Cuentas y fuentes."
     }
   ],
   "render": {
@@ -124,8 +147,8 @@
     },
     {
       "state": "default",
-      "match": "Sincronizar ahora",
-      "go": "toast:Leyendo tus correos nuevos…"
+      "match": "Buscar movimientos nuevos",
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo"
     },
     {
       "state": "reenvio",

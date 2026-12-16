@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Apariencia**
 
-> Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md. Ocultar montos (decision 0010 §6) shows every amount as "$ •••••"; it is the same setting as the eye on Inicio.
+> Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md. Ocultar montos (decision 0010 §6) shows every amount as "$ •••••"; it is the same setting as the eye on Inicio. The preview is a picture, not controls (aria-hidden; audit D-B-31). Tamaño del texto (audit PF-4): Luca follows the phone's font size (no own control, so every app on the phone stays consistent); Cambiar opens the phone's display settings (Android only; hidden on web).
 
 - **Screen id:** `06-perfil/apariencia`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -13,8 +13,8 @@
 
 | State | What it shows | Render |
 | --- | --- | --- |
-| `default` | Caribe, claro | <img src="states/default.png" width="160" alt="Apariencia: Caribe, claro"> |
-| `oscuro` | Caribe, oscuro | <img src="states/oscuro.png" width="160" alt="Apariencia: Caribe, oscuro"> |
+| `default` | Bosque, claro | <img src="states/default.png" width="160" alt="Apariencia: Bosque, claro"> |
+| `oscuro` | Bosque, oscuro | <img src="states/oscuro.png" width="160" alt="Apariencia: Bosque, oscuro"> |
 | `montos-ocultos` | Montos ocultos | <img src="states/montos-ocultos.png" width="160" alt="Apariencia: Montos ocultos"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Apariencia, modo oscuro">
@@ -27,3 +27,4 @@
 | Claro / Oscuro / Automático | Changes state on this same screen | ↻ state | Applies instantly and persists (setting ui.mode, default Automático); Automático follows the system setting. The status bar follows Luca's mode. |
 | Ocultar montos | Changes state on this same screen | ↻ state | Switch, applies at once and persists (setting ui.hide_amounts). Same setting as the eye on Inicio (02-inicio#montos-ocultos); the preview shows $ ••••• when on. State montos-ocultos. |
 | Volver | Back to the previous screen | ← back |  |
+| Cambiar | `system:settings` | ⚙ system | Tamaño del texto: opens Android's display settings (Ajustes › Pantalla › Tamaño de fuente). Not shown where the system has no such screen (web). |

@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Cuentas y fuentes**
 
-> Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4).
+> Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4). Every source shows the same status pattern: badge Activo (or Reconectar on error) and the last read in the subline (audit D-B-40). Efectivo is listed in its own group with its balance (opening balance + movements you note by hand; audit D-B-38); it opens Detalle de cuenta with Ver movimientos only (no rename, merge or stop following). An account whose balance Luca doesn't know shows "sin saldo" and an Agregar saldo link instead of an amount (decision 0005; state saldo-desconocido, audit D-B-39).
 
 - **Screen id:** `06-perfil/cuentas-y-fuentes`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,7 @@
 | `default` | Todo bien | <img src="states/default.png" width="160" alt="Cuentas y fuentes: Todo bien"> |
 | `fuente-con-error` | Fuente desconectada | <img src="states/fuente-con-error.png" width="160" alt="Cuentas y fuentes: Fuente desconectada"> |
 | `cuenta-dejada` | Dejaste de seguir una cuenta | <img src="states/cuenta-dejada.png" width="160" alt="Cuentas y fuentes: Dejaste de seguir una cuenta"> |
+| `saldo-desconocido` | Cuenta sin saldo | <img src="states/saldo-desconocido.png" width="160" alt="Cuentas y fuentes: Cuenta sin saldo"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Cuentas y fuentes, modo oscuro">
 
@@ -33,10 +34,12 @@
 | Deshacer (toast) | Changes state on this same screen | ↻ state | State cuenta-dejada: follows the account again; nothing was lost. |
 | Volver a seguir | Changes state on this same screen | ↻ state | Moves the account back to Cuentas detectadas; movements received meanwhile count again. |
 | Reenvío a Luca | [Detalle de fuente](detalle-fuente/) | ⤵ child | Source row shown only when the forwarding address was set up; opens detalle-fuente (state reenvio) with the Dirección activa switch (decision 0010 §15). |
-| SMS / Notificaciones (fila de fuente) | Changes state on this same screen | ↻ state | Android only. Not connected: opens permiso-sms / permiso-notificaciones. Active: a sheet ¿Dejar de leer tus SMS? / ¿…notificaciones? with Dejar de leer (stops reading new alerts; saved movements stay), Abrir ajustes (to revoke the permission) and Cancelar (principle P11). Buscar movimientos nuevos also re-reads bank SMS in the chosen range. |
+| SMS / Notificaciones (fila de fuente) | Changes state on this same screen | ↻ state | Android only. Not connected: opens permiso-sms / permiso-notificaciones. Active: opens detalle-fuente (states sms / notificaciones) with what Luca reads and Dejar de leer (audit D-B-41). Buscar movimientos nuevos also re-reads bank SMS in the chosen range. |
+| Agregar saldo | [Tus saldos de hoy](../../01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/) | ↪ link | Only on accounts whose balance is unknown (state saldo-desconocido); the row itself still opens Detalle de cuenta. |
+| Efectivo | [Detalle de cuenta](detalle-cuenta/) | ⤵ child | Cash: Saldo hoy and Ver movimientos; no Organizar actions. |
 
 ## Child screens
 
 - [Detalle de cuenta](detalle-cuenta/): One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove.
-- [Detalle de fuente](detalle-fuente/): One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15).
+- [Detalle de fuente](detalle-fuente/): One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15). Buscar movimientos nuevos (was Sincronizar ahora) opens the scan range, like Cuentas y fuentes: the scan screen shows progress and the result (audit D-B-44). desconectada: the mailbox lost its permission or was disconnected; Reconectar opens the provider's consent again. sms / notificaciones (audit D-B-41): Android sources; what Luca reads (SMS recognised by the bank's name, never people, promotions or verification codes; notifications only from the listed bank apps), this month's counts, and Dejar de leer behind the same confirmation sheet as Cuentas y fuentes (Dejar de leer / Abrir ajustes / Cancelar).
 - [Movimientos que quitaste](movimientos-quitados/): Movements you left out of a scan or removed in Por revisar (No es un movimiento · Quitar, No, quitarlo). They are kept as dismissed: hidden, not counted, never recreated by the next alert or scan. Each has Recuperar: a removed draft goes back to Por revisar; a movement left out of a scan is saved and counts. The 30-day alert-text rule (decision 0004) still applies; the row stays. Decision 0010 §4, D-A-32.

@@ -1,6 +1,6 @@
 {
   "title": "Tus saldos de hoy",
-  "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented.",
+  "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\"",
   "states": [
     {
       "id": "default",
@@ -9,6 +9,18 @@
     {
       "id": "certificado",
       "label": "Con un extracto"
+    },
+    {
+      "id": "una-cuenta",
+      "label": "Corregir un saldo"
+    },
+    {
+      "id": "olvidar-saldo",
+      "label": "Olvidar un saldo"
+    },
+    {
+      "id": "saldo-negativo",
+      "label": "Saldo negativo"
     }
   ],
   "ctas": [
@@ -25,16 +37,41 @@
     {
       "label": "Guardar saldos",
       "to": "02-inicio",
-      "note": "Saves the anchors; Inicio shows Saldo total from the accounts with a balance. Saves only the amounts the user typed or changed, as \"Lo que dijiste\" dated today. Prefilled amounts (from a statement or computed from movements) are not re-saved: they keep their source and date, so movements dated after them that are confirmed later (e.g. a card payment answered in Por revisar) still count."
+      "note": "Saves the anchors; Inicio shows Saldo total from the accounts with a balance. Saves only the amounts the user typed or changed, as \"Lo que dijiste\" dated today. Prefilled amounts (from a statement or computed from movements) are not re-saved: they keep their source and date, so movements dated after them that are confirmed later (e.g. a card payment answered in Por revisar) still count. Outside onboarding (opened from Inicio \"Sin contar {n} cuentas · Agregar\" / \"Agrega lo que debes\", Perfil › Tus saldos) it returns to the opener (back); only after the first scan it goes to Inicio. A cleared field of an account whose balance was known asks first (state olvidar-saldo: Olvidar saldo removes the anchor, the account is unknown again)."
     },
     {
       "label": "Ahora no",
       "to": "02-inicio",
-      "note": "Inicio shows Saldo total as — with Agrega tus saldos."
+      "note": "Inicio shows Saldo total as — with Agrega tus saldos. Outside onboarding: back to the opener."
     },
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Guardar saldo",
+      "to": "back",
+      "note": "State una-cuenta, opened from Detalle de cuenta \"Corregir saldo\" (only that account). Saves the typed amount as \"Lo que dijiste hoy\"; emptied, it asks olvidar-saldo first. Back to Detalle de cuenta."
+    },
+    {
+      "label": "Cancelar",
+      "to": "back",
+      "note": "State una-cuenta: leaves without saving (asks \"¿Salir sin guardar?\" if the amount changed)."
+    },
+    {
+      "label": "Es un sobregiro",
+      "to": "self",
+      "note": "Shows the amount as negative (state saldo-negativo): an account overdrawn, or for a card \"Saldo a favor\" (the bank owes you). \"No es un sobregiro\" switches back."
+    },
+    {
+      "label": "Olvidar saldo",
+      "to": "back",
+      "note": "State olvidar-saldo: removes the balance anchor; Inicio counts the account as unknown again (\"Sin contar {n} cuentas\"). \"Dejarlo como estaba\" restores the old amount in the field."
+    },
+    {
+      "label": "Campo leído de un extracto",
+      "to": "system:keyboard",
+      "note": "State certificado: a balance read from a statement stays editable (\"Toca para corregirlo\"); typing replaces it with \"Lo que dijiste hoy\". Card statements may leave out cuotas not billed yet, so a card row read from one says \"Puede no incluir cuotas que aún no te cobran\" (decision 0008)."
     }
   ],
   "render": {

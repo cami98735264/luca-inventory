@@ -7,6 +7,10 @@
       "label": "Escribiendo (por defecto)"
     },
     {
+      "id": "descartar-texto",
+      "label": "Descartar lo escrito"
+    },
+    {
       "id": "escuchando",
       "label": "Escuchando (con motor de voz)"
     },
@@ -84,7 +88,8 @@
     },
     {
       "label": "Cerrar",
-      "to": "back"
+      "to": "back",
+      "note": "Closes at once when the box is empty. With text typed (or a transcript), X or Android back shows descartar-texto: \"¿Descartar lo que me contaste?\" Descartar (red) / Seguir escribiendo (audit D-B-18)."
     }
   ],
   "render": {
@@ -106,6 +111,16 @@
       "state": "escuchando",
       "selector": "[aria-label=\"Escribir\"]",
       "go": "state:escribiendo"
+    },
+    {
+      "state": "descartar-texto",
+      "match": "Seguir escribiendo",
+      "go": "state:escribiendo"
+    },
+    {
+      "state": "escribiendo",
+      "match": "Cerrar",
+      "go": "state:descartar-texto"
     }
   ]
 }

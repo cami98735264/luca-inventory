@@ -1,6 +1,6 @@
 {
   "title": "Elegir cuenta",
-  "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2). Decision 0014: a new account is created only after the privacy-policy checkbox in consentimiento (Ley 1581; the server refuses to create one without the accepted policy version). Signing in to an existing account restores: restaurando (progress), with pedir-codigo first when this phone has no copy of the key; a wrong code stays on the field (codigo-incorrecto); sin-codigo explains that the backup can't be opened without it and offers Empezar de cero con esta cuenta, which deletes the old backup. no-disponible: this build has no API address, providers disabled with the reason.",
+  "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2). Decision 0014: a new account is created only after the privacy-policy checkbox in consentimiento (Ley 1581; the server refuses to create one without the accepted policy version). Signing in to an existing account restores: restaurando (progress), with pedir-codigo first when this phone has no copy of the key; a wrong code stays on the field (codigo-incorrecto); sin-codigo explains that the backup can't be opened without it and offers Empezar de cero con esta cuenta, which deletes the old backup. no-disponible: this build has no API address, providers disabled with the reason. sin-codigo asks for an explicit \"Entiendo que mi copia anterior se borra para siempre.\" before Empezar de cero. Signing in to an account that has no backup yet works like a new account: Luca makes the key, shows the code and continues to Conectar fuentes.",
   "states": [
     {
       "id": "default",
@@ -51,7 +51,7 @@
     {
       "label": "Continuar con Google",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
-      "note": "System OAuth (ID token) shows conectando, then POST /v1/session. No Luca account → consentimiento. New account → codigo-recuperacion#mostrar (the code is the only way into the backup until the platform key sync ships), then conectar-fuentes. Existing account → restaurando (pedir-codigo first if this phone lacks the key) → 02-inicio. Failure → error. Provider sign-in buttons must follow each provider's branding rules."
+      "note": "System OAuth (ID token) shows conectando, then POST /v1/session. No Luca account → consentimiento. New account → codigo-recuperacion#mostrar (the code is the only way into the backup until the platform key sync ships), then conectar-fuentes. Existing account → restaurando (pedir-codigo first if this phone lacks the key) → 02-inicio. Failure → error. Provider sign-in buttons must follow each provider's branding rules. An existing account with no backup yet follows the new-account path (codigo-recuperacion#mostrar → conectar-fuentes)."
     },
     {
       "label": "Continuar con Apple",
@@ -100,7 +100,7 @@
     {
       "label": "Empezar de cero con esta cuenta",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
-      "note": "From sin-codigo: deletes the old backup (log and key), makes a new key and shows the new code first (codigo-recuperacion#mostrar)."
+      "note": "From sin-codigo: deletes the old backup (log and key), makes a new key and shows the new code first (codigo-recuperacion#mostrar). Enabled only after ticking \"Entiendo que mi copia anterior se borra para siempre.\" (starts unticked)."
     },
     {
       "label": "Volver a intentar",

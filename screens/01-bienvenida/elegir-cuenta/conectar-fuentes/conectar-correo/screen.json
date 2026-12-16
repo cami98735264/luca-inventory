@@ -1,6 +1,6 @@
 {
   "title": "Conectar correo",
-  "summary": "Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise.",
+  "summary": "Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise. Outlook has its own pre-consent sheet (antes-de-microsoft) and refusal state (error-outlook). Error copy quotes Google's consent exactly as antes-de-google does (“Ver tus mensajes de correo electrónico”). conectado shows the connected address with Cambiar.",
   "states": [
     {
       "id": "default",
@@ -11,12 +11,20 @@
       "label": "Antes del permiso de Google"
     },
     {
+      "id": "antes-de-microsoft",
+      "label": "Antes del permiso de Microsoft"
+    },
+    {
       "id": "conectado",
       "label": "Gmail conectado"
     },
     {
       "id": "error",
       "label": "Permiso negado"
+    },
+    {
+      "id": "error-outlook",
+      "label": "Permiso de Outlook negado"
     }
   ],
   "ctas": [
@@ -43,6 +51,16 @@
     {
       "label": "Listo",
       "to": "back"
+    },
+    {
+      "label": "Continuar a Microsoft",
+      "to": "system:oauth-microsoft",
+      "note": "From antes-de-microsoft: opens Microsoft's sign-in and consent (Mail.Read + offline_access). Accepted → conectado (Outlook). Refused → error-outlook. Closed → default."
+    },
+    {
+      "label": "Cambiar",
+      "to": "system:oauth-google",
+      "note": "State conectado: the row shows the address that was connected (Outlook shows only \"Conectado\" when Microsoft doesn't return it). Cambiar removes Luca's access to that Google account and opens antes-de-google to pick another one."
     }
   ],
   "render": {

@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Tus saldos de hoy**
 
-> Balance anchors (decision 0005), shown after the first scan's review and from Inicio ("Sin contar {n} cuentas · Agregar", "Agrega lo que debes"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented.
+> Balance anchors (decision 0005), shown after the first scan's review and from Inicio ("Sin contar {n} cuentas · Agregar", "Agrega lo que debes"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read "Sin dato" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: "Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500."
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/saldos`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,9 @@
 | --- | --- | --- |
 | `default` | Escribir saldos | <img src="states/default.png" width="160" alt="Tus saldos de hoy: Escribir saldos"> |
 | `certificado` | Con un extracto | <img src="states/certificado.png" width="160" alt="Tus saldos de hoy: Con un extracto"> |
+| `una-cuenta` | Corregir un saldo | <img src="states/una-cuenta.png" width="160" alt="Tus saldos de hoy: Corregir un saldo"> |
+| `olvidar-saldo` | Olvidar un saldo | <img src="states/olvidar-saldo.png" width="160" alt="Tus saldos de hoy: Olvidar un saldo"> |
+| `saldo-negativo` | Saldo negativo | <img src="states/saldo-negativo.png" width="160" alt="Tus saldos de hoy: Saldo negativo"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Tus saldos de hoy, modo oscuro">
 
@@ -24,6 +27,11 @@
 | --- | --- | --- | --- |
 | Campo de saldo | `system:keyboard` | ⚙ system | Numeric keyboard; amount in COP. |
 | Usar un certificado o extracto | [Importar extracto](../importar-extracto/) | ↪ link | Same PDF import (password-protected included). The document's balance on its last day becomes the anchor; later movements are added. Readers exist for real statements of Nu, RappiCard, RappiCuenta, AV Villas, Davivienda, Nequi and Global66 (luca-app statement-fixtures); Nequi's certificate states no balance. Built in luca-app (2026-12-16) as the balance-only import (importar-extracto#elegir-saldo); back here, state certificado. Hidden while the phone build has no file picker (decision 0005 implementation notes). |
-| Guardar saldos | [Inicio](../../../../02-inicio/) | ↪ link | Saves the anchors; Inicio shows Saldo total from the accounts with a balance. Saves only the amounts the user typed or changed, as "Lo que dijiste" dated today. Prefilled amounts (from a statement or computed from movements) are not re-saved: they keep their source and date, so movements dated after them that are confirmed later (e.g. a card payment answered in Por revisar) still count. |
-| Ahora no | [Inicio](../../../../02-inicio/) | ↪ link | Inicio shows Saldo total as — with Agrega tus saldos. |
+| Guardar saldos | [Inicio](../../../../02-inicio/) | ↪ link | Saves the anchors; Inicio shows Saldo total from the accounts with a balance. Saves only the amounts the user typed or changed, as "Lo que dijiste" dated today. Prefilled amounts (from a statement or computed from movements) are not re-saved: they keep their source and date, so movements dated after them that are confirmed later (e.g. a card payment answered in Por revisar) still count. Outside onboarding (opened from Inicio "Sin contar {n} cuentas · Agregar" / "Agrega lo que debes", Perfil › Tus saldos) it returns to the opener (back); only after the first scan it goes to Inicio. A cleared field of an account whose balance was known asks first (state olvidar-saldo: Olvidar saldo removes the anchor, the account is unknown again). |
+| Ahora no | [Inicio](../../../../02-inicio/) | ↪ link | Inicio shows Saldo total as — with Agrega tus saldos. Outside onboarding: back to the opener. |
 | Volver | Back to the previous screen | ← back |  |
+| Guardar saldo | Back to the previous screen | ← back | State una-cuenta, opened from Detalle de cuenta "Corregir saldo" (only that account). Saves the typed amount as "Lo que dijiste hoy"; emptied, it asks olvidar-saldo first. Back to Detalle de cuenta. |
+| Cancelar | Back to the previous screen | ← back | State una-cuenta: leaves without saving (asks "¿Salir sin guardar?" if the amount changed). |
+| Es un sobregiro | Changes state on this same screen | ↻ state | Shows the amount as negative (state saldo-negativo): an account overdrawn, or for a card "Saldo a favor" (the bank owes you). "No es un sobregiro" switches back. |
+| Olvidar saldo | Back to the previous screen | ← back | State olvidar-saldo: removes the balance anchor; Inicio counts the account as unknown again ("Sin contar {n} cuentas"). "Dejarlo como estaba" restores the old amount in the field. |
+| Campo leído de un extracto | `system:keyboard` | ⚙ system | State certificado: a balance read from a statement stays editable ("Toca para corregirlo"); typing replaces it with "Lo que dijiste hoy". Card statements may leave out cuotas not billed yet, so a card row read from one says "Puede no incluir cuotas que aún no te cobran" (decision 0008). |

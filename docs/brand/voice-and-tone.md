@@ -64,6 +64,15 @@ Luca is a **smart, calm friend who's good with money**.
 | Goal without an account | Lo anoto yo en Luca · Lo que has guardado · ¿Cuánto guardaste hoy? · Anotar · Todavía no has anotado nada. |
 | Delete a budget or goal | Borrarlo no toca tus movimientos. · Borraste el presupuesto de Transporte · Deshacer |
 | Leave a form with changes | ¿Salir sin guardar? · Salir sin guardar · Seguir editando |
+| Agregar movimiento: incomplete, saved | Escribe el monto y elige una categoría para guardar · Guardamos Café · −$8.000 · Deshacer · Este movimiento no se guarda. |
+| Editar movimiento: type and date | Lo leímos como gasto. Al guardar cuenta como ingreso y sale de tus gastos. · Lo cambiamos a gasto · Deshacer · Guardamos los cambios · Deshacer |
+| Undo an automatic pairing (detalle-movimiento) | No fue entre mis cuentas · ¿A quién le enviaste esta plata? · No es un pago de tarjeta · ¿Qué fue este movimiento? · Un gasto · Una transferencia a otra cuenta mía · Dejar de emparejar pagos a Banco Davivienda · Lo cambiamos a gasto · Deshacer |
+| Why two alerts were paired | Luca las juntó: el mismo valor, el mismo minuto y el nombre que llegó a Lulo es el tuyo. · Lo registramos solo porque ya pagaste así: Lulo Bank → Banco Davivienda es el pago de tu RappiCard. |
+| Filtros (Movimientos) | Filtros, 3 activos · Limpiar filtros · Ver 48 movimientos · Ningún movimiento con estos filtros · Quita un filtro o cambia el periodo. · Desde · Hasta |
+| Drafts not counted | 1 movimiento por revisar no se cuenta aún en los totales. · Revisar · Tampoco incluye 1 movimiento por revisar. · Revisar |
+| Discard in Cuéntale | ¿Descartar lo que me contaste? · No se guarda nada de lo que escribiste. · Descartar · Seguir escribiendo · ¿Descartar 2 movimientos? · No se guarda ninguno de estos movimientos. · Seguir revisando · Quitar · Quitamos Almuerzo · Deshacer |
+| Gasto diario promedio | Gasto diario promedio · $130.313 · en 15 días de diciembre |
+| Detalle de categoría | Promedio $438.333 · Presupuesto de Mercado · ¿Quieres ponerle un límite a Salud? · Te avisamos antes de que te pases. · Ponerle un presupuesto · Este mes no has gastado en salud. · Movimientos de diciembre · Ver los 26 movimientos · Luca tiene tus movimientos desde el 1 de noviembre. |
 | Sync error | No pudimos sincronizar Gmail. Vuelve a conectarlo para seguir viendo tus movimientos. |
 | Empty state | Aún no hay movimientos. Conecta tu correo o tus apps del banco y Luca hará el resto. |
 | Text capture prompt | Escríbeme qué movimientos hiciste. |
@@ -78,8 +87,13 @@ Luca is a **smart, calm friend who's good with money**.
 | AI option not ready | Todavía no disponible |
 | AI setup (local) | Usar la IA en mi celular: tus audios nunca salen del teléfono. |
 | AI setup (cloud consent) | Para entenderte, enviaremos tu mensaje a {proveedor}. ¿Continuamos? |
-| Chart empty state | Cuando tengas unos movimientos, aquí verás cómo se mueve tu plata. |
+| Chart empty state | Cuando tengas unos movimientos, aquí verás cómo se mueve tu plata. · Agregar un movimiento · Conectar fuentes |
 | Scan, nothing new | No hay movimientos nuevos. Entre el {desde} y el {hasta} no llegó nada que no tuvieras guardado. Lo de antes sigue en Movimientos. |
+| Scan, no bank alerts at all | No encontramos alertas de bancos. Entre el {desde} y el {hasta} no llegó ninguna alerta de un banco que Luca conozca. Tu banco puede avisar por SMS o a otro correo. · Elegir otras fechas · Conectar otra fuente |
+| Scan, a source failed | Gmail se desconectó. Lo que ya leímos queda para revisar. · Se cortó el internet. Lo que ya leímos queda para revisar. |
+| Scan, every source failed | No pudimos leer tu correo. Gmail se desconectó. Vuelve a conectarlo y lo intentamos otra vez. · Reconectar Gmail · Intentar de nuevo (offline: No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo.) |
+| Statements, wrong document number | Ese número no abrió los extractos. Revisa cada dígito e inténtalo de nuevo. |
+| Scan time estimate | aprox. 1 min (never "~") |
 | Search, no results | No encontramos movimientos con "{búsqueda}". Prueba con otra palabra. |
 | Budget over | Te pasaste por {monto} en {categoría}. Aún quedan {días} días del mes. |
 | Account choice title | ¿Cómo quieres usar Luca? |
@@ -91,16 +105,31 @@ Luca is a **smart, calm friend who's good with money**.
 | Returning user, title | Entra a tu cuenta |
 | Returning user, offline note | ¿Usabas Luca sin cuenta? Esos datos se quedaron solo en tu otro celular y no se pueden traer aquí. |
 | Before Google's permission | Google te va a pedir permiso. Verás un aviso que dice que Luca podrá “ver tus mensajes de correo electrónico”. Es el permiso de solo lectura más pequeño que ofrece Google. |
+| Google permission refused | No pudimos conectar Gmail. No diste permiso de lectura. Inténtalo de nuevo y acepta “Ver tus mensajes de correo electrónico”. (quote Google's wording exactly, as above) |
+| Before Microsoft's permission | Microsoft te va a pedir permiso. Verás un aviso de Microsoft que pide permiso para que Luca lea tu correo y siga conectado. Es solo lectura: es el permiso más pequeño que ofrece Microsoft para leer correos. · Continuar a Microsoft |
+| Microsoft permission refused | No pudimos conectar Outlook. No diste permiso de lectura. Inténtalo de nuevo y acepta que Luca lea tu correo. |
+| Permission screens, skip | Ahora no (same in default and denegado; never "Seguir sin esto") |
+| Offline mode, what works | Funciona casi igual: correo, SMS, voz y estadísticas. Reenviar correos a Luca necesita una cuenta. (the app leaves out "voz" until voice capture ships) |
 | Voice capture, finish | Terminar |
 | Balance with nothing connected | — · Conecta una fuente para ver tu saldo |
 | Balance, no balance known yet | — · Agrega tus saldos para ver tu total |
 | Balance, some accounts unknown | Sin contar 2 cuentas · Agregar |
 | Ask for balances (title) | Tus saldos de hoy. Las alertas dicen qué entra y qué sale, pero casi nunca cuánto tienes. Dinos tu saldo una vez y Luca lo mantiene al día. |
-| Ask a balance / a card debt | ¿Cuánto tienes hoy? · ¿Cuánto debes hoy? |
+| Ask a balance / a card debt | ¿Cuánto tienes hoy? · ¿Cuánto debes hoy? · (empty field) Sin dato — never "$0" · Déjalo vacío si no sabes. |
+| Balance read from a statement | Leímos tu extracto de AV Villas. Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500. · Del extracto del 30 nov · Toca para corregirlo · (card) Puede no incluir cuotas que aún no te cobran |
+| Correct or forget one balance | Corrige el saldo de AV Villas · Guardar saldo · ¿Olvidar el saldo de Lulo Bank? Luca dejará de contar esta cuenta en tu Saldo total hasta que escribas su saldo otra vez. Sus movimientos no se borran. · Olvidar saldo · Dejarlo como estaba · ¿Saldo negativo? Es un sobregiro · Sobregiro: le debes al banco · (card) Saldo a favor |
 | Card with unknown debt | RappiCard · Agrega lo que debes |
 | Review queue row (Inicio) | 3 movimientos por revisar · No cuentan en tus totales hasta que respondas |
 | Review: money sent | ¿A quién le enviaste esta plata? A otra persona · A otra cuenta mía · Se la presté |
 | Review: all done | Todo al día. No hay movimientos por revisar. |
+| Review: footer | Cuando respondes, Luca aprende y la próxima vez lo registra solo. · (after Otra) Como fue desde una cuenta que Luca no sigue, te volveremos a preguntar la próxima vez. |
+| Review: category after a spending answer | Guardado como gasto. ¿En qué categoría? Así cuenta bien en tus estadísticas y presupuestos. · Ahora no |
+| Review: untracked own account | Otra cuenta que Luca no sigue · No cuenta como gasto |
+| Review: unreadable alert | ¿Fue un movimiento de plata? · Sí, lo agrego · No es un movimiento |
+| Inicio, scan in the background | Leyendo tus alertas… 23 movimientos encontrados hasta ahora. Ver · Terminamos de leer tus alertas. 47 movimientos para revisar antes de guardarlos. Revisar · No pudimos sincronizar Gmail. Tus movimientos del correo pueden estar incompletos. Reconectar |
+| Notices: scan and review | Terminamos de leer tus alertas · Revisa 47 movimientos antes de guardarlos. · 3 movimientos por revisar · No cuentan en tus totales hasta que respondas. |
+| Card values' source | Día 20 · lo escribiste tú · El cupo lo escribiste tú. |
+| Card: register a payment | Fecha · Hoy · Fecha del pago · Otra cuenta que Luca no sigue · $1.230.000 bajan lo que debes. No sale de ninguna de tus cuentas en Luca. |
 | Scan range (title) | ¿Qué fechas leemos? Empezamos el 1 del mes porque ahí suelen llegar el sueldo y los pagos. Puedes traer más meses cuando quieras. |
 | Scan range options | Este mes · Desde el mes pasado · Últimos 3 meses · Personalizado |
 | Scan progress | Leyendo tus alertas · 23 movimientos encontrados · Leyendo 31 de 48 |
@@ -110,6 +139,7 @@ Luca is a **smart, calm friend who's good with money**.
 | Inicio, card line | Tarjetas · Debes $1.230.000 · paga antes del 5 de enero |
 | Inicio, loans line | Préstamos · Te deben $50.000 · debes $38.000 |
 | Loan tags | Te debe · Debes |
+| Préstamos footer | La plata que prestas o te prestan no cuenta como gasto ni como ingreso, ni en tus presupuestos. Lo que compras fiado sí cuenta como gasto en su categoría, el día que lo compras. Las tarjetas de crédito y los créditos del banco van aparte. (Never "Los préstamos no cuentan como gasto": a fiado's purchase does.) |
 | Loan from voice | Le prestaste a tu hermano · Préstamo · Te debe · no cuenta como gasto |
 | Repayment suggestion | ¿Es un abono de tu hermano? Recibiste $20.000 en Nequi de JUAN PÉREZ hoy, 9:40 a. m. Si es un abono, lo descontamos de lo que te debe y no cuenta como ingreso. |
 | Forgive a loan | ¿Pasar a gasto lo que falta? · Ya no me lo va a pagar |
@@ -142,6 +172,7 @@ Luca is a **smart, calm friend who's good with money**.
 | Statistics exclusion | No incluye transferencias entre tus cuentas, préstamos ni pagos de tarjeta. |
 | Recovery code | Guarda tu código de recuperación · Luca no puede ver ni recuperar este código. · Lo guardé en un lugar seguro. |
 | Restore with code | Escribe tu código de recuperación · Abrir mi copia · No tengo el código |
+| Start over without the code | Entiendo que mi copia anterior se borra para siempre. · Marca la casilla para empezar de cero · Empezar de cero con esta cuenta |
 | Offline → account | Respaldar con una cuenta |
 | Appearance title | Apariencia |
 | Scheme helper | Cambia los colores de Luca. Tus cifras, categorías y alertas se ven igual en todos. |
@@ -151,8 +182,22 @@ Luca is a **smart, calm friend who's good with money**.
 | Scheme: Orquídea | Orquídea — Morado, por nuestra flor nacional |
 | Scheme: Páramo | Páramo — Sobrio y calmado, de frailejones |
 | Appearance mode options | Claro · Oscuro · Automático |
+| Appearance preview | Vista previa: así se ve Luca · Así se ven los botones (a picture, never a control) |
+| Text size | Tamaño del texto · Igual que en tu celular · Luca usa el tamaño de letra que elegiste en los ajustes del celular. · Cambiar |
+| Sign out | ¿Cerrar sesión? · Primero respaldamos lo que falte. Luego borramos tus datos de este celular; tu copia queda en tu cuenta. Al volver a entrar, la abres con tu código de recuperación. · Última copia: Hoy, 9:12 a. m. |
+| Backup this phone can't open | No pudimos abrir cambios de tu copia. Cierra sesión y vuelve a entrar con tu código de recuperación. |
+| Source status (every source) | Activo · Última lectura: hoy, 9:12 a. m. · Reconectar |
+| Mailbox disconnected | Luca ya no lee este correo. Google pide que vuelvas a dar permiso cada cierto tiempo. Los movimientos que ya guardamos se quedan. · Reconectar Gmail |
+| Phone sources (SMS / notificaciones) | Solo SMS de bancos y billeteras: los reconocemos por el nombre del banco en el mensaje. Ignoramos los SMS de personas, las promociones y los códigos de verificación, y nunca enviamos nada. · Solo las notificaciones de estas apps. Las de tus demás apps nunca se leen. · Dejar de leer SMS |
+| Read new alerts (was Sincronizar ahora) | Buscar movimientos nuevos |
+| Unknown balance in a list | Ahorros *1190 · sin saldo · Agregar saldo |
+| Cash | Efectivo · Lo que anotas a mano |
+| AI key and consent | Tu clave · Permiso para usar {proveedor} · Aceptado el {fecha} · Retirar · Dar permiso · Retiraste el permiso. No enviaremos nada a {proveedor} sin preguntarte. · Dejar de usar tu clave · La borramos de este celular |
+| AI key that failed | Primero prueba una clave que funcione · Verás los modelos cuando la conexión funcione. |
+| Export | Descargar mis datos · Te preparamos un archivo con tus datos y lo guardas donde quieras. Luca no lo envía a ningún lado. · Hoja de cálculo (.csv) · Copia completa (.json) · Nunca incluye tus claves (número de documento, clave de IA) ni el texto de tus alertas. · Preparar archivo · Preparando tu archivo… · Tu archivo está listo · Guardar archivo · No pudimos guardar el archivo |
 | Delete data | Borrar todos mis datos |
 | Delete confirmation | Listo. Borramos todos tus datos de Luca. |
+| Delete, account call failed | No pudimos borrar tu cuenta y tu copia. Revisa tu internet e inténtalo de nuevo. No borramos nada de este celular. · Intentar otra vez |
 
 ## Taglines
 

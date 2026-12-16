@@ -1,10 +1,22 @@
 {
   "title": "Inteligencia artificial",
-  "summary": "How Luca understands what you tell it (decision 0011). Luca's own reader (\"Lector de Luca · sin IA\", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show \"Todavía no disponible\" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap.",
+  "summary": "How Luca understands what you tell it (decision 0011). Luca's own reader (\"Lector de Luca · sin IA\", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show \"Todavía no disponible\" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap. With a key saved (con-clave): En uso reads \"Lector de Luca + {proveedor}\" and a Tu clave group holds the consent (Retirar → permiso-retirado: nothing is sent until the user gives permission again; Dar permiso reopens the consent sheet) and Dejar de usar tu clave (quitar-clave: confirm, then toast \"Borramos tu clave. Luca usa solo su lector.\" with Deshacer, 8 s). This is where Privacidad y datos → Consentimientos de IA leads (audit D-B-46). The downloaded on-phone model is removed in descarga-local#listo → #borrar (audit D-B-47, AI-1).",
   "states": [
     {
       "id": "ajustes",
       "label": "Desde Perfil (Lector de Luca en uso)"
+    },
+    {
+      "id": "con-clave",
+      "label": "Con tu propia clave"
+    },
+    {
+      "id": "permiso-retirado",
+      "label": "Permiso retirado"
+    },
+    {
+      "id": "quitar-clave",
+      "label": "Quitar tu clave"
     },
     {
       "id": "asistente",
@@ -35,10 +47,20 @@
     {
       "label": "Cerrar / Volver",
       "to": "back"
+    },
+    {
+      "label": "Retirar",
+      "to": "self",
+      "note": "Withdraws the AI consent at once (→ permiso-retirado); reversible with Dar permiso, which asks the consent again."
+    },
+    {
+      "label": "Dejar de usar tu clave",
+      "to": "self",
+      "note": "→ quitar-clave; Dejar de usarla deletes the key from the secure store and shows a toast with Deshacer (8 s)."
     }
   ],
   "render": {
-    "height": 1000,
+    "height": 1180,
     "schemes": false
   },
   "prototype": [

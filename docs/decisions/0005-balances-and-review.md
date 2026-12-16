@@ -26,10 +26,10 @@ The first real test (owner's phone, Gmail, 2026-12-15) showed two problems:
 
 ### 2. Por revisar
 - New screen **Por revisar** (`02-inicio/por-revisar`) lists everything waiting on the user, each as a `draft-record` with one `draft-record-question` and quick answers (the pattern of Cuéntale's review):
-  - **First card payment of a route** (e.g. Lulo → RappiCard): "¿Este pago es de una tarjeta de crédito tuya?" → *Sí, es mi tarjeta* / *No, es un gasto*. Same wording as `detalle-movimiento#confirmar-pago-tarjeta`.
-  - **Money sent by transfer** (Bre-B, Transfiya, "Descuento Transferencia"): "¿A quién le enviaste esta plata?" → *A otra persona* (spending, category asked next) / *A otra cuenta mía* (transfer; picks the account) / *Se la presté* (loan, decision 0001).
+  - **First card payment of a route** (e.g. Lulo → RappiCard): "¿Este pago es de una tarjeta de crédito tuya?" → *Sí, es mi {tarjeta}* / *No, es un gasto*: the card's name when Luca knows which card it is (*Sí, es mi RappiCard*, from the card's own receipt), *Sí, es mi tarjeta* when it doesn't (`detalle-movimiento#confirmar-pago-tarjeta`, payee only "Banco Davivienda"). One rule for both screens (audit D-A-14). *No, es un gasto* keeps the item open asking the category (`por-revisar#elegir-categoria`, audit A-26).
+  - **Money sent by transfer** (Bre-B, Transfiya, "Descuento Transferencia"): "¿A quién le enviaste esta plata?" → *A otra persona* (spending, category asked next) / *A otra cuenta mía* (transfer; picks the account, or *Otra cuenta que Luca no sigue*: a transfer out that isn't spending and teaches no route, audit D-A-17) / *Se la presté* (loan, decision 0001).
   - **A card payment whose source account is unknown** (RappiCard receipt with no matching bank alert): "¿Desde qué cuenta pagaste?" → account chips.
-  - **An alert no reader understood** that looks like money: shows the alert's first line, with *Agregar a mano* / *Ignorar*.
+  - **An alert no reader understood** that looks like money: shows the alert's first line, "¿Fue un movimiento de plata?" with *Sí, lo agrego* (opens Agregar movimiento; saving it settles the alert, audit A-51) / *No es un movimiento* (Quitar, with Deshacer).
 - **Inicio** shows a quiet row above the cards line, "{n} movimientos por revisar", when there are any (state `recien-conectado`). Notifications can link to the same screen.
 - **Totals:** a draft still affects nothing until answered, but it is never hidden: Movimientos shows drafts with a "Por revisar" tag, and the totals' fine print says how many are pending.
 
@@ -49,3 +49,14 @@ The first real test (owner's phone, Gmail, 2026-12-15) showed two problems:
 
 ## Addendum (2026-12-15): only typed balances become "Lo que dijiste"
 A balance the user types today is an anchor that already includes everything before today. *Tus saldos* used to re-save prefilled figures (statement or computed) as typed-today anchors, which hid earlier movements confirmed later: the owner's RappiCard payment of 8 dic, confirmed in Por revisar, didn't lower the debt. Rule: *Guardar saldos* saves only amounts the user typed or changed; prefilled ones keep their source and date. Built in luca-app `a3c9877`; verified on the emulator (the debt becomes $78.019, matching the RappiCard app).
+
+## Addendum (2026-12-16): correcting, forgetting and negative balances (UX audit batch A)
+- **Empty is "Sin dato", never "$0"** (D-A-27): an empty field reads as unknown, with "Déjalo vacío si no sabes".
+- **One account** (D-A-28, state `saldos#una-cuenta`): Detalle de cuenta › *Corregir saldo* / *Agregar saldo* opens Tus saldos with only that account (*Guardar saldo* / *Cancelar*, back to the opener; leaving with a change asks *¿Salir sin guardar?*). Outside onboarding the screen always returns to whoever opened it.
+- **Forgetting a balance** (A-40, state `olvidar-saldo`): clearing the field of a known balance and saving asks *¿Olvidar el saldo de {cuenta}?*; *Olvidar saldo* removes the anchor (`@luca/db` `clearBalanceAnchor`), so Saldo total stops counting the account until a new one is typed; *Dejarlo como estaba* restores the field.
+- **Negative balances** (A-42, state `saldo-negativo`): *Es un sobregiro* (account) / *Es saldo a favor* (card) saves a negative anchor; only an explicit choice allows it (`setBalanceAnchor(..., { negative: true })`).
+- **Statement figures** (D-A-29, D-A-30): a balance read from a statement stays editable (*Toca para corregirlo*), a card row read from one says *Puede no incluir cuotas que aún no te cobran* (decision 0008), and the banner says how the figure became today's: "Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500." (cards: "… hoy debes {monto}").
+- Built in luca-app (2026-12-16, uncommitted at the time of writing): `app/saldos.tsx`, `cuenta/[id].tsx` (`?account=`), `importar-extracto.tsx` (banner text), `@luca/db` `clearBalanceAnchor`; test `packages/db/test/balance-anchors.test.ts`.
+
+## Addendum (2026-12-16): saying what the totals leave out (UX audit batch C)
+Drafts still count in no total, and now the screens say so: Movimientos lists them with *Por revisar* and a line above the list, *{n} movimientos por revisar no se cuentan aún en los totales · Revisar* (`03-movimientos#default`, D-B-12); Estadísticas adds *Tampoco incluye {n} movimientos por revisar · Revisar* under the spending breakdown (D-B-23). Built in luca-app (`@luca/db` `draftCount`). Movements with *Contar en estadísticas* off get the same kind of line once that switch is built.

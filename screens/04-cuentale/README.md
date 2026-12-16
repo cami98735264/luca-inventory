@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `escribiendo` | Escribiendo (por defecto) | <img src="states/escribiendo.png" width="160" alt="Cuéntale a Luca: Escribiendo (por defecto)"> |
+| `descartar-texto` | Descartar lo escrito | <img src="states/descartar-texto.png" width="160" alt="Cuéntale a Luca: Descartar lo escrito"> |
 | `escuchando` | Escuchando (con motor de voz) | <img src="states/escuchando.png" width="160" alt="Cuéntale a Luca: Escuchando (con motor de voz)"> |
 | `sin-permiso-microfono` | Sin permiso de micrófono | <img src="states/sin-permiso-microfono.png" width="160" alt="Cuéntale a Luca: Sin permiso de micrófono"> |
 | `entendiendo-ia` | Entendiendo con la IA del celular | <img src="states/entendiendo-ia.png" width="160" alt="Cuéntale a Luca: Entendiendo con la IA del celular"> |
@@ -37,7 +38,7 @@
 | Abrir ajustes | `system:android-settings` | ⚙ system | From sin-permiso-microfono. |
 | Escribir en vez de hablar | Changes state on this same screen | ↻ state | Switches to escribiendo. |
 | Escribirlo ahora | Changes state on this same screen | ↻ state | From sin-conexion: switches to escribiendo; the reader works offline. |
-| Cerrar | Back to the previous screen | ← back |  |
+| Cerrar | Back to the previous screen | ← back | Closes at once when the box is empty. With text typed (or a transcript), X or Android back shows descartar-texto: "¿Descartar lo que me contaste?" Descartar (red) / Seguir escribiendo (audit D-B-18). |
 
 ## Child screens
 

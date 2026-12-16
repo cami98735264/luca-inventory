@@ -67,6 +67,11 @@
     {
       "label": "Préstamos",
       "to": "02-inicio/prestamos"
+    },
+    {
+      "label": "Tus saldos",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "Opens Tus saldos de hoy outside onboarding: Guardar returns here (audit A-45)."
     }
   ],
   "render": {

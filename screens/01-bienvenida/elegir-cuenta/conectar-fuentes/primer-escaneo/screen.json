@@ -1,6 +1,6 @@
 {
   "title": "Primer escaneo",
-  "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13). With SMS connected (Android), an SMS card reads the bank messages already on the phone in the range (\"Buscando mensajes de bancos…\", \"{n} mensajes de bancos encontrados\"), after the mailboxes.",
+  "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13). With SMS connected (Android), an SMS card reads the bank messages already on the phone in the range (\"Buscando mensajes de bancos…\", \"{n} mensajes de bancos encontrados\"), after the mailboxes. When one source fails mid-scan (state error-fuente) its card says why (\"Gmail se desconectó\" or \"Se cortó el internet\") and that what was read stays for the review; the other sources go on and the review follows. When every source fails (state error) the screen names the cause: disconnected/permission removed → Reconectar Gmail + Intentar de nuevo; no internet → Intentar de nuevo. A wrong document number for the statements asks again with the error under the field (state clave-incorrecta).",
   "states": [
     {
       "id": "escaneando",
@@ -13,6 +13,18 @@
     {
       "id": "clave-extractos",
       "label": "Clave de los extractos"
+    },
+    {
+      "id": "clave-incorrecta",
+      "label": "Clave equivocada"
+    },
+    {
+      "id": "error-fuente",
+      "label": "Una fuente falló"
+    },
+    {
+      "id": "error",
+      "label": "No se pudo leer"
     }
   ],
   "ctas": [
@@ -39,12 +51,27 @@
     {
       "label": "Abrir extractos",
       "to": "self",
-      "note": "Decisions 0008 and 0010 item 13: opens the statements with the document number. Recordarlo en este celular is ticked by default here: the number is saved encrypted only on this phone (secure store), never synced; unticked, it is used once and forgotten. Their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again. Same sheet as Importar extracto."
+      "note": "Decisions 0008 and 0010 item 13: opens the statements with the document number. Recordarlo en este celular is ticked by default here: the number is saved encrypted only on this phone (secure store), never synced; unticked, it is used once and forgotten. Their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again (state clave-incorrecta, error under the field). Same sheet as Importar extracto."
     },
     {
       "label": "Ahora no",
       "to": "self",
       "note": "Statements are skipped; the scan continues. They can be opened later from Tus saldos de hoy."
+    },
+    {
+      "label": "Reconectar Gmail",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+      "note": "State error, when every source failed because the mailbox is disconnected or its permission was removed (Outlook: Reconectar Outlook). Back from Conecta tu correo, Intentar de nuevo."
+    },
+    {
+      "label": "Intentar de nuevo",
+      "to": "self",
+      "note": "State error: starts the same scan again (same dates). When the cause is the connection, the alert reads \"No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo.\" and Intentar de nuevo is the main button (no Reconectar)."
+    },
+    {
+      "label": "Volver",
+      "to": "back",
+      "note": "State error: back to Rango de escaneo."
     }
   ],
   "render": {

@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Cuentas y fuentes](../) › **Detalle de fuente**
 
-> One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15).
+> One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15). Buscar movimientos nuevos (was Sincronizar ahora) opens the scan range, like Cuentas y fuentes: the scan screen shows progress and the result (audit D-B-44). desconectada: the mailbox lost its permission or was disconnected; Reconectar opens the provider's consent again. sms / notificaciones (audit D-B-41): Android sources; what Luca reads (SMS recognised by the bank's name, never people, promotions or verification codes; notifications only from the listed bank apps), this month's counts, and Dejar de leer behind the same confirmation sheet as Cuentas y fuentes (Dejar de leer / Abrir ajustes / Cancelar).
 
 - **Screen id:** `06-perfil/cuentas-y-fuentes/detalle-fuente`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,9 @@
 | `default` | Conectada | <img src="states/default.png" width="160" alt="Detalle de fuente: Conectada"> |
 | `confirmar-desconexion` | Confirmar desconexión | <img src="states/confirmar-desconexion.png" width="160" alt="Detalle de fuente: Confirmar desconexión"> |
 | `desconectar-y-borrar` | Desconectar y borrar movimientos | <img src="states/desconectar-y-borrar.png" width="160" alt="Detalle de fuente: Desconectar y borrar movimientos"> |
+| `desconectada` | Gmail desconectado | <img src="states/desconectada.png" width="160" alt="Detalle de fuente: Gmail desconectado"> |
+| `sms` | SMS | <img src="states/sms.png" width="160" alt="Detalle de fuente: SMS"> |
+| `notificaciones` | Notificaciones | <img src="states/notificaciones.png" width="160" alt="Detalle de fuente: Notificaciones"> |
 | `remitente-apagado` | Un remitente apagado | <img src="states/remitente-apagado.png" width="160" alt="Detalle de fuente: Un remitente apagado"> |
 | `reenvio` | Reenvío activo | <img src="states/reenvio.png" width="160" alt="Detalle de fuente: Reenvío activo"> |
 | `reenvio-desactivada` | Reenvío desactivado | <img src="states/reenvio-desactivada.png" width="160" alt="Detalle de fuente: Reenvío desactivado"> |
@@ -27,7 +30,7 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Leer correos de Nequi | Changes state on this same screen | ↻ state | One switch per sender, aria-label Leer correos de {banco} (source_sender_setting, per mailbox). Off: the next scans and syncs skip that sender; saved movements stay. Snackbar with Deshacer (state remitente-apagado). |
-| Sincronizar ahora | Changes state on this same screen | ↻ state |  |
+| Buscar movimientos nuevos | [¿Qué fechas leemos?](../../../01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo/) | ↪ link | Opens the scan range for a new read of this and the other connected sources (audit D-B-44). |
 | Desconectar Gmail | Changes state on this same screen | ↻ state | → confirmar-desconexion. |
 | También borrar los 71 movimientos que vinieron de Gmail | Changes state on this same screen | ↻ state | Checkbox, unticked by default (state desconectar-y-borrar when ticked). Ticked: those movements and their alert text are deleted; learned rules stay; balances are recalculated. |
 | Desconectar | [Cuentas y fuentes](../) | ↪ link | Revokes Luca's Google permission and stops reading; with the box ticked the button reads Desconectar y borrar 71. |
@@ -35,3 +38,5 @@
 | Dirección activa | Changes state on this same screen | ↻ state | Forwarding source (forward.active). Off: mail arriving at the address is rejected; saved movements stay; snackbar with Deshacer (state reenvio-desactivada). On again reactivates the same address. |
 | Copiar dirección | `system:clipboard` | ⚙ system | Forwarding source. |
 | Volver | Back to the previous screen | ← back |  |
+| Reconectar Gmail | [Conectar correo](../../../01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/) | ↪ link | State desconectada: opens antes-de-google, then Google's consent. |
+| Dejar de leer SMS | Changes state on this same screen | ↻ state | States sms / notificaciones: confirmation sheet ¿Dejar de leer tus SMS? with Dejar de leer (saved movements stay), Abrir ajustes and Cancelar; then back to Cuentas y fuentes. |

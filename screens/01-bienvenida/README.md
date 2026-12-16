@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Bienvenida**
 
-> First screen after install. Says what Luca does and why it is safe, in three points.
+> First screen after install. Says what Luca does and why it is safe, in three points. State error-datos replaces a blank screen when the encrypted database can't be opened or migrated at start (audit A-48); while the database opens, the splash (Luca mark on Luca Green) stays on screen.
 
 - **Screen id:** `01-bienvenida`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Primera apertura | <img src="states/default.png" width="160" alt="Bienvenida: Primera apertura"> |
+| `error-datos` | No pudimos abrir tus datos | <img src="states/error-datos.png" width="160" alt="Bienvenida: No pudimos abrir tus datos"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Bienvenida, modo oscuro">
 
@@ -23,7 +24,9 @@
 | --- | --- | --- | --- |
 | Empezar | [Elegir cuenta](elegir-cuenta/) | ⤵ child |  |
 | Ya tengo cuenta | [Elegir cuenta](elegir-cuenta/) | ⤵ child | Opens Elegir cuenta in its entrar state (sign-in only, restores the backup). |
+| Intentar de nuevo | Changes state on this same screen | ↻ state | State error-datos (any app start, not only the first one): opens and migrates the encrypted database again. Success → wherever the app was going (Bienvenida or Inicio). |
+| Ver detalles del error | Changes state on this same screen | ↻ state | State error-datos: shows or hides the technical message (selectable, so the user can send it to support); drawn open with "Ocultar detalles". Crash reports can't be sent here: their on/off setting lives in the database that failed to open. |
 
 ## Child screens
 
-- [Elegir cuenta](elegir-cuenta/): Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2). Decision 0014: a new account is created only after the privacy-policy checkbox in consentimiento (Ley 1581; the server refuses to create one without the accepted policy version). Signing in to an existing account restores: restaurando (progress), with pedir-codigo first when this phone has no copy of the key; a wrong code stays on the field (codigo-incorrecto); sin-codigo explains that the backup can't be opened without it and offers Empezar de cero con esta cuenta, which deletes the old backup. no-disponible: this build has no API address, providers disabled with the reason.
+- [Elegir cuenta](elegir-cuenta/): Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2). Decision 0014: a new account is created only after the privacy-policy checkbox in consentimiento (Ley 1581; the server refuses to create one without the accepted policy version). Signing in to an existing account restores: restaurando (progress), with pedir-codigo first when this phone has no copy of the key; a wrong code stays on the field (codigo-incorrecto); sin-codigo explains that the backup can't be opened without it and offers Empezar de cero con esta cuenta, which deletes the old backup. no-disponible: this build has no API address, providers disabled with the reason. sin-codigo asks for an explicit "Entiendo que mi copia anterior se borra para siempre." before Empezar de cero. Signing in to an account that has no backup yet works like a new account: Luca makes the key, shows the code and continues to Conectar fuentes.

@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Primer escaneo**
 
-> Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13). With SMS connected (Android), an SMS card reads the bank messages already on the phone in the range ("Buscando mensajes de bancos…", "{n} mensajes de bancos encontrados"), after the mailboxes.
+> Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13). With SMS connected (Android), an SMS card reads the bank messages already on the phone in the range ("Buscando mensajes de bancos…", "{n} mensajes de bancos encontrados"), after the mailboxes. When one source fails mid-scan (state error-fuente) its card says why ("Gmail se desconectó" or "Se cortó el internet") and that what was read stays for the review; the other sources go on and the review follows. When every source fails (state error) the screen names the cause: disconnected/permission removed → Reconectar Gmail + Intentar de nuevo; no internet → Intentar de nuevo. A wrong document number for the statements asks again with the error under the field (state clave-incorrecta).
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,9 @@
 | `escaneando` | Leyendo | <img src="states/escaneando.png" width="160" alt="Primer escaneo: Leyendo"> |
 | `pausa` | Pausa de Gmail | <img src="states/pausa.png" width="160" alt="Primer escaneo: Pausa de Gmail"> |
 | `clave-extractos` | Clave de los extractos | <img src="states/clave-extractos.png" width="160" alt="Primer escaneo: Clave de los extractos"> |
+| `clave-incorrecta` | Clave equivocada | <img src="states/clave-incorrecta.png" width="160" alt="Primer escaneo: Clave equivocada"> |
+| `error-fuente` | Una fuente falló | <img src="states/error-fuente.png" width="160" alt="Primer escaneo: Una fuente falló"> |
+| `error` | No se pudo leer | <img src="states/error.png" width="160" alt="Primer escaneo: No se pudo leer"> |
 
 **Dark mode** (first state): <img src="states/escaneando@dark.png" width="160" alt="Primer escaneo, modo oscuro">
 
@@ -27,5 +30,8 @@
 | Cancelar y revisar lo leído | [Revisa lo que encontramos](../revisar-escaneo/) | ↪ link | Stops reading; what was read so far goes to the review. |
 | (automático al terminar) | [Revisa lo que encontramos](../revisar-escaneo/) | ↪ link | When every source is done. |
 | Recordarlo en este celular | Changes state on this same screen | ↻ state | Checkbox, ticked by default in the scan (unticked in Importar extracto). Forgetting it later: Privacidad y datos → Clave de tus extractos. |
-| Abrir extractos | Changes state on this same screen | ↻ state | Decisions 0008 and 0010 item 13: opens the statements with the document number. Recordarlo en este celular is ticked by default here: the number is saved encrypted only on this phone (secure store), never synced; unticked, it is used once and forgotten. Their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again. Same sheet as Importar extracto. |
+| Abrir extractos | Changes state on this same screen | ↻ state | Decisions 0008 and 0010 item 13: opens the statements with the document number. Recordarlo en este celular is ticked by default here: the number is saved encrypted only on this phone (secure store), never synced; unticked, it is used once and forgotten. Their balances become anchors and prefill Tus saldos de hoy. A wrong number asks again (state clave-incorrecta, error under the field). Same sheet as Importar extracto. |
 | Ahora no | Changes state on this same screen | ↻ state | Statements are skipped; the scan continues. They can be opened later from Tus saldos de hoy. |
+| Reconectar Gmail | [Conectar correo](../conectar-correo/) | ↪ link | State error, when every source failed because the mailbox is disconnected or its permission was removed (Outlook: Reconectar Outlook). Back from Conecta tu correo, Intentar de nuevo. |
+| Intentar de nuevo | Changes state on this same screen | ↻ state | State error: starts the same scan again (same dates). When the cause is the connection, the alert reads "No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo." and Intentar de nuevo is the main button (no Reconectar). |
+| Volver | Back to the previous screen | ← back | State error: back to Rango de escaneo. |

@@ -212,7 +212,7 @@ Según el artículo 8 de la Ley 1581 de 2012, tienes derecho a:
 5. **Revocar la autorización y/o pedir que borremos** tus datos cuando no se respeten los principios, derechos y garantías legales. También puedes hacerlo en cualquier momento siempre que no tengas un deber legal o contractual de permanecer en la base de datos (Decreto 1377, art. 9).
 6. **Acceder gratis** a tus datos.
 
-**En la app puedes hacerlo tú mismo:** *Perfil > Privacidad y datos > Descargar mis datos* (descarga tus movimientos) [CONFIRMAR: la descarga aún no existe en la app] y *Perfil > Privacidad y datos > Borrar todos mis datos* (borra los datos de tu celular; si tienes cuenta, también tu copia de seguridad y tu cuenta). También puedes pedir que borremos tu cuenta desde [URL DE ELIMINACIÓN DE CUENTA].
+**En la app puedes hacerlo tú mismo:** *Perfil > Privacidad y datos > Descargar mis datos* (tus movimientos en una hoja de cálculo CSV, o una copia completa en JSON con tus cuentas, categorías, préstamos, presupuestos y metas; el archivo se guarda donde tú elijas) y *Perfil > Privacidad y datos > Borrar todos mis datos* (borra los datos de tu celular; si tienes cuenta, también tu copia de seguridad y tu cuenta). También puedes pedir que borremos tu cuenta desde [URL DE ELIMINACIÓN DE CUENTA].
 
 Ten en cuenta que no podemos ver ni corregir datos que solo existen en tu celular o que están cifrados en tu copia de seguridad. Esos los controlas tú directamente desde la app.
 

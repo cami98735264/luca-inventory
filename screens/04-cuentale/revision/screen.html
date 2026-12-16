@@ -16,7 +16,7 @@
 
 </head>
 <body>
-<section class="screen " data-state="con-pregunta" aria-label="Falta un dato">
+<section class="screen " data-state="con-pregunta" data-height="1080" aria-label="Falta un dato">
   <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
   <div class="content" style="padding-bottom:170px">
     <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
@@ -32,16 +32,17 @@
           <div class="field"><p class="k">Cuenta</p><p class="v">Nequi<i data-lucide="pencil"></i></p></div>
           <div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div>
         </div>
-        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Almuerzo"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
       </div>
       <div class="draft">
         <div class="row"><div class="cat" style="background:var(--color-surface-sunken);color:var(--color-ink-muted)"><i data-lucide="hand-coins"></i></div>
           <div class="grow"><p class="t-label-lg">Le prestaste a tu hermano</p><p class="t-body-sm muted">Préstamo · Te debe · no cuenta como gasto</p></div><p class="t-amount-lg nowrap transfer">$50.000</p></div>
+        <div class="fields"><div class="field"><p class="k">A quién</p><p class="v">tu hermano<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Cuenta</p><p class="v" style="color:var(--color-warning)">Falta<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div></div>
         <div class="question">
           <p class="q"><i data-lucide="circle-help"></i>¿De qué cuenta salieron los $50.000?</p>
           <div class="chips"><button class="chip">Nequi</button><button class="chip">Daviplata</button><button class="chip">Bancolombia</button><button class="chip">Efectivo</button></div>
         </div>
-        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Le prestaste a tu hermano"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
       </div>
     </div>
   </div>
@@ -63,7 +64,7 @@
           <div class="field"><p class="k">Qué te fiaron</p><p class="v">Mercado<i data-lucide="pencil"></i></p></div>
           <div class="field"><p class="k">Fecha</p><p class="v">Hoy, 15 dic<i data-lucide="pencil"></i></p></div>
         </div>
-        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Fiado en la tienda"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
       </div>
       <div class="draft">
         <div class="row"><div class="cat" style="background:var(--color-surface-sunken);color:var(--color-ink-muted)"><i data-lucide="hand-coins"></i></div>
@@ -72,7 +73,7 @@
           <p class="q"><i data-lucide="circle-help"></i>No tienes un préstamo abierto con tu primo. ¿De cuál es este abono?</p>
           <div class="chips"><button class="chip">Tu hermano · te debe $30.000</button><button class="chip">Le presté antes de usar Luca</button><button class="chip">No era un abono</button></div>
         </div>
-        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Abono de mi primo"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
       </div>
     </div>
   </div>
@@ -81,7 +82,7 @@
     <button class="btn btn-primary" disabled>Guardar 2 movimientos</button>
     <button class="btn btn-text">Descartar</button>
   </div>
-</section><section class="screen " data-state="listo-para-guardar" aria-label="Todo completo">
+</section><section class="screen " data-state="listo-para-guardar" data-height="1000" aria-label="Todo completo">
   <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
   <div class="content" style="padding-bottom:170px">
     <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
@@ -97,13 +98,13 @@
           <div class="field"><p class="k">Cuenta</p><p class="v">Nequi<i data-lucide="pencil"></i></p></div>
           <div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div>
         </div>
-        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Almuerzo"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
       </div>
       <div class="draft">
         <div class="row"><div class="cat" style="background:var(--color-surface-sunken);color:var(--color-ink-muted)"><i data-lucide="hand-coins"></i></div>
           <div class="grow"><p class="t-label-lg">Le prestaste a tu hermano</p><p class="t-body-sm muted">Préstamo · Te debe · no cuenta como gasto</p></div><p class="t-amount-lg nowrap transfer">$50.000</p></div>
-        <div class="fields"><div class="field"><p class="k">Cuenta</p><p class="v">Efectivo<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div></div>
-        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+        <div class="fields"><div class="field"><p class="k">A quién</p><p class="v">tu hermano<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Cuenta</p><p class="v">Efectivo<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div></div>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Le prestaste a tu hermano"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
       </div>
     </div>
   </div>
@@ -112,7 +113,64 @@
     <button class="btn btn-primary">Guardar 2 movimientos</button>
     <button class="btn btn-text">Descartar</button>
   </div>
-</section><section class="screen " data-state="guardado" aria-label="Guardado"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:120px;padding-top:8px"><div style="padding-top:110px" class="center"><div class="bigicon ok" style="margin:0 auto"><i data-lucide="check"></i></div><h1 class="t-headline-lg mt24">Listo, guardamos 2 movimientos</h1><p class="t-body-md muted mt8">Almuerzo −$25.000 · Préstamo a tu hermano $50.000 (te debe)</p></div></div><div class="bottom-bar"><button class="btn btn-secondary"><i data-lucide="message-square-plus"></i>Contarle otro</button><button class="btn btn-text">Ver mis movimientos</button></div><div class="toast" style="bottom:170px"><i data-lucide="circle-check"></i>Guardados en Movimientos<span class="undo">Deshacer</span></div></section><section class="screen " data-state="proveedor-fallo" aria-label="No pudimos usar la IA">
+</section><section class="screen " data-state="guardado" aria-label="Guardado"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:120px;padding-top:8px"><div style="padding-top:110px" class="center"><div class="bigicon ok" style="margin:0 auto"><i data-lucide="check"></i></div><h1 class="t-headline-lg mt24">Listo, guardamos 2 movimientos</h1><p class="t-body-md muted mt8">Almuerzo −$25.000 · Préstamo a tu hermano $50.000 (te debe)</p></div></div><div class="bottom-bar"><button class="btn btn-secondary"><i data-lucide="message-square-plus"></i>Contarle otro</button><button class="btn btn-text">Ver mis movimientos</button></div><div class="toast" style="bottom:170px"><i data-lucide="circle-check"></i>Guardados en Movimientos<span class="undo">Deshacer</span></div></section><section class="screen " data-state="confirmar-descartar" data-height="1080" aria-label="¿Descartar?">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:170px">
+    <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
+    <h1 class="t-headline-lg">Esto fue lo que entendí</h1>
+    <p class="t-body-md muted" style="margin-top:6px">Revísalo antes de guardar. Toca cualquier dato para cambiarlo.</p>
+    <div class="quote t-body-sm" style="margin-top:16px"><i data-lucide="keyboard"></i><span>“Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 mil a mi hermano”</span></div>
+
+    <div class="section">
+      <div class="draft">
+        <div class="row"><div class="cat" style="background:#E4E5EB;color:var(--color-chart-5)"><i data-lucide="utensils"></i></div>
+          <div class="grow"><p class="t-label-lg">Almuerzo</p><p class="t-body-sm muted">Gasto · Comida fuera</p></div><p class="t-amount-lg nowrap">−$25.000</p></div>
+        <div class="fields">
+          <div class="field"><p class="k">Cuenta</p><p class="v">Nequi<i data-lucide="pencil"></i></p></div>
+          <div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div>
+        </div>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Almuerzo"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
+      </div>
+      <div class="draft">
+        <div class="row"><div class="cat" style="background:var(--color-surface-sunken);color:var(--color-ink-muted)"><i data-lucide="hand-coins"></i></div>
+          <div class="grow"><p class="t-label-lg">Le prestaste a tu hermano</p><p class="t-body-sm muted">Préstamo · Te debe · no cuenta como gasto</p></div><p class="t-amount-lg nowrap transfer">$50.000</p></div>
+        <div class="fields"><div class="field"><p class="k">A quién</p><p class="v">tu hermano<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Cuenta</p><p class="v" style="color:var(--color-warning)">Falta<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div></div>
+        <div class="question">
+          <p class="q"><i data-lucide="circle-help"></i>¿De qué cuenta salieron los $50.000?</p>
+          <div class="chips"><button class="chip">Nequi</button><button class="chip">Daviplata</button><button class="chip">Bancolombia</button><button class="chip">Efectivo</button></div>
+        </div>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Le prestaste a tu hermano"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <p class="t-body-sm muted" style="text-align:center;margin-bottom:6px">Responde 1 pregunta para poder guardar</p>
+    <button class="btn btn-primary" disabled>Guardar 2 movimientos</button>
+    <button class="btn btn-text">Descartar</button>
+  </div>
+<div class="scrim"></div><div class="sheet" role="dialog" aria-label="¿Descartar 2 movimientos?"><div class="grab"></div><h2 class="t-headline-md">¿Descartar 2 movimientos?</h2><p class="t-body-md muted mt8">No se guarda ninguno de estos movimientos.</p><div class="stack mt24"><button class="btn btn-destructive">Descartar</button><button class="btn btn-text">Seguir revisando</button></div></div></section><section class="screen " data-state="quitado" aria-label="Quitaste uno">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:170px">
+    <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
+    <h1 class="t-headline-lg">Esto fue lo que entendí</h1>
+    <p class="t-body-md muted" style="margin-top:6px">Revísalo antes de guardar. Toca cualquier dato para cambiarlo.</p>
+    <div class="quote t-body-sm" style="margin-top:16px"><i data-lucide="keyboard"></i><span>“Ayer pagué 25 mil de almuerzo con Nequi y le presté 50 mil a mi hermano”</span></div>
+
+    <div class="section">
+      <div class="draft">
+        <div class="row"><div class="cat" style="background:var(--color-surface-sunken);color:var(--color-ink-muted)"><i data-lucide="hand-coins"></i></div>
+          <div class="grow"><p class="t-label-lg">Le prestaste a tu hermano</p><p class="t-body-sm muted">Préstamo · Te debe · no cuenta como gasto</p></div><p class="t-amount-lg nowrap transfer">$50.000</p></div>
+        <div class="fields"><div class="field"><p class="k">A quién</p><p class="v">tu hermano<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Cuenta</p><p class="v">Efectivo<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div></div>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    
+    <button class="btn btn-primary">Guardar 1 movimiento</button>
+    <button class="btn btn-text">Descartar</button>
+  </div>
+<div class="toast" style="bottom:170px"><i data-lucide="circle-check"></i>Quitamos Almuerzo<span class="undo">Deshacer</span></div></section><section class="screen " data-state="proveedor-fallo" data-height="1120" aria-label="No pudimos usar la IA">
   <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
   <div class="content" style="padding-bottom:170px">
     <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button></div>
@@ -128,16 +186,17 @@
           <div class="field"><p class="k">Cuenta</p><p class="v">Nequi<i data-lucide="pencil"></i></p></div>
           <div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div>
         </div>
-        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Almuerzo"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
       </div>
       <div class="draft">
         <div class="row"><div class="cat" style="background:var(--color-surface-sunken);color:var(--color-ink-muted)"><i data-lucide="hand-coins"></i></div>
           <div class="grow"><p class="t-label-lg">Le prestaste a tu hermano</p><p class="t-body-sm muted">Préstamo · Te debe · no cuenta como gasto</p></div><p class="t-amount-lg nowrap transfer">$50.000</p></div>
+        <div class="fields"><div class="field"><p class="k">A quién</p><p class="v">tu hermano<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Cuenta</p><p class="v" style="color:var(--color-warning)">Falta<i data-lucide="pencil"></i></p></div><div class="field"><p class="k">Fecha</p><p class="v">Ayer, 13 dic<i data-lucide="pencil"></i></p></div></div>
         <div class="question">
           <p class="q"><i data-lucide="circle-help"></i>¿De qué cuenta salieron los $50.000?</p>
           <div class="chips"><button class="chip">Nequi</button><button class="chip">Daviplata</button><button class="chip">Bancolombia</button><button class="chip">Efectivo</button></div>
         </div>
-        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Le prestaste a tu hermano"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
       </div>
     </div>
   </div>
@@ -164,7 +223,7 @@
           <div class="field"><p class="k">Fecha</p><p class="v">Hoy, 16 dic<i data-lucide="pencil"></i></p></div>
         </div>
         <p class="t-body-sm muted" style="margin-top:12px">Cuenta completa como gasto hoy. Sin intereses.</p>
-        <p class="t-body-sm muted" style="margin-top:8px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+        <div class="row between" style="margin-top:8px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Tenis en Falabella"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
       </div>
       <div class="draft">
         <div class="row"><div class="cat" style="background:#F6EFE2;color:var(--color-chart-2)"><i data-lucide="shopping-cart"></i></div>
@@ -174,7 +233,7 @@
           <div class="field"><p class="k">Fecha</p><p class="v">Hoy, 16 dic<i data-lucide="pencil"></i></p></div>
         </div>
         <div class="question"><p class="q"><i data-lucide="circle-help"></i>¿A cuántas cuotas?</p><div class="chips"><button class="chip">2</button><button class="chip">3</button><button class="chip">6</button><button class="chip">12</button><button class="chip">Otra</button></div></div>
-        <p class="t-body-sm muted" style="margin-top:12px;display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p>
+        <div class="row between" style="margin-top:12px;gap:8px"><p class="t-body-sm muted" style="display:flex;gap:6px;align-items:center"><i data-lucide="scan-text" style="width:14px;height:14px"></i>Entendido por: Lector de Luca</p><button class="link" style="color:var(--color-ink-muted);gap:4px" aria-label="Quitar Mercado"><i data-lucide="x" style="width:16px;height:16px"></i>Quitar</button></div>
       </div>
     </div>
   </div>
@@ -185,7 +244,7 @@
   </div>
 </section>
 
-<script type="application/json" id="luca-proto">{"id":"04-cuentale/revision","states":["con-pregunta","fiado-y-abono","listo-para-guardar","guardado","proveedor-fallo","compra-a-cuotas"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../../06-perfil/screen.html?proto#con-cuenta","Cuéntale a Luca":"../screen.html?proto#escribiendo"},"ctas":[{"label":"Guardar N movimientos","to":"self","note":"Shows guardado; Deshacer available for 8 s (decision 0010).","href":null},{"label":"Tocar un dato","to":"system:sheet","note":"Edit sheet for that field.","href":null},{"label":"Contarle otro","to":"04-cuentale","note":"Opens Cuéntale a Luca in escribiendo (decision 0011).","href":"../screen.html?proto#escribiendo"},{"label":"Ver mis movimientos","to":"03-movimientos","note":"","href":"../../03-movimientos/screen.html?proto#default"},{"label":"Descartar","to":"back","note":"","href":null},{"label":"Fiado (borrador)","to":"self","note":"State fiado-y-abono. \"Quedé debiendo 15 mil en la tienda\" / \"me fiaron…\" / \"saqué fiado…\" is a Fiado draft: no account (no money moved), \"Qué te fiaron\" = the category the purchase counts in (from the words, e.g. tienda → Mercado; asked as \"¿Qué te fiaron?\" with category chips when unknown). Saved like Agregar movimiento → Algo fiado. Choosing an account by hand turns it into a money loan (Me prestaron).","href":null},{"label":"¿De cuál es este abono?","to":"self","note":"An abono (\"me devolvió…\", \"le aboné…\") whose person has no open loan in that direction asks this, with one chip per open loan in that direction (\"Tu hermano · te debe $30.000\"; up to 4, newest first), \"Le presté antes de usar Luca\" / \"Me prestó antes de usar Luca\" (saves a loan from before Luca for that amount, already paid, under Cerrados; it has no own movement, so no balance changes except the abono) and \"No era un abono\" (becomes a plain Ingreso / Gasto; its category is then chosen on the card before saving). Saving stays blocked until answered.","href":null},{"label":"Cuotas (campo / pregunta)","to":"self","note":"decision 0012: the reader reads \"a 3 cuotas\", \"en 6 cuotas\", \"a 12 meses\", \"a una cuota\", \"de contado\". \"a cuotas\" without a number asks ¿A cuántas cuotas? (2, 3, 6, 12, Otra); a draft without its own account takes the one named earlier in the sentence (here RappiCard). Cuotas only exist on a credit card: when the account is missing or isn't a card, the account question becomes \"¿Con qué tarjeta?\" with the user's cards. The Cuotas field edits with the same chips as Detalle de movimiento; Una sola removes it.","href":null}],"hotspots":[{"state":"con-pregunta","selector":".question .chip","go":"state:listo-para-guardar","href":null},{"state":"listo-para-guardar","match":"Guardar 2 movimientos","go":"state:guardado","href":null},{"state":"proveedor-fallo","selector":".question .chip","go":"state:listo-para-guardar","href":null},{"state":"fiado-y-abono","match":"Descartar","go":"04-cuentale#escribiendo","href":"../screen.html?proto#escribiendo"}]}</script>
+<script type="application/json" id="luca-proto">{"id":"04-cuentale/revision","states":["con-pregunta","fiado-y-abono","listo-para-guardar","guardado","proveedor-fallo","compra-a-cuotas","confirmar-descartar","quitado"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../../06-perfil/screen.html?proto#con-cuenta","Cuéntale a Luca":"../screen.html?proto#escribiendo"},"ctas":[{"label":"Guardar N movimientos","to":"self","note":"Shows guardado; Deshacer available for 8 s (decision 0010).","href":null},{"label":"Tocar un dato","to":"system:sheet","note":"Edit sheet for that field. Fecha opens the DatePicker (as agregar-movimiento#elegir-fecha: Hoy / Ayer, month calendar, nothing after today). A loan or abono card always shows A quién (the person it is filed under), Cuenta and Fecha, also while a question is open (audit D-B-21).","href":null},{"label":"Contarle otro","to":"04-cuentale","note":"Opens Cuéntale a Luca in escribiendo (decision 0011).","href":"../screen.html?proto#escribiendo"},{"label":"Ver mis movimientos","to":"03-movimientos","note":"","href":"../../03-movimientos/screen.html?proto#default"},{"label":"Descartar","to":"self","note":"Descartar and Volver (or Android back) always ask first: confirmar-descartar \"¿Descartar {N} movimientos?\" / \"No se guarda ninguno de estos movimientos.\" Descartar (red) goes back to 04-cuentale escribiendo with the text kept; Seguir revisando closes the sheet (audit D-B-19).","href":null},{"label":"Fiado (borrador)","to":"self","note":"State fiado-y-abono. \"Quedé debiendo 15 mil en la tienda\" / \"me fiaron…\" / \"saqué fiado…\" is a Fiado draft: no account (no money moved), \"Qué te fiaron\" = the category the purchase counts in (from the words, e.g. tienda → Mercado; asked as \"¿Qué te fiaron?\" with category chips when unknown). Saved like Agregar movimiento → Algo fiado. Choosing an account by hand turns it into a money loan (Me prestaron).","href":null},{"label":"¿De cuál es este abono?","to":"self","note":"An abono (\"me devolvió…\", \"le aboné…\") whose person has no open loan in that direction asks this, with one chip per open loan in that direction (\"Tu hermano · te debe $30.000\"; up to 4, newest first), \"Le presté antes de usar Luca\" / \"Me prestó antes de usar Luca\" (saves a loan from before Luca for that amount, already paid, under Cerrados; it has no own movement, so no balance changes except the abono) and \"No era un abono\" (becomes a plain Ingreso / Gasto; its category is then chosen on the card before saving). Saving stays blocked until answered.","href":null},{"label":"Cuotas (campo / pregunta)","to":"self","note":"decision 0012: the reader reads \"a 3 cuotas\", \"en 6 cuotas\", \"a 12 meses\", \"a una cuota\", \"de contado\". \"a cuotas\" without a number asks ¿A cuántas cuotas? (2, 3, 6, 12, Otra); a draft without its own account takes the one named earlier in the sentence (here RappiCard). Cuotas only exist on a credit card: when the account is missing or isn't a card, the account question becomes \"¿Con qué tarjeta?\" with the user's cards. The Cuotas field edits with the same chips as Detalle de movimiento; Una sola removes it.","href":null},{"label":"Quitar","to":"self","note":"On every card when there are two or more (with one, Descartar does it): removes that draft, the button becomes \"Guardar {N−1} movimiento(s)\" and the toast \"Quitamos {descripción} · Deshacer\" (8 s) brings it back (state quitado, audit D-B-20). aria-label \"Quitar {descripción}\".","href":null}],"hotspots":[{"state":"con-pregunta","selector":".question .chip","go":"state:listo-para-guardar","href":null},{"state":"listo-para-guardar","match":"Guardar 2 movimientos","go":"state:guardado","href":null},{"state":"proveedor-fallo","selector":".question .chip","go":"state:listo-para-guardar","href":null},{"state":"con-pregunta","match":"Descartar","go":"state:confirmar-descartar","href":null},{"state":"confirmar-descartar","match":"Seguir revisando","go":"state:con-pregunta","href":null},{"state":"confirmar-descartar","selector":".sheet .btn-destructive","go":"04-cuentale#escribiendo","href":"../screen.html?proto#escribiendo"},{"state":"listo-para-guardar","selector":".draft .link","go":"state:quitado","href":null},{"state":"quitado","selector":".toast .undo","go":"state:listo-para-guardar","href":null}]}</script>
 <script src="../../_kit/kit.js"></script>
 </body>
 </html>

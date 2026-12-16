@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../../) › [Bienvenida](../../../../) › [Elegir cuenta](../../../) › [Conectar fuentes](../../) › [Conectar correo](../) › **Otro correo**
 
-> Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed). After copying the address the screen waits (esperando, with what to check) and confirms the first mail (recibido); a Dirección activa switch turns the address off later (decision 0010 item 15; incoming mail is then rejected; also in Detalle de fuente → Reenvío a Luca).
+> Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed). After copying the address the screen waits (esperando, with what to check) and confirms the first mail (recibido); a Dirección activa switch turns the address off later (decision 0010 item 15; incoming mail is then rejected; also in Detalle de fuente → Reenvío a Luca). Conectar desde este celular tests the IMAP login first (state probando, button busy); a wrong app password or IMAP turned off shows error-imap (error under the field + IMAP hint) and keeps the typed address. The forwarding address lives on alertas.web-projects.app.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `opciones` | Elegir cómo | <img src="states/opciones.png" width="160" alt="Otro correo: Elegir cómo"> |
 | `desde-celular` | Desde el celular (IMAP) | <img src="states/desde-celular.png" width="160" alt="Otro correo: Desde el celular (IMAP)"> |
+| `probando` | Probando la conexión | <img src="states/probando.png" width="160" alt="Otro correo: Probando la conexión"> |
+| `error-imap` | No pudimos entrar | <img src="states/error-imap.png" width="160" alt="Otro correo: No pudimos entrar"> |
 | `reenvio` | Reenvío (con cuenta) | <img src="states/reenvio.png" width="160" alt="Otro correo: Reenvío (con cuenta)"> |
 | `esperando` | Esperando tu primer correo | <img src="states/esperando.png" width="160" alt="Otro correo: Esperando tu primer correo"> |
 | `recibido` | Recibido | <img src="states/recibido.png" width="160" alt="Otro correo: Recibido"> |

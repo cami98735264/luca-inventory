@@ -69,3 +69,7 @@ Copy is es-CO, "tú". Every removal offers *Deshacer* or asks first (P2).
 ## Implementation status update (luca-app, Perfil screens, 2026-12-16)
 - **Now built:** Apariencia (§6 switch included: scheme, Claro/Oscuro/Automático, Ocultar montos; settings `ui.scheme`, `ui.mode`), Importar extracto in its balance-only version (§13 sheet; §14's review list waits for statement movement readers, see [0008](0008-statements-in-the-scan.md)), Borrar todos mis datos without an account (§18: `borrar-datos#sin-cuenta`, `#borrado-sin-cuenta`).
 - Still waiting: forwarding address, Descargar mis datos (export), the con-cuenta deletion (backup and account, with accounts in milestone 6), category learning, and the notices listed above.
+
+## Implementation status update (luca-app, Perfil audit batch, 2026-12-16)
+- **Now built:** Descargar mis datos (`exportar-datos`: CSV of movements or a complete JSON copy, saved through Android's folder picker or the browser download; the share sheet waits for expo-sharing in the build) and the con-cuenta deletion (§18: `borrar-datos#confirmar/borrado/error`, the account and backup are deleted on the server before the phone is wiped).
+- Still waiting: forwarding address, category learning, and the notices listed above.

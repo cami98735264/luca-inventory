@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **Conectar correo**
 
-> Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise.
+> Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise. Outlook has its own pre-consent sheet (antes-de-microsoft) and refusal state (error-outlook). Error copy quotes Google's consent exactly as antes-de-google does (“Ver tus mensajes de correo electrónico”). conectado shows the connected address with Cambiar.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,8 +15,10 @@
 | --- | --- | --- |
 | `default` | Elegir correo | <img src="states/default.png" width="160" alt="Conectar correo: Elegir correo"> |
 | `antes-de-google` | Antes del permiso de Google | <img src="states/antes-de-google.png" width="160" alt="Conectar correo: Antes del permiso de Google"> |
+| `antes-de-microsoft` | Antes del permiso de Microsoft | <img src="states/antes-de-microsoft.png" width="160" alt="Conectar correo: Antes del permiso de Microsoft"> |
 | `conectado` | Gmail conectado | <img src="states/conectado.png" width="160" alt="Conectar correo: Gmail conectado"> |
 | `error` | Permiso negado | <img src="states/error.png" width="160" alt="Conectar correo: Permiso negado"> |
+| `error-outlook` | Permiso de Outlook negado | <img src="states/error-outlook.png" width="160" alt="Conectar correo: Permiso de Outlook negado"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Conectar correo, modo oscuro">
 
@@ -29,7 +31,9 @@
 | Outlook o Hotmail | `system:oauth-microsoft` | ⚙ system | Read-only Mail scope. |
 | Otro correo | [Otro correo](otro-correo/) | ⤵ child | IMAP from the phone, or forwarding (account only). |
 | Listo | Back to the previous screen | ← back |  |
+| Continuar a Microsoft | `system:oauth-microsoft` | ⚙ system | From antes-de-microsoft: opens Microsoft's sign-in and consent (Mail.Read + offline_access). Accepted → conectado (Outlook). Refused → error-outlook. Closed → default. |
+| Cambiar | `system:oauth-google` | ⚙ system | State conectado: the row shows the address that was connected (Outlook shows only "Conectado" when Microsoft doesn't return it). Cambiar removes Luca's access to that Google account and opens antes-de-google to pick another one. |
 
 ## Child screens
 
-- [Otro correo](otro-correo/): Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed). After copying the address the screen waits (esperando, with what to check) and confirms the first mail (recibido); a Dirección activa switch turns the address off later (decision 0010 item 15; incoming mail is then rejected; also in Detalle de fuente → Reenvío a Luca).
+- [Otro correo](otro-correo/): Mail providers without a Luca integration (Yahoo, iCloud, work mail). Two paths: IMAP from the phone with an app password (works offline, most private) or forwarding alerts to a personal Luca address (needs an account; mail passes through Luca servers, disclosed). After copying the address the screen waits (esperando, with what to check) and confirms the first mail (recibido); a Dirección activa switch turns the address off later (decision 0010 item 15; incoming mail is then rejected; also in Detalle de fuente → Reenvío a Luca). Conectar desde este celular tests the IMAP login first (state probando, button busy); a wrong app password or IMAP turned off shows error-imap (error under the field + IMAP hint) and keeps the typed address. The forwarding address lives on alertas.web-projects.app.

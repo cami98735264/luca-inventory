@@ -19,7 +19,8 @@
     },
     {
       "label": "Ahora no",
-      "to": "back"
+      "to": "back",
+      "note": "Same label in both states (default and denegado)."
     },
     {
       "label": "Abrir ajustes",

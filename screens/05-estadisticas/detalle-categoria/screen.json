@@ -1,10 +1,18 @@
 {
   "title": "Detalle de categoría",
-  "summary": "One category over time (6 months, average line, current month in coral), key stats, top places and its movements.",
+  "summary": "One category over time (6 periods, average line, current one in coral), key stats, its budget (or a way to set one), top places and its movements (5 + Ver todos). Amounts are written in full (Promedio $438.333). A category with no spending in the period says so (sin-gasto); with less than 6 periods of data the chart shows only the periods since Luca has movements (poco-historial).",
   "states": [
     {
       "id": "default",
       "label": "Mercado"
+    },
+    {
+      "id": "sin-gasto",
+      "label": "Sin gasto este mes"
+    },
+    {
+      "id": "poco-historial",
+      "label": "Poco historial"
     }
   ],
   "ctas": [
@@ -16,10 +24,47 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Movimientos de {mes} / Ver los N movimientos",
+      "to": "03-movimientos",
+      "note": "The 5 latest movements of the category in the period (each opens its movement); Ver los N movimientos opens Movimientos filtered to the category and period (audit D-B-27)."
+    },
+    {
+      "label": "Presupuesto de {categoría}",
+      "to": "06-perfil/presupuestos-y-metas",
+      "note": "When the category has a budget: its progress (same figures as Presupuestos), opens Presupuestos y metas."
+    },
+    {
+      "label": "Ponerle un presupuesto",
+      "to": "06-perfil/presupuestos-y-metas/nuevo-presupuesto",
+      "note": "When it has none: Nuevo presupuesto with the category already chosen. Not for Sin categoría."
     }
   ],
   "render": {
-    "height": 900,
+    "height": 1250,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Presupuesto de Mercado",
+      "go": "06-perfil/presupuestos-y-metas#presupuestos"
+    },
+    {
+      "state": "sin-gasto",
+      "match": "Ponerle un presupuesto",
+      "go": "06-perfil/presupuestos-y-metas/nuevo-presupuesto#default"
+    },
+    {
+      "state": "poco-historial",
+      "match": "Ponerle un presupuesto",
+      "go": "06-perfil/presupuestos-y-metas/nuevo-presupuesto#default"
+    },
+    {
+      "state": "default",
+      "match": "Ver los 26 movimientos",
+      "go": "03-movimientos#default"
+    }
+  ]
 }

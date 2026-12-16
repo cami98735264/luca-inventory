@@ -25,10 +25,12 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | ¡Te llegó plata! | [Detalle de movimiento](../../03-movimientos/detalle-movimiento/) | ↪ link | Income and new-movement notices open that movement. |
+| Terminamos de leer tus alertas | [Revisa lo que encontramos](../../01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo/) | ↪ link | Scan finished (audit D-A-10): the same notice the phone shows when a scan left in the background ends ("Terminamos de leer tus alertas" · "Revisa {n} movimientos antes de guardarlos."); opens the review. Once the review is saved the notice stays as read. |
+| 3 movimientos por revisar | [Por revisar](../por-revisar/) | ↪ link | Review queue (audit D-A-10): at most once a day, at 8:00 a. m., when Por revisar has items Luca added since the last notice ("{n} movimientos por revisar" · "No cuentan en tus totales hasta que respondas."); opens Por revisar. Not sent while the queue is empty. |
 | Te pasaste por $15.400 en Transporte | [Presupuestos y metas](../../06-perfil/presupuestos-y-metas/) | ↪ link | Budget notices (the budget's Avisarme al % and over the limit) open Presupuestos y metas, tab Presupuestos. |
 | Spotify se renueva mañana | [Suscripciones](../../05-estadisticas/suscripciones/) | ↪ link | Renewal notices open the list of detected subscriptions. |
 | Tu resumen semanal está listo | [Estadísticas](../../05-estadisticas/) | ↪ link | Opens Estadísticas with the period Semana selected (last full week). |
-| Gmail se desconectó | [Cuentas y fuentes](../../06-perfil/cuentas-y-fuentes/) | ↪ link | Sync problems open Cuentas y fuentes in its fuente-con-error state, with Reconectar Gmail. |
+| Gmail se desconectó | [Detalle de fuente](../../06-perfil/cuentas-y-fuentes/detalle-fuente/) | ↪ link | Sync problems (a source that failed in a scan: revoked or expired permission) open that source in state desconectada, with Reconectar Gmail (audit D-A-10). |
 | Paga tu RappiCard / Hoy es el corte | [Tarjeta de crédito](../tarjeta/) | ↪ link | Card-payment (3 days before the due date, 9:00 a. m.) and cut-off (that day, 9:00 a. m.) notices open the card. Shown in en-el-celular. |
 | ¿Ya te pagó tu hermano? | [Detalle de préstamo](../prestamos/detalle-prestamo/) | ↪ link | Loan reminders (open loans with a Recordarme day, at 9:00 a. m. that day and on each repetition) open that loan. |
 | Ajustes (engranaje) | [Notificaciones](../../06-perfil/preferencias-notificaciones/) | ↪ link |  |

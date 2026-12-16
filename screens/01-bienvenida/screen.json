@@ -1,10 +1,14 @@
 {
   "title": "Bienvenida",
-  "summary": "First screen after install. Says what Luca does and why it is safe, in three points.",
+  "summary": "First screen after install. Says what Luca does and why it is safe, in three points. State error-datos replaces a blank screen when the encrypted database can't be opened or migrated at start (audit A-48); while the database opens, the splash (Luca mark on Luca Green) stays on screen.",
   "states": [
     {
       "id": "default",
       "label": "Primera apertura"
+    },
+    {
+      "id": "error-datos",
+      "label": "No pudimos abrir tus datos"
     }
   ],
   "ctas": [
@@ -16,6 +20,16 @@
       "label": "Ya tengo cuenta",
       "to": "01-bienvenida/elegir-cuenta",
       "note": "Opens Elegir cuenta in its entrar state (sign-in only, restores the backup)."
+    },
+    {
+      "label": "Intentar de nuevo",
+      "to": "self",
+      "note": "State error-datos (any app start, not only the first one): opens and migrates the encrypted database again. Success → wherever the app was going (Bienvenida or Inicio)."
+    },
+    {
+      "label": "Ver detalles del error",
+      "to": "self",
+      "note": "State error-datos: shows or hides the technical message (selectable, so the user can send it to support); drawn open with \"Ocultar detalles\". Crash reports can't be sent here: their on/off setting lives in the database that failed to open."
     }
   ],
   "render": {

@@ -125,6 +125,11 @@
       "label": "Volver a tus saldos",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
       "note": "State saldo-mas-nuevo."
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "State procesando: stops the import; nothing read from the file is saved and the screen returns to elegir (elegir-saldo in the balance-only version). Android back = Cancelar."
     }
   ],
   "render": {

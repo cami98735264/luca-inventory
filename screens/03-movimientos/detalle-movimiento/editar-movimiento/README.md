@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Movimientos](../../) › [Detalle de movimiento](../) › **Editar movimiento**
 
-> Edit form for a movement, with a destructive delete behind a confirmation sheet.
+> Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here.
 
 - **Screen id:** `03-movimientos/detalle-movimiento/editar-movimiento`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -17,6 +17,9 @@
 | `confirmar-eliminar` | Confirmar eliminación | <img src="states/confirmar-eliminar.png" width="160" alt="Editar movimiento: Confirmar eliminación"> |
 | `compra-a-cuotas` | Compra a cuotas | <img src="states/compra-a-cuotas.png" width="160" alt="Editar movimiento: Compra a cuotas"> |
 | `cuotas-otra-cuenta` | Cuotas al cambiar de cuenta | <img src="states/cuotas-otra-cuenta.png" width="160" alt="Editar movimiento: Cuotas al cambiar de cuenta"> |
+| `cambiar-tipo` | Cambiar el tipo | <img src="states/cambiar-tipo.png" width="160" alt="Editar movimiento: Cambiar el tipo"> |
+| `elegir-fecha` | Fecha (calendario) | <img src="states/elegir-fecha.png" width="160" alt="Editar movimiento: Fecha (calendario)"> |
+| `salir-sin-guardar` | Salir sin guardar | <img src="states/salir-sin-guardar.png" width="160" alt="Editar movimiento: Salir sin guardar"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Editar movimiento, modo oscuro">
 
@@ -24,9 +27,11 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Guardar cambios | Back to the previous screen | ← back |  |
+| Guardar cambios | Back to the previous screen | ← back | Disabled with the reason under it ("No has cambiado nada", "Escribe el monto", "Elige una categoría"). Saves and goes back. |
 | Eliminar movimiento | Changes state on this same screen | ↻ state | Opens confirmar-eliminar. |
 | Eliminar (confirmación) | [Movimientos](../../) | ↪ link | Back to the list with an undo toast. |
-| Cerrar | Back to the previous screen | ← back |  |
+| Cerrar | Back to the previous screen | ← back | Leaves at once when nothing changed; with changes (X or Android back) shows salir-sin-guardar: "¿Salir sin guardar?" Salir sin guardar / Seguir editando (audit D-B-08). |
 | Cuotas | [Detalle de movimiento](../) | ↪ link | Only for an expense on a credit card (decision 0012). Opens the same sheet as detalle-movimiento#elegir-cuotas; changing the amount re-computes the cuota. |
 | Cuenta (a una cuenta que no es tarjeta) | Changes state on this same screen | ↻ state | cuotas-otra-cuenta: the Cuotas field disappears and a helper says the plan is removed on save. Deleting the movement deletes its plan; the list's Deshacer restores both. |
+| Tipo (Gasto · Ingreso · Transferencia) | Changes state on this same screen | ↻ state | Shows cambiar-tipo: changing the type clears a category of the other type (Categoría asks again, Guardar disabled until chosen), Transferencia swaps Categoría for Hacia (one of your accounts; a credit card makes it a Pago de tarjeta, decision 0003). An income can't be on a credit card. Préstamo isn't offered: a movement that was a loan is fixed from its detail (No fue entre mis cuentas → Se la presté) or Por revisar. |
+| Fecha | Changes state on this same screen | ↻ state | Shows elegir-fecha: the DatePicker sheet (Hoy / Ayer, month calendar, nothing after today). The movement keeps its time of day on the new date. |

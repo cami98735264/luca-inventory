@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luca · Apariencia</title>
-<meta name="luca-screen-height" content="1120">
+<meta name="luca-screen-height" content="1260">
 <!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
      #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,14 +16,14 @@
 <style>.preview{border-radius:var(--rounded-xl);background:var(--color-surface-alt);border:1px solid var(--color-border);padding:14px;display:grid;gap:10px}.preview .mini-balance{background:var(--color-brand-deep);color:#fff;border-radius:18px;padding:14px 16px}.preview .mini-balance p:first-child{color:var(--color-on-brand-deep-muted)}.preview .mini-row{display:flex;gap:8px;align-items:center}.preview .mini-btn{flex:1;height:36px;border-radius:var(--rounded-full);background:var(--color-primary-strong);color:var(--color-on-primary);display:grid;place-items:center;font:700 .8125rem var(--ff)}.preview .mini-mic{width:36px;height:36px;border-radius:50%;background:var(--color-accent);display:grid;place-items:center;color:var(--color-on-accent)}.preview .mini-mic svg.lucide{width:18px;height:18px}.scheme{display:flex;align-items:center;gap:14px;background:var(--color-surface);border-radius:var(--rounded-lg);padding:12px 14px;border:2px solid transparent;min-height:68px}.scheme+.scheme{margin-top:10px}.scheme.on{border-color:var(--color-primary-strong)}.sw3{display:flex;flex:none;position:relative}.sw3 i{display:block;width:26px;height:44px}.sw3 i:first-child{border-radius:13px 0 0 13px;background:var(--color-brand-deep)}.sw3 i:nth-child(2){background:var(--color-primary)}.sw3 i:nth-child(3){border-radius:0 13px 13px 0;background:var(--color-surface-alt);box-shadow:inset 0 0 0 1px var(--color-border)}.sw3 b{position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:50%;background:var(--color-accent);border:3px solid var(--color-surface)}.seg button:disabled{color:var(--color-ink-subtle);cursor:not-allowed}</style>
 </head>
 <body>
-<section class="screen" data-theme="caribe" data-state="default" aria-label="Caribe, claro">
+<section class="screen" data-theme="bosque" data-state="default" aria-label="Bosque, claro">
   <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
   <div class="content" style="padding-bottom:40px">
     <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><h1 class="t-title">Apariencia</h1></div>
 
-    <div class="preview" aria-label="Vista previa">
+    <div class="preview" aria-hidden="true"><p class="t-caption muted">Vista previa: así se ve Luca</p>
       <div class="mini-balance"><p class="t-caption">Saldo total</p><p class="t-amount-lg">$2.845.300</p></div>
-      <div class="mini-row"><span class="mini-btn">Guardar</span><span class="mini-mic"><i data-lucide="mic"></i></span></div>
+      <div class="mini-row"><span class="mini-btn">Así se ven los botones</span><span class="mini-mic"><i data-lucide="mic"></i></span></div>
     </div>
 
     <div class="section">
@@ -40,15 +40,19 @@
       <h2 class="t-title" style="margin-bottom:12px">Privacidad en pantalla</h2>
       <div class="menu"><div class="mi"><span class="mic"><i data-lucide="eye"></i></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Ocultar montos</p><p class="t-body-sm muted">Muestra $ ••••• en vez de tus cifras en toda la app. También con el ojo de Inicio.</p></div><span class="end"><span class="toggle" role="switch" aria-checked="false" aria-label="Ocultar montos"></span></span></div></div>
     </div>
+    <div class="section">
+      <h2 class="t-title" style="margin-bottom:12px">Tamaño del texto</h2>
+      <div class="menu"><div class="mi"><span class="mic"><i data-lucide="a-large-small"></i></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Igual que en tu celular</p><p class="t-body-sm muted">Luca usa el tamaño de letra que elegiste en los ajustes del celular.</p></div><span class="end"><button class="btn btn-text" style="min-height:44px;padding:0 4px">Cambiar</button></span></div></div>
+    </div>
   </div>
-</section><section class="screen mode-dark" data-theme="caribe" data-state="oscuro" aria-label="Caribe, oscuro">
+</section><section class="screen mode-dark" data-theme="bosque" data-state="oscuro" aria-label="Bosque, oscuro">
   <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
   <div class="content" style="padding-bottom:40px">
     <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><h1 class="t-title">Apariencia</h1></div>
 
-    <div class="preview" aria-label="Vista previa">
+    <div class="preview" aria-hidden="true"><p class="t-caption muted">Vista previa: así se ve Luca</p>
       <div class="mini-balance"><p class="t-caption">Saldo total</p><p class="t-amount-lg">$2.845.300</p></div>
-      <div class="mini-row"><span class="mini-btn">Guardar</span><span class="mini-mic"><i data-lucide="mic"></i></span></div>
+      <div class="mini-row"><span class="mini-btn">Así se ven los botones</span><span class="mini-mic"><i data-lucide="mic"></i></span></div>
     </div>
 
     <div class="section">
@@ -65,15 +69,19 @@
       <h2 class="t-title" style="margin-bottom:12px">Privacidad en pantalla</h2>
       <div class="menu"><div class="mi"><span class="mic"><i data-lucide="eye"></i></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Ocultar montos</p><p class="t-body-sm muted">Muestra $ ••••• en vez de tus cifras en toda la app. También con el ojo de Inicio.</p></div><span class="end"><span class="toggle" role="switch" aria-checked="false" aria-label="Ocultar montos"></span></span></div></div>
     </div>
+    <div class="section">
+      <h2 class="t-title" style="margin-bottom:12px">Tamaño del texto</h2>
+      <div class="menu"><div class="mi"><span class="mic"><i data-lucide="a-large-small"></i></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Igual que en tu celular</p><p class="t-body-sm muted">Luca usa el tamaño de letra que elegiste en los ajustes del celular.</p></div><span class="end"><button class="btn btn-text" style="min-height:44px;padding:0 4px">Cambiar</button></span></div></div>
+    </div>
   </div>
-</section><section class="screen" data-theme="caribe" data-state="montos-ocultos" aria-label="Montos ocultos">
+</section><section class="screen" data-theme="bosque" data-state="montos-ocultos" aria-label="Montos ocultos">
   <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
   <div class="content" style="padding-bottom:40px">
     <div class="row" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><h1 class="t-title">Apariencia</h1></div>
 
-    <div class="preview" aria-label="Vista previa">
+    <div class="preview" aria-hidden="true"><p class="t-caption muted">Vista previa: así se ve Luca</p>
       <div class="mini-balance"><p class="t-caption">Saldo total</p><p class="t-amount-lg">$&nbsp;<span class="mask">•••••</span></p></div>
-      <div class="mini-row"><span class="mini-btn">Guardar</span><span class="mini-mic"><i data-lucide="mic"></i></span></div>
+      <div class="mini-row"><span class="mini-btn">Así se ven los botones</span><span class="mini-mic"><i data-lucide="mic"></i></span></div>
     </div>
 
     <div class="section">
@@ -90,16 +98,20 @@
       <h2 class="t-title" style="margin-bottom:12px">Privacidad en pantalla</h2>
       <div class="menu"><div class="mi"><span class="mic"><i data-lucide="eye-off"></i></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Ocultar montos</p><p class="t-body-sm muted">Muestra $ ••••• en vez de tus cifras en toda la app. También con el ojo de Inicio.</p></div><span class="end"><span class="toggle on" role="switch" aria-checked="true" aria-label="Ocultar montos"></span></span></div></div>
     </div>
+    <div class="section">
+      <h2 class="t-title" style="margin-bottom:12px">Tamaño del texto</h2>
+      <div class="menu"><div class="mi"><span class="mic"><i data-lucide="a-large-small"></i></span><div class="grow"><p class="t-label-lg" style="font-weight:700">Igual que en tu celular</p><p class="t-body-sm muted">Luca usa el tamaño de letra que elegiste en los ajustes del celular.</p></div><span class="end"><button class="btn btn-text" style="min-height:44px;padding:0 4px">Cambiar</button></span></div></div>
+    </div>
   </div>
 </section>
 <script>// Scheme picker rows: each swatch renders its own scheme via data-theme (same tokens/themes.css)
   (function(){
     const sc=[['bosque','Bosque','Verde profundo, el de siempre'],['cafe','Café','Cálido, como el Eje Cafetero'],['caribe','Caribe','Fresco, como el mar de la costa'],['orquidea','Orquídea','Morado, por nuestra flor nacional'],['paramo','Páramo','Sobrio y calmado, de frailejones']];
-    const cur='caribe';
+    const cur='bosque';
     const html_=sc.map(([id,n,d])=>`<div class="scheme${id===cur?' on':''}" role="radio" aria-checked="${id===cur}"><span class="sw3" data-theme="${id}" aria-hidden="true"><i></i><i></i><i></i><b></b></span><div class="grow"><p class="t-label-lg">${n}</p><p class="t-body-sm muted">${d}</p></div>${id===cur?'<i data-lucide="circle-check" style="color:var(--color-primary-strong)"></i>':''}</div>`).join('');document.querySelectorAll('.schemes').forEach(e=>e.innerHTML=html_);
   })();
   </script>
-<script type="application/json" id="luca-proto">{"id":"06-perfil/apariencia","states":["default","oscuro","montos-ocultos"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../04-cuentale/screen.html?proto#escribiendo"},"ctas":[{"label":"Esquema (fila)","to":"self","note":"Applies the scheme instantly, no save button; persists (setting ui.scheme, default Bosque). The Perfil row shows the scheme's name.","href":null},{"label":"Claro / Oscuro / Automático","to":"self","note":"Applies instantly and persists (setting ui.mode, default Automático); Automático follows the system setting. The status bar follows Luca's mode.","href":null},{"label":"Ocultar montos","to":"self","note":"Switch, applies at once and persists (setting ui.hide_amounts). Same setting as the eye on Inicio (02-inicio#montos-ocultos); the preview shows $ ••••• when on. State montos-ocultos.","href":null},{"label":"Volver","to":"back","note":"","href":null}],"hotspots":[{"state":"default","selector":"[aria-label=\"Ocultar montos\"]","go":"state:montos-ocultos","href":null},{"state":"montos-ocultos","selector":"[aria-label=\"Ocultar montos\"]","go":"state:default","href":null}]}</script>
+<script type="application/json" id="luca-proto">{"id":"06-perfil/apariencia","states":["default","oscuro","montos-ocultos"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../04-cuentale/screen.html?proto#escribiendo"},"ctas":[{"label":"Esquema (fila)","to":"self","note":"Applies the scheme instantly, no save button; persists (setting ui.scheme, default Bosque). The Perfil row shows the scheme's name.","href":null},{"label":"Claro / Oscuro / Automático","to":"self","note":"Applies instantly and persists (setting ui.mode, default Automático); Automático follows the system setting. The status bar follows Luca's mode.","href":null},{"label":"Ocultar montos","to":"self","note":"Switch, applies at once and persists (setting ui.hide_amounts). Same setting as the eye on Inicio (02-inicio#montos-ocultos); the preview shows $ ••••• when on. State montos-ocultos.","href":null},{"label":"Volver","to":"back","note":"","href":null},{"label":"Cambiar","to":"system:settings","note":"Tamaño del texto: opens Android's display settings (Ajustes › Pantalla › Tamaño de fuente). Not shown where the system has no such screen (web).","href":null}],"hotspots":[{"state":"default","selector":"[aria-label=\"Ocultar montos\"]","go":"state:montos-ocultos","href":null},{"state":"montos-ocultos","selector":"[aria-label=\"Ocultar montos\"]","go":"state:default","href":null}]}</script>
 <script src="../../_kit/kit.js"></script>
 </body>
 </html>

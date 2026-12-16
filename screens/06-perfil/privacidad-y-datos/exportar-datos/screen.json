@@ -1,25 +1,47 @@
 {
   "title": "Descargar mis datos",
-  "summary": "Data portability: choose format and period, then share or save the file.",
+  "summary": "Data portability (Ley 1581; privacy policy: Perfil > Privacidad y datos > Descargar mis datos). Two formats: Hoja de cálculo (.csv, movements only: Fecha, Tipo, Monto, Cuenta, Hacia, Categoría, Descripción, Nota, Origen, Estado) or Copia completa (.json: movements, accounts and cards with balances, categories, learned rules, loans, budgets and goals). Periodo (Todo el historial / Este año / Este mes) filters movements only. Never included: secrets (document number, AI key) and raw alert text. preparando while the file is built; listo offers Guardar archivo, which opens Android's folder picker (Storage Access Framework) and writes the file there (web: the browser download); Compartir via the share sheet is added once expo-sharing is in the build. error when the file can't be written (audit D-B-62).",
   "states": [
     {
       "id": "default",
       "label": "Elegir formato"
     },
     {
+      "id": "preparando",
+      "label": "Preparando"
+    },
+    {
       "id": "listo",
       "label": "Archivo listo"
+    },
+    {
+      "id": "error",
+      "label": "No se pudo guardar"
     }
   ],
   "ctas": [
     {
       "label": "Preparar archivo",
       "to": "self",
-      "note": "Shows listo."
+      "note": "→ preparando → listo."
     },
     {
-      "label": "Compartir o guardar",
-      "to": "system:share-sheet"
+      "label": "Guardar archivo",
+      "to": "system:folder-picker",
+      "note": "Android folder picker; the file is written there. Cancelling the picker stays on listo; a write failure → error."
+    },
+    {
+      "label": "Intentar otra vez",
+      "to": "self",
+      "note": "From error: opens the folder picker again."
+    },
+    {
+      "label": "Listo",
+      "to": "back"
+    },
+    {
+      "label": "Cancelar",
+      "to": "back"
     },
     {
       "label": "Volver",
@@ -27,7 +49,7 @@
     }
   ],
   "render": {
-    "height": 844,
+    "height": 1000,
     "schemes": false
   }
 }

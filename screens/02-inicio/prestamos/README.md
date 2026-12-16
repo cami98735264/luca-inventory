@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Inicio](../) › **Préstamos**
 
-> Loans between people (decision 0001), grouped into Te deben and Debes with totals, plus Cerrados (paid back or passed to spending) at the end when there are any. Excluded from spending, income and budgets. Bank credit and cards live elsewhere.
+> Loans between people (decision 0001), grouped into Te deben and Debes with totals, plus Cerrados (paid back or passed to spending) at the end when there are any. Money lent or borrowed is excluded from spending, income and budgets; a fiado's purchase is the exception: it counts as Gasto in its category on the day of the purchase (decision 0001 *Fiado*), and the footer says so: "La plata que prestas o te prestan no cuenta como gasto ni como ingreso, ni en tus presupuestos. Lo que compras fiado sí cuenta como gasto en su categoría, el día que lo compras. Las tarjetas de crédito y los créditos del banco van aparte." (the empty state drops the last sentence and ", el día que lo compras"). Bank credit and cards live elsewhere.
 
 - **Screen id:** `02-inicio/prestamos`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)

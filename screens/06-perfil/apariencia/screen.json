@@ -1,14 +1,14 @@
 {
   "title": "Apariencia",
-  "summary": "Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md. Ocultar montos (decision 0010 §6) shows every amount as \"$ •••••\"; it is the same setting as the eye on Inicio.",
+  "summary": "Colour scheme picker with live preview, plus the independent mode switch: Claro, Oscuro or Automático (follows the phone). Every scheme has a dark variant. Rules: docs/design/color-schemes.md and docs/design/dark-mode.md. Ocultar montos (decision 0010 §6) shows every amount as \"$ •••••\"; it is the same setting as the eye on Inicio. The preview is a picture, not controls (aria-hidden; audit D-B-31). Tamaño del texto (audit PF-4): Luca follows the phone's font size (no own control, so every app on the phone stays consistent); Cambiar opens the phone's display settings (Android only; hidden on web).",
   "states": [
     {
       "id": "default",
-      "label": "Caribe, claro"
+      "label": "Bosque, claro"
     },
     {
       "id": "oscuro",
-      "label": "Caribe, oscuro"
+      "label": "Bosque, oscuro"
     },
     {
       "id": "montos-ocultos",
@@ -34,10 +34,15 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Cambiar",
+      "to": "system:settings",
+      "note": "Tamaño del texto: opens Android's display settings (Ajustes › Pantalla › Tamaño de fuente). Not shown where the system has no such screen (web)."
     }
   ],
   "render": {
-    "height": 1120,
+    "height": 1260,
     "schemes": false
   },
   "prototype": [

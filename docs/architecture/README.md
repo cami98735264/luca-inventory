@@ -45,6 +45,8 @@ flowchart LR
   VOICE -.->|"only if user picked cloud AI"| AIP
 ```
 
+**Deployed (2026-12-16):** the Worker `luca-api` answers at `https://luca.api.web-projects.app` (Workers Custom Domain, free plan) with D1 `luca-directory` and the `UserVault` Durable Object; Email Routing (forwarding) and the AI proxy are not deployed yet. Protocol: luca-app `docs/architecture/sync-protocol.md`.
+
 ## 2. Components
 
 Code structure (layers, ports, composition root) and the alert pipeline are decided in [0004](../decisions/0004-app-architecture.md): domain rules (`@luca/core`) and parsers (`@luca/parsers`) are pure; use cases (`@luca/app`) depend only on small ports; storage, sources and sync are adapters wired in one place.

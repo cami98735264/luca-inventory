@@ -26,6 +26,16 @@
       "note": "Income and new-movement notices open that movement."
     },
     {
+      "label": "Terminamos de leer tus alertas",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
+      "note": "Scan finished (audit D-A-10): the same notice the phone shows when a scan left in the background ends (\"Terminamos de leer tus alertas\" · \"Revisa {n} movimientos antes de guardarlos.\"); opens the review. Once the review is saved the notice stays as read."
+    },
+    {
+      "label": "3 movimientos por revisar",
+      "to": "02-inicio/por-revisar",
+      "note": "Review queue (audit D-A-10): at most once a day, at 8:00 a. m., when Por revisar has items Luca added since the last notice (\"{n} movimientos por revisar\" · \"No cuentan en tus totales hasta que respondas.\"); opens Por revisar. Not sent while the queue is empty."
+    },
+    {
       "label": "Te pasaste por $15.400 en Transporte",
       "to": "06-perfil/presupuestos-y-metas",
       "note": "Budget notices (the budget's Avisarme al % and over the limit) open Presupuestos y metas, tab Presupuestos."
@@ -42,8 +52,8 @@
     },
     {
       "label": "Gmail se desconectó",
-      "to": "06-perfil/cuentas-y-fuentes",
-      "note": "Sync problems open Cuentas y fuentes in its fuente-con-error state, with Reconectar Gmail."
+      "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
+      "note": "Sync problems (a source that failed in a scan: revoked or expired permission) open that source in state desconectada, with Reconectar Gmail (audit D-A-10)."
     },
     {
       "label": "Paga tu RappiCard / Hoy es el corte",
@@ -98,6 +108,21 @@
       "state": "vacio",
       "match": "Elegir qué avisos recibo",
       "go": "06-perfil/preferencias-notificaciones#default"
+    },
+    {
+      "state": "default",
+      "match": "Terminamos de leer tus alertas",
+      "go": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo#default"
+    },
+    {
+      "state": "default",
+      "match": "3 movimientos por revisar",
+      "go": "02-inicio/por-revisar#default"
+    },
+    {
+      "state": "default",
+      "match": "Gmail se desconectó",
+      "go": "06-perfil/cuentas-y-fuentes/detalle-fuente#desconectada"
     }
   ]
 }

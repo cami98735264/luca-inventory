@@ -23,5 +23,5 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Permitir | `system:permission-dialog` | ⚙ system | Opens Android's notification-access settings (special access, no dialog); when the user returns with access granted the source is on and the screen closes, otherwise denegado. |
-| Ahora no | Back to the previous screen | ← back |  |
+| Ahora no | Back to the previous screen | ← back | Same label in both states (default and denegado). |
 | Abrir ajustes | `system:android-settings` | ⚙ system | From the denegado state. |

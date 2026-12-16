@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Movimientos](../) › **Filtros de movimientos**
 
-> Bottom sheet over Movimientos: period, accounts and categories, with a live result count on the button.
+> Bottom sheet over Movimientos: period, accounts and categories, with a live result count on the button. Selected chips carry a check and aria-pressed, so selection isn't colour-only. Estadísticas has no filters (its Semana / Mes / Año switch is the period), audit D-B-13.
 
 - **Screen id:** `03-movimientos/filtros`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,8 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Filtros abiertos | <img src="states/default.png" width="160" alt="Filtros de movimientos: Filtros abiertos"> |
+| `sin-resultados` | Ningún resultado | <img src="states/sin-resultados.png" width="160" alt="Filtros de movimientos: Ningún resultado"> |
+| `periodo-elegido` | Periodo elegido | <img src="states/periodo-elegido.png" width="160" alt="Filtros de movimientos: Periodo elegido"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Filtros de movimientos, modo oscuro">
 
@@ -21,5 +23,7 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Ver N movimientos | Back to the previous screen | ← back | Applies filters and closes the sheet. |
+| Ver N movimientos | Back to the previous screen | ← back | Applies the filters, closes the sheet and shows Movimientos con-filtros. With no matches the button is disabled and reads "Ningún movimiento con estos filtros", with Limpiar filtros under it (sin-resultados). |
 | Limpiar | Changes state on this same screen | ↻ state | Resets every filter. |
+| Elegir | Changes state on this same screen | ↻ state | Shows periodo-elegido: Desde / Hasta fields, each opens the DatePicker (as agregar-movimiento#elegir-fecha; nothing after today, Hasta not before Desde). |
+| Limpiar filtros | Changes state on this same screen | ↻ state | sin-resultados: resets every filter (default) so the count comes back. |

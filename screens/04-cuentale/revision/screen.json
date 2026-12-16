@@ -25,6 +25,14 @@
     {
       "id": "compra-a-cuotas",
       "label": "Compra a cuotas"
+    },
+    {
+      "id": "confirmar-descartar",
+      "label": "¿Descartar?"
+    },
+    {
+      "id": "quitado",
+      "label": "Quitaste uno"
     }
   ],
   "ctas": [
@@ -36,7 +44,7 @@
     {
       "label": "Tocar un dato",
       "to": "system:sheet",
-      "note": "Edit sheet for that field."
+      "note": "Edit sheet for that field. Fecha opens the DatePicker (as agregar-movimiento#elegir-fecha: Hoy / Ayer, month calendar, nothing after today). A loan or abono card always shows A quién (the person it is filed under), Cuenta and Fecha, also while a question is open (audit D-B-21)."
     },
     {
       "label": "Contarle otro",
@@ -49,7 +57,8 @@
     },
     {
       "label": "Descartar",
-      "to": "back"
+      "to": "self",
+      "note": "Descartar and Volver (or Android back) always ask first: confirmar-descartar \"¿Descartar {N} movimientos?\" / \"No se guarda ninguno de estos movimientos.\" Descartar (red) goes back to 04-cuentale escribiendo with the text kept; Seguir revisando closes the sheet (audit D-B-19)."
     },
     {
       "label": "Fiado (borrador)",
@@ -65,6 +74,11 @@
       "label": "Cuotas (campo / pregunta)",
       "to": "self",
       "note": "decision 0012: the reader reads \"a 3 cuotas\", \"en 6 cuotas\", \"a 12 meses\", \"a una cuota\", \"de contado\". \"a cuotas\" without a number asks ¿A cuántas cuotas? (2, 3, 6, 12, Otra); a draft without its own account takes the one named earlier in the sentence (here RappiCard). Cuotas only exist on a credit card: when the account is missing or isn't a card, the account question becomes \"¿Con qué tarjeta?\" with the user's cards. The Cuotas field edits with the same chips as Detalle de movimiento; Una sola removes it."
+    },
+    {
+      "label": "Quitar",
+      "to": "self",
+      "note": "On every card when there are two or more (with one, Descartar does it): removes that draft, the button becomes \"Guardar {N−1} movimiento(s)\" and the toast \"Quitamos {descripción} · Deshacer\" (8 s) brings it back (state quitado, audit D-B-20). aria-label \"Quitar {descripción}\"."
     }
   ],
   "render": {
@@ -88,9 +102,29 @@
       "go": "state:listo-para-guardar"
     },
     {
-      "state": "fiado-y-abono",
+      "state": "con-pregunta",
       "match": "Descartar",
+      "go": "state:confirmar-descartar"
+    },
+    {
+      "state": "confirmar-descartar",
+      "match": "Seguir revisando",
+      "go": "state:con-pregunta"
+    },
+    {
+      "state": "confirmar-descartar",
+      "selector": ".sheet .btn-destructive",
       "go": "04-cuentale#escribiendo"
+    },
+    {
+      "state": "listo-para-guardar",
+      "selector": ".draft .link",
+      "go": "state:quitado"
+    },
+    {
+      "state": "quitado",
+      "selector": ".toast .undo",
+      "go": "state:listo-para-guardar"
     }
   ]
 }

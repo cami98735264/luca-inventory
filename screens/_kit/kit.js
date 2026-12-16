@@ -110,7 +110,7 @@
   }
   const unmatched = ctas.filter((c) => !done.has(c)).map((c) => c.label);
   // 3. tab bar and voice button go to the top-level screens
-  sec.querySelectorAll(".tabbar .tab").forEach((el) => { const href = D.tabs[el.textContent.trim()]; if (href) bind(el, () => go(href), "tab"); });
+  sec.querySelectorAll(".tabbar .tab").forEach((el) => { const href = D.tabs[el.textContent.replace(/\u00ad/g, "").trim()]; if (href) bind(el, () => go(href), "tab"); });
   sec.querySelectorAll(".voice-btn").forEach((el) => bind(el, () => go(D.tabs["Cuéntale a Luca"]), "voz"));
   // 4. facilitator aids
   const hints = () => document.body.classList.toggle("proto-hints");

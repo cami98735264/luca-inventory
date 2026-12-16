@@ -707,7 +707,7 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 - **`checkbox`** / **`checkbox-checked`**: 24 px, `sm` corners, 2 px `ink-subtle` border; checked fills `primary-strong` with a white Lucide `check`. Used for explicit consent (the offline-mode acknowledgement, cloud-AI consent) and multi-select filters. Consent boxes start **unchecked** and gate the primary button.
 - **`radio`** / **`radio-selected`**: 22 px circle; selected shows a `primary-strong` ring and dot. Lists of exclusive options (colour scheme, account type in filters); for big choices use `ai-option-card`.
 - **`search-field`**: 48 px pill, white with a `border` outline, Lucide `search` on the left, clear button on the right when filled. Top of Movimientos.
-- **`step-indicator`** / **`-active`**: thin 6 px segments, one per onboarding step; done and current steps are `primary`. Always paired with text ("Paso 2 de 3") for screen readers.
+- **`step-indicator`** / **`-active`**: thin 6 px segments, one per step of a short fixed flow (e.g. Inteligencia artificial setup); done and current steps are `primary`. Always paired with text ("Paso 2 de 2") for screen readers. Not used in the onboarding, whose number of steps varies (scan, review, balances; audit D-A-51).
 
 **Lists and navigation**
 - **`list-group`** (white, `lg` corners, 1 px `border` dividers between rows) with an optional **`list-group-title`** above it (`label-sm`, `ink-muted`).

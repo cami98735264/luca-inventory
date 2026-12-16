@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Estadísticas**
 
-> Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003). Refunds lower spending: they have no category, so the footnote says how much was subtracted and the table lists them as Devoluciones (sum of categories − Devoluciones = total). A period with no spending says so (periodo-vacio), and spending Luca can't categorize yet shows honestly as Sin categoría (mucho-sin-categoria), never spread over other categories.
+> Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003). Refunds lower spending: they have no category, so the footnote says how much was subtracted and the table lists them as Devoluciones (sum of categories − Devoluciones = total). A period with no spending says so (periodo-vacio), and spending Luca can't categorize yet shows honestly as Sin categoría (mucho-sin-categoria), never spread over other categories. There are no filters here: the Semana / Mes / Año switch is the period (audit D-B-13). Data is on the phone, so there is no loading state. Gasto diario promedio divides by the days that have passed in the current period ("en 15 días de diciembre" under the amount), and the previous period by all its days (audit D-B-22).
 
 - **Screen id:** `05-estadisticas`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -34,12 +34,14 @@
 | Total | [Movimientos](../03-movimientos/) | ↪ link | From tabla: Movimientos filtered to Gastos in the period. |
 | Sin categoría | [Detalle de categoría](detalle-categoria/) | ⤵ child | mucho-sin-categoria: the Sin categoría bar opens its movements, where each can get a category. Until Luca learns categories (decision 0010, milestone 4) most real spending lands here; the line under the bars says how much and never promises that Luca will learn. |
 | Mes anterior | Changes state on this same screen | ↻ state | Previous period. A period with no spending shows periodo-vacio: "$0", "no hubo ingresos ni gastos en {periodo}", "No hay gastos en {periodo}." and, when the period is before the first movement Luca has, "Luca tiene tus movimientos desde el {fecha}." The next arrow is hidden on the current period. |
-| Filtros | [Filtros de movimientos](../03-movimientos/filtros/) | ↪ link |  |
 | Suscripciones | [Suscripciones](suscripciones/) | ⤵ child | The tile opens the list of detected subscriptions ($89.700 · 4 activas), each with No es una suscripción (decision 0010 §9, D-B-24). |
 | Tab bar | Bottom tab bar (Inicio, Movimientos, Estadísticas, Perfil) | ▦ tabs |  |
 | Gasto diario promedio | [Movimientos](../03-movimientos/) | ↪ link | Opens Movimientos filtered to Gastos in the selected period (audit D-B-24). |
+| Tampoco incluye N movimientos por revisar · Revisar | [Por revisar](../02-inicio/por-revisar/) | ↪ link | Only when the period has drafts waiting (decision 0005): they count in no total until answered (audit D-B-23). Movements with Contar en estadísticas off get the same kind of line once that switch exists in the app. |
+| Agregar un movimiento | [Agregar movimiento](../03-movimientos/agregar-movimiento/) | ↪ link | vacio (audit D-B-26). |
+| Conectar fuentes | [Conectar fuentes](../01-bienvenida/elegir-cuenta/conectar-fuentes/) | ↪ link | vacio: only while no source is connected. |
 
 ## Child screens
 
-- [Detalle de categoría](detalle-categoria/): One category over time (6 months, average line, current month in coral), key stats, top places and its movements.
+- [Detalle de categoría](detalle-categoria/): One category over time (6 periods, average line, current one in coral), key stats, its budget (or a way to set one), top places and its movements (5 + Ver todos). Amounts are written in full (Promedio $438.333). A category with no spending in the period says so (sin-gasto); with less than 6 periods of data the chart shows only the periods since Luca has movements (poco-historial).
 - [Suscripciones](suscripciones/): Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24.

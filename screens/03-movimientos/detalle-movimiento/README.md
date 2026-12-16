@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Movimientos](../) › **Detalle de movimiento**
 
-> One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003). A credit-card purchase has a Cuotas row (decision 0012): the purchase counts in full on its date; choosing cuotas only changes how the bank bills it.
+> One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003). A credit-card purchase has a Cuotas row (decision 0012): the purchase counts in full on its date; choosing cuotas only changes how the bank bills it. Transfers and card payments paired from two alerts show both under De dónde salió and why Luca paired them (audit D-B-05). There is no overflow menu: Editar is the bottom button and Eliminar lives in Editar (audit D-B-04).
 
 - **Screen id:** `03-movimientos/detalle-movimiento`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,9 @@
 | `gasto` | Gasto | <img src="states/gasto.png" width="160" alt="Detalle de movimiento: Gasto"> |
 | `transferencia` | Transferencia propia | <img src="states/transferencia.png" width="160" alt="Detalle de movimiento: Transferencia propia"> |
 | `pago-tarjeta` | Pago de tarjeta | <img src="states/pago-tarjeta.png" width="160" alt="Detalle de movimiento: Pago de tarjeta"> |
+| `no-fue-entre-mis-cuentas` | No fue entre mis cuentas | <img src="states/no-fue-entre-mis-cuentas.png" width="160" alt="Detalle de movimiento: No fue entre mis cuentas"> |
+| `no-es-pago-tarjeta` | No es un pago de tarjeta | <img src="states/no-es-pago-tarjeta.png" width="160" alt="Detalle de movimiento: No es un pago de tarjeta"> |
+| `cambiado-a-gasto` | Cambiado a gasto | <img src="states/cambiado-a-gasto.png" width="160" alt="Detalle de movimiento: Cambiado a gasto"> |
 | `confirmar-pago-tarjeta` | Primer pago: ¿es tu tarjeta? | <img src="states/confirmar-pago-tarjeta.png" width="160" alt="Detalle de movimiento: Primer pago: ¿es tu tarjeta?"> |
 | `elegir-categoria` | Elegir categoría | <img src="states/elegir-categoria.png" width="160" alt="Detalle de movimiento: Elegir categoría"> |
 | `categoria-cambiada` | Categoría cambiada: Luca recordará | <img src="states/categoria-cambiada.png" width="160" alt="Detalle de movimiento: Categoría cambiada: Luca recordará"> |
@@ -32,7 +35,7 @@
 | --- | --- | --- | --- |
 | Editar | [Editar movimiento](editar-movimiento/) | ⤵ child |  |
 | Categoría (chip) | Changes state on this same screen | ↻ state | Shows elegir-categoria: the category picker sheet (visible categories of the movement's type; hidden ones don't appear). Picking one applies it at once and closes the sheet. |
-| No es mía: marcar como gasto | Changes state on this same screen | ↻ state | Turns the transfer into an expense. |
+| No fue entre mis cuentas | Changes state on this same screen | ↻ state | transferencia: opens no-fue-entre-mis-cuentas, the decision 0005 question "¿A quién le enviaste esta plata?": A otra persona → gasto of the source account (category asked on the movement, state cambiado-a-gasto, toast "Lo cambiamos a gasto · Deshacer", 8 s); Se la presté → a loan to the name in the alert (toast "Lo guardamos como préstamo · Deshacer", opens nothing else). Cancelar / back closes. Audit D-B-06. |
 | Domicilios (elegir) | Changes state on this same screen | ↻ state | Applies the category and creates or updates the rule merchant → category (decision 0002, category_rule origin=user). Shows categoria-cambiada with the toast "Luca recordará: Rappi → Domicilios · Deshacer" (8 s). The same toast appears wherever a category is changed (Editar movimiento, Por revisar). |
 | Deshacer | Changes state on this same screen | ↻ state | From categoria-cambiada: removes only the new rule (or restores the previous one); this movement keeps Domicilios. Shows gasto. |
 | Ver todas | Changes state on this same screen | ↻ state | Expands the sheet to every visible category of this type. |
@@ -45,7 +48,9 @@
 | Una sola / 2 / 3 / 6 / 12 / 24 / 36 | Changes state on this same screen | ↻ state | Applies at once, closes the sheet and shows compra-a-cuotas with the toast "Compra a {N} cuotas · Deshacer" (8 s); Una sola removes the plan with "Compra de una sola cuota · Deshacer". The helper shows {N} cuotas de {monto ÷ N}, sin intereses, and updates with the selection. A plan a statement created can be changed the same way; the user's choice is kept over later statements (P12). |
 | Otra | Changes state on this same screen | ↻ state | Shows cuotas-otra: a number field (2–48, number pad) with Guardar; outside the range: "Escribe un número entre 2 y 48" under the field and Guardar disabled with that reason. |
 | Deshacer (cuotas) | Changes state on this same screen | ↻ state | Restores the previous plan (or none). Shows compra-tarjeta when there was none. |
+| No es un pago de tarjeta | Changes state on this same screen | ↻ state | pago-tarjeta: opens no-es-pago-tarjeta ("¿Qué fue este movimiento?"): Un gasto → expense of the source account (cambiado-a-gasto, toast "Lo cambiamos a gasto · Deshacer"); Una transferencia a otra cuenta mía → the account sheet as in Por revisar ("¿A cuál de tus cuentas?"). The card's debt goes back up. "Dejar de emparejar pagos a {beneficiario}" (checked by default when the payment was matched by a learned route) forgets that route, as Lo que Luca aprendió does; Deshacer restores the type and the route. Audit D-B-03, decision 0003. |
+| Deshacer (cambiado a gasto) | Changes state on this same screen | ↻ state | Restores the transfer or card payment (and the learned route) exactly as it was. |
 
 ## Child screens
 
-- [Editar movimiento](editar-movimiento/): Edit form for a movement, with a destructive delete behind a confirmation sheet.
+- [Editar movimiento](editar-movimiento/): Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here.

@@ -14,11 +14,13 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Formulario vacío | <img src="states/default.png" width="160" alt="Agregar movimiento: Formulario vacío"> |
+| `incompleto` | Falta el monto y la categoría | <img src="states/incompleto.png" width="160" alt="Agregar movimiento: Falta el monto y la categoría"> |
 | `con-tarjeta` | Gasto con tarjeta, a cuotas | <img src="states/con-tarjeta.png" width="160" alt="Agregar movimiento: Gasto con tarjeta, a cuotas"> |
 | `prestamo` | Préstamo: presté | <img src="states/prestamo.png" width="160" alt="Agregar movimiento: Préstamo: presté"> |
 | `prestamo-me-prestaron` | Préstamo: me prestaron | <img src="states/prestamo-me-prestaron.png" width="160" alt="Agregar movimiento: Préstamo: me prestaron"> |
 | `prestamo-fiado` | Préstamo: fiado | <img src="states/prestamo-fiado.png" width="160" alt="Agregar movimiento: Préstamo: fiado"> |
 | `elegir-fecha` | Fecha (calendario) | <img src="states/elegir-fecha.png" width="160" alt="Agregar movimiento: Fecha (calendario)"> |
+| `salir-sin-guardar` | Salir sin guardar | <img src="states/salir-sin-guardar.png" width="160" alt="Agregar movimiento: Salir sin guardar"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Agregar movimiento, modo oscuro">
 
@@ -26,12 +28,12 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Guardar | Back to the previous screen | ← back | Back to where the form was opened. A Préstamo also creates the loan in 02-inicio/prestamos (Te debe / Debes). Disabled until amount (and person for a Préstamo) are filled. |
+| Guardar | Back to the previous screen | ← back | Back to where the form was opened, which shows the toast "Guardamos {descripción} · {monto}" with Deshacer for 8 s (03-movimientos#agregado; audit A-36). A Préstamo also creates the loan in 02-inicio/prestamos (Te debe / Debes). Disabled until the form is complete; the line under it names everything missing at once (incompleto: "Escribe el monto y elige una categoría para guardar"; for a transfer "…y elige a qué cuenta", for a Préstamo "…y escribe el nombre"). The keyboard never covers Guardar. |
 | Préstamo | Changes state on this same screen | ↻ state | Type control. Shows prestamo. Default direction Presté; the form drops Descripción and Categoría and asks for the person (required). |
 | Me prestaron | Changes state on this same screen | ↻ state | Shows prestamo-me-prestaron: "¿Quién te prestó?" and the account the money arrived to. Saved as Debes. |
 | Presté | Changes state on this same screen | ↻ state | Shows prestamo. Saved as Te debe. |
 | Hablar (micrófono) | [Cuéntale a Luca](../../04-cuentale/) | ↪ link |  |
-| Cerrar | Back to the previous screen | ← back |  |
+| Cerrar | Back to the previous screen | ← back | Leaves at once on an empty form; once an amount, description or person is typed (X or Android back) shows salir-sin-guardar (audit A-37, D-B-08). |
 | Algo fiado | Changes state on this same screen | ↻ state | Me prestaron → ¿Qué recibiste? Plata (asks the account it arrived in) or Algo fiado (no account; ¿Qué te fiaron? asks a category, required: "Elige qué te fiaron"). Fiado saves a Gasto in that category on the chosen date that moves no account's balance, plus the debt (Debes, row "Fiado · 8 dic" in Préstamos, detail state fiado); paying it later is an abono that leaves an account and isn't counted again (decision 0010, Fiado). Voice/text: "Quedé debiendo 15 mil en la tienda". |
 | Fecha | Changes state on this same screen | ↻ state | Shows elegir-fecha: the DatePicker sheet (chips Hoy / Ayer, month calendar, nothing after today; earlier months with the arrows). Tapping a day picks it and closes the sheet; the field then reads Hoy, Ayer or "8 dic". |
 | Cuotas | Changes state on this same screen | ↻ state | con-tarjeta: only when the type is Gasto and Cuenta is a credit card (decision 0012). Chips Una sola (preselected) / 2 / 3 / 6 / 12 / 24 / 36 / Otra (number 2–48, "Escribe un número entre 2 y 48"); helper "{N} cuotas de {cuota}, sin intereses. Cuenta completa como gasto {fecha}." Changing Cuenta to a non-card hides the field and drops the choice. |

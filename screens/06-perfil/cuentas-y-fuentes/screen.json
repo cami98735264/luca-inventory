@@ -1,6 +1,6 @@
 {
   "title": "Cuentas y fuentes",
-  "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4).",
+  "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4). Every source shows the same status pattern: badge Activo (or Reconectar on error) and the last read in the subline (audit D-B-40). Efectivo is listed in its own group with its balance (opening balance + movements you note by hand; audit D-B-38); it opens Detalle de cuenta with Ver movimientos only (no rename, merge or stop following). An account whose balance Luca doesn't know shows \"sin saldo\" and an Agregar saldo link instead of an amount (decision 0005; state saldo-desconocido, audit D-B-39).",
   "states": [
     {
       "id": "default",
@@ -13,6 +13,10 @@
     {
       "id": "cuenta-dejada",
       "label": "Dejaste de seguir una cuenta"
+    },
+    {
+      "id": "saldo-desconocido",
+      "label": "Cuenta sin saldo"
     }
   ],
   "ctas": [
@@ -67,7 +71,17 @@
     {
       "label": "SMS / Notificaciones (fila de fuente)",
       "to": "self",
-      "note": "Android only. Not connected: opens permiso-sms / permiso-notificaciones. Active: a sheet ¿Dejar de leer tus SMS? / ¿…notificaciones? with Dejar de leer (stops reading new alerts; saved movements stay), Abrir ajustes (to revoke the permission) and Cancelar (principle P11). Buscar movimientos nuevos also re-reads bank SMS in the chosen range."
+      "note": "Android only. Not connected: opens permiso-sms / permiso-notificaciones. Active: opens detalle-fuente (states sms / notificaciones) with what Luca reads and Dejar de leer (audit D-B-41). Buscar movimientos nuevos also re-reads bank SMS in the chosen range."
+    },
+    {
+      "label": "Agregar saldo",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "Only on accounts whose balance is unknown (state saldo-desconocido); the row itself still opens Detalle de cuenta."
+    },
+    {
+      "label": "Efectivo",
+      "to": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
+      "note": "Cash: Saldo hoy and Ver movimientos; no Organizar actions."
     }
   ],
   "render": {

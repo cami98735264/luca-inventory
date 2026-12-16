@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Movimientos**
 
-> Movements tab: full history grouped by day with day totals, search, type chips and filters.
+> Movements tab: full history grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a "Por revisar" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Data is on the phone and reads at once, so there is no loading state. Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself.
 
 - **Screen id:** `03-movimientos`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,8 @@
 | `default` | Lista | <img src="states/default.png" width="160" alt="Movimientos: Lista"> |
 | `vacio` | Sin movimientos | <img src="states/vacio.png" width="160" alt="Movimientos: Sin movimientos"> |
 | `sin-resultados` | Búsqueda sin resultados | <img src="states/sin-resultados.png" width="160" alt="Movimientos: Búsqueda sin resultados"> |
+| `con-filtros` | Con filtros | <img src="states/con-filtros.png" width="160" alt="Movimientos: Con filtros"> |
+| `agregado` | Movimiento agregado | <img src="states/agregado.png" width="160" alt="Movimientos: Movimiento agregado"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Movimientos, modo oscuro">
 
@@ -23,16 +25,20 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Filtros | [Filtros de movimientos](filtros/) | ⤵ child |  |
+| Filtros | [Filtros de movimientos](filtros/) | ⤵ child | Opens the sheet (period, accounts, categories). Applied filters show as chips (con-filtros); the icon gets a dot and reads "Filtros, N activos". |
 | Agregar (+) | [Agregar movimiento](agregar-movimiento/) | ⤵ child |  |
 | Fila de movimiento | [Detalle de movimiento](detalle-movimiento/) | ⤵ child |  |
 | Botón de voz | [Cuéntale a Luca](../04-cuentale/) | ↪ link |  |
 | Tab bar | Bottom tab bar (Inicio, Movimientos, Estadísticas, Perfil) | ▦ tabs |  |
 | Pago de tu RappiCard | [Detalle de movimiento](detalle-movimiento/) | ⤵ child | Opens the pago-tarjeta state (decision 0003). |
-| Le prestaste a tu hermano | [Detalle de préstamo](../02-inicio/prestamos/detalle-prestamo/) | ↪ link | Loan movements open their loan (decision 0001). |
+| Le prestaste a tu hermano | [Detalle de préstamo](../02-inicio/prestamos/detalle-prestamo/) | ↪ link | Loan movements open their loan (decision 0001); so does every Gasto tied to a loan (see Fiado en la tienda). |
+| Chip de filtro (✕) | Changes state on this same screen | ↻ state | con-filtros: removes that one filter. Limpiar filtros removes all; with none left the state is default. |
+| N movimientos por revisar · Revisar | [Por revisar](../02-inicio/por-revisar/) | ↪ link | Only when drafts exist: "{n} movimiento(s) por revisar no se cuenta(n) aún en los totales." Draft rows (tag Por revisar, amount in muted ink) also open Por revisar. |
+| Fiado en la tienda | [Detalle de préstamo](../02-inicio/prestamos/detalle-prestamo/) | ↪ link | A fiado's purchase (tag Fiado) opens its fiado (state fiado), where the amount, what was bought and the date are changed and deleting removes the debt and the purchase together, so they never stop matching (audit L-5). The same for the Gasto · Otros left by a forgiven loan. |
+| Deshacer (agregado) | Changes state on this same screen | ↻ state | agregado: back from Agregar movimiento the toast "Guardamos {descripción} · {monto}" (8 s) offers Deshacer, which deletes what was just saved (a loan or fiado too). The same toast shows on Inicio when the form was opened there (audit A-36). |
 
 ## Child screens
 
 - [Agregar movimiento](agregar-movimiento/): Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path.
-- [Detalle de movimiento](detalle-movimiento/): One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003). A credit-card purchase has a Cuotas row (decision 0012): the purchase counts in full on its date; choosing cuotas only changes how the bank bills it.
-- [Filtros de movimientos](filtros/): Bottom sheet over Movimientos: period, accounts and categories, with a live result count on the button.
+- [Detalle de movimiento](detalle-movimiento/): One movement: amount, category, account, date, note, and the original alert it came from (trust and transparency). Transfers between own accounts explain why they are excluded. Card payments (e.g. Lulo → RappiCard) are shown as transfers and never count as spending; the first one asks for confirmation (decision 0003). A credit-card purchase has a Cuotas row (decision 0012): the purchase counts in full on its date; choosing cuotas only changes how the bank bills it. Transfers and card payments paired from two alerts show both under De dónde salió and why Luca paired them (audit D-B-05). There is no overflow menu: Editar is the bottom button and Eliminar lives in Editar (audit D-B-04).
+- [Filtros de movimientos](filtros/): Bottom sheet over Movimientos: period, accounts and categories, with a live result count on the button. Selected chips carry a check and aria-pressed, so selection isn't colour-only. Estadísticas has no filters (its Semana / Mes / Año switch is the period), audit D-B-13.

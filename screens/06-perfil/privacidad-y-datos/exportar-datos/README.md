@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Privacidad y datos](../) › **Descargar mis datos**
 
-> Data portability: choose format and period, then share or save the file.
+> Data portability (Ley 1581; privacy policy: Perfil > Privacidad y datos > Descargar mis datos). Two formats: Hoja de cálculo (.csv, movements only: Fecha, Tipo, Monto, Cuenta, Hacia, Categoría, Descripción, Nota, Origen, Estado) or Copia completa (.json: movements, accounts and cards with balances, categories, learned rules, loans, budgets and goals). Periodo (Todo el historial / Este año / Este mes) filters movements only. Never included: secrets (document number, AI key) and raw alert text. preparando while the file is built; listo offers Guardar archivo, which opens Android's folder picker (Storage Access Framework) and writes the file there (web: the browser download); Compartir via the share sheet is added once expo-sharing is in the build. error when the file can't be written (audit D-B-62).
 
 - **Screen id:** `06-perfil/privacidad-y-datos/exportar-datos`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,7 +14,9 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Elegir formato | <img src="states/default.png" width="160" alt="Descargar mis datos: Elegir formato"> |
+| `preparando` | Preparando | <img src="states/preparando.png" width="160" alt="Descargar mis datos: Preparando"> |
 | `listo` | Archivo listo | <img src="states/listo.png" width="160" alt="Descargar mis datos: Archivo listo"> |
+| `error` | No se pudo guardar | <img src="states/error.png" width="160" alt="Descargar mis datos: No se pudo guardar"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Descargar mis datos, modo oscuro">
 
@@ -22,6 +24,9 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Preparar archivo | Changes state on this same screen | ↻ state | Shows listo. |
-| Compartir o guardar | `system:share-sheet` | ⚙ system |  |
+| Preparar archivo | Changes state on this same screen | ↻ state | → preparando → listo. |
+| Guardar archivo | `system:folder-picker` | ⚙ system | Android folder picker; the file is written there. Cancelling the picker stays on listo; a write failure → error. |
+| Intentar otra vez | Changes state on this same screen | ↻ state | From error: opens the folder picker again. |
+| Listo | Back to the previous screen | ← back |  |
+| Cancelar | Back to the previous screen | ← back |  |
 | Volver | Back to the previous screen | ← back |  |

@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Inteligencia artificial](../) › **Tu propia clave**
 
-> Advanced option: provider, API key (masked, stored encrypted on the device), connection test, model picker.
+> Advanced option: provider, API key (masked, stored encrypted on the device), connection test, model picker. In error, Guardar y continuar is disabled with the reason above it ("Primero prueba una clave que funcione") and the model picker is disabled until a test succeeds (audit D-B-50).
 
 - **Screen id:** `06-perfil/inteligencia-artificial/tu-propia-clave`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)

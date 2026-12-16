@@ -1,6 +1,6 @@
 {
   "title": "Movimientos",
-  "summary": "Movements tab: full history grouped by day with day totals, search, type chips and filters.",
+  "summary": "Movements tab: full history grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a \"Por revisar\" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Data is on the phone and reads at once, so there is no loading state. Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself.",
   "states": [
     {
       "id": "default",
@@ -13,12 +13,21 @@
     {
       "id": "sin-resultados",
       "label": "Búsqueda sin resultados"
+    },
+    {
+      "id": "con-filtros",
+      "label": "Con filtros"
+    },
+    {
+      "id": "agregado",
+      "label": "Movimiento agregado"
     }
   ],
   "ctas": [
     {
       "label": "Filtros",
-      "to": "03-movimientos/filtros"
+      "to": "03-movimientos/filtros",
+      "note": "Opens the sheet (period, accounts, categories). Applied filters show as chips (con-filtros); the icon gets a dot and reads \"Filtros, N activos\"."
     },
     {
       "label": "Agregar (+)",
@@ -44,7 +53,27 @@
     {
       "label": "Le prestaste a tu hermano",
       "to": "02-inicio/prestamos/detalle-prestamo",
-      "note": "Loan movements open their loan (decision 0001)."
+      "note": "Loan movements open their loan (decision 0001); so does every Gasto tied to a loan (see Fiado en la tienda)."
+    },
+    {
+      "label": "Chip de filtro (✕)",
+      "to": "self",
+      "note": "con-filtros: removes that one filter. Limpiar filtros removes all; with none left the state is default."
+    },
+    {
+      "label": "N movimientos por revisar · Revisar",
+      "to": "02-inicio/por-revisar",
+      "note": "Only when drafts exist: \"{n} movimiento(s) por revisar no se cuenta(n) aún en los totales.\" Draft rows (tag Por revisar, amount in muted ink) also open Por revisar."
+    },
+    {
+      "label": "Fiado en la tienda",
+      "to": "02-inicio/prestamos/detalle-prestamo",
+      "note": "A fiado's purchase (tag Fiado) opens its fiado (state fiado), where the amount, what was bought and the date are changed and deleting removes the debt and the purchase together, so they never stop matching (audit L-5). The same for the Gasto · Otros left by a forgiven loan."
+    },
+    {
+      "label": "Deshacer (agregado)",
+      "to": "self",
+      "note": "agregado: back from Agregar movimiento the toast \"Guardamos {descripción} · {monto}\" (8 s) offers Deshacer, which deletes what was just saved (a loan or fiado too). The same toast shows on Inicio when the form was opened there (audit A-36)."
     }
   ],
   "render": {
@@ -61,6 +90,26 @@
       "state": "default",
       "match": "Le prestaste a tu hermano",
       "go": "02-inicio/prestamos/detalle-prestamo#abierto"
+    },
+    {
+      "state": "default",
+      "match": "Revisar",
+      "go": "02-inicio/por-revisar#default"
+    },
+    {
+      "state": "default",
+      "match": "Fiado en la tienda",
+      "go": "02-inicio/prestamos/detalle-prestamo#fiado"
+    },
+    {
+      "state": "con-filtros",
+      "match": "Limpiar filtros",
+      "go": "state:default"
+    },
+    {
+      "state": "agregado",
+      "selector": ".toast .undo",
+      "go": "state:default"
     }
   ]
 }

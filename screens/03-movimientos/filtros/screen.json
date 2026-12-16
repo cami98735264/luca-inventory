@@ -1,26 +1,61 @@
 {
   "title": "Filtros de movimientos",
-  "summary": "Bottom sheet over Movimientos: period, accounts and categories, with a live result count on the button.",
+  "summary": "Bottom sheet over Movimientos: period, accounts and categories, with a live result count on the button. Selected chips carry a check and aria-pressed, so selection isn't colour-only. Estadísticas has no filters (its Semana / Mes / Año switch is the period), audit D-B-13.",
   "states": [
     {
       "id": "default",
       "label": "Filtros abiertos"
+    },
+    {
+      "id": "sin-resultados",
+      "label": "Ningún resultado"
+    },
+    {
+      "id": "periodo-elegido",
+      "label": "Periodo elegido"
     }
   ],
   "ctas": [
     {
       "label": "Ver N movimientos",
       "to": "back",
-      "note": "Applies filters and closes the sheet."
+      "note": "Applies the filters, closes the sheet and shows Movimientos con-filtros. With no matches the button is disabled and reads \"Ningún movimiento con estos filtros\", with Limpiar filtros under it (sin-resultados)."
     },
     {
       "label": "Limpiar",
       "to": "self",
       "note": "Resets every filter."
+    },
+    {
+      "label": "Elegir",
+      "to": "self",
+      "note": "Shows periodo-elegido: Desde / Hasta fields, each opens the DatePicker (as agregar-movimiento#elegir-fecha; nothing after today, Hasta not before Desde)."
+    },
+    {
+      "label": "Limpiar filtros",
+      "to": "self",
+      "note": "sin-resultados: resets every filter (default) so the count comes back."
     }
   ],
   "render": {
     "height": 844,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Elegir",
+      "go": "state:periodo-elegido"
+    },
+    {
+      "state": "sin-resultados",
+      "match": "Limpiar filtros",
+      "go": "state:default"
+    },
+    {
+      "state": "default",
+      "match": "Ver 48 movimientos",
+      "go": "03-movimientos#con-filtros"
+    }
+  ]
 }

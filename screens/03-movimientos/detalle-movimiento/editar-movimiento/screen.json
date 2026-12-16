@@ -1,6 +1,6 @@
 {
   "title": "Editar movimiento",
-  "summary": "Edit form for a movement, with a destructive delete behind a confirmation sheet.",
+  "summary": "Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here.",
   "states": [
     {
       "id": "default",
@@ -17,12 +17,25 @@
     {
       "id": "cuotas-otra-cuenta",
       "label": "Cuotas al cambiar de cuenta"
+    },
+    {
+      "id": "cambiar-tipo",
+      "label": "Cambiar el tipo"
+    },
+    {
+      "id": "elegir-fecha",
+      "label": "Fecha (calendario)"
+    },
+    {
+      "id": "salir-sin-guardar",
+      "label": "Salir sin guardar"
     }
   ],
   "ctas": [
     {
       "label": "Guardar cambios",
-      "to": "back"
+      "to": "back",
+      "note": "Disabled with the reason under it (\"No has cambiado nada\", \"Escribe el monto\", \"Elige una categoría\"). Saves and goes back."
     },
     {
       "label": "Eliminar movimiento",
@@ -36,7 +49,8 @@
     },
     {
       "label": "Cerrar",
-      "to": "back"
+      "to": "back",
+      "note": "Leaves at once when nothing changed; with changes (X or Android back) shows salir-sin-guardar: \"¿Salir sin guardar?\" Salir sin guardar / Seguir editando (audit D-B-08)."
     },
     {
       "label": "Cuotas",
@@ -47,10 +61,42 @@
       "label": "Cuenta (a una cuenta que no es tarjeta)",
       "to": "self",
       "note": "cuotas-otra-cuenta: the Cuotas field disappears and a helper says the plan is removed on save. Deleting the movement deletes its plan; the list's Deshacer restores both."
+    },
+    {
+      "label": "Tipo (Gasto · Ingreso · Transferencia)",
+      "to": "self",
+      "note": "Shows cambiar-tipo: changing the type clears a category of the other type (Categoría asks again, Guardar disabled until chosen), Transferencia swaps Categoría for Hacia (one of your accounts; a credit card makes it a Pago de tarjeta, decision 0003). An income can't be on a credit card. Préstamo isn't offered: a movement that was a loan is fixed from its detail (No fue entre mis cuentas → Se la presté) or Por revisar."
+    },
+    {
+      "label": "Fecha",
+      "to": "self",
+      "note": "Shows elegir-fecha: the DatePicker sheet (Hoy / Ayer, month calendar, nothing after today). The movement keeps its time of day on the new date."
     }
   ],
   "render": {
-    "height": 844,
+    "height": 980,
     "schemes": false
-  }
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Ingreso",
+      "go": "state:cambiar-tipo"
+    },
+    {
+      "state": "default",
+      "match": "Hoy, 1:24 p. m.",
+      "go": "state:elegir-fecha"
+    },
+    {
+      "state": "elegir-fecha",
+      "match": "Cancelar",
+      "go": "state:default"
+    },
+    {
+      "state": "salir-sin-guardar",
+      "match": "Seguir editando",
+      "go": "state:default"
+    }
+  ]
 }

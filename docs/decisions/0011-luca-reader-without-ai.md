@@ -20,3 +20,7 @@ Milestone 4 assumed an AI engine (on-phone model, free cloud through the Worker,
 - Milestone 4 can ship text capture without any account, key or download, offline.
 - The reader's coverage is measured with a test corpus of typed sentences in `luca-app` (`packages/app/test/tell-corpus.test.ts`); phrases it misses are added there first.
 - Voice (on-phone Whisper or cloud) and the on-phone model stay open: spike O2 needs the owner's phone; free cloud needs the owner to create the provider account and set the Worker secret.
+
+## Implementation status update (UX audit batch C, 2026-12-16)
+- **Designed and built:** closing Cuéntale with text typed asks *¿Descartar lo que me contaste?* (`04-cuentale#descartar-texto`, D-B-18); Revisión's *Descartar*, back arrow and Android back always ask *¿Descartar {N} movimientos?* and go back to the sentence, kept (`revision#confirmar-descartar`, D-B-19); every card has *Quitar* when there are two or more, with *Quitamos {descripción} · Deshacer* (`revision#quitado`, D-B-20); loan and abono cards always show *A quién* / *Cuenta* / *Fecha* (D-B-21); *Fecha* opens the shared DatePicker (nothing after today) instead of Hoy / Ayer / Anteayer.
+- **Still open:** the voice states (`sin-conexion` queues audio that no screen shows, D-B-17) and a retry link in `proveedor-fallo` (D-B-63) wait for an owner decision.

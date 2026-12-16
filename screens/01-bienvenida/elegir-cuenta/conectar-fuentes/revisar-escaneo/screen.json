@@ -1,6 +1,6 @@
 {
   "title": "Revisa lo que encontramos",
-  "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, account, note, Es un préstamo, Dividir). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported.",
+  "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, account, note, Es un préstamo, Dividir). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio.",
   "states": [
     {
       "id": "default",
@@ -13,6 +13,10 @@
     {
       "id": "sin-nuevos",
       "label": "Nada nuevo"
+    },
+    {
+      "id": "sin-alertas",
+      "label": "Ninguna alerta"
     },
     {
       "id": "confirmar-quitar",
@@ -85,6 +89,21 @@
       "label": "Volver (con cambios)",
       "to": "self",
       "note": "Back with edits, answers or unticked rows opens salir (principle P6); Salir leaves, the movements wait for the next review."
+    },
+    {
+      "label": "Conectar otra fuente",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "note": "State sin-alertas (the scan found no bank alert at all, unlike sin-nuevos where everything was already saved)."
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "Editar movimiento sheet: closes it without applying the edits. Android back = Cancelar; if a field changed it asks \"¿Descartar los cambios?\" (Descartar / Seguir editando) first."
+    },
+    {
+      "label": "A otra cuenta mía",
+      "to": "system:sheet",
+      "note": "Opens the same \"¿A cuál de tus cuentas?\" sheet as 02-inicio/por-revisar#elegir-cuenta; the account picked is applied on Guardar (transfer, or card payment when it is a card), so the question doesn't come back in Por revisar. Closing the sheet leaves the question unanswered."
     }
   ],
   "render": {

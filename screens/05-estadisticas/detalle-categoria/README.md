@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Estadísticas](../) › **Detalle de categoría**
 
-> One category over time (6 months, average line, current month in coral), key stats, top places and its movements.
+> One category over time (6 periods, average line, current one in coral), key stats, its budget (or a way to set one), top places and its movements (5 + Ver todos). Amounts are written in full (Promedio $438.333). A category with no spending in the period says so (sin-gasto); with less than 6 periods of data the chart shows only the periods since Luca has movements (poco-historial).
 
 - **Screen id:** `05-estadisticas/detalle-categoria`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,8 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Mercado | <img src="states/default.png" width="160" alt="Detalle de categoría: Mercado"> |
+| `sin-gasto` | Sin gasto este mes | <img src="states/sin-gasto.png" width="160" alt="Detalle de categoría: Sin gasto este mes"> |
+| `poco-historial` | Poco historial | <img src="states/poco-historial.png" width="160" alt="Detalle de categoría: Poco historial"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Detalle de categoría, modo oscuro">
 
@@ -23,3 +25,6 @@
 | --- | --- | --- | --- |
 | Lugar / movimiento | [Movimientos](../../03-movimientos/) | ↪ link | Filtered to that place and category. |
 | Volver | Back to the previous screen | ← back |  |
+| Movimientos de {mes} / Ver los N movimientos | [Movimientos](../../03-movimientos/) | ↪ link | The 5 latest movements of the category in the period (each opens its movement); Ver los N movimientos opens Movimientos filtered to the category and period (audit D-B-27). |
+| Presupuesto de {categoría} | [Presupuestos y metas](../../06-perfil/presupuestos-y-metas/) | ↪ link | When the category has a budget: its progress (same figures as Presupuestos), opens Presupuestos y metas. |
+| Ponerle un presupuesto | [Nuevo presupuesto](../../06-perfil/presupuestos-y-metas/nuevo-presupuesto/) | ↪ link | When it has none: Nuevo presupuesto with the category already chosen. Not for Sin categoría. |
