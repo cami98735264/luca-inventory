@@ -1,6 +1,6 @@
 # 0016: Loading states and skeletons
 
-- **Status:** Recorded 2026-12-17; owner review pending. Owner's ask (2026-12-17): *"adding skeletons globally across the app following good scalable and solid practices would be a good idea too."*
+- **Status:** Accepted by the owner on 2026-12-17 (recorded the same day). Owner's ask (2026-12-17): *"adding skeletons globally across the app following good scalable and solid practices would be a good idea too."*
 - **Affects:** every screen that reads data (new state `cargando` in 17 screens, plus `cargando-lento` and `error-carga` in [`03-movimientos`](../../screens/03-movimientos/) as the reference for the slow and failed cases), the mockup kit ([`screens/_kit/kit.css`](../../screens/_kit/kit.css): `sk-*` classes; [`kit.js`](../../screens/_kit/kit.js): placeholders are never tappable in the prototype), [`DESIGN.md`](../../DESIGN.md) component `skeleton`, [`docs/design/motion.md`](../design/motion.md) (`duration-skeleton`, Loading, Reduced motion), luca-app (screens, `components/skeleton/`, `useScreenData`).
 - **Principles checked:** P4 (every screen gets a loading state, a slow state and an error state), P5 (a tap always shows a reaction within 100 ms), P6 (header, back and tabs work during a load), P7 (a skeleton never shows invented figures; stale data is real last-known data), P8 (one set of primitives everywhere), P9 (one announcement, hidden placeholders, no focus traps, static under Reduce motion, scales with large text), P3 (placeholders are not tappable). P1, P2, P10, P11 and P12 are not affected.
 
