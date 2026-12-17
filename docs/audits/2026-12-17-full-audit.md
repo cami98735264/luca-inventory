@@ -20,6 +20,9 @@ The owner asked for a full audit of the whole app, not only Cuéntale (2026-12-1
 | Partly fixed (app) | 0 | 1 | 0 | 1 |
 | **All** | 10 | 42 | 49 | 101 |
 
+## Checked on the Android emulator (2026-12-17)
+AU1-1, AU1-6, AU1-11, AU1-12, AU1-17, AU2-2, AU2-15, AU3-1, AU3-7, AU3-11, AU3-12, AU3-13, AU3-15, AU4-1, AU4-11, AU4-17, AU5-8, AU5-15, AU5-18 — opened on emulator-5554 over existing test data (migrations ran, no crash). The walk also found and fixed two new bugs: Cuéntale started Android's recognizer twice on every open (the abort's own *end* event restarted it), and the abono date limit read "Hasta el hoy". The rest are covered by unit tests; rows marked *Phone check* need the owner's phone (real voice, real bank alerts), and AU1-8/9/13/14, AU5-1, AU5-7, AU5-9/10 need a Google account, a local Worker, a Sentry DSN or the on-phone model on the emulator.
+
 ## Owner decisions
 
 - **AU3-17** (low) Cuéntale saves an Ingreso onto a credit card ('me devolvieron 50 mil a la tarjeta nu' → Devolución on Tarjeta Nu) and a Transferencia out of a credit card ('pasé 300 mil de la tarjeta nu a nequi'), which Agregar hides and Editar refuses ('Un ingreso no llega a una tarjeta de crédito', 'Una transferencia no sale de una tarjeta'). Opening such a movement in Editar shows no selected account and any t *Recommendation:* Recommendation: allow a Devolución (income in Devoluciones) on a credit card and a transfer out of a card as an avance in all three entry points, through one rule in validateMovement; refuse any other income on a card.
