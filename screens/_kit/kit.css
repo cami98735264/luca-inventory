@@ -289,8 +289,7 @@
   .forest .bottom-bar{background:none}
 
   /* ---------- Third-party brand marks: official files only, from assets/third-party/ (see its README). Never redraw. ---------- */
-  .gmark{width:22px;height:22px;overflow:hidden;position:relative;display:inline-block;flex:none}
-  .gmark img{position:absolute;width:44px;height:44px;left:-11px;top:-11px}   /* crops the official Google icon button to its G */
+  .gmark{width:22px;height:22px;display:inline-block;flex:none}   /* Google's standard G, transparent: same on light and dark surfaces */
   .brand-tile{width:44px;height:44px;border-radius:var(--rounded-md);display:grid;place-items:center;background:var(--color-surface-alt);color:var(--color-ink-muted);flex:none}
   img.bank{width:40px;height:40px;border-radius:var(--rounded-md);flex:none;box-shadow:0 0 0 1px var(--color-border)}
   img.app{width:36px;height:36px;border-radius:10px;flex:none}
@@ -307,6 +306,7 @@
   [data-mode="dark"] .toggle.on::after,[data-mode="dark"] .switch::after{background:var(--color-on-primary)}
   [data-mode="dark"] .brand-tile{background:#FFFFFF}   /* official marks keep the light tile they were designed for */
   [data-mode="dark"] .brand-tile svg.lucide{color:#4F5859}
+  [data-mode="dark"] .brand-tile:has(> .gmark){background:var(--color-surface-sunken)}   /* Google's G is transparent and made for dark too: no white box (owner's phone 2026-12-17) */
   [data-mode="dark"] .scrim{background:rgba(0,0,0,.6)}
   /* Logos and official buttons: swap to the variant made for dark backgrounds (files, never recoloured). */
   [data-mode="dark"] img[src$="logos/luca.svg"]{content:url("../../logos/luca-reversed.svg")}

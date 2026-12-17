@@ -649,7 +649,7 @@ All text/background pairs defined in `components` meet **WCAG AA (≥ 4.5:1)**; 
 - Primary buttons turn light green (`primary-strong` #71CE97) with **dark** labels (`on-primary` = the screen background), because white on a mid green fails AA on dark.
 - Coral, `on-accent` and `on-brand-deep` never change. Money keeps its semantics: income is light green with `+`, expenses are Ink (now light) with `−`.
 - Status and chart colours have dark variants (lighter, same hues). The dark chart palette is again checked for colour-blind separation.
-- Third-party logos are never inverted or recoloured; tiles keep a light background where the official mark needs it.
+- Third-party logos are never inverted or recoloured; tiles keep a light background where the official mark needs it. Google's mark is the exception: its standard G is transparent and made for dark backgrounds, so on the account card it sits on the normal themed tile (no white tile, never the icon-button crop with its white square; owner's phone, 2026-12-17).
 Full rules: [`docs/design/dark-mode.md`](docs/design/dark-mode.md).
 
 ## Typography
