@@ -70,7 +70,7 @@
 - **Light impact / confirm:** saving movements, finishing onboarding, a goal reached.
 - **Warning:** opening a destructive confirmation (delete, disconnect, delete all data).
 - **Never** on incoming alerts or every new movement (that would turn spending into buzzing), on scrolling, or on errors (a buzz for a wrong password scolds).
-- Implementation: `expo-haptics` (not installed in luca-app yet; it adds only the normal `VIBRATE` permission). On Android use `performAndroidHapticsAsync` (`Segment_Tick`, `Toggle_On`/`Toggle_Off`, `Confirm`, `Reject`), which follows the phone's touch-feedback setting ([0017 §7](../decisions/0017-motion-system.md#7-haptics)).
+- Implementation: `expo-haptics` (installed in luca-app 2026-12-17; it adds only the normal `VIBRATE` permission). On Android use `performAndroidHapticsAsync` (`Segment_Tick`, `Toggle_On`/`Toggle_Off`, `Confirm`, `Reject`), which follows the phone's touch-feedback setting ([0017 §7](../decisions/0017-motion-system.md#7-haptics)).
 
 ## Reduced motion
 

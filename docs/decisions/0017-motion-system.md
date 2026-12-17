@@ -1,6 +1,6 @@
 # 0017: Motion system
 
-- **Status:** Accepted by the owner on 2026-12-17 (recorded the same day). Owner's ask (2026-12-17): *"It'd be a very good improvement to globally implement smooth animations across the application to give the users that smooth and fluent experience using the application."*
+- **Status:** Accepted 2026-12-17; built in luca-app 1a68550. Owner's ask (2026-12-17): *"It'd be a very good improvement to globally implement smooth animations across the application to give the users that smooth and fluent experience using the application."*
 - **Affects:** [`DESIGN.md`](../../DESIGN.md) front matter (new token group `motion`, exported by [`scripts/build-tokens.mjs`](../../scripts/build-tokens.mjs) to `tokens/tokens.json` → `motion` and `tokens/luca.css` → `--motion-*`), [`docs/design/motion.md`](../design/motion.md) (the pattern spec; this record holds the decision, the inventory and the app contract), the mockup kit ([`screens/_kit/kit.css`](../../screens/_kit/kit.css), [`kit.js`](../../screens/_kit/kit.js): the clickable prototype now moves) and the live reference [`screens/_kit/motion.html`](../../screens/_kit/motion.html), [`docs/design/component-library.md`](../design/component-library.md), audit section [AU7](../audits/2026-12-17-full-audit.md#au7--motion-added-2026-12-17-decision-0017), luca-app (`src/motion/`, `components/Sheet.tsx`, `components/Toast.tsx`, `components/Button.tsx`, `components/Chip.tsx`, `components/TabBar.tsx`, `app/_layout.tsx`, `app/(tabs)/_layout.tsx`, lists, voice, charts).
 - **Principles checked:** P5 (every tap answers within 100 ms with press feedback; saves and undos are seen happening), P6 (back closes the sheet with its exit, transitions follow the platform, nothing traps the user mid-animation), P7 (amounts never roll or count, progress never runs ahead of the work), P8 (one set of primitives and tokens; the same thing always moves the same way), P9 (Reduce motion / Remove animations honoured, no meaning carried by motion alone, WCAG 2.3.3), P10 (the keyboard never covers the field or the button while it moves), P2 (Deshacer shows where a row went and brings it back to the same place), P4 (loading motion follows [0016](0016-loading-states-and-skeletons.md)). P1, P3, P11 and P12 are not affected.
 
@@ -75,7 +75,7 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 
 ### 3. Inventory: every motion moment in Luca
 
-*App today* = what luca-app does on 2026-12-17. *RM* = with Reduce motion / Remove animations. Screens are named as in `screens/`.
+*App today* = what luca-app does after the build of 2026-12-17 (luca-app 1a68550); *device check pending* = verified on web and by tests, not yet on a phone. *RM* = with Reduce motion / Remove animations. Screens are named as in `screens/`.
 
 **A. Screen navigation (7)**
 
@@ -84,49 +84,49 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 | A1 | Push a screen | Every stack screen (details, Perfil sub-screens, Por revisar, Préstamos…) | Platform default (`animation: "default"`: Android's native transition, iOS push with edge-swipe back) | native | System (Android removes it; iOS: `fade`) | Native default ✓ |
 | A2 | Back (button, Android back, iOS edge swipe) | Every stack screen | Reverse of A1; the gesture tracks the finger | native | System | Native default ✓ |
 | A3 | Predictive back to home | App root on Android 15+ | System back-to-home preview | native | System | Off (`predictiveBackGestureEnabled: false`), AU7-11 |
-| A4 | Open a full-screen task | `agregar-movimiento` (Agregar a mano), `nueva-meta`, `nuevo-presupuesto` | `presentation: "modal"` + `animation: "slide_from_bottom"` | native | `fade` | Agregar modal, others push; AU7-5 |
-| A5 | Close a task (X, Guardar, back) | Same | Reverse of A4; Guardar closes at once and the toast appears on the opener (N1) | native | `fade` | Partly |
-| A6 | Replace without history | `auth`, redirects (Bienvenida ↔ Inicio gate, onboarding done → Inicio) | None, or `fade` 150 ms where the content changes in place | `duration-fast` | none | `auth` none ✓, others default push |
+| A4 | Open a full-screen task | `agregar-movimiento` (Agregar a mano), `nueva-meta`, `nuevo-presupuesto` | `presentation: "modal"` + `animation: "slide_from_bottom"` | native | `fade` | Built: Agregar, Nueva meta, Nuevo presupuesto = modal + `slide_from_bottom` (fade under Reduce motion) |
+| A5 | Close a task (X, Guardar, back) | Same | Reverse of A4; Guardar closes at once and the toast appears on the opener (N1) | native | `fade` | Built: native reverse; the toast appears on the opener (FlashToast on focus) |
+| A6 | Replace without history | `auth`, redirects (Bienvenida ↔ Inicio gate, onboarding done → Inicio) | None, or `fade` 150 ms where the content changes in place | `duration-fast` | none | Built: `(tabs)`/`(onboarding)` replace with `fade`, `auth` none |
 | A7 | Open from a notification / deep link | Scan done, password needed, loan reminder… | Cold start: no animation (the screen is the first frame). Warm: A1 | native | System | Native |
 
 **B. Tabs (2)**
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| B1 | Switch tab | Inicio, Movimientos, Estadísticas, Perfil | Content crossfade (`animation: "fade"`), never a slide | `duration-fast` | fade | None, AU7-4 |
+| B1 | Switch tab | Inicio, Movimientos, Estadísticas, Perfil | Content crossfade (`animation: "fade"`), never a slide | `duration-fast` | fade | Built: tabs `animation: "fade"`, `duration-fast` (fade-through on web) |
 | B2 | Active tab icon and label | `TabBar` | Colour change | `duration-fast` | instant | Instant |
 
 **C. Bottom sheets (6)** — Filtros, Cómo sumamos, elegir tarjeta/cuenta/categoría, confirmations, Editar abono, voz-google, IA consent…
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Open | Every `Sheet` | Slide up from the bottom; scrim fades in with it | `duration-base`, `ease-enter` | fade 150 | Pops in, AU7-2 |
-| C2 | Close (scrim, button, Android back) | Every `Sheet` | Slide down; scrim fades out | `duration-base-exit`, `ease-exit` | fade 150 | Pops out |
-| C3 | Drag to dismiss | Every `Sheet` (grab handle and sheet body when its content is scrolled to the top) | Follows the finger 1:1, scrim opacity follows; release past `dismiss-fraction` or faster than `dismiss-velocity` closes (C2 from the current position), otherwise settles back | `duration-base`, `ease-standard` | same gesture, fade on release | No gesture |
-| C4 | Keyboard inside a sheet | Sheets with inputs (Editar abono, Nueva categoría, contraseña del extracto) | The sheet rides on the keyboard, frame-synced | keyboard's own curve | same (it follows the keyboard) | Jumps after `keyboardDidShow`, AU7-9 |
+| C1 | Open | Every `Sheet` | Slide up from the bottom; scrim fades in with it | `duration-base`, `ease-enter` | fade 150 | Built (`Sheet` = AnimatedSheet; device check pending) |
+| C2 | Close (scrim, button, Android back) | Every `Sheet` | Slide down; scrim fades out | `duration-base-exit`, `ease-exit` | fade 150 | Built (exit through Reanimated `exiting`; Android back closes it first) |
+| C3 | Drag to dismiss | Every `Sheet` (grab handle and sheet body when its content is scrolled to the top) | Follows the finger 1:1, scrim opacity follows; release past `dismiss-fraction` or faster than `dismiss-velocity` closes (C2 from the current position), otherwise settles back | `duration-base`, `ease-standard` | same gesture, fade on release | Partly: drag on the grab handle (thresholds tested); dragging the body when scrolled to the top not built; device check pending |
+| C4 | Keyboard inside a sheet | Sheets with inputs (Editar abono, Nueva categoría, contraseña del extracto) | The sheet rides on the keyboard, frame-synced | keyboard's own curve | same (it follows the keyboard) | Built: frame-synced lift (react-native-keyboard-controller); device check pending |
 | C5 | Content changes inside an open sheet (next step, confirmation) | e.g. Unir con otra cuenta → confirm | Height animates, content crossfades; the sheet doesn't re-slide | `duration-base` / `duration-fast` | fade | Instant |
-| C6 | Sheet row opens another screen | elegir tarjeta → Tarjeta, Filtros → … | Sheet exit (C2) and the push (A1) start in the same frame; no sequencing | as C2 + A1 | — | Sheet vanishes |
+| C6 | Sheet row opens another screen | elegir tarjeta → Tarjeta, Filtros → … | Sheet exit (C2) and the push (A1) start in the same frame; no sequencing | as C2 + A1 | — | Built: closing never waits, so the push starts in the same frame |
 
 **D. Toasts (4)**
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| D1 | Appear | `Toast`, `FlashToast` (Guardamos…, Quitaste…, Pago registrado…) | Rise `distance-toast` + fade in | `duration-base`, `ease-enter` | fade 150 | Pops in, AU7-3 |
-| D2 | Leave (time out, Deshacer, new screen) | Same | Fade out; stays `duration-toast` (5 s) or `duration-toast-undo` (8 s) with Deshacer | `duration-base-exit`, `ease-exit` | fade 150 | Pops out; 8 s ✓ |
-| D3 | Replaced by a newer toast | Same | Old fades out (D2) while the new one enters (D1); one at a time | as D1/D2 | fade | Replaced instantly |
-| D4 | Toast left for the screen you return to | `lib/flash` + `FlashToast` | Enters after the back transition has started (on focus), never before it | as D1 | fade | Pops in |
+| D1 | Appear | `Toast`, `FlashToast` (Guardamos…, Quitaste…, Pago registrado…) | Rise `distance-toast` + fade in | `duration-base`, `ease-enter` | fade 150 | Built (AnimatedToast) |
+| D2 | Leave (time out, Deshacer, new screen) | Same | Fade out; stays `duration-toast` (5 s) or `duration-toast-undo` (8 s) with Deshacer | `duration-base-exit`, `ease-exit` | fade 150 | Built: fade out; 5 s / 8 s from the tokens (`useToastTimeout`) |
+| D3 | Replaced by a newer toast | Same | Old fades out (D2) while the new one enters (D1); one at a time | as D1/D2 | fade | Built (keyed by text: the old one fades out as the new one enters) |
+| D4 | Toast left for the screen you return to | `lib/flash` + `FlashToast` | Enters after the back transition has started (on focus), never before it | as D1 | fade | Built (read on focus, enters as the back transition runs) |
 
 **E. Lists (9)**
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| E1 | Row removed in place | Por revisar (answered, Quitarlo), Cuéntale revisión (Quitar draft), Movimientos que quitaste (Recuperar), Lo que Luca aprendió (Olvidar), abonos/aportes deleted, Notificaciones | Row collapses (height + opacity); rows below close the gap in the same move (`LinearTransition`) | `duration-base-exit`, `ease-exit`; siblings `duration-base` `ease-standard` | row fades 150, gap closes at once | Jumps, AU7-7 |
-| E2 | Deshacer restores a row | Same lists, Movimientos | Row reopens at its old index (height + opacity) | `duration-base`, `ease-standard` | fade 150 | Jumps |
+| E1 | Row removed in place | Por revisar (answered, Quitarlo), Cuéntale revisión (Quitar draft), Movimientos que quitaste (Recuperar), Lo que Luca aprendió (Olvidar), abonos/aportes deleted, Notificaciones | Row collapses (height + opacity); rows below close the gap in the same move (`LinearTransition`) | `duration-base-exit`, `ease-exit`; siblings `duration-base` `ease-standard` | row fades 150, gap closes at once | Partly: Por revisar, Cuéntale revisión, Lo que Luca aprendió; Movimientos que quitaste fades the row only (long list); abonos/aportes and Notificaciones not yet |
+| E2 | Deshacer restores a row | Same lists, Movimientos | Row reopens at its old index (height + opacity) | `duration-base`, `ease-standard` | fade 150 | Partly: same lists as E1 |
 | E3 | Row removed on another screen | Editar movimiento › Eliminar, Detalle de préstamo › Eliminar → back to the list | No row animation (the list was off screen); D4 toast | — | — | ✓ |
-| E4 | Row added by the user | After Agregar, Cuéntale, Nueva categoría, Nuevo presupuesto/meta | Off screen: appears in place with no animation. Added in view (Nueva categoría in Categorías): E2 | `duration-base` | fade 150 | Instant |
+| E4 | Row added by the user | After Agregar, Cuéntale, Nueva categoría, Nuevo presupuesto/meta | Off screen: appears in place with no animation. Added in view (Nueva categoría in Categorías): E2 | `duration-base` | fade 150 | Instant (Categorías not animated yet) |
 | E5 | Rows arriving on their own | A bank alert while Movimientos/Inicio is open; primer-escaneo's latest movements | Fade in only if in view; never pushes what the user is reading (keep the scroll anchor) | `duration-fast` | instant | Instant |
 | E6 | Row edited in place | Category changed, Luca learned a rule and filled N movements | Changed text crossfades; the row doesn't move | `duration-fast` | instant | Instant |
-| E7 | First render, skeleton → list, period/filter change | Every list | No entering animation (`LayoutAnimationConfig skipEntering`); filter/sort change crossfades the list once | `duration-fast` | instant | Instant ✓ |
+| E7 | First render, skeleton → list, period/filter change | Every list | No entering animation (`LayoutAnimationConfig skipEntering`); filter/sort change crossfades the list once | `duration-fast` | instant | ✓ (`LayoutAnimationConfig skipEntering` on the animated lists) |
 | E8 | Reorder | — | Luca has no drag-to-reorder (none designed). Sorting is a filter change (E7) | — | — | — |
 | E9 | Selecting rows | revisar-escaneo (all selected), Filtros | Only the checkbox animates (H2); the row never moves | `duration-fast` | instant | Instant |
 
@@ -134,7 +134,7 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| F1 | Card or section expands / collapses | Cómo llegamos (Detalle de cuenta), De dónde salió (Detalle de movimiento), Cerrados (Préstamos), Compras a cuotas (Tarjeta), Ver más rows | Height + content fade; chevron turns 180°; content below moves with it | `duration-base` open, `duration-base-exit` close, `ease-standard` | fade 150, height at once | Instant |
+| F1 | Card or section expands / collapses | Cómo llegamos (Detalle de cuenta), De dónde salió (Detalle de movimiento), Cerrados (Préstamos), Compras a cuotas (Tarjeta), Ver más rows | Height + content fade; chevron turns 180°; content below moves with it | `duration-base` open, `duration-base-exit` close, `ease-standard` | fade 150, height at once | Instant (`Collapse` primitive built, no screen uses it yet) |
 | F2 | Inline note appears / disappears in a form | Balance notes (Agregar, Cuéntale), *antes del saldo* note, *Otra fecha* → inline date picker | As F1 | `duration-base` | fade 150 | Instant |
 | F3 | Active filter chips row | Movimientos (Filtros applied, drill-down chips) | Chip enters with fade + width; removing one closes the gap | `duration-fast` | instant | Instant |
 | F4 | Month change in the date picker | `DatePicker` | Crossfade of the grid, no slide | `duration-fast` | instant | Instant |
@@ -144,31 +144,31 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| G1 | Buttons | `Button` (primary, secondary, destructive, text, danger-text) | Fill/text to the `-pressed` colour + `scale-press`; Android ripple inside the pill | `duration-instant`, `scale-press` | colour only, no scale | None, AU7-6 |
-| G2 | Rows and menu rows | MovementRow, `.mi` menus, account/source rows, Notificaciones | Android ripple (`android_ripple`, bounded, ink at ~10 %); iOS/web pressed tint. Never scale | `duration-instant` | ripple (system) | None |
-| G3 | Icon buttons | Back, close, eye (Ocultar montos), bell, ⋮ | Borderless ripple (radius 22) | `duration-instant` | system | None |
-| G4 | Coral voice button | `TabBar` centre | `scale-press-fab` + ripple | `duration-instant` | colour only | None |
-| G5 | Chips and small cards | `Chip`, stat tiles, budget/goal cards, balance card | `scale-press` (chips, tiles) or ripple (full-width cards) | `duration-instant` | no scale | None |
+| G1 | Buttons | `Button` (primary, secondary, destructive, text, danger-text) | Fill/text to the `-pressed` colour + `scale-press`; Android ripple inside the pill | `duration-instant`, `scale-press` | colour only, no scale | Built: `PressableScale` (CSS-transition scale, Forest when pressed, ripple) |
+| G2 | Rows and menu rows | MovementRow, `.mi` menus, account/source rows, Notificaciones | Android ripple (`android_ripple`, bounded, ink at ~10 %); iOS/web pressed tint. Never scale | `duration-instant` | ripple (system) | Built: `PressableRow` (ripple on Android, tint on web/iOS) |
+| G3 | Icon buttons | Back, close, eye (Ocultar montos), bell, ⋮ | Borderless ripple (radius 22) | `duration-instant` | system | Built: borderless ripple on 44 px icon buttons |
+| G4 | Coral voice button | `TabBar` centre | `scale-press-fab` + ripple | `duration-instant` | colour only | Built: `scale-press-fab` + ripple |
+| G5 | Chips and small cards | `Chip`, stat tiles, budget/goal cards, balance card | `scale-press` (chips, tiles) or ripple (full-width cards) | `duration-instant` | no scale | Built: chips scale; tiles and cards ripple |
 | G6 | Disabled controls | Disabled primary with its reason | No press feedback (the reason text is already visible) | — | — | ✓ |
 
 **H. Selection controls (6)**
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| H1 | Switch | Every RN `Switch` (`switchColors`) | Native thumb animation; selection haptic | native | system | Native ✓ (no haptic) |
+| H1 | Switch | Every RN `Switch` (`switchColors`) | Native thumb animation; selection haptic | native | system | Native ✓ + Toggle_On/Off haptic (`switchColors`) |
 | H2 | Checkbox | `Checkbox`, revisar-escaneo | Fill + check fade | `duration-fast` | instant | Instant |
 | H3 | Radio / option cards | AI engine, model choice, account choice | Border and fill change | `duration-fast` | instant | Instant |
-| H4 | Segmented control | Semana/Mes/Año, Presté/Me prestaron, Gasto/Ingreso/Transferencia | The selected thumb slides; labels change colour; selection haptic | `duration-fast`, `ease-standard` | instant | Instant |
+| H4 | Segmented control | Semana/Mes/Año, Presté/Me prestaron, Gasto/Ingreso/Transferencia | The selected thumb slides; labels change colour; selection haptic | `duration-fast`, `ease-standard` | instant | Instant (no thumb slide, no tick) |
 | H5 | Chips (filters, categories, quick answers) | `Chip` | Fill/border colour change | `duration-fast` | instant | Instant |
-| H6 | Colour scheme / dark mode | Apariencia | Applies at once (the whole theme repaints); selection haptic on pick | — | — | Instant ✓ |
+| H6 | Colour scheme / dark mode | Apariencia | Applies at once (the whole theme repaints); selection haptic on pick | — | — | Instant ✓ (no haptic on pick yet) |
 
 **I. Loading → content (5)** — exactly [decision 0016](0016-loading-states-and-skeletons.md)
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
 | I1 | Load under 300 ms | Every data screen | Nothing loading-related | — | — | ✓ (0016, luca-app b5d6d26) |
-| I2 | Skeleton | 17 `cargando` states | One shared opacity pulse 1 → 0.45 | `duration-skeleton`, `ease-pulse` | static | ✓ (0016, luca-app b5d6d26; ease-in-out) |
-| I3 | Skeleton → content | Same | Amounts appear at once; labels, icons and rows may fade in | `duration-fast` | instant | Instant (no fade yet) |
+| I2 | Skeleton | 17 `cargando` states | One shared opacity pulse 1 → 0.45 | `duration-skeleton`, `ease-pulse` | static | ✓ (0016; `ease-pulse` + live Reduce motion since 0017) |
+| I3 | Skeleton → content | Same | Amounts appear at once; labels, icons and rows may fade in | `duration-fast` | instant | Built: content appears at once, the skeleton fades out over it |
 | I4 | Last-known data refreshed | Returning to a tab, back from a detail | New values replace old in place, no animation (amounts) | — | — | Instant ✓ |
 | I5 | Saving / connecting | Spinner inside the pressed button | Linear rotation, 1 s per turn | `ease-linear` | keeps turning (it carries information) | `ActivityIndicator` ✓ |
 
@@ -202,9 +202,9 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| M1 | Open | Coral button → `04-cuentale` | Circular reveal from the button to the Forest surface | `duration-slow`, `ease-standard` | crossfade 150 | Modal push, AU7-8 |
+| M1 | Open | Coral button → `04-cuentale` | Circular reveal from the button to the Forest surface | `duration-slow`, `ease-standard` | crossfade 150 | Modal slide from the bottom (reveal not built), AU7-8 |
 | M2 | abriendo-voz → escuchando | `VoiceScreens` | Crossfade of the status line; meter goes from flat to live | `duration-fast` | instant | Instant |
-| M3 | Level meter | `ListeningView` | Driven by the real mic level on the UI thread (shared value), smoothed, ≤ 12 updates/s | `duration-instant` per update | static bars, only opacity follows the level | React state, re-render per update |
+| M3 | Level meter | `ListeningView` | Driven by the real mic level on the UI thread (shared value), smoothed, ≤ 12 updates/s | `duration-instant` per update | static bars, only opacity follows the level | Built: shared value, smoothed, ≤ 12/s; static bars with opacity under Reduce motion |
 | M4 | Live transcript | Same | Each new word fades in; no typing effect | `duration-instant` | instant | Instant |
 | M5 | Ends on its own (pause) | terminando-solo | The pause bar empties linearly with the real remaining time | `ease-linear` | full bar, text only | Width from state ✓ |
 | M6 | Close / Terminar | Same | Reverse reveal into the button | `duration-slow-exit`, `ease-exit` | crossfade 150 | Modal pop |
@@ -214,19 +214,19 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| N1 | Save a movement | Agregar, Editar | The task closes (A5) and D1 on the opener; light *confirm* haptic | as A5/D1 | fade | Toast pops |
-| N2 | Save Cuéntale drafts | `04-cuentale/revision` → guardado | Draft cards collapse into the list (E1) and the check mark draws once | `duration-base` | fade | Instant |
+| N1 | Save a movement | Agregar, Editar | The task closes (A5) and D1 on the opener; light *confirm* haptic | as A5/D1 | fade | Built: task closes, toast on the opener, Confirm haptic |
+| N2 | Save Cuéntale drafts | `04-cuentale/revision` → guardado | Draft cards collapse into the list (E1) and the check mark draws once | `duration-base` | fade | Partly: Confirm haptic; Quitar collapses a card (E1); the check mark doesn't draw |
 | N3 | Savings goal reached | Presupuestos y metas | One burst of coral and green dots ≤ 1 s, once per goal, never repeated; *confirm* haptic | ≤ 1000 ms | none | None |
-| N4 | Onboarding finished | revisar-escaneo / saldos → Inicio | Replace with crossfade (A6); light haptic; no celebration | `duration-fast` | fade | Push |
-| N5 | Por revisar emptied | Por revisar | Last card collapses (E1), the empty state fades in; no celebration | `duration-fast` | fade | Instant |
+| N4 | Onboarding finished | revisar-escaneo / saldos → Inicio | Replace with crossfade (A6); light haptic; no celebration | `duration-fast` | fade | Built: replace with fade + Confirm haptic |
+| N5 | Por revisar emptied | Por revisar | Last card collapses (E1), the empty state fades in; no celebration | `duration-fast` | fade | Partly: the last card fades out; the empty state appears without its fade |
 | N6 | Scan finished | primer-escaneo → revisar-escaneo | Push (A1) | native | System | Native ✓ |
 
 **O. Keyboard (3)**
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| O1 | Keyboard opens in a form | Agregar, Editar, Cuéntale text, Tus saldos, Nueva meta/presupuesto, tu-propia-clave | Bottom bar and focused field move with the keyboard, frame-synced (the keyboard's own curve) | system curve | same | `KeyboardAvoidingView`, Android jumps or nothing, AU7-9 |
-| O2 | Keyboard in a sheet | C4 | Same | system curve | same | Jumps |
+| O1 | Keyboard opens in a form | Agregar, Editar, Cuéntale text, Tus saldos, Nueva meta/presupuesto, tu-propia-clave | Bottom bar and focused field move with the keyboard, frame-synced (the keyboard's own curve) | system curve | same | Partly: Agregar, Cuéntale, Tus saldos follow the keyboard (keyboard-controller); other forms not yet; device check pending |
+| O2 | Keyboard in a sheet | C4 | Same | system curve | same | Built (= C4) |
 | O3 | Focused field scrolled into view | Long forms | Native animated scroll | native | native | Native |
 
 **P. Pull to refresh (1)**
@@ -250,8 +250,8 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 | --- | --- | --- | --- | --- | --- | --- |
 | R1 | Alert / note appears | `Alert` (info, warning, error, success) | Fade + `distance-alert` slide | `duration-base`, `ease-enter` | fade 150 | Instant |
 | R2 | Field error | Forms | Fade in under the field; **no shake** | `duration-fast` | instant | Instant ✓ (no shake) |
-| R3 | Load error replaces a skeleton | `error-carga` (0016) | Fade | `duration-fast` | instant | Instant (state built, no fade) |
-| R4 | Destructive confirmation opens | Eliminar, Desconectar, Borrar todos mis datos | Sheet (C1) + *warning/reject* haptic | as C1 | fade | Sheet pops |
+| R3 | Load error replaces a skeleton | `error-carga` (0016) | Fade | `duration-fast` | instant | Built: the error fades in |
+| R4 | Destructive confirmation opens | Eliminar, Desconectar, Borrar todos mis datos | Sheet (C1) + *warning/reject* haptic | as C1 | fade | Built: sheet (C1) + Reject haptic |
 | R5 | Sync or source problem appears | Tu cuenta, Detalle de fuente | As R1 | `duration-base` | fade | Instant |
 | R6 | Wrong password / recovery code | Contraseña del extracto, código de recuperación | R2 only; no shake, no error haptic (reads as scolding) | `duration-fast` | instant | ✓ |
 
@@ -261,7 +261,7 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 | --- | --- | --- | --- | --- | --- | --- |
 | S1 | Scroll | Everywhere | Native scrolling and overscroll only: no parallax, no collapsing or shrinking headers, no scroll-linked animation; re-tapping the active tab scrolls to top with the native animation | native | native | ✓ |
 
-**Totals: 89 moments** — A 7, B 2, C 6, D 4, E 9, F 5, G 6, H 6, I 5, J 3, K 4, L 4, M 7, N 6, O 3, P 1, Q 4, R 6, S 1. In the app today 22 already behave as designed (A1, A2, E3, E7, F5, G6, I1, I2, I4, I5, J1, J3, K3, K4, L3, M5, N6, Q1, Q2, R2, R6, S1: native navigation, spinner, no shake, instant counts, native scrolling), 4 partly (A6, D2, H1, H6: a fade or a haptic missing), 2 don't apply (E8, P1), and the other 61 need the app work below (I3 and R3 have their 0016 states built and lack only the fade).
+**Totals: 89 moments** — A 7, B 2, C 6, D 4, E 9, F 5, G 6, H 6, I 5, J 3, K 4, L 4, M 7, N 6, O 3, P 1, Q 4, R 6, S 1. Before the build 22 already behaved as designed, 4 partly, 2 don't apply and 61 needed app work. After the build (luca-app 1a68550, 2026-12-17): 25 built, 7 partly built, 24 unchanged and already as designed (the 22 above plus A7 and O3, native transitions that need no app work), 2 don't apply, 31 still to build (B2, C5, E4–E6, E9, F1–F4, H2–H5, J2, K1, K2, L1, L2, L4, M1, M2, M4, M6, M7, N3, Q3, Q4, R1, R5, plus A3 = AU7-11). As designed per category (built + already): A 6/7, B 1/2, C 4/6, D 4/4, E 2/8, F 1/5, G 6/6, H 1/6, I 5/5, J 2/3, K 2/4, L 1/4, M 2/7, N 3/6, O 2/3, P 0/0, Q 2/4, R 4/6, S 1/1. Native behaviour (ripple, haptics, sheet drag, keyboard, predictive back) is not yet checked on a device.
 
 ### 4. Navigation per route type
 
@@ -293,7 +293,7 @@ Android durations stay native (`animationDuration` is iOS-only). **Predictive ba
 
 ### 7. Haptics
 
-`expo-haptics` is **not installed** in luca-app; it can be added (`pnpm expo install expo-haptics`, an Expo SDK module; it adds the normal `VIBRATE` permission, no Play declaration). On Android use `performAndroidHapticsAsync`, which follows the system touch-feedback setting; on iOS the selection/impact/notification APIs.
+`expo-haptics` ~58.0.8 is installed in luca-app (2026-12-17, `pnpm expo install`; an Expo SDK module that adds the normal `VIBRATE` permission, no Play declaration). On Android use `performAndroidHapticsAsync`, which follows the system touch-feedback setting; on iOS the selection/impact/notification APIs.
 
 | Haptic | Android (`AndroidHaptics`) | When |
 | --- | --- | --- |
@@ -330,4 +330,8 @@ Android durations stay native (`animationDuration` is iOS-only). **Predictive ba
 
 ## Implementation status
 
-Designed (2026-12-17). Tokens generated in luca-inventory; nothing built in luca-app yet (audit AU7).
+Built in luca-app on 2026-12-17 (1a68550; commits f582b5c tokens, 849d85c motion layer, 0cf2605 sheet/toast/routes/tabs/skeleton fade, 00890c4 press feedback/lists/haptics/keyboard/voice meter, f257b27 + 1a68550 bench and follow-ups). Verified with `pnpm check` (unit tests incl. Reduce-motion store, presets under Reduce motion, sheet dismiss thresholds, toast 5 s / 8 s, haptics mapping, motion lint), the web export (sheets slide and leave, a tap behind a closing sheet works, no transform under `prefers-reduced-motion`) and the Android JS bundle export; numbers in luca-app `docs/research/performance-audit.md` (0017 section).
+
+- **Built:** §2 tokens generated into `@luca/tokens` `motion`; `src/motion/` (spec, live `useReducedMotion`, presets with the 150 ms fade variants, `PressableScale`/`PressableRow`, `FadeIn`/`Collapse`/`Crossfade`, `AnimatedList`/`AnimatedRow`, level meter, haptics, route options, toast timing); `Sheet` = AnimatedSheet (slide + scrim, handle drag with 0.3 / 800 px/s, keyboard-controller lift, Android back first, `useBehindSheet` unchanged); `Toast` = AnimatedToast; tabs fade; route options per §4; press feedback on every button, chip, row and icon button; list exit/restore in four lists; skeleton → content and load-error fades; haptics (switches, saves, onboarding done, destructive confirmations); keyboard-controller avoiding views in Agregar, Cuéntale and Tus saldos; voice meter on a shared value. Dependencies added: `react-native-gesture-handler` ~3.3.0 (direct, `GestureHandlerRootView` at the root), `react-native-keyboard-controller` 1.22.7 (`KeyboardProvider`), `expo-haptics` ~58.0.8. Predictive back stays off (AU7-11).
+- **Not built yet:** the inventory rows marked *still to build* above (Cuéntale circular reveal M1/M6, chart growth K1/K2, progress fills L1/L2/L4, expand/collapse F1–F4, segmented thumb H4, checkbox/radio/chip fades H2/H3/H5, amount crossfade for Ocultar montos J2, alert slide R1/R5, C5, E4–E6, E9, N3, Q3/Q4, B2).
+- **Device checks pending (owner's phone, luca-app OWNER-TODO):** ripple, haptics, sheet drag and keyboard lift, a tap behind a closing sheet on Android (the exiting copy is made inert on web only), *Quitar animaciones* live switch, frames with `phone-bench.mjs` (gfxinfo) per §5.
