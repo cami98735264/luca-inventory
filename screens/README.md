@@ -17,6 +17,12 @@
 
 Open [`_prototype/index.html`](_prototype/index.html) (or any `screen.html?proto`) to tap through the screens: buttons follow the CTAs in each `screen.json`, plus the optional `prototype` hotspots (explicit taps, auto-advance) defined there. Press **H** to outline tappable areas. Used for the usability test in [`docs/research/usability-test-plan.md`](../docs/research/usability-test-plan.md). Looks: append `@<scheme>`, `@dark` or `@<scheme>.dark` to the hash.
 
+## System states: loading, empty, error
+
+How every screen loads, empties and fails, side by side: [`_boards/states.png`](_boards/states.png). Loading follows [decision 0016](../docs/decisions/0016-loading-states-and-skeletons.md): the frame paints on tap, nothing under 300 ms, then a `cargando` skeleton with the same layout (at least 500 ms); `cargando-lento` at 10 s and `error-carga` on failure (reference: `03-movimientos`). Each `cargando` state is also rendered in dark mode (`states/cargando@dark.png`).
+
+![System states](_boards/states.png)
+
 ## Dark mode and large text
 
 Every screen's first state is also rendered in dark mode (`states/<state>@dark.png`; board: [`_boards/dark.png`](_boards/dark.png)). Screens at risk with big fonts have a `texto-grande` state (200 %). Rules: [`dark-mode.md`](../docs/design/dark-mode.md), [`text-scaling.md`](../docs/design/text-scaling.md).

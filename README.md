@@ -14,9 +14,24 @@ The single source of truth for **Luca's identity**: purpose, product description
 
 ## What is Luca?
 
-Luca is a Colombian personal-finance app that automatically tracks every peso you spend or receive across your banks, neobanks and digital wallets (Nequi, Lulo Bank, Bancolombia, AV Villas, Daviplata and more). It reads the transaction alerts you already receive by email, SMS and push notification, so you don't type expenses or share banking passwords. For anything without an alert, you can simply tell Luca by voice or text, and an AI (on your phone, a free service or your own key) turns it into records. Detailed charts show precise statistics over time.
+Luca is a Colombian personal-finance app that automatically tracks every peso you spend or receive across your banks, neobanks and digital wallets (Nequi, Lulo Bank, Bancolombia, AV Villas, Daviplata and more). It reads the transaction alerts you already receive by email, SMS and push notification, so you don't type expenses or share banking passwords. For anything without an alert, you can simply tell Luca by voice or text: Luca's own reader (no AI, works offline) turns it into movements, and an optional AI (on your phone or with your own key) only fills what the reader couldn't. Detailed charts show precise statistics over time.
 
 ➡️ Full description: [docs/product/description.md](docs/product/description.md)
+
+## Status (2026-12-17)
+
+This repo is the **design**: specs, decisions, tokens and mockups. The app is built from it in [`luca-app`](https://github.com/cami98735264/luca-app) (private), which mounts this repo as `design/`; design changes land here first.
+
+| Milestone (luca-app ROADMAP) | State |
+| --- | --- |
+| 0–2 Foundation, data on the phone, onboarding | Done |
+| 3 Reading alerts | Gmail, Outlook, Android SMS and notifications with 12 alert parsers (Davivienda, Lulo, AV Villas, Nequi, Transfiya, RappiCard, Nu) and 9 statement readers; **parked** until real Bancolombia/DaviPlata samples exist |
+| 4 Cuéntale a Luca | Text and **voice** (Android speech recognition, ends on its own after a pause) with Luca's reader; *Tu propia clave*; on-phone AI behind a build flag (measured on the owner's phone); the free cloud AI is not built |
+| 5 Money views | Movimientos, Estadísticas, cards, loans and fiado, budgets and goals |
+| 6 Account and encrypted sync | Worker deployed at `luca.api.web-projects.app`; the owner's phone signs in and backs up; the bank-alert forwarding inbox is designed, not built |
+| 7 Release | Paperwork drafted in [`docs/launch/`](docs/launch/), not submitted; public email addresses `soporte@`, `privacidad@`, `desarrollo@luca.web-projects.app` receive mail (sending via Mailgun waits on the owner) |
+
+Quality work under way: the [full audit of 2026-12-17](docs/audits/2026-12-17-full-audit.md) (103 findings: 97 fixed in app or design, 3 owner decisions, the rest open or partly fixed), loading states with skeletons ([decision 0016](docs/decisions/0016-loading-states-and-skeletons.md), designed, not built yet) and a performance audit of every action in the app (measuring).
 
 ## Repository contents
 
@@ -33,9 +48,9 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 | [`themes.yaml`](themes.yaml) | User-selectable colour schemes (source) |
 | [`docs/architecture/`](docs/architecture/) | Architecture (local-first, phone + Cloudflare), data model, security, and the [stack](docs/architecture/stack.md) with free-tier budget. Accepted; Android first |
 | [`docs/decisions/`](docs/decisions/) | Decision log: loans, default categories, credit cards, app architecture, balances and review, scan flow, crash reports, statements, organizing detected accounts, UX-audit owner decisions, Luca's reader without AI, compras a cuotas, local notifications and background checks, account sign-in and sync, balance checkpoints, loading states and skeletons, stack, backup keys, Android first (0001–0015 and A1–A3 accepted; 0016 accepted 2026-12-17) |
-| [`docs/launch/`](docs/launch/) | Launch paperwork drafts (not submitted): privacy policy (Ley 1581), Google Play SMS declaration, Gmail verification, Microsoft publisher verification, public email on web-projects.app |
+| [`docs/launch/`](docs/launch/) | Launch paperwork drafts (not submitted): privacy policy (Ley 1581), Google Play SMS declaration, Gmail verification, Microsoft publisher verification, [public email](docs/launch/email-setup.md) on luca.web-projects.app (receiving live) |
 | [`docs/research/`](docs/research/) | Expert review round 1 (done), usability test plan (postponed) and results template for the clickable prototype |
-| [`docs/audits/`](docs/audits/) | UX audits of the design and the app against the principles, with each finding's status |
+| [`docs/audits/`](docs/audits/) | Audits against the UX principles with each finding's status: the 2026-12-15 UX audit and the 2026-12-17 full audit of the app (UI, logic, data, loading) |
 | [`docs/design/`](docs/design/) | UX principles (P1–P12), colour schemes, dark mode, motion, large text, data visualization rules, voice/AI-setup flows, component-library recommendation |
 | [`screens/`](screens/) | **Every screen as a folder tree**: a folder per screen, sub-folders = screens its CTAs open, `states/` = its variants. Start at [`screens/README.md`](screens/README.md) |
 
@@ -50,13 +65,19 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 
 Typography: **Plus Jakarta Sans** for everything (the wordmark's typeface), with tabular figures for amounts. Hero surfaces use **Luca Forest** `#0F3B28`. Full details are in [`DESIGN.md`](DESIGN.md).
 
-> This repo is the **design phase**: specs, tokens and mockups. There is no app code yet.
+> Mockups, not app code: the built app lives in [`luca-app`](https://github.com/cami98735264/luca-app). [`luca-app/docs/alignment.md`](https://github.com/cami98735264/luca-app/blob/main/docs/alignment.md) maps every screen here to its built route.
 
 ![Screen mockups](screens/_boards/overview.png)
 
 🌙 **Dark mode:** [`screens/_boards/dark.png`](screens/_boards/dark.png) · 👆 **Clickable prototype:** [`screens/_prototype/`](screens/_prototype/) ([live](https://cami98735264.github.io/luca-inventory/screens/_prototype/)) · 🧪 **Usability test:** [`docs/research/`](docs/research/)
 
 📄 **All screens as a PDF** (one vector page per state, full quality): [`screens/_boards/luca-pantallas.pdf`](screens/_boards/luca-pantallas.pdf)
+
+### System states: loading, empty and error
+
+Every screen that reads data has a `cargando` skeleton ([decision 0016](docs/decisions/0016-loading-states-and-skeletons.md): the frame paints on tap, nothing under 300 ms, then placeholders with the same layout as the content, at least 500 ms; a slow note at 10 s and an error state on failure). The board puts each loaded screen next to its loading state in light and dark, plus every empty and error state.
+
+![System states: loading, empty, error](screens/_boards/states.png)
 
 ### Colour schemes
 

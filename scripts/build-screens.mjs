@@ -62,6 +62,8 @@ for (const s of screens.values()) {
     if (!existsSync(join(s.dir, "states", `${st.id}.png`))) errors.push(`${id}: missing render states/${st.id}.png (run npm run render:screens)`);
   if (args.has("--check") && spec.states?.[0] && !existsSync(join(s.dir, "states", `${spec.states[0].id}@dark.png`)))
     errors.push(`${id}: missing dark render states/${spec.states[0].id}@dark.png (run npm run render:screens)`);
+  if (args.has("--check") && spec.states?.some((x) => x.id === "cargando") && !existsSync(join(s.dir, "states", "cargando@dark.png")))
+    errors.push(`${id}: missing dark render states/cargando@dark.png (run npm run render:screens)`);
 }
 if (errors.length) { console.error(errors.map((e) => "✗ " + e).join("\n")); process.exit(1); }
 
@@ -148,6 +150,9 @@ writeFileSync(join(ROOT, "README.md"), [
   "- **CTA types:** ⤵ child (sub-folder) · ↪ link (elsewhere in the tree) · ← back · ↻ state change on the same screen · ⚙ system (OS dialog, OAuth, share sheet) · ▦ tab bar.", "",
   "## Clickable prototype", "",
   "Open [`_prototype/index.html`](_prototype/index.html) (or any `screen.html?proto`) to tap through the screens: buttons follow the CTAs in each `screen.json`, plus the optional `prototype` hotspots (explicit taps, auto-advance) defined there. Press **H** to outline tappable areas. Used for the usability test in [`docs/research/usability-test-plan.md`](../docs/research/usability-test-plan.md). Looks: append `@<scheme>`, `@dark` or `@<scheme>.dark` to the hash.", "",
+  "## System states: loading, empty, error", "",
+  "How every screen loads, empties and fails, side by side: [`_boards/states.png`](_boards/states.png). Loading follows [decision 0016](../docs/decisions/0016-loading-states-and-skeletons.md): the frame paints on tap, nothing under 300 ms, then a `cargando` skeleton with the same layout (at least 500 ms); `cargando-lento` at 10 s and `error-carga` on failure (reference: `03-movimientos`). Each `cargando` state is also rendered in dark mode (`states/cargando@dark.png`).", "",
+  "![System states](_boards/states.png)", "",
   "## Dark mode and large text", "",
   "Every screen's first state is also rendered in dark mode (`states/<state>@dark.png`; board: [`_boards/dark.png`](_boards/dark.png)). Screens at risk with big fonts have a `texto-grande` state (200 %). Rules: [`dark-mode.md`](../docs/design/dark-mode.md), [`text-scaling.md`](../docs/design/text-scaling.md).", "",
   "## Tree", "",
@@ -188,6 +193,18 @@ writeFileSync(join(ROOT, "_boards", "schemes.html"), boardHead("Luca · esquemas
     `<h2>${s.spec.title} · oscuro</h2><div class="row">` + Object.entries(themes.schemes).map(([id, t]) =>
     `<figure><img src="../${s.id}/states/${s.spec.states[0].id}@${id}.dark.png"><figcaption>${t.label} · oscuro</figcaption></figure>`).join("") + "</div>").join("") + "</body></html>\n");
 
+// System states board (loading = decision 0016, empty, error): one place to see how every screen loads, empties and fails.
+const LOADING = [...screens.values()].filter((s) => s.spec.states.some((x) => x.id === "cargando"));
+const kindOf = (id) => /^vacio|-vacio$|^sin-datos|^sin-movimientos/.test(id) ? "empty" : /^error|-error$|^sin-conexion|^fallo/.test(id) ? "error" : null;
+const sysList = (k) => [...screens.values()].flatMap((s) => s.spec.states.filter((x) => kindOf(x.id) === k).map((x) => ({ s, x })));
+const fig = (src, cap) => `<figure><img src="${src}"><figcaption>${cap}</figcaption></figure>`;
+writeFileSync(join(ROOT, "_boards", "states.html"), boardHead("Luca · estados del sistema") +
+  `<h1>Estados del sistema</h1><p style="font-size:15px;color:#4F5859;max-width:1400px">Cargando (decisión 0016): el marco aparece al tocar; nada antes de 300 ms; luego un esqueleto con la misma forma que el contenido, al menos 500 ms. Cada fila: pantalla cargada · cargando · cargando en modo oscuro.</p>` +
+  `<h2>Cargando · ${LOADING.length} pantallas</h2><div class="row">` + LOADING.map((s) =>
+    fig(`../${s.id}/states/${s.spec.states[0].id === "cargando" ? s.spec.states[1].id : s.spec.states[0].id}.png`, s.spec.title) +
+    fig(`../${s.id}/states/cargando.png`, "Cargando") + fig(`../${s.id}/states/cargando@dark.png`, "Cargando · oscuro")).join("") + "</div>" +
+  ["empty", "error"].map((k) => { const l = sysList(k); return l.length ? `<h2>${k === "empty" ? "Vacío" : "Error"} · ${l.length} estados</h2><div class="row">` +
+    l.map(({ s, x }) => fig(`../${s.id}/states/${x.id}.png`, `${s.spec.title} · ${x.label}`)).join("") + "</div>" : ""; }).join("") + "</body></html>\n");
 
 // ---------- 5b. Print book (all states as vector pages) → --pdf writes screens/_boards/luca-pantallas.pdf
 {
@@ -246,6 +263,8 @@ if (args.has("--render") || args.has("--pdf")) {
     for (const st of s.spec.states) jobs.push(() => shot(html, st.id, join(s.dir, "states", `${st.id}.png`), 390, stateH(st.id)));
     const first = s.spec.states[0].id;
     jobs.push(() => shot(html, `${first}@dark`, join(s.dir, "states", `${first}@dark.png`), 390, h));
+    if (s.spec.states.some((x) => x.id === "cargando") && first !== "cargando")
+      jobs.push(() => shot(html, "cargando@dark", join(s.dir, "states", "cargando@dark.png"), 390, stateH("cargando")));
     if (s.spec.render?.schemes) for (const th of Object.keys(themes.schemes)) {
       jobs.push(() => shot(html, `${first}@${th}`, join(s.dir, "states", `${first}@${th}.png`), 390, h));
       jobs.push(() => shot(html, `${first}@${th}.dark`, join(s.dir, "states", `${first}@${th}.dark.png`), 390, h));
@@ -256,13 +275,22 @@ if (args.has("--render") || args.has("--pdf")) {
   // Boards are a single image per page; heights are generous and trimmed by the page itself.
   // Boards: never crop a screen. Row height = tallest screen in that row (renders are 390 px wide → 195 px in the board).
   const PER_ROW = 7, AREA = 86, CAP = 34, GAP = 28, H = (s) => (s.spec.render?.height ?? 844) / 2;
-  const areaH = (list) => { let t = AREA; for (let i = 0; i < list.length; i += PER_ROW) t += Math.max(...list.slice(i, i + PER_ROW).map(H)) + CAP + GAP; return t; };
+  const areaH = (list, per = PER_ROW) => { let t = AREA; for (let i = 0; i < list.length; i += per) t += Math.max(...list.slice(i, i + per).map(H)) + CAP + GAP; return t; };
   const overviewH = 130 + roots.reduce((a, r) => a + areaH([...screens.values()].filter((s) => s.id === r.id || s.id.startsWith(r.id + "/"))), 0);
   await shot(join(ROOT, "_boards", "overview.html"), "", join(ROOT, "_boards", "overview.png"), 80 + PER_ROW * 223, overviewH);
   await shot(join(ROOT, "_boards", "dark.html"), "", join(ROOT, "_boards", "dark.png"), 80 + PER_ROW * 223, overviewH);
   const nThemes = Object.keys(themes.schemes).length;
   await shot(join(ROOT, "_boards", "schemes.html"), "", join(ROOT, "_boards", "schemes.png"), 80 + nThemes * 223, 130 + schemeScreens.reduce((a, s) => a + 2 * (AREA + H(s) + CAP + GAP), 0));
-  console.log(`✓ rendered ${jobs.length} state images + 3 boards`);
+  {
+    // 6 per row = two screens (loaded · cargando · cargando dark) per row, so every triple stays together.
+    const SYS = 6, sysH = 260 + areaH(LOADING.flatMap((s) => [s, s, s]), SYS) + ["empty", "error"].reduce((a, k) => a + (sysList(k).length ? areaH(sysList(k).map(({ s }) => s), SYS) + 60 : 0), 0);
+    // States can be taller than their screen's render height (data-height), so shoot tall and trim the empty bottom.
+    const statesPng = join(ROOT, "_boards", "states.png");
+    await shot(join(ROOT, "_boards", "states.html"), "", statesPng, 80 + SYS * 223, Math.ceil(sysH * 1.6));
+    try { await run("convert", [statesPng, "-trim", "+repage", "-bordercolor", "#DCE3DF", "-border", "80", statesPng]); }
+    catch { console.warn("ImageMagick convert not found: states.png keeps its empty bottom"); }
+  }
+  console.log(`✓ rendered ${jobs.length} state images + 4 boards`);
 }
 function execFileSyncSafe(bin) {
   for (const p of (process.env.PATH ?? "").split(":")) if (existsSync(join(p, bin))) return join(p, bin);

@@ -56,7 +56,7 @@ docs/design/               ← ux-principles.md (P1–P12, check every screen), 
                              (account/offline patterns + third-party mark rules live in DESIGN.md → Components)
 screens/                   ← SCREEN TREE: folder = screen, sub-folder = screen opened by a CTA, states/ = renders.
                              screen.json (spec, source) + screen.html (mockup) + generated README.md;
-                             index.json (machine-readable tree); _kit/ (shared mockup CSS/JS); _boards/ (overview PNGs)
+                             index.json (machine-readable tree); _kit/ (shared mockup CSS/JS); _boards/ (overview, dark, schemes and system-states PNGs)
 scripts/build-tokens.mjs   ← lint DESIGN.md + regenerate tokens/
 package.json               ← npm scripts
 ```
