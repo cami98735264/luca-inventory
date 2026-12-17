@@ -88,7 +88,7 @@
     {
       "label": "Agregar saldo",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
-      "note": "Only on accounts whose balance is unknown (state saldo-desconocido); the row itself still opens Detalle de cuenta."
+      "note": "Only on accounts whose balance is unknown (state saldo-desconocido); the row itself still opens Detalle de cuenta. Opens Tus saldos on that account only (saldos#una-cuenta), audit AU2-15. Balances keep their sign: −$42.000 for an overdraft or Efectivo below $0; a card with a negative debt reads \"Saldo a favor\" with the amount (audit AU2-2)."
     },
     {
       "label": "Efectivo",

@@ -30,7 +30,12 @@ Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca,
 
 **Lo más importante, en corto:**
 
-- Tus movimientos de plata viven **en tu celular**, en una base de datos cifrada. Si usas Luca sin cuenta, **nada sale de tu celular**. La única excepción es que tú elijas la IA en la nube.
+- Tus movimientos de plata viven **en tu celular**, en una base de datos cifrada. Si usas Luca sin cuenta, **tus movimientos, saldos, alertas y correos no salen de tu celular**. Solo sale esto, y siempre lo puedes evitar:
+  - **Reportes de fallos** a Sentry cuando la app falla, limpios en tu celular antes de salir (sin montos, nombres, comercios ni el texto de tus alertas). Vienen encendidos y los apagas en *Perfil > Privacidad y datos* (sección 6).
+  - **Tu voz, al dictado de Google**, solo si le hablas a Luca y tu celular no tiene el español sin internet; antes te avisamos (sección 6).
+  - **Lo que escribes, al proveedor de IA de tu propia llave**, solo si pones tu llave y aceptas, y solo lo que el lector de Luca no entendió (sección 6).
+  - **La descarga de la IA para tu celular** desde Hugging Face, si la eliges: tu celular baja un archivo y no envía nada tuyo (sección 6).
+  - Con **cuenta**, tu copia de seguridad cifrada de extremo a extremo, que nadie más puede leer (sección 3.2).
 - Luca **nunca** te pide la clave de tu banco, **nunca** mueve tu plata, **no** tiene publicidad, **no** vende datos y **no** hace analítica sobre tu información financiera.
 - Si creas una cuenta, tu copia de seguridad va **cifrada de extremo a extremo**: nosotros no la podemos leer y no tenemos tus llaves.
 - Puedes exportar tus datos y borrarlo todo cuando quieras.
@@ -59,7 +64,7 @@ Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan 
 2. **Tus SMS bancarios.** Con tu permiso, la app lee los SMS que llegan de tus bancos para registrar cada movimiento, también cuando no la tienes abierta (así te avisa a tiempo si te pasas de un presupuesto). Esto pasa **solo en tu celular**.
 3. **Notificaciones de tus apps de billetera.** Con tu permiso de "acceso a notificaciones", la app lee las notificaciones de las apps financieras que reconoce (por ejemplo, Nequi o DaviPlata), también cuando no la tienes abierta. Ignora las demás. Todo pasa **solo en tu celular**.
 4. **Extractos y certificados bancarios** que tú importas (por ahora en PDF, para leer tu saldo). Se leen **en tu celular** y el archivo no se guarda.
-5. **Lo que tú le digas o escribas** ("gasté 20 mil en el almuerzo"). Una IA lo convierte en un movimiento. Tú eliges dónde corre esa IA (sección 6).
+5. **Lo que tú le digas o escribas** ("gasté 20 mil en el almuerzo"). El lector de Luca lo convierte en un movimiento **dentro de tu celular**, sin IA. Si eliges una IA, solo la usa para lo que el lector no entienda, y tú eliges dónde corre (sección 6).
 
 ## 3. Los dos modos de uso y qué datos se tratan en cada uno
 
@@ -68,7 +73,11 @@ Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan 
 - No necesitas registrarte.
 - Todo queda en tu celular, en una base de datos SQLite cifrada (SQLCipher): tus movimientos, categorías, presupuestos, cuentas y la configuración.
 - **Luca no recibe ninguno de esos datos.** Para nosotros esa información es tuya y está en tu ámbito personal. No la tenemos, no la vemos y no la podemos entregar a nadie.
-- **Única excepción:** si eliges la opción de IA "Gratis en la nube", el texto o audio de lo que dictas sale del celular para ser procesado (sección 6). Ese envío solo pasa después de que lo aceptes en una pantalla de consentimiento.
+- **Lo único que puede salir del celular sin cuenta** (todo opcional, sección 6):
+  - **Reportes de fallos** a Sentry, limpios antes de salir (sin montos, saldos, comercios, nombres, el texto de tus alertas ni tu correo). Vienen encendidos; los apagas en *Perfil > Privacidad y datos > Reportes de fallos* y desde ese momento no sale ninguno.
+  - **Tu voz**, al dictado de Google, si le hablas a Luca y tu celular no tiene el español sin internet. Antes del primer uso te lo avisamos.
+  - **Lo que escribes**, al proveedor de IA que elegiste con **tu propia llave**, solo lo que el lector de Luca no entendió y después de que lo aceptes. Más adelante, lo mismo con la IA "Gratis en la nube" si la eliges.
+  - **La descarga de la IA para tu celular** desde Hugging Face, si la eliges: es bajar un archivo; no se envía nada tuyo (Hugging Face ve, como cualquier sitio, la dirección IP de la descarga).
 
 ### 3.2 Modo con cuenta
 
@@ -133,15 +142,15 @@ Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Perfil >
 |---|---|
 | **Lector de Luca · sin IA** (siempre activo) | Lo que escribes se interpreta **dentro de tu celular** con reglas, sin inteligencia artificial y sin internet. No sale nada. Con una IA elegida por ti, solo se le envía lo que el lector no pudo entender, y antes te pedimos permiso. |
 | **Voz (dictado del celular)** | Para hablarle a Luca usamos el reconocimiento de voz de Android. Si tu celular tiene el español sin internet, el audio se vuelve texto **dentro del celular** y no sale nada. Si no lo tiene, antes del primer uso te avisamos que el **dictado de Google** envía tu voz a Google para volverla texto (servicio del sistema Android, bajo los términos de Google); puedes descargar la voz sin internet o escribir en su lugar. **Luca no graba ni guarda el audio**: solo recibe el texto, que se interpreta en tu celular. |
-| **En el celular** (todavía no disponible; predeterminada cuando el equipo lo permita) | El audio se transcribe y se interpreta **dentro de tu celular** (whisper.rn y un modelo pequeño con llama.rn). No sale nada. |
+| **En tu celular** (descarga opcional; todavía en pruebas, no está en todas las versiones) | Descargas una vez un modelo de IA pequeño desde **Hugging Face** (huggingface.co); la descarga no envía nada tuyo. Después, lo que el lector no entendió se interpreta con ese modelo **dentro de tu celular** (llama.rn), sin internet. No sale nada. Puedes borrarlo cuando quieras. Si también pones tu propia llave, Luca usa la de tu llave mientras la tengas. |
 | **"Gratis en la nube"** (todavía no disponible) | Antes de activarla te mostramos una pantalla que nombra al proveedor (**Groq, Inc., Estados Unidos**) y explica qué se envía: **solo el texto o audio de lo que dices** para crear el movimiento. **Nunca** se envían tus correos, tus SMS, tus extractos ni claves. La solicitud pasa por un servidor de Luca en Cloudflare que **no la guarda** y la reenvía a Groq. Según la documentación pública de Groq, por defecto no retiene los datos de las solicitudes de inferencia, salvo casos limitados (ver https://console.groq.com/docs/your-data). |
-| **Tu propia llave de API** (OpenRouter, Groq u otro compatible con OpenAI) | La app llama **directamente desde tu celular** al proveedor que elegiste, con tu llave. Luca no ve esa comunicación. En ese caso aplican los términos y la política de privacidad de ese proveedor, con quien tú tienes la relación. |
+| **Tu propia llave de API** (OpenAI, Anthropic, Google, Groq, OpenRouter u otro servidor compatible con OpenAI) | La llave se guarda **cifrada solo en tu celular**. Antes del primer envío te pedimos permiso nombrando al proveedor, y puedes retirarlo. La app le envía **directamente desde tu celular** solo el texto que el lector de Luca no entendió, con tu llave. Luca no ve esa comunicación. Aplican los términos y la política de privacidad de ese proveedor, con quien tú tienes la relación. |
 
 **Importante:** el contenido de tus correos de Gmail u Outlook **nunca** se envía a ningún servicio de IA en la nube. Se procesa solo en tu celular.
 
 ### Reportes de fallos
 
-Cuando la app falla, envía un **reporte técnico** a Sentry para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: nunca lleva montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Vienen **encendidos**; puedes apagarlos cuando quieras en *Perfil > Privacidad y datos > Reportes de fallos*.
+Cuando la app falla, envía un **reporte técnico** a Sentry para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: del mensaje del error solo quedan palabras técnicas, y todo lo demás se reemplaza, así que nunca lleva montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Solo se envían reportes que pasaron por esa limpieza. Vienen **encendidos**; puedes apagarlos cuando quieras en *Perfil > Privacidad y datos > Reportes de fallos*, y desde ese momento no se envía ninguno. Los que ya se enviaron se quedan en Sentry hasta que su plazo de retención los borre.
 
 ## 7. Datos de Google (Gmail) — uso limitado
 
@@ -168,8 +177,10 @@ Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso 
 | Tercero | País | Papel | Qué recibe |
 |---|---|---|---|
 | **Cloudflare, Inc.** | Estados Unidos (red global) | **Encargado** (procesa por cuenta de Luca) | Directorio de cuentas, copia de seguridad cifrada que no puede leer, alertas reenviadas mientras se procesan y solicitudes de IA en tránsito (sin guardarlas) |
-| **Groq, Inc.** | Estados Unidos | **Encargado**, solo si eliges "Gratis en la nube" | El texto o audio que dictas |
-| **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo) y Android Block Store | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular. La llave de respaldo va cifrada de extremo a extremo cuando el celular lo permite |
+| **Groq, Inc.** | Estados Unidos | **Encargado**, solo si eliges "Gratis en la nube" (todavía no disponible) | El texto o audio que dictas |
+| **El proveedor de IA de tu propia llave** (OpenAI, Anthropic, Google, Groq, OpenRouter o el servidor que indiques) | Según el proveedor | Proveedor independiente que **tú** eliges y contratas, solo si pones tu llave | El texto que el lector de Luca no entendió, enviado directamente desde tu celular con tu llave |
+| **Hugging Face, Inc.** | Estados Unidos | Sitio de descarga, solo si descargas la IA para tu celular | Nada tuyo: tu celular descarga un archivo público (Hugging Face ve la dirección IP de la descarga) |
+| **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo), el dictado de voz de Android y Android Block Store | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular; tu voz, solo si le hablas a Luca y tu celular no tiene el español sin internet (servicio del sistema Android, bajo los términos de Google). La llave de respaldo va cifrada de extremo a extremo cuando el celular lo permite |
 | **Microsoft Corporation** | Estados Unidos | Proveedor independiente: inicio de sesión con Microsoft y Outlook (tu propio correo) | Igual que Google, directamente desde tu celular |
 | **Functional Software, Inc. (Sentry)** | Estados Unidos | **Encargado** | Reportes técnicos de fallos, sin datos financieros (ver *Reportes de fallos*) |
 | Autoridades competentes | Colombia | Solo por obligación legal u orden judicial | Solo lo que podamos entregar; la copia cifrada no la podemos descifrar |
@@ -213,7 +224,7 @@ Según el artículo 8 de la Ley 1581 de 2012, tienes derecho a:
 5. **Revocar la autorización y/o pedir que borremos** tus datos cuando no se respeten los principios, derechos y garantías legales. También puedes hacerlo en cualquier momento siempre que no tengas un deber legal o contractual de permanecer en la base de datos (Decreto 1377, art. 9).
 6. **Acceder gratis** a tus datos.
 
-**En la app puedes hacerlo tú mismo:** *Perfil > Privacidad y datos > Descargar mis datos* (tus movimientos en una hoja de cálculo CSV, o una copia completa en JSON con tus cuentas, categorías, préstamos, presupuestos y metas; el archivo se guarda donde tú elijas, o lo compartes con la app que tú elijas) y *Perfil > Privacidad y datos > Borrar todos mis datos* (borra los datos de tu celular; si tienes cuenta, también tu copia de seguridad y tu cuenta). También puedes pedir que borremos tu cuenta desde [URL DE ELIMINACIÓN DE CUENTA].
+**En la app puedes hacerlo tú mismo:** *Perfil > Privacidad y datos > Descargar mis datos* (tus movimientos en una hoja de cálculo CSV, o una copia completa en JSON con tus cuentas, categorías, lo que Luca aprendió, los movimientos que quitaste, préstamos, presupuestos y metas; la copia temporal que la app hace para compartirlo se borra apenas cierras la ventana de compartir; el archivo se guarda donde tú elijas, o lo compartes con la app que tú elijas) y *Perfil > Privacidad y datos > Borrar todos mis datos* (borra los datos de tu celular; si tienes cuenta, también tu copia de seguridad y tu cuenta, aunque se haya cerrado tu sesión en ese celular: te pedimos entrar otra vez para borrarla, o puedes borrar solo el celular. Después, hasta que vuelvas a configurar Luca, la app no guarda ninguna alerta nueva). También puedes pedir que borremos tu cuenta desde [URL DE ELIMINACIÓN DE CUENTA].
 
 Ten en cuenta que no podemos ver ni corregir datos que solo existen en tu celular o que están cifrados en tu copia de seguridad. Esos los controlas tú directamente desde la app.
 

@@ -1,6 +1,6 @@
 {
   "title": "Inteligencia artificial",
-  "summary": "How Luca understands what you tell it (decision 0011). Luca's own reader (\"Lector de Luca · sin IA\", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show \"Todavía no disponible\" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap. With a key saved (con-clave): En uso reads \"Lector de Luca + {proveedor}\" and a Tu clave group holds the consent (Retirar → permiso-retirado: nothing is sent until the user gives permission again; Dar permiso reopens the consent sheet) and Dejar de usar tu clave (quitar-clave: confirm, then toast \"Borramos tu clave. Luca usa solo su lector.\" with Deshacer, 8 s). This is where Privacidad y datos → Consentimientos de IA leads (audit D-B-46). The downloaded on-phone model is removed in descarga-local#listo → #borrar (audit D-B-47, AI-1).",
+  "summary": "How Luca understands what you tell it (decision 0011). Luca's own reader (\"Lector de Luca · sin IA\", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show \"Todavía no disponible\" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap. With a key saved (con-clave): En uso reads \"Lector de Luca + {proveedor}\" and a Tu clave group holds the consent (Retirar → permiso-retirado: nothing is sent until the user gives permission again; Dar permiso reopens the consent sheet) and Dejar de usar tu clave (quitar-clave: confirm, then toast \"Borramos tu clave. Luca usa solo su lector.\" with Deshacer, 8 s). This is where Privacidad y datos → Consentimientos de IA leads (audit D-B-46). The downloaded on-phone model is removed in descarga-local#listo → #borrar (audit D-B-47, AI-1). With the on-phone IA downloaded (builds with LUCA_LOCAL_AI; state con-ia-celular, audit AU5-9, decision 0011 addendum 2026-12-17): En uso and Perfil's engine line read \"Lector de Luca + IA en tu celular (rápida|más precisa)\" — one label everywhere — and En tu celular shows the badge En uso (\"Usas la IA {rápida}. Toca para cambiarla o borrarla.\"). If a key is also saved, Tu propia clave wins (it was set up on purpose): En uso names the provider and En tu celular shows Descargada with \"IA {rápida} descargada. Mientras uses tu propia clave, Luca le pregunta a {proveedor}; si dejas de usarla, vuelve a usar la de tu celular.\" Without a model downloaded, En tu celular reads \"Un modelo que funciona sin internet. Lo descargas una vez y lo que escribes no sale de tu celular.\"",
   "states": [
     {
       "id": "ajustes",
@@ -21,6 +21,10 @@
     {
       "id": "asistente",
       "label": "Asistente para sumar una IA"
+    },
+    {
+      "id": "con-ia-celular",
+      "label": "IA en tu celular en uso"
     }
   ],
   "ctas": [
@@ -32,7 +36,7 @@
     {
       "label": "Continuar · En tu celular",
       "to": "06-perfil/inteligencia-artificial/descarga-local",
-      "note": "Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test."
+      "note": "Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test. In builds with the on-phone IA (LUCA_LOCAL_AI=1) the card opens descarga-local; it shows En uso / Descargada once a model is on the phone (state con-ia-celular)."
     },
     {
       "label": "Continuar · Gratis en la nube",

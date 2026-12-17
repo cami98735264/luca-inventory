@@ -30,3 +30,8 @@ Approved by the owner on 2026-12-16 ("yes to all" on the audit questions). Desig
 
 ## Addendum (2026-12-16, [0015](0015-balance-checkpoints.md))
 *Unir cuentas* moves every balance checkpoint of the other account too, so no confirmed balance is lost; today's balance comes from the newest one.
+
+## Addendum (2026-12-17, full audit): merging loses nothing and says what it changes (AU2-6, AU2-16, AU4-4)
+- **Status:** Recorded 2026-12-17; owner review pending.
+- *Unir cuentas* now also moves what belonged to the account merged away: a card's cut-off and due days and cupo (days the user typed win over a statement's; between two statements, the newer), so reminders and cuotas keep working (AU2-6); goals kept in it (AU4-4).
+- Transfers between the two (now a transfer to itself) are no longer deleted: they go to *Movimientos que quitaste* under *Al unir cuentas* (AU2-16). The confirm sheet says how many, and that goals follow; the toast says how many moved and how many transfers left.

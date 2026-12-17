@@ -1,6 +1,6 @@
 {
   "title": "Privacidad y datos",
-  "summary": "The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion.",
+  "summary": "The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion. Where the data lives also covers a session closed on this phone (account mode revoked; audit AU5-1): the row reads \"En este celular y en tu copia cifrada\" / \"Se cerró tu sesión aquí: este celular ya no se respalda, pero tu copia sigue en tu cuenta de Luca.\" and opens Tu cuenta (sesion-cerrada); Borrar todos mis datos then says \"De este celular y de tu cuenta\". Switches use the ink-subtle off track (audit AU5-15).",
   "states": [
     {
       "id": "con-cuenta",
@@ -19,7 +19,7 @@
     {
       "label": "Permisos",
       "to": "system:android-settings",
-      "note": "App permission screen."
+      "note": "App permission screen. The second line is read from Android each time the screen shows (and when the user comes back from settings; audit AU5-8): \"Usa: SMS de bancos, notificaciones de tus bancos y micrófono · Avisos de Luca activados\", listing only what is granted (none: \"Sin acceso a SMS, notificaciones ni micrófono\")."
     },
     {
       "label": "Consentimientos de IA",
@@ -45,7 +45,7 @@
     {
       "label": "Reportes de fallos",
       "to": "self",
-      "note": "Switch, on by default (decision 0007): crash reports to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data)."
+      "note": "Switch, on by default (decision 0007): crash reports to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data). Turning it off stops the crash reporter at once (JS and native), not at the next start; native Android crash/ANR handlers are off because they would bypass the on-phone scrubber (audit AU5-7, decision 0007 addendum 2026-12-17)."
     },
     {
       "label": "Olvidar (clave de tus extractos)",

@@ -1,6 +1,6 @@
 {
   "title": "Categorías",
-  "summary": "Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden.",
+  "summary": "Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden. Borrar categoría (audit AU3-2/3, 2026-12-17): a Devolución linked to a category counts as one of its movements. Deleting a custom category also removes its budget and the rules Luca learned into it (neither can outlive it): the confirm sheet names them (\"También se borra su presupuesto de $500.000 al mes\" / \"… y 1 regla que Luca aprendió\") and the toast \"Borraste {nombre} · Deshacer\" (8 s) brings the category, its budget and its rules back. Renaming keeps names unique within the type and offers Deshacer (AU3-22).",
   "states": [
     {
       "id": "gastos",
@@ -50,7 +50,7 @@
     {
       "label": "Guardar",
       "to": "self",
-      "note": "Saves name and icon everywhere the category appears (movements, budgets, Estadísticas); the id stays (decision 0002). Shows gastos."
+      "note": "Saves name and icon everywhere the category appears (movements, budgets, Estadísticas); the id stays (decision 0002). The name must be unique within the type (\"Ya tienes una categoría con ese nombre\", as Nueva categoría). Toast \"Guardamos {nombre} · Deshacer\" (8 s) puts the old name and icon back. Shows gastos."
     },
     {
       "label": "Ocultar categoría",
@@ -85,7 +85,7 @@
     {
       "label": "Borrar categoría",
       "to": "self",
-      "note": "Only for a custom category with no movements; its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya), then removes it. Shows gastos."
+      "note": "Only for a custom category with no movements (a Devolución linked to it counts); its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya): the sheet says what else goes with it — its budget (\"También se borra su presupuesto de $500.000 al mes\") and the rules Luca learned into it — then removes them together. Toast \"Borraste {nombre} · Deshacer\" (8 s) restores all of it. Shows gastos."
     },
     {
       "label": "Cancelar",

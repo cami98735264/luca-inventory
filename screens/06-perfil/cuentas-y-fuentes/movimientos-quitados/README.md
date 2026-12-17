@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Cuentas y fuentes](../) › **Movimientos que quitaste**
 
-> Movements you left out of a scan or removed in Por revisar (No es un movimiento · Quitar, No, quitarlo). They are kept as dismissed: hidden, not counted, never recreated by the next alert or scan. Each has Recuperar: a removed draft goes back to Por revisar; a movement left out of a scan is saved and counts. The 30-day alert-text rule (decision 0004) still applies; the row stays. Decision 0010 §4, D-A-32.
+> Movements you left out of a scan or removed in Por revisar (No es un movimiento · Quitar, No, quitarlo). They are kept as dismissed: hidden, not counted, never recreated by the next alert or scan. Each has Recuperar: a removed draft goes back to Por revisar; a movement left out of a scan is saved and counts. The 30-day alert-text rule (decision 0004) still applies; the row stays. Decision 0010 §4, D-A-32. Movements Luca removed by itself with a repair (audit AU3-8, 2026-12-17) — a purchase the bank declined that an older version saved, or the same movement read from a second alert — are grouped under *Luca los quitó*, each with its reason ("Compra rechazada: el banco no la cobró", "Repetido: ya está guardado desde otra alerta") instead of "Lo dejaste fuera del escaneo". Their Recuperar asks first (state quitados-por-luca), because it counts the movement again. Transfers between two accounts the user merged (audit AU2-16) are grouped under *Al unir cuentas* ("Lo quitamos al unir cuentas"; note "Eran transferencias entre las dos cuentas que uniste. Ahora serían de una cuenta a sí misma, así que no mueven plata."); Recuperar puts one back as a transfer to itself, which moves no money.
 
 - **Screen id:** `06-perfil/cuentas-y-fuentes/movimientos-quitados`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,7 @@
 | `default` | Con movimientos quitados | <img src="states/default.png" width="160" alt="Movimientos que quitaste: Con movimientos quitados"> |
 | `recuperado` | Movimiento recuperado | <img src="states/recuperado.png" width="160" alt="Movimientos que quitaste: Movimiento recuperado"> |
 | `vacio` | Nada quitado | <img src="states/vacio.png" width="160" alt="Movimientos que quitaste: Nada quitado"> |
+| `quitados-por-luca` | Luca los quitó (Recuperar pregunta) | <img src="states/quitados-por-luca.png" width="160" alt="Movimientos que quitaste: Luca los quitó (Recuperar pregunta)"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Movimientos que quitaste, modo oscuro">
 
@@ -24,5 +25,6 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Recuperar | Changes state on this same screen | ↻ state | Acts at once: the row leaves the list and toast "{nombre} volvió a tus movimientos · Deshacer" (or "volvió a Por revisar" for a removed draft). State recuperado. Rows have no other tap target (a dismissed movement has no detail). |
-| Deshacer (toast) | Changes state on this same screen | ↻ state | Puts the movement back in this list as dismissed for 6 s (principle P2). |
+| Recuperar (Luca los quitó) | Changes state on this same screen | ↻ state | Opens a confirm sheet first (state quitados-por-luca): "¿Volver a contar {nombre}?" with the reason — declined: "El banco rechazó esta compra, así que no se cobró. Si la recuperas, cuenta como un gasto en tus totales."; repeated: "Ya está guardado desde otra alerta. Si lo recuperas, contará dos veces en tus totales." Recuperar igual saves it as confirmed (it counts) with the usual toast and Deshacer (8 s); Cancelar closes the sheet. |
+| Deshacer (toast) | Changes state on this same screen | ↻ state | Puts the movement back in this list as dismissed for 8 s (principle P2). |
 | Volver | Back to the previous screen | ← back |  |

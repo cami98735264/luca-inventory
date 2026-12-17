@@ -25,4 +25,4 @@
 | Probar conexión | Changes state on this same screen | ↻ state | Validates the key: conectado or error. |
 | ¿Cómo consigo una clave? | `system:sheet` | ⚙ system | Per-provider guide. |
 | Guardar y continuar | [Cuéntale a Luca](../../../04-cuentale/) | ↪ link |  |
-| Volver | Back to the previous screen | ← back |  |
+| Volver | Back to the previous screen | ← back | With unsaved changes (provider, key, URL or model differ from what is saved; audit AU5-20, P6) the back arrow and Android back open the shared confirm sheet "¿Salir sin guardar?" / "Tu clave y los cambios que hiciste aquí no se guardan." with Salir sin guardar (destructive) and Seguir editando. |

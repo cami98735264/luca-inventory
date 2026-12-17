@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Bienvenida](../) › **Elegir cuenta**
 
-> Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2). Decision 0014: a new account is created only after the privacy-policy checkbox in consentimiento (Ley 1581; the server refuses to create one without the accepted policy version). Signing in to an existing account restores: restaurando (progress), with pedir-codigo first when this phone has no copy of the key; a wrong code stays on the field (codigo-incorrecto); sin-codigo explains that the backup can't be opened without it and offers Empezar de cero con esta cuenta, which deletes the old backup. no-disponible: this build has no API address, providers disabled with the reason. sin-codigo asks for an explicit "Entiendo que mi copia anterior se borra para siempre." before Empezar de cero. Signing in to an account that has no backup yet works like a new account: Luca makes the key, shows the code and continues to Conectar fuentes.
+> Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2). Decision 0014: a new account is created only after the privacy-policy checkbox in consentimiento (Ley 1581; the server refuses to create one without the accepted policy version). Signing in to an existing account restores: restaurando (progress), with pedir-codigo first when this phone has no copy of the key; a wrong code stays on the field (codigo-incorrecto); sin-codigo explains that the backup can't be opened without it and offers Empezar de cero con esta cuenta, which deletes the old backup. no-disponible: this build has no API address, providers disabled with the reason. sin-codigo asks for an explicit "Entiendo que mi copia anterior se borra para siempre." before Empezar de cero. Signing in to an account that has no backup yet works like a new account: Luca makes the key, shows the code and continues to Conectar fuentes. error-respaldo (audit AU1-13): the sign-in worked and the key was made but the first backup didn't finish (no internet, server error): Reintentar continues where it stopped, like respaldar#error. A recovery code made in this attempt is still shown afterwards (codigo-recuperacion#mostrar, then Conectar fuentes) even if the user leaves this screen and signs in again in the same session.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -19,6 +19,7 @@
 | `texto-grande` | Texto grande (200 %) | <img src="states/texto-grande.png" width="160" alt="Elegir cuenta: Texto grande (200 %)"> |
 | `conectando` | Conectando con Google | <img src="states/conectando.png" width="160" alt="Elegir cuenta: Conectando con Google"> |
 | `error` | Error de conexión | <img src="states/error.png" width="160" alt="Elegir cuenta: Error de conexión"> |
+| `error-respaldo` | Respaldo sin terminar | <img src="states/error-respaldo.png" width="160" alt="Elegir cuenta: Respaldo sin terminar"> |
 | `consentimiento` | Crear cuenta: aceptar la política | <img src="states/consentimiento.png" width="160" alt="Elegir cuenta: Crear cuenta: aceptar la política"> |
 | `restaurando` | Trayendo tus datos | <img src="states/restaurando.png" width="160" alt="Elegir cuenta: Trayendo tus datos"> |
 | `codigo-incorrecto` | Código incorrecto | <img src="states/codigo-incorrecto.png" width="160" alt="Elegir cuenta: Código incorrecto"> |
@@ -43,6 +44,7 @@
 | Cancelar | Changes state on this same screen | ↻ state | Closes the consent sheet → default; nothing is created. |
 | Empezar de cero con esta cuenta | [Conectar fuentes](conectar-fuentes/) | ⤵ child | From sin-codigo: deletes the old backup (log and key), makes a new key and shows the new code first (codigo-recuperacion#mostrar). Enabled only after ticking "Entiendo que mi copia anterior se borra para siempre." (starts unticked). |
 | Volver a intentar | Changes state on this same screen | ↻ state | Closes sin-codigo → pedir-codigo. |
+| Reintentar | Changes state on this same screen | ↻ state | State error-respaldo: retries the first backup (same account, same key); success continues as a new account (codigo-recuperacion#mostrar when a code was made here, then conectar-fuentes). |
 
 ## Child screens
 

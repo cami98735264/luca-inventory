@@ -28,3 +28,7 @@ Decision 0005 lets a bank statement set an account's balance. The owner's own ma
 
 ## Addendum (2026-12-16, [0015](0015-balance-checkpoints.md), accepted)
 A statement's balance is now kept as a **checkpoint** even when the account has a newer one (it explains an earlier period without changing today). A statement dated more than 7 days before the first day Luca read is *desactualizado*: not counted in Saldo total and not prefilled in Tus saldos (`saldos#extracto-viejo`).
+
+## Addendum (2026-12-17, full audit): statements after the alerts (AU1-9)
+- **Status:** Recorded 2026-12-17; owner review pending.
+- The scan reads every source's alerts first and looks for statements at the end, so a locked statement waiting for the document number never holds up Outlook or SMS. While the password sheet waits, Inicio's scan banner says *Tus extractos tienen clave · Abrir* (back to the scan), so a dismissed notification doesn't leave the scan stuck on "Leyendo…". *Ahora no* still skips them; they can be opened later from Tus saldos de hoy.

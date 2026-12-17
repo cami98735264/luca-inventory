@@ -1,6 +1,6 @@
 {
   "title": "Lo que Luca aprendió",
-  "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use.",
+  "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank (\"Nequi\"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed.",
   "states": [
     {
       "id": "default",
@@ -19,7 +19,7 @@
     {
       "label": "Fila de una regla",
       "to": "03-movimientos",
-      "note": "Tapping a rule opens Movimientos filtered to the movements it applied to (Rappi → Domicilios: 12; Lulo ahorros → RappiCard: its 2 card payments)."
+      "note": "Tapping a rule opens Movimientos filtered to the movements it applied to (Rappi → Domicilios: 12; Lulo ahorros → RappiCard: its 2 card payments). Movimientos shows a chip \"{Comercio} → {Categoría}\" (✕ clears it) and lists exactly those movements (AU3-7)."
     },
     {
       "label": "Borrar regla",

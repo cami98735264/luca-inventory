@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Lo que Luca aprendió**
 
-> Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules ("Rappi → Domicilios") and card-payment routes ("Lulo ahorros → RappiCard", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use.
+> Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules ("Rappi → Domicilios") and card-payment routes ("Lulo ahorros → RappiCard", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank ("Nequi"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed.
 
 - **Screen id:** `06-perfil/lo-que-luca-aprendio`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -23,7 +23,7 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Fila de una regla | [Movimientos](../../03-movimientos/) | ↪ link | Tapping a rule opens Movimientos filtered to the movements it applied to (Rappi → Domicilios: 12; Lulo ahorros → RappiCard: its 2 card payments). |
+| Fila de una regla | [Movimientos](../../03-movimientos/) | ↪ link | Tapping a rule opens Movimientos filtered to the movements it applied to (Rappi → Domicilios: 12; Lulo ahorros → RappiCard: its 2 card payments). Movimientos shows a chip "{Comercio} → {Categoría}" (✕ clears it) and lists exactly those movements (AU3-7). |
 | Borrar regla | Changes state on this same screen | ↻ state | Trash button on each row. Deletes at once. Shows regla-borrada with a Deshacer toast (8 s). Saved movements keep their category; future movements from that merchant fall back to Luca's defaults. Deleting a card-payment route makes the next matching payment ask again (03-movimientos/detalle-movimiento, state confirmar-pago-tarjeta). |
 | Deshacer | Changes state on this same screen | ↻ state | Restores the rule with its count. Shows default. |
 | Ver movimientos | [Movimientos](../../03-movimientos/) | ↪ link | From vacio: rules are created by changing a movement's category chip. |

@@ -91,6 +91,10 @@
       "label": "Editar préstamo"
     },
     {
+      "id": "editar-con-abonos",
+      "label": "Editar préstamo con abonos"
+    },
+    {
       "id": "editado",
       "label": "Cambios guardados"
     },
@@ -122,8 +126,8 @@
     },
     {
       "label": "Pasar a gasto",
-      "to": "02-inicio/prestamos",
-      "note": "Closes the loan; the rest becomes a Gasto · Otros dated today. Lands on Préstamos; the loan reads as state pasado-a-gasto under Cerrados."
+      "to": "self",
+      "note": "Closes the loan; the rest becomes a Gasto · Otros dated today. Stays on the loan, state pasado-a-gasto, with the toast \"Pasaste {rest} a gasto en Otros · Deshacer\" (8 s; Deshacer puts the loan back exactly as it was), the same feedback as Pasar a ingreso (audit AU4-11, 2026-12-17). In Préstamos it reads under Cerrados with the tag A gasto."
     },
     {
       "label": "Ya no tengo que pagarlo",
@@ -173,17 +177,17 @@
     {
       "label": "Poner fecha",
       "to": "self",
-      "note": "Recordarme row (open loans only, both directions and fiado). Shows recordarme: a sheet with quick chips (En una semana, En 15 días, En un mes), the month calendar (DatePicker; from today on) and Repetir (Solo una vez, Cada semana, Cada mes; default Solo una vez). Luca notifies only the user, at 9:00 a. m. of that day (Notificaciones); never the other person. No reminder once the loan is closed (paid, pasado a gasto) — the row is hidden then."
+      "note": "Recordarme row (open loans only, both directions and fiado). Shows recordarme: a sheet with quick chips (En una semana, En 15 días, En un mes), the month calendar (DatePicker; from today on) and Repetir (Solo una vez, Cada semana, Cada mes; default Solo una vez). Luca notifies only the user, at 9:00 a. m. of that day (Notificaciones); never the other person. No reminder once the loan is closed (paid, pasado a gasto) — the row is hidden then. En un mes = the same day next month, or that month's last day when it is shorter (31 ene → 28 feb, audit AU4-16)."
     },
     {
       "label": "Editar",
       "to": "self",
-      "note": "Pencil in the top bar. Shows editar: direction (Presté / Me prestaron), person, amount, date, account. Changing the amount or account also changes the loan movement and that account's balance; abonos stay. For a fiado the sheet is Editar fiado: ¿Quién te fió?, Monto, ¿Qué te fiaron? (expense category chips) and Fecha (no direction, no account); the purchase follows every change (\"Si cambias el monto o lo que te fiaron, también cambia el gasto de la compra.\")."
+      "note": "Pencil in the top bar. Shows editar: direction (Presté / Me prestaron), person, amount, date, account. Changing the amount or account also changes the loan movement and that account's balance; abonos stay. For a fiado the sheet is Editar fiado: ¿Quién te fió?, Monto, ¿Qué te fiaron? (expense category chips) and Fecha (no direction, no account); the purchase follows every change (\"Si cambias el monto o lo que te fiaron, también cambia el gasto de la compra.\"). A loan that already has abonos keeps its direction (state editar-con-abonos, audit AU4-1): Presté / Me prestaron is shown disabled with \"Ya tiene abonos: para cambiar si prestaste o te prestaron, primero quítalos.\" — an abono's direction (money in or out) comes from the loan, and one read from a bank alert has a fixed real direction, so flipping the loan would turn money that came in into money that went out. The data layer refuses it too. Fecha can't be after the first abono (helper \"Hasta el {día}, el día del primer abono.\"; the data layer answers \"Hay un abono del {día}: la fecha no puede ser después\"), and no abono, from any entry point, can be dated before the loan (audit AU4-17)."
     },
     {
       "label": "Guardar cambios",
       "to": "self",
-      "note": "Shows editado with a confirmation toast. Disabled while person or amount is empty; an amount below the abonos already received shows an error next to the field."
+      "note": "Shows editado with a confirmation toast. Disabled while person or amount is empty; an amount below the abonos already received shows an error next to the field. The error names who paid: \"Ya te abonaron {abonos}; el monto no puede ser menor.\" for Presté, \"Ya le abonaste {abonos}; el monto no puede ser menor.\" for Me prestaron and fiado (audit AU4-18)."
     },
     {
       "label": "Eliminar préstamo",
@@ -193,7 +197,7 @@
     {
       "label": "Eliminar préstamo (confirmación)",
       "to": "02-inicio/prestamos",
-      "note": "Deletes the loan; its own movement becomes a plain Gasto · Otros (lent) or Ingreso · Otros ingresos (borrowed) and each abono the opposite plain type. Lands on Préstamos, state eliminado, with a Deshacer toast."
+      "note": "Deletes the loan; its own movement becomes a plain Gasto · Otros (lent) or Ingreso · Otros ingresos (borrowed) and each abono the opposite plain type. Lands on Préstamos, state eliminado, with a Deshacer toast. A closed-by-forgiving loan adds one line that says what really goes: \"El gasto de {rest} que pasaste se quita: el préstamo entero queda como gasto en Otros.\" (Presté) or \"El ingreso de {rest} que pasaste se quita: el préstamo entero queda como ingreso en Otros ingresos.\" (Me prestaron), and for a fiado \"El ingreso de {rest} que pasaste se quita.\" (audit AU4-9)."
     },
     {
       "label": "Cancelar",
@@ -484,6 +488,31 @@
       "state": "deuda-perdonada",
       "selector": ".toast .undo",
       "go": "state:me-prestaron"
+    },
+    {
+      "state": "perdonar",
+      "selector": ".sheet .btn-primary",
+      "go": "state:pasado-a-gasto"
+    },
+    {
+      "state": "pasado-a-gasto",
+      "selector": ".toast .undo",
+      "go": "state:con-abono"
+    },
+    {
+      "state": "con-abono",
+      "match": "Editar",
+      "go": "state:editar-con-abonos"
+    },
+    {
+      "state": "editar-con-abonos",
+      "match": "Cancelar",
+      "go": "state:con-abono"
+    },
+    {
+      "state": "editar-con-abonos",
+      "match": "Guardar cambios",
+      "go": "state:editado"
     }
   ]
 }

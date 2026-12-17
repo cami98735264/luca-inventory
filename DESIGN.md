@@ -322,7 +322,7 @@ components:
     rounded: "{rounded.md}"
     padding: 14px
   switch:
-    backgroundColor: "{colors.surface-sunken}"
+    backgroundColor: "{colors.ink-subtle}"
     rounded: "{rounded.full}"
     height: 32px
     width: 52px
@@ -703,7 +703,7 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 - **`alert-success`**: a finished action that needs a lasting note (backup done, file ready). Transient confirmations use `toast` instead.
 
 **Forms and controls**
-- **`switch`** / **`switch-on`**: 52 × 32 pill, white 26 px thumb; off is `surface-sunken` with a `border` ring, on is `primary-strong`. For settings that apply immediately (Wi-Fi only, notification types). Always paired with a text label; the state is never shown by colour alone (thumb position + accessible "activado/desactivado").
+- **`switch`** / **`switch-on`**: 52 × 32 pill, 26 px thumb in the `surface` colour (white in light mode); off is `ink-subtle`, on is `primary-strong`. The off track keeps ≥ 3:1 against the card in every scheme and mode (WCAG 1.4.11; audit AU5-15: `surface-sunken` was ~1.2:1, an off switch looked missing). For settings that apply immediately (Wi-Fi only, notification types). Always paired with a text label; the state is never shown by colour alone (thumb position + accessible "activado/desactivado").
 - **`checkbox`** / **`checkbox-checked`**: 24 px, `sm` corners, 2 px `ink-subtle` border; checked fills `primary-strong` with a white Lucide `check`. Used for explicit consent (the offline-mode acknowledgement, cloud-AI consent) and multi-select filters. Consent boxes start **unchecked** and gate the primary button.
 - **`radio`** / **`radio-selected`**: 22 px circle; selected shows a `primary-strong` ring and dot. Lists of exclusive options (colour scheme, account type in filters); for big choices use `ai-option-card`.
 - **`search-field`**: 48 px pill, white with a `border` outline, Lucide `search` on the left, clear button on the right when filled. Top of Movimientos.

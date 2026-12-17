@@ -213,7 +213,7 @@
   .mi .end{display:flex;align-items:center;gap:4px;color:var(--color-ink-subtle);font:600 calc(.8125rem*var(--ts,1)) var(--ff)}
   .mi .end svg.lucide{width:18px;height:18px}
   .group-title{font:700 calc(.8125rem*var(--ts,1)) var(--ff);color:var(--color-ink-muted);margin:24px 4px 8px}
-  .toggle{width:52px;height:32px;border-radius:var(--rounded-full);background:var(--color-surface-sunken);position:relative;flex:none;box-shadow:inset 0 0 0 1px var(--color-border)}
+  .toggle{width:52px;height:32px;border-radius:var(--rounded-full);background:var(--color-ink-subtle);position:relative;flex:none} /* off track ink-subtle: ≥3:1 on any surface (audit AU5-15) */
   .toggle::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,59,40,.25)}
   .toggle.on{background:var(--color-primary-strong);box-shadow:none}
   .toggle.on::after{left:auto;right:3px}
@@ -303,7 +303,7 @@
   [data-mode="dark"] .cat{background:color-mix(in srgb,currentColor 20%,var(--color-surface))!important}
   [data-mode="dark"] .kbd{background:#2B302D}
   [data-mode="dark"] .kbd i{background:#4A504C;box-shadow:none}
-  [data-mode="dark"] .toggle::after{background:var(--color-ink)}
+  [data-mode="dark"] .toggle::after{background:var(--color-surface)}
   [data-mode="dark"] .toggle.on::after,[data-mode="dark"] .switch::after{background:var(--color-on-primary)}
   [data-mode="dark"] .brand-tile{background:#FFFFFF}   /* official marks keep the light tile they were designed for */
   [data-mode="dark"] .brand-tile svg.lucide{color:#4F5859}

@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Categorías**
 
-> Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden.
+> Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden. Borrar categoría (audit AU3-2/3, 2026-12-17): a Devolución linked to a category counts as one of its movements. Deleting a custom category also removes its budget and the rules Luca learned into it (neither can outlive it): the confirm sheet names them ("También se borra su presupuesto de $500.000 al mes" / "… y 1 regla que Luca aprendió") and the toast "Borraste {nombre} · Deshacer" (8 s) brings the category, its budget and its rules back. Renaming keeps names unique within the type and offers Deshacer (AU3-22).
 
 - **Screen id:** `06-perfil/categorias`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -30,13 +30,13 @@
 | Gastos | Changes state on this same screen | ↻ state | Segmented control. Shows gastos. |
 | Ingresos | Changes state on this same screen | ↻ state | Segmented control. Shows ingresos. |
 | Educación | Changes state on this same screen | ↻ state | Any category row opens its edit sheet. Shows editar. |
-| Guardar | Changes state on this same screen | ↻ state | Saves name and icon everywhere the category appears (movements, budgets, Estadísticas); the id stays (decision 0002). Shows gastos. |
+| Guardar | Changes state on this same screen | ↻ state | Saves name and icon everywhere the category appears (movements, budgets, Estadísticas); the id stays (decision 0002). The name must be unique within the type ("Ya tienes una categoría con ese nombre", as Nueva categoría). Toast "Guardamos {nombre} · Deshacer" (8 s) puts the old name and icon back. Shows gastos. |
 | Ocultar categoría | Changes state on this same screen | ↻ state | Hides at once with a Deshacer toast (8 s). Shows oculta. The category leaves the pickers and the suggested-category step; its movements, budgets and rules keep it. A hidden row opens the same sheet with Mostrar otra vez. |
 | Deshacer | Changes state on this same screen | ↻ state | Shows the category again. Shows gastos. |
 | Gimnasio | Changes state on this same screen | ↻ state | Custom category with movements: no delete, only hide. Shows editar-tuya. |
 | Nueva categoría | Changes state on this same screen | ↻ state | Shows nueva. Type, name (required, unique within the type) and icon. |
 | Crear categoría | Changes state on this same screen | ↻ state | Adds it under Tuyas. Shows gastos. |
 | Agregar (sugerida) | Changes state on this same screen | ↻ state | Suggested extras from decision 0002 (Mascotas, Cuidado personal, Familia, Regalos, Hijos): one tap adds it under Tuyas with its icon, with a Deshacer toast. |
-| Borrar categoría | Changes state on this same screen | ↻ state | Only for a custom category with no movements; its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya), then removes it. Shows gastos. |
+| Borrar categoría | Changes state on this same screen | ↻ state | Only for a custom category with no movements (a Devolución linked to it counts); its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya): the sheet says what else goes with it — its budget ("También se borra su presupuesto de $500.000 al mes") and the rules Luca learned into it — then removes them together. Toast "Borraste {nombre} · Deshacer" (8 s) restores all of it. Shows gastos. |
 | Cancelar | Changes state on this same screen | ↻ state | Closes the sheet without changes; Android back does the same. Shows gastos. |
 | Volver | Back to the previous screen | ← back |  |

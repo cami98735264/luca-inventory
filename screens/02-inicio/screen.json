@@ -1,6 +1,6 @@
 {
   "title": "Inicio",
-  "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7). TIP RULE (type \"Cuando un gasto sube frente a la semana pasada\", the only tip type so far): for each expense category (not Sin categoría), compare what it spent this week so far (Monday to today, the Estadísticas numbers) with the whole previous week; a tip appears when this week is at least $50.000 and at least twice last week (last week above $0). Of those, the one with the largest increase is shown: \"Esta semana gastaste {monto} en {categoría}, el doble que la semana pasada.\" (\"el triple\" from 3 times). No tip when none qualifies, when the Consejos switch in Perfil → Notificaciones is off, when this type is hidden, or when this tip (type + category + week) was hidden. If the category already has a budget, the second action reads \"Cambiar mi límite\" and opens that budget's edit form (nuevo-presupuesto#editar). Headline figures explain themselves (audit D-A-03): Saldo total and the pill open Cuentas y fuentes, Entró / Salió open Movimientos filtered to this month's Ingresos / Gastos. A scan left running in the background shows its progress, then its review, as a banner above Saldo total (escaneando, escaneo-listo; D-A-01). At 200 % text the tab labels stay (capped at 150 %, up to two lines; D-A-08). Owner 2026-12-16 (decision 0015 addendum): the ⓘ next to *Saldo total* opens *Cómo sumamos tu saldo* (state como-sumamos): which accounts the total adds, which it doesn't and why (no balance yet; their movements still count in Entró/Salió and Estadísticas), cards apart, and *Agregar saldos de …* when some are missing. Tip type *sin saldo* (state consejo-sin-saldo), first in priority over week_up: confirmed movements in the last 7 days on an account without a balance → \"Te llegaron $X a {cuenta}\" / \"Pagaste $X desde {cuenta}\" / \"Tuviste {n} movimientos en {cuentas}\" + \", pero tu Saldo total no cambió: todavía no sabemos cuánto tienes ahí.\"; actions *Agregar saldo de {cuenta}* (Tus saldos for it) and *Por qué* (como-sumamos); ⋮ hides it until a new movement arrives on an account without a balance, or the whole type.",
+  "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7). TIP RULE (type \"Cuando un gasto sube frente a la semana pasada\", the only tip type so far): for each expense category (not Sin categoría), compare what it spent this week so far (Monday to today, the Estadísticas numbers) with the whole previous week; a tip appears when this week is at least $50.000 and at least twice last week (last week above $0). Of those, the one with the largest increase is shown: \"Esta semana gastaste {monto} en {categoría}, el doble que la semana pasada.\" (\"el triple\" from 3 times). No tip when none qualifies, when the Consejos switch in Perfil → Notificaciones is off, when this type is hidden, or when this tip (type + category + week) was hidden. If the category already has a budget, the second action reads \"Cambiar mi límite\" and opens that budget's edit form (nuevo-presupuesto#editar). Headline figures explain themselves (audit D-A-03): Saldo total and the pill open Cuentas y fuentes, Entró / Salió open Movimientos filtered to this month's Ingresos / Gastos. A scan left running in the background shows its progress, then its review, as a banner above Saldo total (escaneando, escaneo-listo; D-A-01). At 200 % text the tab labels stay (capped at 150 %, up to two lines; D-A-08). Owner 2026-12-16 (decision 0015 addendum): the ⓘ next to *Saldo total* opens *Cómo sumamos tu saldo* (state como-sumamos): which accounts the total adds, which it doesn't and why (no balance yet; their movements still count in Entró/Salió and Estadísticas), cards apart, and *Agregar saldos de …* when some are missing. Tip type *sin saldo* (state consejo-sin-saldo), first in priority over week_up: confirmed movements in the last 7 days on an account without a balance → \"Te llegaron $X a {cuenta}\" / \"Pagaste $X desde {cuenta}\" / \"Tuviste {n} movimientos en {cuentas}\" + \", pero tu Saldo total no cambió: todavía no sabemos cuánto tienes ahí.\"; actions *Agregar saldo de {cuenta}* (Tus saldos for it) and *Por qué* (como-sumamos); ⋮ hides it until a new movement arrives on an account without a balance, or the whole type. Month totals, the due-date warning, tips and the bell's dot follow the calendar day: they are recomputed at midnight and when Luca comes back to the foreground, not only when new data arrives (audit AU2-12).",
   "states": [
     {
       "id": "default",
@@ -168,12 +168,12 @@
     {
       "label": "Tarjetas",
       "to": "02-inicio/tarjeta",
-      "note": "Card debt and due date, apart from the balance (decision 0003). With one card it opens that card. With several (varias-tarjetas) the line reads \"Debes {total} en {n} tarjetas · {tarjeta}, antes del {fecha}\" (the nearest due date) and opens the Tus tarjetas sheet (elegir-tarjeta). A card with unknown debt adds \"· {tarjeta} · Agrega lo que debes\" and is not in the total (P7)."
+      "note": "Card debt and due date, apart from the balance (decision 0003). With one card it opens that card. With several (varias-tarjetas) the line reads \"Debes {total} en {n} tarjetas · {tarjeta}, antes del {fecha}\" (the nearest due date) and opens the Tus tarjetas sheet (elegir-tarjeta). A card with unknown debt adds \"· {tarjeta} · Agrega lo que debes\" and is not in the total (P7). The due date follows one rule on every screen and reminder: the due day, clamped to the month's last day (día 31 → 30 de abril, 28 de febrero), audit AU2-3."
     },
     {
       "label": "RappiCard",
       "to": "02-inicio/tarjeta",
-      "note": "From the Tus tarjetas sheet: each row opens its card (a card with unknown debt reads \"Agrega lo que debes\" and opens its card, state sin-datos). Cerrar or Android back closes the sheet."
+      "note": "From the Tus tarjetas sheet: each row opens its card (a card with unknown debt reads \"Agrega lo que debes\" and opens its card, state sin-datos). Cerrar or Android back closes the sheet. A card whose debt is negative (paid beyond what it owed) reads \"Saldo a favor de {monto}\", never \"No debes nada\" (audit AU2-2, decision 0003 addendum 2026-12-17)."
     },
     {
       "label": "Préstamos",
@@ -183,7 +183,7 @@
     {
       "label": "N movimientos por revisar",
       "to": "02-inicio/por-revisar",
-      "note": "Shown only when there are drafts (decision 0005)."
+      "note": "Shown only when there are drafts (decision 0005). Counts every question waiting in Por revisar: drafts, alerts with no movement yet and the cuotas question of decision 0012 §6 (por-revisar#cuotas-pagadas), so each one has a way in (audit AU2-8)."
     },
     {
       "label": "Sin contar N cuentas · Agregar",
@@ -193,12 +193,12 @@
     {
       "label": "ⓘ Cómo sumamos tu saldo",
       "to": "self",
-      "note": "Next to Saldo total in every state; opens the como-sumamos sheet. *Entendido* closes it."
+      "note": "Next to Saldo total in every state; opens the como-sumamos sheet. *Entendido* closes it. When Saldo total is \"—\" because no bank account has a balance yet, the sheet never lists Efectivo as summed (audit AU2-13): \"Todavía no sabemos cuánto tienes en tus cuentas, así que no mostramos un total. Tu efectivo, {monto}, lo sumamos cuando agregues el saldo de una de ellas.\""
     },
     {
       "label": "Agregar saldo de {cuenta}",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
-      "note": "From the sin-saldo tip and the como-sumamos sheet: Tus saldos de hoy, for that account (or every account without a balance)."
+      "note": "From the sin-saldo tip and the como-sumamos sheet: Tus saldos de hoy, for that account (or every account without a balance). Sin-saldo tip copy must match what Saldo total did (audit AU2-5): a movement only in an account without balance → \"Te llegaron {monto} a {cuenta}\" / \"Pagaste {monto} desde {cuenta}\" + \", pero tu Saldo total no cambió: todavía no sabemos cuánto tienes ahí.\"; a transfer with an account that has a balance did move it → \"Pasaste {monto} de {con saldo} a {sin saldo}: tu Saldo total bajó porque todavía no sabemos cuánto tienes en {sin saldo}.\" (subió when the money came out of the account without balance); several movements including such a transfer → \"Tuviste {n} movimientos en {cuentas}, y tu Saldo total no los refleja completos: todavía no sabemos cuánto tienes ahí.\""
     }
   ],
   "render": {

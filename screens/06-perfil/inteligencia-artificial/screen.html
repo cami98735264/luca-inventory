@@ -188,8 +188,45 @@
     <button class="btn btn-text">¿Qué significa esto?</button>
   </div>
 </section>
+<section class="screen " data-state="con-ia-celular" aria-label="IA en tu celular en uso">
+  <div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="content" style="padding-bottom:120px">
+    <div class="row between" style="height:56px"><button class="icon-btn" aria-label="Volver" style="background:none;margin-left:-10px"><i data-lucide="arrow-left"></i></button><span class="t-title">Inteligencia artificial</span><span style="width:34px"></span></div>
+    <h1 class="t-headline-lg" style="margin-top:24px">Cómo te entiende Luca</h1>
+    <p class="t-body-md muted" style="margin-top:8px">Luca entiende lo que escribes con su propio lector, sin IA y sin internet. Si quieres, puedes sumarle una IA para las frases que no entienda.</p>
 
-<script type="application/json" id="luca-proto">{"id":"06-perfil/inteligencia-artificial","states":["ajustes","con-clave","permiso-retirado","quitar-clave","asistente"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../04-cuentale/screen.html?proto#escribiendo"},"ctas":[{"label":"Tu propia clave","to":"06-perfil/inteligencia-artificial/tu-propia-clave","note":"From ajustes (the card) and from asistente (Continuar with it selected). Consent is asked before the first use.","href":"tu-propia-clave/screen.html?proto#conectado"},{"label":"Continuar · En tu celular","to":"06-perfil/inteligencia-artificial/descarga-local","note":"Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test.","href":"descarga-local/screen.html?proto#descargando"},{"label":"Continuar · Gratis en la nube","to":"06-perfil/inteligencia-artificial/consentimiento-nube","note":"Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the free cloud service exists.","href":"consentimiento-nube/screen.html?proto#default"},{"label":"¿Qué significa esto?","to":"system:sheet","note":"Plain-language explainer sheet.","href":null},{"label":"Cerrar / Volver","to":"back","note":"","href":null},{"label":"Retirar","to":"self","note":"Withdraws the AI consent at once (→ permiso-retirado); reversible with Dar permiso, which asks the consent again.","href":null},{"label":"Dejar de usar tu clave","to":"self","note":"→ quitar-clave; Dejar de usarla deletes the key from the secure store and shows a toast with Deshacer (8 s).","href":null}],"hotspots":[{"state":"ajustes","match":"Tu propia clave","go":"06-perfil/inteligencia-artificial/tu-propia-clave","href":"tu-propia-clave/screen.html?proto#conectado"},{"state":"asistente","match":"Continuar","go":"06-perfil/inteligencia-artificial/tu-propia-clave","href":"tu-propia-clave/screen.html?proto#conectado"}]}</script>
+    <p class="group-title">En uso</p>
+    <div class="opt on">
+      <div class="ic"><i data-lucide="scan-text"></i></div>
+      <div class="grow"><p class="t-title">Lector de Luca + IA en tu celular (rápida) <span class="badge-rec">En uso</span></p>
+        <div class="facts"><span><i data-lucide="scan-text"></i>Primero lee el lector de Luca. Si algo le falta, le pregunta a la IA de tu celular.</span><span><i data-lucide="shield-check"></i>Lo que escribes no sale de tu celular</span><span><i data-lucide="wifi-off"></i>Funciona sin internet</span></div></div>
+    </div>
+
+    <p class="group-title">Mejóralo con IA (opcional)</p>
+      <div class="opt" role="button" tabindex="0">
+        <div class="ic"><i data-lucide="smartphone"></i></div>
+        <div class="grow"><p class="t-title">En tu celular <span class="badge-rec">En uso</span></p>
+          <div class="facts"><span><i data-lucide="check"></i>Usas la IA rápida. Toca para cambiarla o borrarla.</span></div></div>
+        <span class="end" style="color:var(--color-ink-muted)"><i data-lucide="chevron-right"></i></span>
+      </div>
+      <div class="opt" aria-disabled="true">
+        <div class="ic"><i data-lucide="cloud"></i></div>
+        <div class="grow"><p class="t-title">Gratis en la nube <span class="tag">Todavía no disponible</span></p>
+          <div class="facts"><span><i data-lucide="clock"></i>Aún estamos preparando el servicio gratuito.</span></div></div>
+      </div>
+      <div class="opt" role="button" tabindex="0">
+        <div class="ic"><i data-lucide="key-round"></i></div>
+        <div class="grow"><p class="t-title">Tu propia clave</p>
+          <div class="facts"><span><i data-lucide="settings-2"></i>Para usuarios avanzados: elige proveedor y modelo</span><span><i data-lucide="send"></i>Solo se usa cuando el lector no entiende algo, y antes te pedimos permiso</span></div></div>
+        <span class="end" style="color:var(--color-ink-muted)"><i data-lucide="chevron-right"></i></span>
+      </div>
+  </div>
+  <div class="bottom-bar">
+    <button class="btn btn-text">¿Qué significa esto?</button>
+  </div>
+</section>
+
+<script type="application/json" id="luca-proto">{"id":"06-perfil/inteligencia-artificial","states":["ajustes","con-clave","permiso-retirado","quitar-clave","asistente","con-ia-celular"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../04-cuentale/screen.html?proto#escribiendo"},"ctas":[{"label":"Tu propia clave","to":"06-perfil/inteligencia-artificial/tu-propia-clave","note":"From ajustes (the card) and from asistente (Continuar with it selected). Consent is asked before the first use.","href":"tu-propia-clave/screen.html?proto#conectado"},{"label":"Continuar · En tu celular","to":"06-perfil/inteligencia-artificial/descarga-local","note":"Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test. In builds with the on-phone IA (LUCA_LOCAL_AI=1) the card opens descarga-local; it shows En uso / Descargada once a model is on the phone (state con-ia-celular).","href":"descarga-local/screen.html?proto#descargando"},{"label":"Continuar · Gratis en la nube","to":"06-perfil/inteligencia-artificial/consentimiento-nube","note":"Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the free cloud service exists.","href":"consentimiento-nube/screen.html?proto#default"},{"label":"¿Qué significa esto?","to":"system:sheet","note":"Plain-language explainer sheet.","href":null},{"label":"Cerrar / Volver","to":"back","note":"","href":null},{"label":"Retirar","to":"self","note":"Withdraws the AI consent at once (→ permiso-retirado); reversible with Dar permiso, which asks the consent again.","href":null},{"label":"Dejar de usar tu clave","to":"self","note":"→ quitar-clave; Dejar de usarla deletes the key from the secure store and shows a toast with Deshacer (8 s).","href":null}],"hotspots":[{"state":"ajustes","match":"Tu propia clave","go":"06-perfil/inteligencia-artificial/tu-propia-clave","href":"tu-propia-clave/screen.html?proto#conectado"},{"state":"asistente","match":"Continuar","go":"06-perfil/inteligencia-artificial/tu-propia-clave","href":"tu-propia-clave/screen.html?proto#conectado"}]}</script>
 <script src="../../_kit/kit.js"></script>
 </body>
 </html>

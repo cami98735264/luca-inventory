@@ -51,7 +51,7 @@
       "id": "01-bienvenida/elegir-cuenta",
       "parent": "01-bienvenida",
       "title": "Elegir cuenta",
-      "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2). Decision 0014: a new account is created only after the privacy-policy checkbox in consentimiento (Ley 1581; the server refuses to create one without the accepted policy version). Signing in to an existing account restores: restaurando (progress), with pedir-codigo first when this phone has no copy of the key; a wrong code stays on the field (codigo-incorrecto); sin-codigo explains that the backup can't be opened without it and offers Empezar de cero con esta cuenta, which deletes the old backup. no-disponible: this build has no API address, providers disabled with the reason. sin-codigo asks for an explicit \"Entiendo que mi copia anterior se borra para siempre.\" before Empezar de cero. Signing in to an account that has no backup yet works like a new account: Luca makes the key, shows the code and continues to Conectar fuentes.",
+      "summary": "Choose between an OAuth account (Google, Apple, Microsoft) with encrypted backup, or offline mode with data only on the phone. Android v1 (decision A3) shows Google and Microsoft only; the Apple button ships with the iPhone version. State pedir-codigo restores a backup with the recovery code (decision A2). Decision 0014: a new account is created only after the privacy-policy checkbox in consentimiento (Ley 1581; the server refuses to create one without the accepted policy version). Signing in to an existing account restores: restaurando (progress), with pedir-codigo first when this phone has no copy of the key; a wrong code stays on the field (codigo-incorrecto); sin-codigo explains that the backup can't be opened without it and offers Empezar de cero con esta cuenta, which deletes the old backup. no-disponible: this build has no API address, providers disabled with the reason. sin-codigo asks for an explicit \"Entiendo que mi copia anterior se borra para siempre.\" before Empezar de cero. Signing in to an account that has no backup yet works like a new account: Luca makes the key, shows the code and continues to Conectar fuentes. error-respaldo (audit AU1-13): the sign-in worked and the key was made but the first backup didn't finish (no internet, server error): Reintentar continues where it stopped, like respaldar#error. A recovery code made in this attempt is still shown afterwards (codigo-recuperacion#mostrar, then Conectar fuentes) even if the user leaves this screen and signs in again in the same session.",
       "states": [
         {
           "id": "default",
@@ -82,6 +82,11 @@
           "id": "error",
           "label": "Error de conexión",
           "png": "01-bienvenida/elegir-cuenta/states/error.png"
+        },
+        {
+          "id": "error-respaldo",
+          "label": "Respaldo sin terminar",
+          "png": "01-bienvenida/elegir-cuenta/states/error-respaldo.png"
         },
         {
           "id": "consentimiento",
@@ -179,6 +184,12 @@
           "label": "Volver a intentar",
           "to": "self",
           "note": "Closes sin-codigo → pedir-codigo.",
+          "type": "self"
+        },
+        {
+          "label": "Reintentar",
+          "to": "self",
+          "note": "State error-respaldo: retries the first backup (same account, same key); success continues as a new account (codigo-recuperacion#mostrar when a code was made here, then conectar-fuentes).",
           "type": "self"
         }
       ],
@@ -344,7 +355,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Conectar correo",
-      "summary": "Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise. Outlook has its own pre-consent sheet (antes-de-microsoft) and refusal state (error-outlook). Error copy quotes Google's consent exactly as antes-de-google does (“Ver tus mensajes de correo electrónico”). conectado shows the connected address with Cambiar. Third point (decision 0013, Background checks): email has no push to the phone; Luca reads it in the periodic background check (every 15–30 min, best effort, switch in Perfil → Notificaciones) and when the user scans, so the screen doesn't promise instant email-based notices. Instant email alerts would need forwarding (Email Workers, later).",
+      "summary": "Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise. Outlook has its own pre-consent sheet (antes-de-microsoft) and refusal state (error-outlook). Error copy quotes Google's consent exactly as antes-de-google does (“Ver tus mensajes de correo electrónico”). conectado shows the connected address with Cambiar. Third point (decision 0013, Background checks): email has no push to the phone; Luca reads it in the periodic background check (every 15–30 min, best effort, switch in Perfil → Notificaciones) and when the user scans, so the screen doesn't promise instant email-based notices. Instant email alerts would need forwarding (Email Workers, later). Connected without a scan (audit AU1-8: Hacerlo después in onboarding, or connecting later from Perfil): Luca starts reading that mailbox from the moment it was connected, so the background check reads it from then on; older mail comes with Buscar movimientos nuevos. The connected Gmail address is pinned (audit AU1-14): if Google's session on the phone changes to another account (e.g. signing in to the Luca account with a different Google account), Luca doesn't read that other mailbox; Detalle de fuente shows desconectada with Reconectar Gmail.",
       "states": [
         {
           "id": "default",
@@ -703,7 +714,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Permiso de notificaciones",
-      "summary": "Android pre-permission explainer for notification access, with an example Nequi notification. Android only. Only bank and wallet apps are read (Nequi, DaviPlata, Davivienda, Bancolombia, Lulo, Nu, Rappi, AV Villas, Global66). Until Luca has a parser for an app's wording, its money notifications go to Por revisar (unreadable-alert card) instead of being saved automatically; promotions are dropped. Android 13+ (audit PH-3, found on the owner's phone 2026-12-16): a sideloaded install can't get notification access (\"Ajuste restringido\"); denegado adds an info alert that explains *Permitir ajustes restringidos* in the app's settings and an *Abrir ajustes de Luca* button. Play installs never see the block.",
+      "summary": "Android pre-permission explainer for notification access, with an example Nequi notification Luca really reads (title \"Te enviaron plata por Bre-B\" + text, the nequi.notification fixture; audit AU1-12). The body promises only what is true: payments from apps Luca already reads are saved at once, the rest are asked about (Por revisar). Android only. Only bank and wallet apps are read (Nequi, DaviPlata, Davivienda, Bancolombia, Lulo, Nu, Rappi, AV Villas, Global66). Until Luca has a parser for an app's wording, its money notifications go to Por revisar (unreadable-alert card) instead of being saved automatically; promotions are dropped. Android 13+ (audit PH-3, found on the owner's phone 2026-12-16): a sideloaded install can't get notification access (\"Ajuste restringido\"); denegado adds an info alert that explains *Permitir ajustes restringidos* in the app's settings and an *Abrir ajustes de Luca* button. Play installs never see the block.",
       "states": [
         {
           "id": "default",
@@ -742,7 +753,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Permiso de SMS",
-      "summary": "Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only. The example is a real Davivienda SMS format Luca reads (anonymized); Bancolombia SMS have no parser yet. Granting asks READ_SMS + RECEIVE_SMS; only short-code senders are read (people's numbers never), one-time codes and sign-in messages are dropped before anything is stored, and telco promotions that mention wallets are skipped.",
+      "summary": "Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only. The example is a real Davivienda SMS format Luca reads (anonymized); its text is kept verbatim in the Davivienda SMS fixture format, comma thousands included (audit AU1-12: \"$42.900\" with dots wasn't readable), and luca-app tests that the parser reads it; Bancolombia SMS have no parser yet. Granting asks READ_SMS + RECEIVE_SMS; only short-code senders are read (people's numbers never), one-time codes and sign-in messages are dropped before anything is stored, and telco promotions that mention wallets are skipped.",
       "states": [
         {
           "id": "default",
@@ -781,7 +792,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Primer escaneo",
-      "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13). With SMS connected (Android), an SMS card reads the bank messages already on the phone in the range (\"Buscando mensajes de bancos…\", \"{n} mensajes de bancos encontrados\"), after the mailboxes. When one source fails mid-scan (state error-fuente) its card says why (\"Gmail se desconectó\" or \"Se cortó el internet\") and that what was read stays for the review; the other sources go on and the review follows. When every source fails (state error) the screen names the cause: disconnected/permission removed → Reconectar Gmail + Intentar de nuevo; no internet → Intentar de nuevo. A wrong document number for the statements asks again with the error under the field (state clave-incorrecta).",
+      "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13). With SMS connected (Android), an SMS card reads the bank messages already on the phone in the range (\"Buscando mensajes de bancos…\", \"{n} mensajes de bancos encontrados\"), after the mailboxes. When one source fails mid-scan (state error-fuente) its card says why (\"Gmail se desconectó\" or \"Se cortó el internet\") and that what was read stays for the review; the other sources go on and the review follows. When every source fails (state error) the screen names the cause: disconnected/permission removed → Reconectar Gmail + Intentar de nuevo; no internet → Intentar de nuevo. A wrong document number for the statements asks again with the error under the field (state clave-incorrecta). Statements are looked for after every source's alerts are read (audit AU1-9), so a locked statement never holds up Outlook or SMS; while the password sheet waits, Inicio's scan banner reads \"Tus extractos tienen clave · Abrir\". Limits (audit AU1-3, state limite): a scan reads every bank email in the range (Gmail: up to 3.000 bank emails; Outlook: the sender and date of up to 30.000 messages, then only the bank ones are opened); when a limit is reached the card says how far back it got (\"Llegamos hasta el 12 mar … búscalo luego con fechas hasta ese día\") instead of showing a silent 100 %. One scan at a time (audit AU1-15, state ya-leyendo): starting another while one runs opens the running one with an info alert naming its dates. SMS without permission (audit AU1-11): the SMS card shows error-fuente with \"Luca ya no tiene permiso para leer tus SMS\" and a pointer to Perfil › Cuentas y fuentes › SMS, never silently skipped.",
       "states": [
         {
           "id": "escaneando",
@@ -812,19 +823,29 @@
           "id": "error",
           "label": "No se pudo leer",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo/states/error.png"
+        },
+        {
+          "id": "limite",
+          "label": "Límite de lectura",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo/states/limite.png"
+        },
+        {
+          "id": "ya-leyendo",
+          "label": "Ya estaba leyendo",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo/states/ya-leyendo.png"
         }
       ],
       "ctas": [
         {
           "label": "Seguir en segundo plano",
           "to": "02-inicio",
-          "note": "The scan continues; a notification opens the review when it's ready.",
+          "note": "The scan continues; a notification opens the review when it's ready. During onboarding too it lands on Inicio with the scan banner (audit AU1-5), never back on Bienvenida.",
           "type": "link"
         },
         {
           "label": "Cancelar y revisar lo leído",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
-          "note": "Stops reading; what was read so far goes to the review.",
+          "note": "Stops reading; what was read so far goes to the review. Audit AU1-16: the button turns into Cancelando… (disabled) at once, and a provider's rate-limit wait stops within a second instead of running out.",
           "type": "link"
         },
         {
@@ -943,7 +964,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Revisa lo que encontramos",
-      "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, note, Es un préstamo, Dividir; the account is shown, not edited). Rule (audit A-33, owner 2026-12-16): the review sheet keeps the movement type and the account out; the type comes from the inline question, and both are changed after saving, in the movement itself (Movimientos › the movement). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio. Decision 0015: the scan's main value is finding accounts and sources, so importing the past is optional. *Guardar solo mis cuentas* (state solo-cuentas) keeps the detected accounts, dismisses every movement (recoverable in Movimientos que quitaste) and continues to Tus saldos de hoy, like Guardar. Tus saldos follows whenever the scan found an account, even with nothing saved.",
+      "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, note, Es un préstamo, Dividir; the account is shown, not edited). Rule (audit A-33, owner 2026-12-16): the review sheet keeps the movement type and the account out; the type comes from the inline question, and both are changed after saving, in the movement itself (Movimientos › the movement). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio. Decision 0015: the scan's main value is finding accounts and sources, so importing the past is optional. *Guardar solo mis cuentas* (state solo-cuentas) keeps the detected accounts, dismisses every movement (recoverable in Movimientos que quitaste) and continues to Tus saldos de hoy, like Guardar. Tus saldos follows whenever the scan found an account, even with nothing saved. Coming back to it (audit AU1-6): movements waiting here are found from the data, not from the running scan, so after Luca was closed (or Salir) Inicio shows \"{n} movimientos esperan tu revisión · Revisar\" (same banner as 02-inicio#escaneo-listo) and the scan's notification opens this screen even on a cold start. Guardar applies only the movements the screen showed (audit AU1-15): one that arrives while it is open waits for the next review. Opened without dates (old notification, deep link) the subtitle names the dates of the movements themselves (audit AU1-17).",
       "states": [
         {
           "id": "default",
@@ -1231,7 +1252,7 @@
       "id": "02-inicio",
       "parent": null,
       "title": "Inicio",
-      "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7). TIP RULE (type \"Cuando un gasto sube frente a la semana pasada\", the only tip type so far): for each expense category (not Sin categoría), compare what it spent this week so far (Monday to today, the Estadísticas numbers) with the whole previous week; a tip appears when this week is at least $50.000 and at least twice last week (last week above $0). Of those, the one with the largest increase is shown: \"Esta semana gastaste {monto} en {categoría}, el doble que la semana pasada.\" (\"el triple\" from 3 times). No tip when none qualifies, when the Consejos switch in Perfil → Notificaciones is off, when this type is hidden, or when this tip (type + category + week) was hidden. If the category already has a budget, the second action reads \"Cambiar mi límite\" and opens that budget's edit form (nuevo-presupuesto#editar). Headline figures explain themselves (audit D-A-03): Saldo total and the pill open Cuentas y fuentes, Entró / Salió open Movimientos filtered to this month's Ingresos / Gastos. A scan left running in the background shows its progress, then its review, as a banner above Saldo total (escaneando, escaneo-listo; D-A-01). At 200 % text the tab labels stay (capped at 150 %, up to two lines; D-A-08). Owner 2026-12-16 (decision 0015 addendum): the ⓘ next to *Saldo total* opens *Cómo sumamos tu saldo* (state como-sumamos): which accounts the total adds, which it doesn't and why (no balance yet; their movements still count in Entró/Salió and Estadísticas), cards apart, and *Agregar saldos de …* when some are missing. Tip type *sin saldo* (state consejo-sin-saldo), first in priority over week_up: confirmed movements in the last 7 days on an account without a balance → \"Te llegaron $X a {cuenta}\" / \"Pagaste $X desde {cuenta}\" / \"Tuviste {n} movimientos en {cuentas}\" + \", pero tu Saldo total no cambió: todavía no sabemos cuánto tienes ahí.\"; actions *Agregar saldo de {cuenta}* (Tus saldos for it) and *Por qué* (como-sumamos); ⋮ hides it until a new movement arrives on an account without a balance, or the whole type.",
+      "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7). TIP RULE (type \"Cuando un gasto sube frente a la semana pasada\", the only tip type so far): for each expense category (not Sin categoría), compare what it spent this week so far (Monday to today, the Estadísticas numbers) with the whole previous week; a tip appears when this week is at least $50.000 and at least twice last week (last week above $0). Of those, the one with the largest increase is shown: \"Esta semana gastaste {monto} en {categoría}, el doble que la semana pasada.\" (\"el triple\" from 3 times). No tip when none qualifies, when the Consejos switch in Perfil → Notificaciones is off, when this type is hidden, or when this tip (type + category + week) was hidden. If the category already has a budget, the second action reads \"Cambiar mi límite\" and opens that budget's edit form (nuevo-presupuesto#editar). Headline figures explain themselves (audit D-A-03): Saldo total and the pill open Cuentas y fuentes, Entró / Salió open Movimientos filtered to this month's Ingresos / Gastos. A scan left running in the background shows its progress, then its review, as a banner above Saldo total (escaneando, escaneo-listo; D-A-01). At 200 % text the tab labels stay (capped at 150 %, up to two lines; D-A-08). Owner 2026-12-16 (decision 0015 addendum): the ⓘ next to *Saldo total* opens *Cómo sumamos tu saldo* (state como-sumamos): which accounts the total adds, which it doesn't and why (no balance yet; their movements still count in Entró/Salió and Estadísticas), cards apart, and *Agregar saldos de …* when some are missing. Tip type *sin saldo* (state consejo-sin-saldo), first in priority over week_up: confirmed movements in the last 7 days on an account without a balance → \"Te llegaron $X a {cuenta}\" / \"Pagaste $X desde {cuenta}\" / \"Tuviste {n} movimientos en {cuentas}\" + \", pero tu Saldo total no cambió: todavía no sabemos cuánto tienes ahí.\"; actions *Agregar saldo de {cuenta}* (Tus saldos for it) and *Por qué* (como-sumamos); ⋮ hides it until a new movement arrives on an account without a balance, or the whole type. Month totals, the due-date warning, tips and the bell's dot follow the calendar day: they are recomputed at midnight and when Luca comes back to the foreground, not only when new data arrives (audit AU2-12).",
       "states": [
         {
           "id": "default",
@@ -1435,13 +1456,13 @@
         {
           "label": "Tarjetas",
           "to": "02-inicio/tarjeta",
-          "note": "Card debt and due date, apart from the balance (decision 0003). With one card it opens that card. With several (varias-tarjetas) the line reads \"Debes {total} en {n} tarjetas · {tarjeta}, antes del {fecha}\" (the nearest due date) and opens the Tus tarjetas sheet (elegir-tarjeta). A card with unknown debt adds \"· {tarjeta} · Agrega lo que debes\" and is not in the total (P7).",
+          "note": "Card debt and due date, apart from the balance (decision 0003). With one card it opens that card. With several (varias-tarjetas) the line reads \"Debes {total} en {n} tarjetas · {tarjeta}, antes del {fecha}\" (the nearest due date) and opens the Tus tarjetas sheet (elegir-tarjeta). A card with unknown debt adds \"· {tarjeta} · Agrega lo que debes\" and is not in the total (P7). The due date follows one rule on every screen and reminder: the due day, clamped to the month's last day (día 31 → 30 de abril, 28 de febrero), audit AU2-3.",
           "type": "child"
         },
         {
           "label": "RappiCard",
           "to": "02-inicio/tarjeta",
-          "note": "From the Tus tarjetas sheet: each row opens its card (a card with unknown debt reads \"Agrega lo que debes\" and opens its card, state sin-datos). Cerrar or Android back closes the sheet.",
+          "note": "From the Tus tarjetas sheet: each row opens its card (a card with unknown debt reads \"Agrega lo que debes\" and opens its card, state sin-datos). Cerrar or Android back closes the sheet. A card whose debt is negative (paid beyond what it owed) reads \"Saldo a favor de {monto}\", never \"No debes nada\" (audit AU2-2, decision 0003 addendum 2026-12-17).",
           "type": "child"
         },
         {
@@ -1453,7 +1474,7 @@
         {
           "label": "N movimientos por revisar",
           "to": "02-inicio/por-revisar",
-          "note": "Shown only when there are drafts (decision 0005).",
+          "note": "Shown only when there are drafts (decision 0005). Counts every question waiting in Por revisar: drafts, alerts with no movement yet and the cuotas question of decision 0012 §6 (por-revisar#cuotas-pagadas), so each one has a way in (audit AU2-8).",
           "type": "child"
         },
         {
@@ -1465,13 +1486,13 @@
         {
           "label": "ⓘ Cómo sumamos tu saldo",
           "to": "self",
-          "note": "Next to Saldo total in every state; opens the como-sumamos sheet. *Entendido* closes it.",
+          "note": "Next to Saldo total in every state; opens the como-sumamos sheet. *Entendido* closes it. When Saldo total is \"—\" because no bank account has a balance yet, the sheet never lists Efectivo as summed (audit AU2-13): \"Todavía no sabemos cuánto tienes en tus cuentas, así que no mostramos un total. Tu efectivo, {monto}, lo sumamos cuando agregues el saldo de una de ellas.\"",
           "type": "self"
         },
         {
           "label": "Agregar saldo de {cuenta}",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
-          "note": "From the sin-saldo tip and the como-sumamos sheet: Tus saldos de hoy, for that account (or every account without a balance).",
+          "note": "From the sin-saldo tip and the como-sumamos sheet: Tus saldos de hoy, for that account (or every account without a balance). Sin-saldo tip copy must match what Saldo total did (audit AU2-5): a movement only in an account without balance → \"Te llegaron {monto} a {cuenta}\" / \"Pagaste {monto} desde {cuenta}\" + \", pero tu Saldo total no cambió: todavía no sabemos cuánto tienes ahí.\"; a transfer with an account that has a balance did move it → \"Pasaste {monto} de {con saldo} a {sin saldo}: tu Saldo total bajó porque todavía no sabemos cuánto tienes en {sin saldo}.\" (subió when the money came out of the account without balance); several movements including such a transfer → \"Tuviste {n} movimientos en {cuentas}, y tu Saldo total no los refleja completos: todavía no sabemos cuánto tienes ahí.\"",
           "type": "link"
         }
       ],
@@ -1587,7 +1608,7 @@
       "id": "02-inicio/por-revisar",
       "parent": "02-inicio",
       "title": "Por revisar",
-      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5).",
+      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17).",
       "states": [
         {
           "id": "default",
@@ -1640,7 +1661,13 @@
         {
           "label": "No, es un gasto",
           "to": "self",
-          "note": "Saved as an expense at once; the item stays open with \"Guardado como gasto. ¿En qué categoría?\" and the expense category chips (state elegir-categoria, audit A-26). Picking one applies it (Deshacer not needed: it can be changed in the movement); Ahora no leaves it Sin categoría (Estadísticas lists it there to fix later). The item leaves the list when a category is picked, Ahora no is tapped, or the user leaves the screen.",
+          "note": "Saved as an expense at once; the item stays open with \"Guardado como gasto. ¿En qué categoría?\" and the expense category chips (state elegir-categoria, audit A-26). Picking one applies it (Deshacer not needed: it can be changed in the movement); Ahora no leaves it Sin categoría (Estadísticas lists it there to fix later). The item leaves the list when a category is picked, Ahora no is tapped, or the user leaves the screen. When the payment was paired from two alerts (an account's payment + the card's receipt), the card's receipt is not lost (audit AU2-1): it comes back as its own item ¿Desde qué cuenta pagaste? (with Otra), and the note reads \"Guardado como gasto. El pago que recibió {tarjeta} queda en la lista: dinos desde qué cuenta lo hiciste.\" Same answer in the first-scan review (revisar-escaneo).",
+          "type": "self"
+        },
+        {
+          "label": "No (¿Esta plata se movió entre tus cuentas?)",
+          "to": "self",
+          "note": "Audit AU2-1 (decision 0005 addendum 2026-12-17): the two alerts were paired into one transfer; No means two unrelated movements, not that one didn't happen. The money that left stays as spending in its account (asks the category, state elegir-categoria) and the money the other account's alert reported arriving is saved there as income (its own movement, recoverable like any other). The note reads \"Guardado como gasto. Los {monto} que entraron a {cuenta} quedaron como ingreso.\" Same in the first-scan review (revisar-escaneo): Guardar saves both.",
           "type": "self"
         },
         {
@@ -1771,7 +1798,7 @@
         {
           "label": "Camila",
           "to": "02-inicio/prestamos/detalle-prestamo",
-          "note": "A closed loan opens its detail read-only (states pagado / pasado-a-gasto). Cerrados lists them newest first, with a Pagado or A gasto tag; they don't add to Te deben or Debes, nor to Inicio's Préstamos line.",
+          "note": "A closed loan opens its detail read-only (states pagado / pasado-a-gasto / deuda-perdonada). Cerrados lists them newest first, with a Pagado, A gasto (a Presté loan passed to spending) or A ingreso (a debt or fiado you no longer have to pay, L-6: its rest became an Ingreso · Otros ingresos; audit AU4-10) tag; they don't add to Te deben or Debes, nor to Inicio's Préstamos line.",
           "type": "child"
         },
         {
@@ -1919,6 +1946,11 @@
           "png": "02-inicio/prestamos/detalle-prestamo/states/editar.png"
         },
         {
+          "id": "editar-con-abonos",
+          "label": "Editar préstamo con abonos",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/editar-con-abonos.png"
+        },
+        {
           "id": "editado",
           "label": "Cambios guardados",
           "png": "02-inicio/prestamos/detalle-prestamo/states/editado.png"
@@ -1956,9 +1988,9 @@
         },
         {
           "label": "Pasar a gasto",
-          "to": "02-inicio/prestamos",
-          "note": "Closes the loan; the rest becomes a Gasto · Otros dated today. Lands on Préstamos; the loan reads as state pasado-a-gasto under Cerrados.",
-          "type": "link"
+          "to": "self",
+          "note": "Closes the loan; the rest becomes a Gasto · Otros dated today. Stays on the loan, state pasado-a-gasto, with the toast \"Pasaste {rest} a gasto en Otros · Deshacer\" (8 s; Deshacer puts the loan back exactly as it was), the same feedback as Pasar a ingreso (audit AU4-11, 2026-12-17). In Préstamos it reads under Cerrados with the tag A gasto.",
+          "type": "self"
         },
         {
           "label": "Ya no tengo que pagarlo",
@@ -2017,19 +2049,19 @@
         {
           "label": "Poner fecha",
           "to": "self",
-          "note": "Recordarme row (open loans only, both directions and fiado). Shows recordarme: a sheet with quick chips (En una semana, En 15 días, En un mes), the month calendar (DatePicker; from today on) and Repetir (Solo una vez, Cada semana, Cada mes; default Solo una vez). Luca notifies only the user, at 9:00 a. m. of that day (Notificaciones); never the other person. No reminder once the loan is closed (paid, pasado a gasto) — the row is hidden then.",
+          "note": "Recordarme row (open loans only, both directions and fiado). Shows recordarme: a sheet with quick chips (En una semana, En 15 días, En un mes), the month calendar (DatePicker; from today on) and Repetir (Solo una vez, Cada semana, Cada mes; default Solo una vez). Luca notifies only the user, at 9:00 a. m. of that day (Notificaciones); never the other person. No reminder once the loan is closed (paid, pasado a gasto) — the row is hidden then. En un mes = the same day next month, or that month's last day when it is shorter (31 ene → 28 feb, audit AU4-16).",
           "type": "self"
         },
         {
           "label": "Editar",
           "to": "self",
-          "note": "Pencil in the top bar. Shows editar: direction (Presté / Me prestaron), person, amount, date, account. Changing the amount or account also changes the loan movement and that account's balance; abonos stay. For a fiado the sheet is Editar fiado: ¿Quién te fió?, Monto, ¿Qué te fiaron? (expense category chips) and Fecha (no direction, no account); the purchase follows every change (\"Si cambias el monto o lo que te fiaron, también cambia el gasto de la compra.\").",
+          "note": "Pencil in the top bar. Shows editar: direction (Presté / Me prestaron), person, amount, date, account. Changing the amount or account also changes the loan movement and that account's balance; abonos stay. For a fiado the sheet is Editar fiado: ¿Quién te fió?, Monto, ¿Qué te fiaron? (expense category chips) and Fecha (no direction, no account); the purchase follows every change (\"Si cambias el monto o lo que te fiaron, también cambia el gasto de la compra.\"). A loan that already has abonos keeps its direction (state editar-con-abonos, audit AU4-1): Presté / Me prestaron is shown disabled with \"Ya tiene abonos: para cambiar si prestaste o te prestaron, primero quítalos.\" — an abono's direction (money in or out) comes from the loan, and one read from a bank alert has a fixed real direction, so flipping the loan would turn money that came in into money that went out. The data layer refuses it too. Fecha can't be after the first abono (helper \"Hasta el {día}, el día del primer abono.\"; the data layer answers \"Hay un abono del {día}: la fecha no puede ser después\"), and no abono, from any entry point, can be dated before the loan (audit AU4-17).",
           "type": "self"
         },
         {
           "label": "Guardar cambios",
           "to": "self",
-          "note": "Shows editado with a confirmation toast. Disabled while person or amount is empty; an amount below the abonos already received shows an error next to the field.",
+          "note": "Shows editado with a confirmation toast. Disabled while person or amount is empty; an amount below the abonos already received shows an error next to the field. The error names who paid: \"Ya te abonaron {abonos}; el monto no puede ser menor.\" for Presté, \"Ya le abonaste {abonos}; el monto no puede ser menor.\" for Me prestaron and fiado (audit AU4-18).",
           "type": "self"
         },
         {
@@ -2041,7 +2073,7 @@
         {
           "label": "Eliminar préstamo (confirmación)",
           "to": "02-inicio/prestamos",
-          "note": "Deletes the loan; its own movement becomes a plain Gasto · Otros (lent) or Ingreso · Otros ingresos (borrowed) and each abono the opposite plain type. Lands on Préstamos, state eliminado, with a Deshacer toast.",
+          "note": "Deletes the loan; its own movement becomes a plain Gasto · Otros (lent) or Ingreso · Otros ingresos (borrowed) and each abono the opposite plain type. Lands on Préstamos, state eliminado, with a Deshacer toast. A closed-by-forgiving loan adds one line that says what really goes: \"El gasto de {rest} que pasaste se quita: el préstamo entero queda como gasto en Otros.\" (Presté) or \"El ingreso de {rest} que pasaste se quita: el préstamo entero queda como ingreso en Otros ingresos.\" (Me prestaron), and for a fiado \"El ingreso de {rest} que pasaste se quita.\" (audit AU4-9).",
           "type": "link"
         },
         {
@@ -2092,7 +2124,7 @@
       "id": "02-inicio/tarjeta",
       "parent": "02-inicio",
       "title": "Tarjeta de crédito",
-      "summary": "One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans (decision 0012: Debes hoy is the whole debt, like the statement's saldo total, with a line for the cuotas not billed yet; Tu próximo pago adds one-cuota purchases since the last cut-off and this cut's cuotas, sin intereses, only with a cut-off day; Compras a cuotas lists each plan with its cuota number and Te falta), and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show \"—\" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png). Card dates (audit PH-4, 2026-12-16): Nu, RappiCard and AV Villas statements fill *Próximo corte* and *Fecha límite de pago* (their sub reads \"Día {n} · del extracto del {fecha}\", state extracto-cuotas), so card reminders work without typing them; days the user types read \"lo escribiste tú\" and a later statement never replaces them; changing only the cupo keeps the statement's days.",
+      "summary": "One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans (decision 0012: Debes hoy is the whole debt, like the statement's saldo total, with a line for the cuotas not billed yet; Tu próximo pago adds one-cuota purchases since the last cut-off and this cut's cuotas, sin intereses, only with a cut-off day; Compras a cuotas lists each plan with its cuota number and Te falta), and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show \"—\" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png). Card dates (audit PH-4, 2026-12-16): Nu, RappiCard and AV Villas statements fill *Próximo corte* and *Fecha límite de pago* (their sub reads \"Día {n} · del extracto del {fecha}\", state extracto-cuotas), so card reminders work without typing them; days the user types read \"lo escribiste tú\" and a later statement never replaces them; changing only the cupo keeps the statement's days. A negative debt (paid beyond what was owed) reads \"Saldo a favor\" with the amount in the income colour and \"Pagaste más de lo que debías: tu banco te lo descuenta de las próximas compras.\" (audit AU2-2, decision 0003 addendum 2026-12-17).",
       "states": [
         {
           "id": "default",
@@ -2140,7 +2172,7 @@
         {
           "label": "Guardar pago",
           "to": "self",
-          "note": "Saves a card payment (transfer) and returns to default with the toast \"Pago registrado · Deshacer\". Desde is chips of the followed savings and wallet accounts (the last one used preselected), with a line under them: \"{monto} salen de {cuenta} y bajan lo que debes.\" With no such account: \"Todavía no vemos ninguna cuenta tuya de ahorros o billetera. Conecta la cuenta desde la que pagas.\" Disabled with its reason: \"Escribe el monto\" / \"Elige desde qué cuenta pagaste\". Fecha (audit D-A-26): \"Hoy\" by default; it opens the same DatePicker sheet as Registrar abono (detalle-prestamo#elegir-fecha: chips Hoy / Ayer, month grid, no day after today) because a payment Luca missed is usually in the past; the payment is dated that day. Desde also offers \"Otra cuenta que Luca no sigue\" (same meaning as Por revisar's Otra): the debt goes down and no tracked account loses money; the helper then reads \"{monto} bajan lo que debes. No sale de ninguna de tus cuentas en Luca.\"",
+          "note": "Saves a card payment (transfer) and returns to default with the toast \"Pago registrado · Deshacer\". Desde is chips of the followed savings and wallet accounts (the last one used preselected), with a line under them: \"{monto} salen de {cuenta} y bajan lo que debes.\" With no such account: \"Todavía no vemos ninguna cuenta tuya de ahorros o billetera. Conecta la cuenta desde la que pagas.\" Disabled with its reason: \"Escribe el monto\" / \"Elige desde qué cuenta pagaste\". Fecha (audit D-A-26): \"Hoy\" by default; it opens the same DatePicker sheet as Registrar abono (detalle-prestamo#elegir-fecha: chips Hoy / Ayer, month grid, no day after today) because a payment Luca missed is usually in the past; the payment is dated that day. Desde also offers \"Otra cuenta que Luca no sigue\" (same meaning as Por revisar's Otra): the debt goes down and no tracked account loses money; the helper then reads \"{monto} bajan lo que debes. No sale de ninguna de tus cuentas en Luca.\" With a Fecha before the card's last confirmed debt (typed, statement or certificate; decision 0015 §4, like agregar-movimiento#antes-del-saldo) the sheet shows the info note \"Lo que debes en {tarjeta} ya incluye ese día: lo tomamos de {lo que dijiste el 15 abr | el extracto del 30 nov}. Este pago no cambia lo que debes hoy, pero queda en tus movimientos.\" and the toast reads \"Pago registrado. Lo que debes no cambia: ya estaba en {…} · Deshacer\" (audit AU2-9).",
           "type": "self"
         },
         {
@@ -2157,7 +2189,7 @@
         {
           "label": "Ver las 18 compras",
           "to": "03-movimientos",
-          "note": "Filtered to this card since the last cut-off.",
+          "note": "Filtered to this card since the last cut-off. Opens Movimientos with chips Desde el último corte · Gastos, so the list has exactly the purchases the link counts, not every movement of the card (audit AU2-14).",
           "type": "link"
         },
         {
@@ -2187,7 +2219,7 @@
         {
           "label": "Agrega lo que debes",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
-          "note": "Tus saldos, to type what the card owes today (decision 0005).",
+          "note": "Tus saldos, to type what the card owes today (decision 0005). Opens Tus saldos on this card only (saldos#una-cuenta), audit AU2-15. When the card's only statement is older than what Luca read (decision 0015 §5) the line under \"—\" reads \"Tu último extracto es del {fecha}, muy viejo para saber lo que debes hoy.\" with the link \"Dinos cuánto debes hoy\" (same target), never a \"Del extracto del …\" provenance for a dash (audit AU2-7).",
           "type": "link"
         },
         {
@@ -2199,7 +2231,7 @@
         {
           "label": "Ver las 7 compras",
           "to": "03-movimientos",
-          "note": "From sin-datos: filtered to this card, this calendar month (no cut-off day yet).",
+          "note": "From sin-datos: filtered to this card, this calendar month (no cut-off day yet). Chips Este mes · Gastos (audit AU2-14).",
           "type": "link"
         },
         {
@@ -2256,7 +2288,7 @@
       "id": "03-movimientos",
       "parent": null,
       "title": "Movimientos",
-      "summary": "Movements tab: full history grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a \"Por revisar\" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Data is on the phone and reads at once, so there is no loading state. Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself.",
+      "summary": "Movements tab: full history grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a \"Por revisar\" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Data is on the phone and reads at once, so there is no loading state. Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself. Search (audit AU3-20) ignores accents and capitals (\"olimpica\" finds Olímpica, \"exito\" finds ÉXITO), also matches the category name, the person and the note, and an amount typed as digits (\"25000\", \"$25.000\") finds that amount. Opened for one account (Ver movimientos, Ver las compras) with nothing to list, sin-resultados reads \"{Cuenta} aún no tiene movimientos\" and Ver todos opens the whole list (the account and Estadísticas filters are cleared too, AU3-19).",
       "states": [
         {
           "id": "default",
@@ -2358,7 +2390,7 @@
       "id": "03-movimientos/agregar-movimiento",
       "parent": "03-movimientos",
       "title": "Agregar movimiento",
-      "summary": "Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path. Decision 0015 (state antes-del-saldo): when the chosen date is before the account's last confirmed balance, an info note says \"Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio.\" The movement still counts in Estadísticas and budgets.",
+      "summary": "Manual entry (always available, also the fallback when no AI is configured): type (Gasto, Ingreso, Transferencia, Préstamo), amount, description, category, account, date. Préstamo (decisions 0001, 0010 item 3) asks direction (Presté / Me prestaron), person, amount, account and date, has no category and doesn't count as spending or income. Suggests voice as the easier path. Decision 0015 (state antes-del-saldo): when the chosen date is before the account's last confirmed balance, an info note says \"Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio.\" The movement still counts in Estadísticas and budgets. Transferencia into an account with no balance (audit AU3-16, decision 0015 addendum 2026-12-17): when money leaves a counted account for one without a balance, a warning says \"{Cuenta destino} todavía no tiene saldo.\" / \"Lo que sale de {Cuenta} se descuenta de tu Saldo total, pero lo que llega a {Cuenta destino} no se suma hasta que nos digas cuánto tienes ahí.\" with Agregar saldo de {Cuenta destino}. The same notes (sin saldo, quedaría en −$X, transfer into an account with no balance) are shared with Cuéntale's review. Screen readers hear each field with its value (\"Cuenta: Nequi\") and whether its chips are open (AU3-23).",
       "states": [
         {
           "id": "default",
@@ -2678,7 +2710,7 @@
       "id": "03-movimientos/detalle-movimiento/editar-movimiento",
       "parent": "03-movimientos/detalle-movimiento",
       "title": "Editar movimiento",
-      "summary": "Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here.",
+      "summary": "Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here. Audit 2026-12-17: the Categoría chips are the user's visible categories of the type, with their current names and custom ones (as Agregar and Cuéntale), plus the movement's own category when it is hidden (AU3-1). An amount with centavos (e.g. $25.000,50) is kept as it is unless the user edits the amount, so opening and leaving never counts as a change (AU3-9). Changing a card purchase to Ingreso clears the account (income never lands on a card): Guardar stays disabled with \"Elige una cuenta\" (AU3-10).",
       "states": [
         {
           "id": "default",
@@ -2822,7 +2854,7 @@
       "id": "04-cuentale",
       "parent": null,
       "title": "Cuéntale a Luca",
-      "summary": "Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads \"Lector de Luca · sin IA\". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then. With the on-phone AI active (model downloaded, no own key), opening the screen loads the model and pre-reads its fixed instructions in the background (warm-up, audit AI-4), so the first sentence costs like the next ones; the engine label reads \"IA en tu celular\" (Luca's reader still runs first). When the reader left questions and the model is filling them, the screen shows entendiendo-ia: the sentence stays in the box, the send button is busy, and a status line says the AI is completing what was missing. Its second line depends on the warm-up: still preparing → \"Se está preparando: la primera vez que abres Cuéntale tarda un poco más. Las siguientes son más rápidas.\"; already warm → \"Tarda unos segundos.\". Sentences the reader reads completely never wait for the model. Cloud voice with no internet (sin-conexion, audit D-B-17, owner 2026-12-16) never records or queues audio: it says so and offers Escríbelo ahora (text mode, empty box) or Ahora no. Voice (decision 0011 addendum 2026-12-17): Android's own speech recognizer, es-CO, feeds the same reader. On-device Spanish when the phone has it (label \"Voz en tu celular\", works offline, audio never leaves the phone); otherwise Google's dictation, explained once before the first use (voz-google: \"Usar el dictado de Google\", \"Descargar la voz sin internet\" when Android can, \"Escribir en vez de hablar\"); without internet it shows sin-conexion and records nothing. Opens listening whenever the phone has voice (Escribir switches to typing for that time); the empty text box shows a mic where Enviar goes (escribiendo-vacio). Terminar is the only way to finish; Luca keeps listening across Android's pauses. Phones with no recognizer stay text-only.",
+      "summary": "Text/voice capture, opened from the coral button in the tab bar. Full-screen Forest \"conversation mode\". Decision 0011: it opens in escribiendo, and typed text is read on the phone by Luca's own reader (no AI, offline); the engine label reads \"Lector de Luca · sin IA\". The mic switch is hidden (not disabled) until a voice engine is set up; the voice states (escuchando, sin-permiso-microfono, no-entendi-voz, sin-conexion) apply only then. With the on-phone AI active (model downloaded, no own key), opening the screen loads the model and pre-reads its fixed instructions in the background (warm-up, audit AI-4), so the first sentence costs like the next ones; the engine label reads \"IA en tu celular\" (Luca's reader still runs first). When the reader left questions and the model is filling them, the screen shows entendiendo-ia: the sentence stays in the box, the send button is busy, and a status line says the AI is completing what was missing. Its second line depends on the warm-up: still preparing → \"Se está preparando: la primera vez que abres Cuéntale tarda un poco más. Las siguientes son más rápidas.\"; already warm → \"Tarda unos segundos.\". Sentences the reader reads completely never wait for the model. Cloud voice with no internet (sin-conexion, audit D-B-17, owner 2026-12-16) never records or queues audio: it says so and offers Escríbelo ahora (text mode, empty box) or Ahora no. Voice (decision 0011 addendum 2026-12-17): Android's own speech recognizer, es-CO, feeds the same reader. On-device Spanish when the phone has it (label \"Voz en tu celular\", works offline, audio never leaves the phone); otherwise Google's dictation, explained once before the first use (voz-google: \"Usar el dictado de Google\", \"Descargar la voz sin internet\" when Android can, \"Escribir en vez de hablar\"); without internet it shows sin-conexion and records nothing. Opens listening whenever the phone has voice (Escribir switches to typing for that time); the empty text box shows a mic where Enviar goes (escribiendo-vacio). Listening ends on its own (0011 addendum \"Listening ends on its own\"): Luca measures the pause after the last NEW recognised word, not sound, so wind or a TV can't keep it open; after a sentence that reads complete it waits 2.5 s, after one that reads unfinished (no amount yet, or ending in \"y\", \"con\", \"de\", a bare number…) 5 s, then reads it exactly like Terminar. From 1 s into that pause, terminando-solo says so (\"Si ya terminaste, lo leo en un momento. Si te falta algo, sigue hablando.\") with a bar that runs down (static with reduced motion); any new word cancels it. Nothing heard for 8 s after the mic is ready → no-entendi-voz; 90 s in all → reads what it has. Terminar still ends at once. In voice mode the first frame is already the listening layout (abriendo-voz: \"Preparando el micrófono…\" until Android's recognizer starts), never the typing screen; phones without voice open straight into escribiendo. Phones with no recognizer stay text-only.",
       "states": [
         {
           "id": "escribiendo",
@@ -2840,9 +2872,19 @@
           "png": "04-cuentale/states/descartar-texto.png"
         },
         {
+          "id": "abriendo-voz",
+          "label": "Abriendo el micrófono (first frame in voice mode)",
+          "png": "04-cuentale/states/abriendo-voz.png"
+        },
+        {
           "id": "escuchando",
           "label": "Escuchando",
           "png": "04-cuentale/states/escuchando.png"
+        },
+        {
+          "id": "terminando-solo",
+          "label": "Terminando solo (pause after the words)",
+          "png": "04-cuentale/states/terminando-solo.png"
         },
         {
           "id": "voz-google",
@@ -2885,7 +2927,7 @@
         {
           "label": "Terminar",
           "to": "04-cuentale/revision",
-          "note": "Only with a voice engine. The coral stop button: ends listening and opens the review. One way to finish.",
+          "note": "Only with a voice engine. The coral stop button: ends listening at once and opens the review. Listening also ends on its own after the pause described in terminando-solo.",
           "type": "child"
         },
         {
@@ -2957,7 +2999,7 @@
       "id": "04-cuentale/revision",
       "parent": "04-cuentale",
       "title": "Revisión de lo que entendió",
-      "summary": "What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line \"Entendido por: Lector de Luca\" / \"Entendido por: {proveedor}\". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note \"No pudimos usar {proveedor}; revisa lo que entendí\" (proveedor-fallo). Until the user answers any question, the note offers \"Intentar de nuevo con {proveedor}\" (audit D-B-63, owner 2026-12-16): it sends the same text to the provider again (busy while it runs); success replaces the drafts with the provider's, another failure keeps them and the note. After the first answer the link goes away, so nothing the user answered is thrown away. A draft dated before its account's last confirmed balance shows the same info note as Agregar (decision 0015 §4, audit BAL-8): \"Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio.\"",
+      "summary": "What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line \"Entendido por: Lector de Luca\" / \"Entendido por: {proveedor}\". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note \"No pudimos usar {proveedor}; revisa lo que entendí\" (proveedor-fallo). Until the user answers any question, the note offers \"Intentar de nuevo con {proveedor}\" (audit D-B-63, owner 2026-12-16): it sends the same text to the provider again (busy while it runs); success replaces the drafts with the provider's, another failure keeps them and the note. After the first answer the link goes away, so nothing the user answered is thrown away. A draft dated before its account's last confirmed balance shows the same info note as Agregar (decision 0015 §4, audit BAL-8): \"Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio.\" Before saving, each card gets the same notes as Agregar movimiento (decision 0015 addendum 2026-12-17, audit AU3-15), full width under its fields (never inside the field grid): an account without a balance (\"{Cuenta} todavía no tiene saldo.\" + Agregar saldo de {Cuenta}), a savings/cash balance that would go below $0 counting the cards above it on the same account (\"Con esto, {Cuenta} quedaría en −$X.\" + Corregir saldo de {Cuenta}), and a transfer into an account without a balance (state sin-saldo). Saving is never blocked by them. Dates (audit AU3-12/13/14): the reader reads \"el 31\", \"el día 5\" (this month, or the last one when that day hasn't come), \"hace un mes\", \"este jueves\" (today on a Thursday); when the words don't settle one past day — an impossible date (31/02), \"el mes pasado\", \"el jueves\" said on a Thursday, a date without a year that would be about a year back (\"el 20 de diciembre\" said on 17 dic), or any date after today — Fecha shows Falta and the card asks \"¿Qué día fue?\" with chips (Hoy, Jueves 10 dic, 20 dic 2025…) and Otra fecha (DatePicker); for a date after today the prompt is \"Esa fecha todavía no llega. ¿Qué día fue?\" (state fecha-dudosa). Movements told by voice are saved as voice (Movimientos shows \"por voz\").",
       "states": [
         {
           "id": "con-pregunta",
@@ -2998,13 +3040,23 @@
           "id": "quitado",
           "label": "Quitaste uno",
           "png": "04-cuentale/revision/states/quitado.png"
+        },
+        {
+          "id": "sin-saldo",
+          "label": "Cuenta sin saldo y saldo bajo $0",
+          "png": "04-cuentale/revision/states/sin-saldo.png"
+        },
+        {
+          "id": "fecha-dudosa",
+          "label": "¿Qué día fue?",
+          "png": "04-cuentale/revision/states/fecha-dudosa.png"
         }
       ],
       "ctas": [
         {
           "label": "Guardar N movimientos",
           "to": "self",
-          "note": "Shows guardado; Deshacer available for 8 s (decision 0010).",
+          "note": "Shows guardado; Deshacer available for 8 s (decision 0010). When a saved movement is on an account without a balance, the guardado line adds \"{Cuenta} sin saldo: tu Saldo total no cambia\" (as Agregar's toast).",
           "type": "self"
         },
         {
@@ -3059,6 +3111,18 @@
           "to": "self",
           "note": "proveedor-fallo only, and only while no question has been answered (owner 2026-12-16, audit D-B-63). Re-sends the original text to the chosen provider: the link reads \"Intentando con {proveedor}…\" while it runs; success shows the provider's drafts (con-pregunta or listo-para-guardar), a new failure keeps the reader's drafts and the note. Hidden after the first answer or edit.",
           "type": "self"
+        },
+        {
+          "label": "Agregar saldo de {Cuenta}",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+          "note": "sin-saldo: Tus saldos for that account (Corregir saldo de {Cuenta} the same). The drafts are kept.",
+          "type": "link"
+        },
+        {
+          "label": "Otra fecha",
+          "to": "self",
+          "note": "fecha-dudosa: opens the DatePicker (nothing after today); picking a day answers the question. A date chip answers it at once.",
+          "type": "self"
         }
       ],
       "children": []
@@ -3067,7 +3131,7 @@
       "id": "05-estadisticas",
       "parent": null,
       "title": "Estadísticas",
-      "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003). Refunds lower spending: they have no category, so the footnote says how much was subtracted and the table lists them as Devoluciones (sum of categories − Devoluciones = total). A period with no spending says so (periodo-vacio), and spending Luca can't categorize yet shows honestly as Sin categoría (mucho-sin-categoria), never spread over other categories. There are no filters here: the Semana / Mes / Año switch is the period (audit D-B-13). Data is on the phone, so there is no loading state. Gasto diario promedio divides by the days that have passed in the current period (\"en 15 días de diciembre\" under the amount), and the previous period by all its days (audit D-B-22).",
+      "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003). Refunds lower spending: they have no category, so the footnote says how much was subtracted and the table lists them as Devoluciones (sum of categories − Devoluciones = total). A period with no spending says so (periodo-vacio), and spending Luca can't categorize yet shows honestly as Sin categoría (mucho-sin-categoria), never spread over other categories. There are no filters here: the Semana / Mes / Año switch is the period (audit D-B-13). Data is on the phone, so there is no loading state. Gasto diario promedio divides by the days that have passed in the current period (\"en 15 días de diciembre\" under the amount), and the previous period by all its days (audit D-B-22); days before Luca has data (its oldest movement or the day it started reading, whichever is earlier) never count, so a first month or the Año view of a new user isn't diluted (\"en 15 días de 2026\"), and the change against the previous period is shown only when that period is fully covered and both averages are above $0 (audit AU4-3). Spending never reads as a positive figure when refunds are larger (audit AU4-2, state solo-devoluciones): a period whose refunds exceed its spending (the purchase was in an earlier period) shows ¿En qué se me fue la plata? $0 with \"Te devolvieron {devoluciones} {periodo}, más de lo que gastaste.\" + Ver devoluciones (Movimientos filtered to the period's refunds) instead of the footnote's \"Ya se restaron…\"; Gasto diario promedio reads — / Sin gastos; in the cash flow the part of the refunds above the spending counts as Entró (that money did come in), so Salió never goes below $0 and \"te quedaron\" matches the columns.",
       "states": [
         {
           "id": "default",
@@ -3083,6 +3147,11 @@
           "id": "periodo-vacio",
           "label": "Periodo sin gastos",
           "png": "05-estadisticas/states/periodo-vacio.png"
+        },
+        {
+          "id": "solo-devoluciones",
+          "label": "Solo devoluciones",
+          "png": "05-estadisticas/states/solo-devoluciones.png"
         },
         {
           "id": "mucho-sin-categoria",
@@ -3183,6 +3252,12 @@
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
           "note": "vacio: only while no source is connected.",
           "type": "link"
+        },
+        {
+          "label": "Ver devoluciones",
+          "to": "03-movimientos",
+          "note": "solo-devoluciones: Movimientos filtered to the period's refunds (Ingreso · Devoluciones), the same target as the Devoluciones row in tabla.",
+          "type": "link"
         }
       ],
       "children": [
@@ -3194,7 +3269,7 @@
       "id": "05-estadisticas/detalle-categoria",
       "parent": "05-estadisticas",
       "title": "Detalle de categoría",
-      "summary": "One category over time (6 periods, average line, current one in coral), key stats, its budget (or a way to set one), top places and its movements (5 + Ver todos). Amounts are written in full (Promedio $438.333). A category with no spending in the period says so (sin-gasto); with less than 6 periods of data the chart shows only the periods since Luca has movements (poco-historial).",
+      "summary": "One category over time (6 periods, average line, current one in coral), key stats, its budget (or a way to set one), top places and its movements (5 + Ver todos). Amounts are written in full (Promedio $438.333). A category with no spending in the period says so (sin-gasto); with less than 6 periods of data the chart shows only the periods since Luca has movements (poco-historial). Change line (audit AU4-15): a closed period compares with the whole previous one (\"7 % menos que noviembre\"); the running period compares with the same number of days of the previous one (\"7 % menos que a esta altura de noviembre\", \"… de la semana anterior\", \"… de 2025\"), never a partial month with a whole one, and the dashed average uses only closed periods.",
       "states": [
         {
           "id": "default",
@@ -3233,7 +3308,7 @@
         {
           "label": "Presupuesto de {categoría}",
           "to": "06-perfil/presupuestos-y-metas",
-          "note": "When the category has a budget: its progress (same figures as Presupuestos), opens Presupuestos y metas.",
+          "note": "When the category has a budget: its progress (same figures as Presupuestos), opens Presupuestos y metas. The card shows only when the period on screen is the budget's own current week or month (audit AU4-8). For any other period (a past month, a weekly budget seen in Mes, Año) it becomes one line \"Tu presupuesto de {categoría} es de {límite} al mes\" (or \"a la semana\") that opens Presupuestos y metas, so figures of two different periods never sit side by side.",
           "type": "link"
         },
         {
@@ -3459,7 +3534,7 @@
       "id": "06-perfil/categorias",
       "parent": "06-perfil",
       "title": "Categorías",
-      "summary": "Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden.",
+      "summary": "Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden. Borrar categoría (audit AU3-2/3, 2026-12-17): a Devolución linked to a category counts as one of its movements. Deleting a custom category also removes its budget and the rules Luca learned into it (neither can outlive it): the confirm sheet names them (\"También se borra su presupuesto de $500.000 al mes\" / \"… y 1 regla que Luca aprendió\") and the toast \"Borraste {nombre} · Deshacer\" (8 s) brings the category, its budget and its rules back. Renaming keeps names unique within the type and offers Deshacer (AU3-22).",
       "states": [
         {
           "id": "gastos",
@@ -3519,7 +3594,7 @@
         {
           "label": "Guardar",
           "to": "self",
-          "note": "Saves name and icon everywhere the category appears (movements, budgets, Estadísticas); the id stays (decision 0002). Shows gastos.",
+          "note": "Saves name and icon everywhere the category appears (movements, budgets, Estadísticas); the id stays (decision 0002). The name must be unique within the type (\"Ya tienes una categoría con ese nombre\", as Nueva categoría). Toast \"Guardamos {nombre} · Deshacer\" (8 s) puts the old name and icon back. Shows gastos.",
           "type": "self"
         },
         {
@@ -3561,7 +3636,7 @@
         {
           "label": "Borrar categoría",
           "to": "self",
-          "note": "Only for a custom category with no movements; its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya), then removes it. Shows gastos.",
+          "note": "Only for a custom category with no movements (a Devolución linked to it counts); its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya): the sheet says what else goes with it — its budget (\"También se borra su presupuesto de $500.000 al mes\") and the rules Luca learned into it — then removes them together. Toast \"Borraste {nombre} · Deshacer\" (8 s) restores all of it. Shows gastos.",
           "type": "self"
         },
         {
@@ -4076,7 +4151,7 @@
         {
           "label": "Agregar saldo",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
-          "note": "Only on accounts whose balance is unknown (state saldo-desconocido); the row itself still opens Detalle de cuenta.",
+          "note": "Only on accounts whose balance is unknown (state saldo-desconocido); the row itself still opens Detalle de cuenta. Opens Tus saldos on that account only (saldos#una-cuenta), audit AU2-15. Balances keep their sign: −$42.000 for an overdraft or Efectivo below $0; a card with a negative debt reads \"Saldo a favor\" with the amount (audit AU2-2).",
           "type": "link"
         },
         {
@@ -4120,7 +4195,7 @@
       "id": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
       "parent": "06-perfil/cuentas-y-fuentes",
       "title": "Detalle de cuenta",
-      "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove. Efectivo (state efectivo) has Ver movimientos and Corregir saldo (owner 2026-12-16, audit D-B-38), nothing to organize. An account added by hand (cuenta-a-mano) reads \"{Tipo} · Agregada a mano\" and organizes with Editar cuenta (name, type, bank; editar-cuenta) and Eliminar cuenta while it has no movements, or Dejar de seguir esta cuenta (decision 0009) once it has some; Unir con otra cuenta appears when a detected account of the same bank and kind exists. Decision 0015: *Cómo llegamos a este saldo* (state como-llegamos) explains today's balance as the last confirmed balance (checkpoint: Lo dijiste / Extracto / Certificado / Saldo inicial) + the movements since, and each earlier pair of checkpoints as what Luca saw vs what the balances say, with the gap labelled *Lo que Luca no vio* (computed, never spending). Figures add up: $1.250.000 − $69.500 = $1.180.500; $980.000 + $310.000 = $1.290.000 vs $1.250.000 → −$40.000.",
+      "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove. Efectivo (state efectivo) has Ver movimientos and Corregir saldo (owner 2026-12-16, audit D-B-38), nothing to organize. An account added by hand (cuenta-a-mano) reads \"{Tipo} · Agregada a mano\" and organizes with Editar cuenta (name, type, bank; editar-cuenta) and Eliminar cuenta while it has no movements, or Dejar de seguir esta cuenta (decision 0009) once it has some; Unir con otra cuenta appears when a detected account of the same bank and kind exists. Decision 0015: *Cómo llegamos a este saldo* (state como-llegamos) explains today's balance as the last confirmed balance (checkpoint: Lo dijiste / Extracto / Certificado / Saldo inicial) + the movements since, and each earlier pair of checkpoints as what Luca saw vs what the balances say, with the gap labelled *Lo que Luca no vio* (computed, never spending). Figures add up: $1.250.000 − $69.500 = $1.180.500; $980.000 + $310.000 = $1.290.000 vs $1.250.000 → −$40.000. Saldo hoy keeps the minus of an overdraft or of Efectivo below $0 (−$42.000); a card the bank owes money reads \"Saldo a favor\" (audit AU2-2).",
       "states": [
         {
           "id": "default",
@@ -4207,7 +4282,7 @@
         {
           "label": "Unir cuentas",
           "to": "06-perfil/cuentas-y-fuentes",
-          "note": "Moves every movement into the chosen account, keeps the newest known balance, remembers both numbers so future alerts land in one account. Irreversible (confirmed), so no undo toast.",
+          "note": "Moves every movement into the chosen account, keeps the newest known balance, remembers both numbers so future alerts land in one account. Irreversible (confirmed), so no undo toast. Nothing else is lost (audit AU2-6, AU2-16, AU4-4; decision 0009 addendum 2026-12-17): a card keeps its cut-off and due days and cupo (days typed by the user win over a statement's; between two statements, the newer), goals kept in the merged account follow it, and transfers between the two (now a transfer to itself) go to Movimientos que quitaste instead of being deleted. confirmar-unir says each: \"Los {n} movimientos de {cuenta} pasan a {cuenta}. Queda una sola cuenta con el saldo más reciente que sabíamos[, con sus fechas de corte y pago y su cupo].\" + \"Las {k} transferencias entre las dos salen de tus movimientos: serían de la cuenta a sí misma. Quedan en Movimientos que quitaste.\" (only when k > 0) + \"Tu meta guardada en {cuenta} sigue en esta cuenta.\" (only with goals). Toast: \"Listo: {n} movimientos pasaron a esta cuenta y quitamos {k} transferencias entre las dos\".",
           "type": "link"
         },
         {
@@ -4265,7 +4340,7 @@
       "id": "06-perfil/cuentas-y-fuentes/detalle-fuente",
       "parent": "06-perfil/cuentas-y-fuentes",
       "title": "Detalle de fuente",
-      "summary": "One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15). Buscar movimientos nuevos (was Sincronizar ahora) opens the scan range, like Cuentas y fuentes: the scan screen shows progress and the result (audit D-B-44). desconectada: the mailbox lost its permission or was disconnected; Reconectar opens the provider's consent again. sms / notificaciones (audit D-B-41): Android sources; what Luca reads (SMS recognised by the bank's name, never people, promotions or verification codes; notifications only from the listed bank apps), this month's counts, and Dejar de leer behind the same confirmation sheet as Cuentas y fuentes (Dejar de leer / Abrir ajustes / Cancelar).",
+      "summary": "One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15). Buscar movimientos nuevos (was Sincronizar ahora) opens the scan range, like Cuentas y fuentes: the scan screen shows progress and the result (audit D-B-44). desconectada: the mailbox lost its permission or was disconnected; Reconectar opens the provider's consent again. sms / notificaciones (audit D-B-41): Android sources; what Luca reads (SMS recognised by the bank's name, never people, promotions or verification codes; notifications only from the listed bank apps), this month's counts, and Dejar de leer behind the same confirmation sheet as Cuentas y fuentes (Dejar de leer / Abrir ajustes / Cancelar). sin-leer (audit AU1-8): a mailbox connected but never read (older versions; connecting now starts reading from that moment): info alert and Buscar movimientos nuevos as the main button. demasiados (audit AU1-4): the background check found more new mail since its last read than it takes in one run (200 bank emails; Outlook: 5.000 messages listed); it keeps its place and asks for a scan instead of failing silently forever. Cleared by the next good read. sin-permiso (audit AU1-11): the SMS permission (or, for Notificaciones, notification access: \"Luca no tiene acceso a tus notificaciones.\") was removed in the phone's settings; checked every time the screen is shown and when Luca comes back to the foreground. Conectar fuentes then shows Conectar instead of Conectado.",
       "states": [
         {
           "id": "default",
@@ -4288,9 +4363,24 @@
           "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/desconectada.png"
         },
         {
+          "id": "sin-leer",
+          "label": "Aún sin leer",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/sin-leer.png"
+        },
+        {
+          "id": "demasiados",
+          "label": "Demasiados correos",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/demasiados.png"
+        },
+        {
           "id": "sms",
           "label": "SMS",
           "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/sms.png"
+        },
+        {
+          "id": "sin-permiso",
+          "label": "SMS sin permiso",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/sin-permiso.png"
         },
         {
           "id": "notificaciones",
@@ -4378,6 +4468,12 @@
           "to": "self",
           "note": "States sms / notificaciones: confirmation sheet ¿Dejar de leer tus SMS? with Dejar de leer (saved movements stay), Abrir ajustes and Cancelar; then back to Cuentas y fuentes.",
           "type": "self"
+        },
+        {
+          "label": "Activar permiso",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
+          "note": "State sin-permiso: opens the permission disclosure again (permiso-notificaciones for Notificaciones); granted → back here, Activo.",
+          "type": "link"
         }
       ],
       "children": []
@@ -4386,7 +4482,7 @@
       "id": "06-perfil/cuentas-y-fuentes/movimientos-quitados",
       "parent": "06-perfil/cuentas-y-fuentes",
       "title": "Movimientos que quitaste",
-      "summary": "Movements you left out of a scan or removed in Por revisar (No es un movimiento · Quitar, No, quitarlo). They are kept as dismissed: hidden, not counted, never recreated by the next alert or scan. Each has Recuperar: a removed draft goes back to Por revisar; a movement left out of a scan is saved and counts. The 30-day alert-text rule (decision 0004) still applies; the row stays. Decision 0010 §4, D-A-32.",
+      "summary": "Movements you left out of a scan or removed in Por revisar (No es un movimiento · Quitar, No, quitarlo). They are kept as dismissed: hidden, not counted, never recreated by the next alert or scan. Each has Recuperar: a removed draft goes back to Por revisar; a movement left out of a scan is saved and counts. The 30-day alert-text rule (decision 0004) still applies; the row stays. Decision 0010 §4, D-A-32. Movements Luca removed by itself with a repair (audit AU3-8, 2026-12-17) — a purchase the bank declined that an older version saved, or the same movement read from a second alert — are grouped under *Luca los quitó*, each with its reason (\"Compra rechazada: el banco no la cobró\", \"Repetido: ya está guardado desde otra alerta\") instead of \"Lo dejaste fuera del escaneo\". Their Recuperar asks first (state quitados-por-luca), because it counts the movement again. Transfers between two accounts the user merged (audit AU2-16) are grouped under *Al unir cuentas* (\"Lo quitamos al unir cuentas\"; note \"Eran transferencias entre las dos cuentas que uniste. Ahora serían de una cuenta a sí misma, así que no mueven plata.\"); Recuperar puts one back as a transfer to itself, which moves no money.",
       "states": [
         {
           "id": "default",
@@ -4402,6 +4498,11 @@
           "id": "vacio",
           "label": "Nada quitado",
           "png": "06-perfil/cuentas-y-fuentes/movimientos-quitados/states/vacio.png"
+        },
+        {
+          "id": "quitados-por-luca",
+          "label": "Luca los quitó (Recuperar pregunta)",
+          "png": "06-perfil/cuentas-y-fuentes/movimientos-quitados/states/quitados-por-luca.png"
         }
       ],
       "ctas": [
@@ -4412,9 +4513,15 @@
           "type": "self"
         },
         {
+          "label": "Recuperar (Luca los quitó)",
+          "to": "self",
+          "note": "Opens a confirm sheet first (state quitados-por-luca): \"¿Volver a contar {nombre}?\" with the reason — declined: \"El banco rechazó esta compra, así que no se cobró. Si la recuperas, cuenta como un gasto en tus totales.\"; repeated: \"Ya está guardado desde otra alerta. Si lo recuperas, contará dos veces en tus totales.\" Recuperar igual saves it as confirmed (it counts) with the usual toast and Deshacer (8 s); Cancelar closes the sheet.",
+          "type": "self"
+        },
+        {
           "label": "Deshacer (toast)",
           "to": "self",
-          "note": "Puts the movement back in this list as dismissed for 6 s (principle P2).",
+          "note": "Puts the movement back in this list as dismissed for 8 s (principle P2).",
           "type": "self"
         },
         {
@@ -4429,7 +4536,7 @@
       "id": "06-perfil/inteligencia-artificial",
       "parent": "06-perfil",
       "title": "Inteligencia artificial",
-      "summary": "How Luca understands what you tell it (decision 0011). Luca's own reader (\"Lector de Luca · sin IA\", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show \"Todavía no disponible\" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap. With a key saved (con-clave): En uso reads \"Lector de Luca + {proveedor}\" and a Tu clave group holds the consent (Retirar → permiso-retirado: nothing is sent until the user gives permission again; Dar permiso reopens the consent sheet) and Dejar de usar tu clave (quitar-clave: confirm, then toast \"Borramos tu clave. Luca usa solo su lector.\" with Deshacer, 8 s). This is where Privacidad y datos → Consentimientos de IA leads (audit D-B-46). The downloaded on-phone model is removed in descarga-local#listo → #borrar (audit D-B-47, AI-1).",
+      "summary": "How Luca understands what you tell it (decision 0011). Luca's own reader (\"Lector de Luca · sin IA\", on the phone, offline) is always the current engine; the AI options are optional improvements used only when the reader can't finish. Tu propia clave is available; En tu celular and Gratis en la nube show \"Todavía no disponible\" with the reason (no dead buttons, P4). Opened from Perfil and from the engine label in Cuéntale a Luca; the wizard is never forced on the first tap. With a key saved (con-clave): En uso reads \"Lector de Luca + {proveedor}\" and a Tu clave group holds the consent (Retirar → permiso-retirado: nothing is sent until the user gives permission again; Dar permiso reopens the consent sheet) and Dejar de usar tu clave (quitar-clave: confirm, then toast \"Borramos tu clave. Luca usa solo su lector.\" with Deshacer, 8 s). This is where Privacidad y datos → Consentimientos de IA leads (audit D-B-46). The downloaded on-phone model is removed in descarga-local#listo → #borrar (audit D-B-47, AI-1). With the on-phone IA downloaded (builds with LUCA_LOCAL_AI; state con-ia-celular, audit AU5-9, decision 0011 addendum 2026-12-17): En uso and Perfil's engine line read \"Lector de Luca + IA en tu celular (rápida|más precisa)\" — one label everywhere — and En tu celular shows the badge En uso (\"Usas la IA {rápida}. Toca para cambiarla o borrarla.\"). If a key is also saved, Tu propia clave wins (it was set up on purpose): En uso names the provider and En tu celular shows Descargada with \"IA {rápida} descargada. Mientras uses tu propia clave, Luca le pregunta a {proveedor}; si dejas de usarla, vuelve a usar la de tu celular.\" Without a model downloaded, En tu celular reads \"Un modelo que funciona sin internet. Lo descargas una vez y lo que escribes no sale de tu celular.\"",
       "states": [
         {
           "id": "ajustes",
@@ -4455,6 +4562,11 @@
           "id": "asistente",
           "label": "Asistente para sumar una IA",
           "png": "06-perfil/inteligencia-artificial/states/asistente.png"
+        },
+        {
+          "id": "con-ia-celular",
+          "label": "IA en tu celular en uso",
+          "png": "06-perfil/inteligencia-artificial/states/con-ia-celular.png"
         }
       ],
       "ctas": [
@@ -4467,7 +4579,7 @@
         {
           "label": "Continuar · En tu celular",
           "to": "06-perfil/inteligencia-artificial/descarga-local",
-          "note": "Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test.",
+          "note": "Not available yet (decision 0011): the card shows Todavía no disponible and opens nothing until the on-phone model passes the speed test. In builds with the on-phone IA (LUCA_LOCAL_AI=1) the card opens descarga-local; it shows En uso / Descargada once a model is on the phone (state con-ia-celular).",
           "type": "child"
         },
         {
@@ -4537,7 +4649,7 @@
       "id": "06-perfil/inteligencia-artificial/descarga-local",
       "parent": "06-perfil/inteligencia-artificial",
       "title": "Descarga de la IA local",
-      "summary": "One-time download of the on-device model (decision 0011 \"En tu celular\"). The user picks it (owner 2026-12-16): *Rápida* (Qwen2.5 0.5B, 398 MB, ~7 s per sentence, ~1 GB memory) or *Más precisa* (Qwen2.5 1.5B, 986 MB, ~11 s, ~2,3 GB; numbers measured on the owner's mid-range phone), never named as models. Luca marks one *Recomendada* and preselects it, with the reason in one line: less than 6 GB of memory or not enough free space for the bigger one + 500 MB → Rápida (\"tu celular tiene 4 GB de memoria: la rápida es la que mejor le va\" / \"tienes poco espacio libre: la rápida ocupa menos\"); otherwise Más precisa (\"tu celular tiene 8 GB de memoria y espacio de sobra\"); once used, the speed measured on this phone wins: more than 15 s per sentence on average (3+ sentences) → Rápida (state lenta). Wi-Fi only by default. The download runs in the app, not tied to this screen: leaving with Seguir usando Luca or back keeps it going while Luca is open, and an interrupted download resumes where it stopped. There is no download-finished notification (audit AI-3): the copy says \"La descarga sigue aunque salgas de esta pantalla\", never \"Te avisamos cuando termine\". States: sin-descargar (size + Descargar), sin-espacio (Descargar disabled, the warning says why), descargando (progress, time left, Pausar), esperando-wifi (Wi-Fi only and the phone is on mobile data: it waits and resumes by itself, or the user turns the switch off), en-pausa, error (other error copy in the same alert: \"La descarga llegó incompleta. Inténtalo otra vez.\" when the checksum fails, \"No hay espacio suficiente en tu celular. Libera espacio e inténtalo otra vez.\" when space ran out), listo (says which one; *Cambiar a la IA {otra}*; Borrar la IA de este celular, audit AI-1), cambiar (the other one preselected; the current one keeps working until the new one is verified, then it is deleted to free its space), lenta (listo when this phone measured the chosen one as slow: warning + recommendation) and borrar (confirm sheet). While the file is checked after the download the progress line reads \"revisando el archivo…\" and no buttons but Seguir usando Luca show. The same screen opened when the model is already on the phone shows listo.",
+      "summary": "One-time download of the on-device model (decision 0011 \"En tu celular\"). The user picks it (owner 2026-12-16): *Rápida* (Qwen2.5 0.5B, 398 MB, ~7 s per sentence, ~1 GB memory) or *Más precisa* (Qwen2.5 1.5B, 986 MB, ~11 s, ~2,3 GB; numbers measured on the owner's mid-range phone), never named as models. Luca marks one *Recomendada* and preselects it, with the reason in one line: less than 6 GB of memory or not enough free space for the bigger one + 500 MB → Rápida (\"tu celular tiene 4 GB de memoria: la rápida es la que mejor le va\" / \"tienes poco espacio libre: la rápida ocupa menos\"); otherwise Más precisa (\"tu celular tiene 8 GB de memoria y espacio de sobra\"); once used, the speed measured on this phone wins: more than 15 s per sentence on average (3+ sentences) → Rápida (state lenta). Wi-Fi only by default. The download runs in the app, not tied to this screen: leaving with Seguir usando Luca or back keeps it going while Luca is open, and an interrupted download resumes where it stopped. There is no download-finished notification (audit AI-3): the copy says \"La descarga sigue aunque salgas de esta pantalla\", never \"Te avisamos cuando termine\". States: sin-descargar (size + Descargar), sin-espacio (Descargar disabled, the warning says why), descargando (progress, time left, Pausar), esperando-wifi (Wi-Fi only and the phone is on mobile data: it waits and resumes by itself, or the user turns the switch off), en-pausa, error (other error copy in the same alert: \"La descarga llegó incompleta. Inténtalo otra vez.\" when the checksum fails, \"No hay espacio suficiente en tu celular. Libera espacio e inténtalo otra vez.\" when space ran out), listo (says which one; *Cambiar a la IA {otra}*; Borrar la IA de este celular, audit AI-1), cambiar (the other one preselected; the current one keeps working until the new one is verified, then it is deleted to free its space), lenta (listo when this phone measured the chosen one as slow: warning + recommendation) and borrar (confirm sheet). While the file is checked after the download the progress line reads \"revisando el archivo…\" and no buttons but Seguir usando Luca show. The same screen opened when the model is already on the phone shows listo. One download at a time, tied to its model (audit AU5-10): starting the other model pauses the running one (kept resumable) and never resumes a task for a different file; the screen opens on the model whose download is running or paused, so a paused download is never hidden behind the recommended one.",
       "states": [
         {
           "id": "descargando",
@@ -4720,6 +4832,7 @@
         {
           "label": "Volver",
           "to": "back",
+          "note": "With unsaved changes (provider, key, URL or model differ from what is saved; audit AU5-20, P6) the back arrow and Android back open the shared confirm sheet \"¿Salir sin guardar?\" / \"Tu clave y los cambios que hiciste aquí no se guardan.\" with Salir sin guardar (destructive) and Seguir editando.",
           "type": "back"
         }
       ],
@@ -4729,7 +4842,7 @@
       "id": "06-perfil/lo-que-luca-aprendio",
       "parent": "06-perfil",
       "title": "Lo que Luca aprendió",
-      "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use.",
+      "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank (\"Nequi\"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed.",
       "states": [
         {
           "id": "default",
@@ -4751,7 +4864,7 @@
         {
           "label": "Fila de una regla",
           "to": "03-movimientos",
-          "note": "Tapping a rule opens Movimientos filtered to the movements it applied to (Rappi → Domicilios: 12; Lulo ahorros → RappiCard: its 2 card payments).",
+          "note": "Tapping a rule opens Movimientos filtered to the movements it applied to (Rappi → Domicilios: 12; Lulo ahorros → RappiCard: its 2 card payments). Movimientos shows a chip \"{Comercio} → {Categoría}\" (✕ clears it) and lists exactly those movements (AU3-7).",
           "type": "link"
         },
         {
@@ -4876,7 +4989,7 @@
       "id": "06-perfil/presupuestos-y-metas",
       "parent": "06-perfil",
       "title": "Presupuestos y metas",
-      "summary": "Budgets per category (one per expense category, per week or month) and savings goals. A budget's spent amount is that category's bar in Estadísticas for the current period, with the same rules (confirmed movements of followed accounts, refunds subtract, card purchases on the purchase date, no transfers between your accounts, loans or card payments), so both screens always agree; the caption under the list says so. STATUS RULE for the line under each budget, first match wins (pct = round(spent ÷ limit × 100); elapsed = share of the period gone by, today included; n = days left, today included, \"1 día\"/\"n días\"): (1) spent > limit → \"Te pasaste por {spent − limit}\" in warning colour with a triangle icon, bar full in warning (a warning, never an error); (2) the alert is on and pct ≥ its threshold (80 %) → \"Vas en el {pct} %: te quedan {limit − spent} para {n} días\" in ink with a warning-coloured bell icon (this is the mark Avisarme al 80 % promises); (3) pct > elapsed + 15 → \"Te quedan {limit − spent} para {n} días\" (muted); (4) otherwise \"Vas bien: {pct} % a {comienzo | mitad | final} de {mes | semana}\" (comienzo while elapsed ≤ 33 %, mitad ≤ 66 %, final after). Example on 15 dic: 48 % of December gone, 17 days left; Mercado 72 % > 63 → rule 3, Comida fuera 54 % → rule 4, Compras 82 % → rule 2. Goals: saved = the linked account's known balance (decision 0005) or, for a goal kept with \"Lo anoto yo en Luca\", the sum of what the user noted. GOAL SUBTITLE RULE, first match wins: balance unknown → \"{cuenta} · agrega su saldo para ver cuánto llevas\", the amount reads \"—\" and no bar is drawn (an empty bar would claim $0, P7); reached → \"Ya llegaste a tu meta\" (brand ink, check icon); target month over → \"Ya pasó {mes año}: te faltan {resto}\" (no blame; Editar meta moves the date); 28+ days of history and money came in → \"A este ritmo, la cumples en {mes}\" (\"{mes} de {año}\" beyond 12 months); otherwise \"{cuenta}\" or \"Para {mes año}\", then \" · {mensual} al mes\" (what is left ÷ months left, rounded up to $1.000). Every card has a ⋮ button (aria-label \"Opciones del presupuesto de {categoría}\" / \"Opciones de la meta {nombre}\", 44 pt target) opening a sheet with Editar / Borrar; Borrar acts at once with an 8 s Deshacer toast (P2), and Android back closes the sheet first (P6). The form screens confirm on return with a toast (\"Creaste tu presupuesto de {categoría}\", \"Creaste tu meta {nombre}\", \"Guardaste los cambios\"). Figures match 05-estadisticas (Diciembre 2026) and 06-perfil/cuentas-y-fuentes (Lulo Bank · Bolsillo Viaje $500.000). Not defined yet: taking money out of a goal kept by hand (the data model accepts a negative entry; the sheet only adds).",
+      "summary": "Budgets per category (one per expense category, per week or month) and savings goals. A budget's spent amount is that category's bar in Estadísticas for the current period, with the same rules (confirmed movements of followed accounts, refunds subtract, card purchases on the purchase date, no transfers between your accounts, loans or card payments), so both screens always agree; the caption under the list says so. STATUS RULE for the line under each budget, first match wins (pct = round(spent ÷ limit × 100); elapsed = share of the period gone by, today included; n = days left, today included, \"1 día\"/\"n días\"): (1) spent > limit → \"Te pasaste por {spent − limit}\" in warning colour with a triangle icon, bar full in warning (a warning, never an error); (2) the alert is on and pct ≥ its threshold (80 %) → \"Vas en el {pct} %: te quedan {limit − spent} para {n} días\" in ink with a warning-coloured bell icon (this is the mark Avisarme al 80 % promises); (3) pct > elapsed + 15 → \"Te quedan {limit − spent} para {n} días\" (muted); (4) otherwise \"Vas bien: {pct} % a {comienzo | mitad | final} de {mes | semana}\" (comienzo while elapsed ≤ 33 %, mitad ≤ 66 %, final after). Example on 15 dic: 48 % of December gone, 17 days left; Mercado 72 % > 63 → rule 3, Comida fuera 54 % → rule 4, Compras 82 % → rule 2. Goals: saved = the linked account's known balance (decision 0005) or, for a goal kept with \"Lo anoto yo en Luca\", the sum of what the user noted. GOAL SUBTITLE RULE, first match wins: balance unknown → \"{cuenta} · agrega su saldo para ver cuánto llevas\", the amount reads \"—\" and no bar is drawn (an empty bar would claim $0, P7); reached → \"Ya llegaste a tu meta\" (brand ink, check icon); target month over → \"Ya pasó {mes año}: te faltan {resto}\" (no blame; Editar meta moves the date); 28+ days of pace history and money came in while tracking → \"A este ritmo, la cumples en {mes}\" (\"{mes} de {año}\" beyond 12 months) when that month is the target month or earlier; when the pace lands after the target month the line says so and what makes the date: \"A este ritmo llegas en {mes}: para {meta mes} necesitas {mensual} al mes\" (late pace, audit AU4-14); otherwise \"{cuenta}\" or \"Para {mes año}\", then \" · {mensual} al mes\" (what is left ÷ months left, rounded up to $1.000). PACE (audit AU4-5/AU4-6, 2026-12-17): the pace is money saved while Luca tracks the goal ÷ the months tracked, never what you already had. An account goal counts from its balance when the goal was created (or when its account changed); if that balance was unknown then, from the first balance you gave after that, and only from that day. A goal kept by hand counts what you noted after the first day you noted something: that first day is what you already had. A saved amount below $0 (an account in overdraft) reads with its minus (−$50.000) and an empty bar, never as savings (AU4-13). Every card has a ⋮ button (aria-label \"Opciones del presupuesto de {categoría}\" / \"Opciones de la meta {nombre}\", 44 pt target) opening a sheet with Editar / Borrar; Borrar acts at once with an 8 s Deshacer toast (P2), and Android back closes the sheet first (P6). The form screens confirm on return with a toast (\"Creaste tu presupuesto de {categoría}\", \"Creaste tu meta {nombre}\", \"Guardaste los cambios\"). Figures match 05-estadisticas (Diciembre 2026) and 06-perfil/cuentas-y-fuentes (Lulo Bank · Bolsillo Viaje $500.000). Not defined yet: taking money out of a goal kept by hand (the data model accepts a negative entry; the sheet only adds).",
       "states": [
         {
           "id": "presupuestos",
@@ -4905,7 +5018,7 @@
         },
         {
           "id": "metas-casos",
-          "label": "Metas: sin saldo, cumplida y vencida",
+          "label": "Metas: sin saldo, cumplida, vencida y a un ritmo que no llega",
           "png": "06-perfil/presupuestos-y-metas/states/metas-casos.png"
         },
         {
@@ -5073,7 +5186,7 @@
       "id": "06-perfil/presupuestos-y-metas/nueva-meta",
       "parent": "06-perfil/presupuestos-y-metas",
       "title": "Nueva meta",
-      "summary": "Create or edit a savings goal: ¿Para qué ahorras? (up to 40 characters; error \"Escribe para qué ahorras\"), Ícono (12 choices in a 6 × 2 grid of 44 pt radio buttons with Spanish labels: Alcancía piggy-bank — the default —, Viaje plane, Emergencias umbrella, Casa house, Carro car, Estudio graduation-cap, Tecnología laptop, Regalo gift, Salud heart-pulse, Bebé baby, Mascota paw-print, Celebración party-popper; shown on the goal card), ¿Cuánto necesitas?, ¿Para cuándo? (this month up to 5 years ahead; editing keeps a past month choosable), ¿Dónde la guardas? (a followed money account or pocket, never a credit card — its known balance is the progress — or \"Lo anoto yo en Luca\": progress is what the user notes in Lo que has guardado). The sheet lists each account with \"Tienes {saldo}\" or \"Sin saldo todavía\". Insight: \"Necesitas ahorrar {mensual} al mes para llegar a tiempo.\" (what is left ÷ months left, rounded up to $1.000; \"este mes\" when the month is the current one) followed by \"Ya cuenta lo que tienes en {cuenta} ({saldo}).\" when the balance is known, \"Aún no sabemos el saldo de {cuenta}: cuando lo agregues, Luca lo descuenta.\" when it isn't, or \"Cada vez que guardes, toca la meta y anótalo.\" for Lo anoto yo; when the balance already covers the target: \"Ya tienes {saldo} en {cuenta}: llegaste a tu meta.\" Example (15 dic 2026): $3.000.000 for Junio 2027 = 6 months, $2.500.000 left after the $500.000 in Bolsillo Viaje ÷ 6 = $416.667 → $417.000. Opened from Editar meta the same form reads \"Editar meta\" with \"Guardar cambios\"; changing where the money is kept restarts the pace (A este ritmo) from that account's balance today. Leaving with changes (X or Android back) asks first.",
+      "summary": "Create or edit a savings goal: ¿Para qué ahorras? (up to 40 characters; error \"Escribe para qué ahorras\"), Ícono (12 choices in a 6 × 2 grid of 44 pt radio buttons with Spanish labels: Alcancía piggy-bank — the default —, Viaje plane, Emergencias umbrella, Casa house, Carro car, Estudio graduation-cap, Tecnología laptop, Regalo gift, Salud heart-pulse, Bebé baby, Mascota paw-print, Celebración party-popper; shown on the goal card), ¿Cuánto necesitas?, ¿Para cuándo? (this month up to 5 years ahead; editing keeps a past month choosable), ¿Dónde la guardas? (a followed money account or pocket, never a credit card — its known balance is the progress — or \"Lo anoto yo en Luca\": progress is what the user notes in Lo que has guardado). The sheet lists each account with \"Tienes {saldo}\" or \"Sin saldo todavía\". Insight: \"Necesitas ahorrar {mensual} al mes para llegar a tiempo.\" (what is left ÷ months left, rounded up to $1.000; \"este mes\" when the month is the current one) followed by \"Ya cuenta lo que tienes en {cuenta} ({saldo}).\" when the balance is known, \"Aún no sabemos el saldo de {cuenta}: cuando lo agregues, Luca lo descuenta.\" when it isn't, or \"Cada vez que guardes, toca la meta y anótalo.\" for Lo anoto yo (editing a goal kept by hand, what you already noted counts as saved, so the figure matches the Metas card: \"Ya cuenta lo que anotaste ({total}).\" before that line, audit AU4-12); when the balance already covers the target: \"Ya tienes {saldo} en {cuenta}: llegaste a tu meta.\" Example (15 dic 2026): $3.000.000 for Junio 2027 = 6 months, $2.500.000 left after the $500.000 in Bolsillo Viaje ÷ 6 = $416.667 → $417.000. Opened from Editar meta the same form reads \"Editar meta\" with \"Guardar cambios\"; changing where the money is kept restarts the pace (A este ritmo) from that account's balance today. Leaving with changes (X or Android back) asks first.",
       "states": [
         {
           "id": "default",
@@ -5224,7 +5337,7 @@
       "id": "06-perfil/privacidad-y-datos",
       "parent": "06-perfil",
       "title": "Privacidad y datos",
-      "summary": "The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion.",
+      "summary": "The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion. Where the data lives also covers a session closed on this phone (account mode revoked; audit AU5-1): the row reads \"En este celular y en tu copia cifrada\" / \"Se cerró tu sesión aquí: este celular ya no se respalda, pero tu copia sigue en tu cuenta de Luca.\" and opens Tu cuenta (sesion-cerrada); Borrar todos mis datos then says \"De este celular y de tu cuenta\". Switches use the ink-subtle off track (audit AU5-15).",
       "states": [
         {
           "id": "con-cuenta",
@@ -5246,7 +5359,7 @@
         {
           "label": "Permisos",
           "to": "system:android-settings",
-          "note": "App permission screen.",
+          "note": "App permission screen. The second line is read from Android each time the screen shows (and when the user comes back from settings; audit AU5-8): \"Usa: SMS de bancos, notificaciones de tus bancos y micrófono · Avisos de Luca activados\", listing only what is granted (none: \"Sin acceso a SMS, notificaciones ni micrófono\").",
           "type": "system"
         },
         {
@@ -5278,7 +5391,7 @@
         {
           "label": "Reportes de fallos",
           "to": "self",
-          "note": "Switch, on by default (decision 0007): crash reports to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data).",
+          "note": "Switch, on by default (decision 0007): crash reports to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data). Turning it off stops the crash reporter at once (JS and native), not at the next start; native Android crash/ANR handlers are off because they would bypass the on-phone scrubber (audit AU5-7, decision 0007 addendum 2026-12-17).",
           "type": "self"
         },
         {
@@ -5297,7 +5410,7 @@
       "id": "06-perfil/privacidad-y-datos/borrar-datos",
       "parent": "06-perfil/privacidad-y-datos",
       "title": "Borrar todos mis datos",
-      "summary": "Full deletion (this phone, backup and account; reached from Privacidad y datos or Eliminar mi cuenta → Todo) with the complete list of what is deleted (decision 0010 item 18: movements with their alert text, accounts, learned rules, budgets and goals, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions revoked, backup and account), a note that crash reports already sent stay at Sentry until its retention period deletes them, an export reminder, an acknowledgement and a final confirmation. Without a Luca account (states sin-cuenta, borrado-sin-cuenta) everything lives only on this phone, so the list has no backup/account row and the done state says how to remove the SMS and notification permissions. With an account, Borrar todo first deletes the Luca account and its backup on the server (DELETE /v1/account) and only then wipes this phone; if the server call fails nothing is deleted and error explains it (Intentar otra vez repeats both steps).",
+      "summary": "Full deletion (this phone, backup and account; reached from Privacidad y datos or Eliminar mi cuenta → Todo) with the complete list of what is deleted (decision 0010 item 18: movements with their alert text, accounts, learned rules, budgets and goals, saved document number, AI key, downloaded AI model, AI consents, mailbox permissions revoked, backup and account), a note that crash reports already sent stay at Sentry until its retention period deletes them, an export reminder, an acknowledgement and a final confirmation. Without a Luca account (states sin-cuenta, borrado-sin-cuenta) everything lives only on this phone, so the list has no backup/account row and the done state says how to remove the SMS and notification permissions. With an account, Borrar todo first deletes the Luca account and its backup on the server (DELETE /v1/account) and only then wipes this phone; if the server call fails nothing is deleted and error explains it (Intentar otra vez repeats both steps). Session closed on this phone (sesion-cerrada; audit AU5-1, decision 0014 addendum 2026-12-17): the account and its encrypted backup still exist on the server, so the screen never says there is no cloud copy: a warning names the account, the list keeps the backup row, and Entrar y borrar todo signs in again with the same Google/Microsoft account only to delete the account and backup, then wipes the phone (another account is refused and nothing is deleted; an account already deleted elsewhere just continues). Borrar solo este celular wipes only the phone; borrado-solo-celular says the copy is still in the account and how to delete it later. Every wipe also removes the account secrets left on the phone (session, device id, backup key), the copy Compartir left in Luca's cache, unregisters the periodic background check, and from then until Luca is set up again the SMS/notification readers keep nothing (audit AU5-2, AU5-3).",
       "states": [
         {
           "id": "confirmar",
@@ -5323,6 +5436,16 @@
           "id": "borrado-sin-cuenta",
           "label": "Borrado, sin cuenta",
           "png": "06-perfil/privacidad-y-datos/borrar-datos/states/borrado-sin-cuenta.png"
+        },
+        {
+          "id": "sesion-cerrada",
+          "label": "Confirmar, sesión cerrada",
+          "png": "06-perfil/privacidad-y-datos/borrar-datos/states/sesion-cerrada.png"
+        },
+        {
+          "id": "borrado-solo-celular",
+          "label": "Borrado solo este celular",
+          "png": "06-perfil/privacidad-y-datos/borrar-datos/states/borrado-solo-celular.png"
         }
       ],
       "ctas": [
@@ -5365,6 +5488,18 @@
           "to": "system:android-settings",
           "note": "State borrado-sin-cuenta: Android doesn't let an app drop its own SMS and notification-access permissions, so the user removes them in settings (or uninstalls).",
           "type": "system"
+        },
+        {
+          "label": "Entrar y borrar todo",
+          "to": "self",
+          "note": "State sesion-cerrada (audit AU5-1): opens the Google/Microsoft account picker; with the account this phone's backup belongs to, deletes the account and backup on the server (DELETE /v1/account), then wipes the phone → borrado. Another account: error \"Esa no es la cuenta de tu copia.\" / \"Entra con {correo}. No borramos nada.\"; closing the picker changes nothing; no internet → error (nothing deleted).",
+          "type": "self"
+        },
+        {
+          "label": "Borrar solo este celular",
+          "to": "self",
+          "note": "State sesion-cerrada: wipes only this phone (like sin-cuenta) and shows borrado-solo-celular; the encrypted copy stays in the Luca account. Disabled until the checkbox is ticked.",
+          "type": "self"
         }
       ],
       "children": []
@@ -5373,7 +5508,7 @@
       "id": "06-perfil/privacidad-y-datos/exportar-datos",
       "parent": "06-perfil/privacidad-y-datos",
       "title": "Descargar mis datos",
-      "summary": "Data portability (Ley 1581; privacy policy: Perfil > Privacidad y datos > Descargar mis datos). Two formats: Hoja de cálculo (.csv, movements only: Fecha, Tipo, Monto, Cuenta, Hacia, Categoría, Descripción, Nota, Origen, Estado) or Copia completa (.json: movements, accounts and cards with balances, categories, learned rules, loans, budgets and goals). Periodo (Todo el historial / Este año / Este mes) filters movements only. Never included: secrets (document number, AI key) and raw alert text. preparando while the file is built; listo offers Guardar archivo, which opens Android's folder picker (Storage Access Framework) and writes the file there (web: the browser download); next to it, Compartir (owner 2026-12-16, audit D-B-62) opens the phone's share sheet with the file (correo, Drive, WhatsApp…); it only appears when the build has the share module (expo-sharing; on web, when the browser can share files), and then the helper reads \"Guárdalo en una carpeta de tu celular o compártelo con otra app, como tu correo.\" (without it: \"Elige una carpeta de tu celular para guardarlo. Ahí puedes abrirlo o enviarlo.\"). error when the file can't be written (audit D-B-62).",
+      "summary": "Data portability (Ley 1581; privacy policy: Perfil > Privacidad y datos > Descargar mis datos). Two formats: Hoja de cálculo (.csv, movements only: Fecha, Tipo, Monto, Cuenta, Hacia, Categoría, Descripción, Nota, Origen, Estado) or Copia completa (.json: movements, accounts and cards with balances, categories, learned rules — category rules and payment routes —, per-sender switches, Movimientos que quitaste (apart from the movements), loans, budgets and goals; audit AU5-5). Periodo (Todo el historial / Este año / Este mes) filters movements only. Never included: secrets (document number, AI key) and raw alert text. preparando while the file is built; listo offers Guardar archivo, which opens Android's folder picker (Storage Access Framework) and writes the file there (web: the browser download); next to it, Compartir (owner 2026-12-16, audit D-B-62) opens the phone's share sheet with the file (correo, Drive, WhatsApp…); it only appears when the build has the share module (expo-sharing; on web, when the browser can share files), and then the helper reads \"Guárdalo en una carpeta de tu celular o compártelo con otra app, como tu correo.\" (without it: \"Elige una carpeta de tu celular para guardarlo. Ahí puedes abrirlo o enviarlo.\"). error when the file can't be written (audit D-B-62). CSV details (audit AU5-4, AU5-17): amounts with centavos use a decimal comma (\"1234,50\"), matching the ; separator of Spanish-language spreadsheets, and any text cell that starts like a formula (= + - @, tab) gets a leading apostrophe so Excel/Sheets show it as text instead of running it.",
       "states": [
         {
           "id": "default",
@@ -5412,7 +5547,7 @@
         {
           "label": "Compartir",
           "to": "system:share-sheet",
-          "note": "From listo (audit D-B-62, owner 2026-12-16). Writes a temporary copy in Luca's cache (replaced by the next export) and opens the share sheet with it; closing the sheet stays on listo with no toast (Android doesn't say whether it was sent). Hidden, not disabled, when the share module is missing. A failure to share shows the toast \"No pudimos compartir el archivo. Inténtalo de nuevo o guárdalo.\" and stays on listo.",
+          "note": "From listo (audit D-B-62, owner 2026-12-16). Writes a temporary copy in Luca's cache and opens the share sheet with it; the copy is deleted as soon as the sheet returns, and by Borrar todos mis datos (audit AU5-2); closing the sheet stays on listo with no toast (Android doesn't say whether it was sent). Hidden, not disabled, when the share module is missing. A failure to share shows the toast \"No pudimos compartir el archivo. Inténtalo de nuevo o guárdalo.\" and stays on listo.",
           "type": "system"
         },
         {

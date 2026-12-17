@@ -1,6 +1,6 @@
 {
   "title": "Revisión de lo que entendió",
-  "summary": "What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line \"Entendido por: Lector de Luca\" / \"Entendido por: {proveedor}\". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note \"No pudimos usar {proveedor}; revisa lo que entendí\" (proveedor-fallo). Until the user answers any question, the note offers \"Intentar de nuevo con {proveedor}\" (audit D-B-63, owner 2026-12-16): it sends the same text to the provider again (busy while it runs); success replaces the drafts with the provider's, another failure keeps them and the note. After the first answer the link goes away, so nothing the user answered is thrown away. A draft dated before its account's last confirmed balance shows the same info note as Agregar (decision 0015 §4, audit BAL-8): \"Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio.\"",
+  "summary": "What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line \"Entendido por: Lector de Luca\" / \"Entendido por: {proveedor}\". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note \"No pudimos usar {proveedor}; revisa lo que entendí\" (proveedor-fallo). Until the user answers any question, the note offers \"Intentar de nuevo con {proveedor}\" (audit D-B-63, owner 2026-12-16): it sends the same text to the provider again (busy while it runs); success replaces the drafts with the provider's, another failure keeps them and the note. After the first answer the link goes away, so nothing the user answered is thrown away. A draft dated before its account's last confirmed balance shows the same info note as Agregar (decision 0015 §4, audit BAL-8): \"Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio.\" Before saving, each card gets the same notes as Agregar movimiento (decision 0015 addendum 2026-12-17, audit AU3-15), full width under its fields (never inside the field grid): an account without a balance (\"{Cuenta} todavía no tiene saldo.\" + Agregar saldo de {Cuenta}), a savings/cash balance that would go below $0 counting the cards above it on the same account (\"Con esto, {Cuenta} quedaría en −$X.\" + Corregir saldo de {Cuenta}), and a transfer into an account without a balance (state sin-saldo). Saving is never blocked by them. Dates (audit AU3-12/13/14): the reader reads \"el 31\", \"el día 5\" (this month, or the last one when that day hasn't come), \"hace un mes\", \"este jueves\" (today on a Thursday); when the words don't settle one past day — an impossible date (31/02), \"el mes pasado\", \"el jueves\" said on a Thursday, a date without a year that would be about a year back (\"el 20 de diciembre\" said on 17 dic), or any date after today — Fecha shows Falta and the card asks \"¿Qué día fue?\" with chips (Hoy, Jueves 10 dic, 20 dic 2025…) and Otra fecha (DatePicker); for a date after today the prompt is \"Esa fecha todavía no llega. ¿Qué día fue?\" (state fecha-dudosa). Movements told by voice are saved as voice (Movimientos shows \"por voz\").",
   "states": [
     {
       "id": "con-pregunta",
@@ -33,13 +33,21 @@
     {
       "id": "quitado",
       "label": "Quitaste uno"
+    },
+    {
+      "id": "sin-saldo",
+      "label": "Cuenta sin saldo y saldo bajo $0"
+    },
+    {
+      "id": "fecha-dudosa",
+      "label": "¿Qué día fue?"
     }
   ],
   "ctas": [
     {
       "label": "Guardar N movimientos",
       "to": "self",
-      "note": "Shows guardado; Deshacer available for 8 s (decision 0010)."
+      "note": "Shows guardado; Deshacer available for 8 s (decision 0010). When a saved movement is on an account without a balance, the guardado line adds \"{Cuenta} sin saldo: tu Saldo total no cambia\" (as Agregar's toast)."
     },
     {
       "label": "Tocar un dato",
@@ -84,6 +92,16 @@
       "label": "Intentar de nuevo con {proveedor}",
       "to": "self",
       "note": "proveedor-fallo only, and only while no question has been answered (owner 2026-12-16, audit D-B-63). Re-sends the original text to the chosen provider: the link reads \"Intentando con {proveedor}…\" while it runs; success shows the provider's drafts (con-pregunta or listo-para-guardar), a new failure keeps the reader's drafts and the note. Hidden after the first answer or edit."
+    },
+    {
+      "label": "Agregar saldo de {Cuenta}",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
+      "note": "sin-saldo: Tus saldos for that account (Corregir saldo de {Cuenta} the same). The drafts are kept."
+    },
+    {
+      "label": "Otra fecha",
+      "to": "self",
+      "note": "fecha-dudosa: opens the DatePicker (nothing after today); picking a day answers the question. A date chip answers it at once."
     }
   ],
   "render": {

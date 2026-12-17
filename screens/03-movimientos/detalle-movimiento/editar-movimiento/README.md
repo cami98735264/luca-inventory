@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Movimientos](../../) › [Detalle de movimiento](../) › **Editar movimiento**
 
-> Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here.
+> Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here. Audit 2026-12-17: the Categoría chips are the user's visible categories of the type, with their current names and custom ones (as Agregar and Cuéntale), plus the movement's own category when it is hidden (AU3-1). An amount with centavos (e.g. $25.000,50) is kept as it is unless the user edits the amount, so opening and leaving never counts as a change (AU3-9). Changing a card purchase to Ingreso clears the account (income never lands on a card): Guardar stays disabled with "Elige una cuenta" (AU3-10).
 
 - **Screen id:** `03-movimientos/detalle-movimiento/editar-movimiento`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)

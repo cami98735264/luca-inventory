@@ -20,7 +20,7 @@ Entry point: the coral **voice button** in the centre of the tab bar, available 
 - Top: close (X), and the active engine as a small label ("Lector de Luca · sin IA" while typing with no AI; "IA en tu celular" once a voice engine exists), tappable to change it.
 - Centre: live transcript in large white text (`headline-md`); words still being recognised are shown in `on-brand-deep-muted`.
 - A calm level meter (bars) shows Luca is listening. Respect reduced motion: static bars when it's on.
-- Bottom: the coral voice button becomes a **stop** button labelled **"Terminar"**. It's the only way to finish: it ends listening and opens the review, discarding nothing. To its left, "Escribir" switches to the keyboard. (An earlier version also had a "Listo" button; the [expert review](../research/expert-review-round-1.md) removed it as ambiguous.)
+- Bottom: the coral voice button becomes a **stop** button labelled **"Terminar"**. It ends listening at once and opens the review, discarding nothing. Listening also ends on its own after a pause in the words (2.5 s after a complete-sounding sentence, 5 s after an unfinished one; `04-cuentale#terminando-solo` says so first) — see [decision 0011, addendum *Listening ends on its own*](../decisions/0011-luca-reader-without-ai.md). To its left, "Escribir" switches to the keyboard. (An earlier version also had a "Listo" button; the [expert review](../research/expert-review-round-1.md) removed it as ambiguous.)
 - Hint text before the user speaks: _"Cuéntame qué movimientos hiciste. Ej.: Pagué 25 mil de almuerzo con Nequi"_.
 
 ### A2. Review drafts (`cuentale-revision.png`)

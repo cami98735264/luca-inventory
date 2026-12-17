@@ -1,6 +1,6 @@
 {
   "title": "Tarjeta de crédito",
-  "summary": "One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans (decision 0012: Debes hoy is the whole debt, like the statement's saldo total, with a line for the cuotas not billed yet; Tu próximo pago adds one-cuota purchases since the last cut-off and this cut's cuotas, sin intereses, only with a cut-off day; Compras a cuotas lists each plan with its cuota number and Te falta), and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show \"—\" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png). Card dates (audit PH-4, 2026-12-16): Nu, RappiCard and AV Villas statements fill *Próximo corte* and *Fecha límite de pago* (their sub reads \"Día {n} · del extracto del {fecha}\", state extracto-cuotas), so card reminders work without typing them; days the user types read \"lo escribiste tú\" and a later statement never replaces them; changing only the cupo keeps the statement's days.",
+  "summary": "One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans (decision 0012: Debes hoy is the whole debt, like the statement's saldo total, with a line for the cuotas not billed yet; Tu próximo pago adds one-cuota purchases since the last cut-off and this cut's cuotas, sin intereses, only with a cut-off day; Compras a cuotas lists each plan with its cuota number and Te falta), and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show \"—\" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png). Card dates (audit PH-4, 2026-12-16): Nu, RappiCard and AV Villas statements fill *Próximo corte* and *Fecha límite de pago* (their sub reads \"Día {n} · del extracto del {fecha}\", state extracto-cuotas), so card reminders work without typing them; days the user types read \"lo escribiste tú\" and a later statement never replaces them; changing only the cupo keeps the statement's days. A negative debt (paid beyond what was owed) reads \"Saldo a favor\" with the amount in the income colour and \"Pagaste más de lo que debías: tu banco te lo descuenta de las próximas compras.\" (audit AU2-2, decision 0003 addendum 2026-12-17).",
   "states": [
     {
       "id": "default",
@@ -40,7 +40,7 @@
     {
       "label": "Guardar pago",
       "to": "self",
-      "note": "Saves a card payment (transfer) and returns to default with the toast \"Pago registrado · Deshacer\". Desde is chips of the followed savings and wallet accounts (the last one used preselected), with a line under them: \"{monto} salen de {cuenta} y bajan lo que debes.\" With no such account: \"Todavía no vemos ninguna cuenta tuya de ahorros o billetera. Conecta la cuenta desde la que pagas.\" Disabled with its reason: \"Escribe el monto\" / \"Elige desde qué cuenta pagaste\". Fecha (audit D-A-26): \"Hoy\" by default; it opens the same DatePicker sheet as Registrar abono (detalle-prestamo#elegir-fecha: chips Hoy / Ayer, month grid, no day after today) because a payment Luca missed is usually in the past; the payment is dated that day. Desde also offers \"Otra cuenta que Luca no sigue\" (same meaning as Por revisar's Otra): the debt goes down and no tracked account loses money; the helper then reads \"{monto} bajan lo que debes. No sale de ninguna de tus cuentas en Luca.\""
+      "note": "Saves a card payment (transfer) and returns to default with the toast \"Pago registrado · Deshacer\". Desde is chips of the followed savings and wallet accounts (the last one used preselected), with a line under them: \"{monto} salen de {cuenta} y bajan lo que debes.\" With no such account: \"Todavía no vemos ninguna cuenta tuya de ahorros o billetera. Conecta la cuenta desde la que pagas.\" Disabled with its reason: \"Escribe el monto\" / \"Elige desde qué cuenta pagaste\". Fecha (audit D-A-26): \"Hoy\" by default; it opens the same DatePicker sheet as Registrar abono (detalle-prestamo#elegir-fecha: chips Hoy / Ayer, month grid, no day after today) because a payment Luca missed is usually in the past; the payment is dated that day. Desde also offers \"Otra cuenta que Luca no sigue\" (same meaning as Por revisar's Otra): the debt goes down and no tracked account loses money; the helper then reads \"{monto} bajan lo que debes. No sale de ninguna de tus cuentas en Luca.\" With a Fecha before the card's last confirmed debt (typed, statement or certificate; decision 0015 §4, like agregar-movimiento#antes-del-saldo) the sheet shows the info note \"Lo que debes en {tarjeta} ya incluye ese día: lo tomamos de {lo que dijiste el 15 abr | el extracto del 30 nov}. Este pago no cambia lo que debes hoy, pero queda en tus movimientos.\" and the toast reads \"Pago registrado. Lo que debes no cambia: ya estaba en {…} · Deshacer\" (audit AU2-9)."
     },
     {
       "label": "Último pago",
@@ -54,7 +54,7 @@
     {
       "label": "Ver las 18 compras",
       "to": "03-movimientos",
-      "note": "Filtered to this card since the last cut-off."
+      "note": "Filtered to this card since the last cut-off. Opens Movimientos with chips Desde el último corte · Gastos, so the list has exactly the purchases the link counts, not every movement of the card (audit AU2-14)."
     },
     {
       "label": "Cambiar fechas o cupo",
@@ -79,7 +79,7 @@
     {
       "label": "Agrega lo que debes",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
-      "note": "Tus saldos, to type what the card owes today (decision 0005)."
+      "note": "Tus saldos, to type what the card owes today (decision 0005). Opens Tus saldos on this card only (saldos#una-cuenta), audit AU2-15. When the card's only statement is older than what Luca read (decision 0015 §5) the line under \"—\" reads \"Tu último extracto es del {fecha}, muy viejo para saber lo que debes hoy.\" with the link \"Dinos cuánto debes hoy\" (same target), never a \"Del extracto del …\" provenance for a dash (audit AU2-7)."
     },
     {
       "label": "Guardar",
@@ -89,7 +89,7 @@
     {
       "label": "Ver las 7 compras",
       "to": "03-movimientos",
-      "note": "From sin-datos: filtered to this card, this calendar month (no cut-off day yet)."
+      "note": "From sin-datos: filtered to this card, this calendar month (no cut-off day yet). Chips Este mes · Gastos (audit AU2-14)."
     },
     {
       "label": "Organizar esta tarjeta",

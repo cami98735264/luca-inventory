@@ -37,7 +37,7 @@
     {
       "label": "Camila",
       "to": "02-inicio/prestamos/detalle-prestamo",
-      "note": "A closed loan opens its detail read-only (states pagado / pasado-a-gasto). Cerrados lists them newest first, with a Pagado or A gasto tag; they don't add to Te deben or Debes, nor to Inicio's Préstamos line."
+      "note": "A closed loan opens its detail read-only (states pagado / pasado-a-gasto / deuda-perdonada). Cerrados lists them newest first, with a Pagado, A gasto (a Presté loan passed to spending) or A ingreso (a debt or fiado you no longer have to pay, L-6: its rest became an Ingreso · Otros ingresos; audit AU4-10) tag; they don't add to Te deben or Debes, nor to Inicio's Préstamos line."
     },
     {
       "label": "Agregar préstamo",

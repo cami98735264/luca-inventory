@@ -1,6 +1,6 @@
 {
   "title": "Detalle de fuente",
-  "summary": "One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15). Buscar movimientos nuevos (was Sincronizar ahora) opens the scan range, like Cuentas y fuentes: the scan screen shows progress and the result (audit D-B-44). desconectada: the mailbox lost its permission or was disconnected; Reconectar opens the provider's consent again. sms / notificaciones (audit D-B-41): Android sources; what Luca reads (SMS recognised by the bank's name, never people, promotions or verification codes; notifications only from the listed bank apps), this month's counts, and Dejar de leer behind the same confirmation sheet as Cuentas y fuentes (Dejar de leer / Abrir ajustes / Cancelar).",
+  "summary": "One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15). Buscar movimientos nuevos (was Sincronizar ahora) opens the scan range, like Cuentas y fuentes: the scan screen shows progress and the result (audit D-B-44). desconectada: the mailbox lost its permission or was disconnected; Reconectar opens the provider's consent again. sms / notificaciones (audit D-B-41): Android sources; what Luca reads (SMS recognised by the bank's name, never people, promotions or verification codes; notifications only from the listed bank apps), this month's counts, and Dejar de leer behind the same confirmation sheet as Cuentas y fuentes (Dejar de leer / Abrir ajustes / Cancelar). sin-leer (audit AU1-8): a mailbox connected but never read (older versions; connecting now starts reading from that moment): info alert and Buscar movimientos nuevos as the main button. demasiados (audit AU1-4): the background check found more new mail since its last read than it takes in one run (200 bank emails; Outlook: 5.000 messages listed); it keeps its place and asks for a scan instead of failing silently forever. Cleared by the next good read. sin-permiso (audit AU1-11): the SMS permission (or, for Notificaciones, notification access: \"Luca no tiene acceso a tus notificaciones.\") was removed in the phone's settings; checked every time the screen is shown and when Luca comes back to the foreground. Conectar fuentes then shows Conectar instead of Conectado.",
   "states": [
     {
       "id": "default",
@@ -19,8 +19,20 @@
       "label": "Gmail desconectado"
     },
     {
+      "id": "sin-leer",
+      "label": "Aún sin leer"
+    },
+    {
+      "id": "demasiados",
+      "label": "Demasiados correos"
+    },
+    {
       "id": "sms",
       "label": "SMS"
+    },
+    {
+      "id": "sin-permiso",
+      "label": "SMS sin permiso"
     },
     {
       "id": "notificaciones",
@@ -93,6 +105,11 @@
       "label": "Dejar de leer SMS",
       "to": "self",
       "note": "States sms / notificaciones: confirmation sheet ¿Dejar de leer tus SMS? with Dejar de leer (saved movements stay), Abrir ajustes and Cancelar; then back to Cuentas y fuentes."
+    },
+    {
+      "label": "Activar permiso",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
+      "note": "State sin-permiso: opens the permission disclosure again (permiso-notificaciones for Notificaciones); granted → back here, Activo."
     }
   ],
   "render": {

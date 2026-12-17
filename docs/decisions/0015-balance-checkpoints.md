@@ -76,4 +76,18 @@ Built in luca-app (2026-12-16). Opened on the emulator over existing data (migra
 - `@luca/app`: `noteReadingSince` (`scan.reading_since`, called when a scan starts), statements in the scan keep older checkpoints, `balance_check` in `SYNC_TABLES`.
 - App: `revisar.tsx` (*Guardar solo mis cuentas*, Tus saldos after every scan with accounts), `saldos.tsx` (`extracto-viejo`), `cuenta/[id].tsx` (*Cómo llegamos a este saldo*), `agregar.tsx` (`antes-del-saldo`).
 - Tests: `packages/db/test/balance-checkpoints.test.ts` (19 cases on the owner's real alerts and statements: each observation, each gap, any-date balances, cards, cache, merge, sync, re-reading a statement, the migration backfill). Web export checked with headless Chrome (Corregir saldo → Cómo llegamos; Agregar with an earlier date shows the note).
-- Not built: Cuéntale a Luca doesn't show the `antes-del-saldo` note yet (its drafts with an earlier date count the same way); a chart of the balance over time (the data exists: `balanceAt`).
+- Cuéntale a Luca shows the `antes-del-saldo` note on each card (TellReview) and, since 2026-12-17, the sin-saldo / below-$0 notes too (addendum below).
+- Not built: a chart of the balance over time (the data exists: `balanceAt`).
+
+## Addendum (2026-12-17, full audit): the same notes everywhere a movement is saved
+**Status:** Recorded 2026-12-17; owner review pending.
+- **Cuéntale a Luca (AU3-15):** each review card shows Agregar's notes, full width under its fields: *"{Cuenta} todavía no tiene saldo."* + *Agregar saldo de {Cuenta}*; *"Con esto, {Cuenta} quedaría en −$X."* + *Corregir saldo de {Cuenta}* (counting the cards above it on the same account). The *guardado* line adds *"{Cuenta} sin saldo: tu Saldo total no cambia"*. Design `04-cuentale/revision#sin-saldo`.
+- **Transfer into an account without a balance (AU3-16):** from a counted account it lowers Saldo total while nothing is added, so Agregar (and Cuéntale) warn: *"{Destino} todavía no tiene saldo."* + *"Lo que sale de {Cuenta} se descuenta de tu Saldo total, pero lo que llega a {Destino} no se suma hasta que nos digas cuánto tienes ahí."* + *Agregar saldo de {Destino}*.
+- One rule set for every entry point: `@luca/db` `balance-notes.ts` (`balanceNotes`), used by Agregar and Cuéntale's review.
+
+## Addendum (2026-12-17, full audit): copy that matches what the total did (AU2-5, AU2-7, AU2-9, AU2-13)
+- **Status:** Recorded 2026-12-17; owner review pending.
+- **Sin-saldo tip after a transfer (AU2-5).** A transfer between an account with a balance and one without does move Saldo total; the tip says which way: *Pasaste {monto} de {con saldo} a {sin saldo}: tu Saldo total bajó porque todavía no sabemos cuánto tienes en {sin saldo}* (subió the other way). Only movements that really can't move the total keep *pero tu Saldo total no cambió*.
+- **Registrar pago before a checkpoint (AU2-9).** Tarjeta's Registrar pago shows the §4 note when its Fecha is before the card's last confirmed debt (*Lo que debes en {tarjeta} ya incluye ese día…*), and the toast says the debt doesn't change.
+- **Stale card statement (AU2-7).** Tarjeta treats it like Detalle de cuenta: *Tu último extracto es del {fecha}, muy viejo para saber lo que debes hoy* with *Dinos cuánto debes hoy*, never a provenance line for "—". Tus saldos shows only the extracto-viejo line for it (AU2-11).
+- **Cómo sumamos with Saldo total "—" (AU2-13).** When only Efectivo is known the sheet says no total is shown yet and that Efectivo is added once a bank account has a balance.
