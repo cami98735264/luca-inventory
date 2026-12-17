@@ -42,7 +42,7 @@
 | Abrir ajustes | `system:android-settings` | ⚙ system | From sin-permiso-microfono. |
 | Escribir en vez de hablar | Changes state on this same screen | ↻ state | Switches to escribiendo. |
 | Escríbelo ahora | Changes state on this same screen | ↻ state | From sin-conexion (audit D-B-17, owner 2026-12-16): cloud voice with no internet keeps no audio and queues nothing; this switches to escribiendo with an empty box (nothing from the recording is kept) and the mic off; the reader works offline. |
-| Cerrar | Back to the previous screen | ← back | Closes at once when the box is empty. With text typed (or a transcript), X or Android back shows descartar-texto: "¿Descartar lo que me contaste?" Descartar (red) / Seguir escribiendo (audit D-B-18). |
+| Cerrar | Back to the previous screen | ← back | Closes at once when the box is empty. With text in the box (typed, or a transcript moved there), X or Android back shows descartar-texto: "¿Descartar lo que me contaste?" Descartar (red) / Seguir escribiendo (audit D-B-18). From no-entendi-voz (a transcript shown only as "Escuché …") it closes at once: nothing was typed, and Escribirlo is the way to keep it (owner's phone 2026-12-17: X there did nothing). |
 | Ahora no | Back to the previous screen | ← back | From sin-conexion: closes Cuéntale; nothing was recorded or saved, so there is nothing pending anywhere. |
 
 ## Child screens

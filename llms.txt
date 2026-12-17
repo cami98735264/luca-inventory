@@ -21,7 +21,7 @@ Agent instructions, the source-of-truth hierarchy and commands are in AGENTS.md.
 - [Colour schemes](docs/design/color-schemes.md): 5 user-selectable schemes (Bosque default, Café, Caribe, Orquídea, Páramo), which 10 tokens they may override, what never changes, settings UX, how to add one
 - [themes.yaml](themes.yaml): SOURCE of colour-scheme override values
 - [UX principles](docs/design/ux-principles.md): P1–P12, the rules every screen is checked against (control over what Luca creates, undo/confirm, a way into every number, full states, predictable back, honest data, consistency, accessibility, forms, privacy controls, overridable automation)
-- [Full audit 2026-12-17](docs/audits/2026-12-17-full-audit.md): 117 findings across the whole app (UX P1–P12, inner logic and edge cases, app vs design; AU6 loading, AU7 motion), with severity, fix, status and which checks need a real phone;
+- [Full audit 2026-12-17](docs/audits/2026-12-17-full-audit.md): 118 findings across the whole app (UX P1–P12, inner logic and edge cases, app vs design; AU6 loading, AU7 motion), with severity, fix, status and which checks need a real phone;
 - [UX audit 2026-12-15](docs/audits/2026-12-15-ux-audit.md): 171 findings across design and app (plus 54 gaps found while building), each with principle, severity, proposed fix and status; summary counts recomputed from the Status column; the 18 owner decisions are settled in decision 0010
 - [Data visualization](docs/design/data-visualization.md): chart types per question, colour-blind-safe chart palette, formatting, accessibility
 - [Voice capture and AI setup](docs/design/voice-and-ai-setup.md): screen-by-screen UX flows for "Cuéntale a Luca" and the AI setup wizard, states and errors

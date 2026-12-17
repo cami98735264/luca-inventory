@@ -1,6 +1,6 @@
 # Full audit — 2026-12-17
 
-> Whole-app audit (every section, screen and flow) against the [UX principles](../design/ux-principles.md) P1–P12, the inner logic (calculations, data handling, edge cases, error states) and the design docs/decisions. 117 findings with IDs (AU6 added after the audit with decision 0016, AU7 with decision 0017), severity, fix and status. Generated from the audit data by a script; update statuses there, not by hand.
+> Whole-app audit (every section, screen and flow) against the [UX principles](../design/ux-principles.md) P1–P12, the inner logic (calculations, data handling, edge cases, error states) and the design docs/decisions. 118 findings with IDs (AU6 added after the audit with decision 0016, AU7 with decision 0017), severity, fix and status. Generated from the audit data by a script; update statuses there, not by hand.
 
 ## Why
 The owner asked for a full audit of the whole app, not only Cuéntale (2026-12-17), together with the voice fixes recorded in [decision 0011](../decisions/0011-luca-reader-without-ai.md) (addendum *Listening ends on its own*).
@@ -14,13 +14,13 @@ The owner asked for a full audit of the whole app, not only Cuéntale (2026-12-1
 
 | Status | High | Medium | Low | Total |
 | --- | --- | --- | --- | --- |
-| Fixed (app) | 10 | 45 | 49 | 104 |
+| Fixed (app) | 10 | 46 | 49 | 105 |
 | Owner decision | 0 | 0 | 3 | 3 |
 | Fixed (design) | 0 | 1 | 3 | 4 |
 | Partly fixed (app) | 0 | 1 | 3 | 4 |
 | Designed, app to build | 0 | 0 | 1 | 1 |
 | Open | 0 | 0 | 1 | 1 |
-| **All** | 10 | 47 | 60 | 117 |
+| **All** | 10 | 48 | 60 | 118 |
 
 ## Checked on the Android emulator (2026-12-17)
 AU1-1, AU1-6, AU1-11, AU1-12, AU1-17, AU2-2, AU2-15, AU3-1, AU3-7, AU3-11, AU3-12, AU3-13, AU3-15, AU4-1, AU4-11, AU4-17, AU5-8, AU5-15, AU5-18 — opened on emulator-5554 over existing test data (migrations ran, no crash). The walk also found and fixed two new bugs: Cuéntale started Android's recognizer twice on every open (the abort's own *end* event restarted it), and the abono date limit read "Hasta el hoy". The rest are covered by unit tests; rows marked *Phone check* need the owner's phone (real voice, real bank alerts), and AU1-8/9/13/14, AU5-1, AU5-7, AU5-9/10 need a Google account, a local Worker, a Sentry DSN or the on-phone model on the emulator.
@@ -106,6 +106,7 @@ AU1-1, AU1-6, AU1-11, AU1-12, AU1-17, AU2-2, AU2-15, AU3-1, AU3-7, AU3-11, AU3-1
 | AU3-22 | packages/db/src/repo.ts:588-593 renameCategory | P10 | low | Renaming a category doesn't check uniqueness (addCategory does), so 'Comida fuera' can be renamed to 'Mercado' and every picker shows two 'Mercado'. Rename also has no Deshacer. | renameCategory refuses a name already used in the same type (case-insensitive, excluding itself); Guardar shows 'Guardamos X · Deshacer' restoring old name/icon. | Fixed (app) |  |
 | AU3-23 | apps/mobile/src/app/agregar.tsx:146 | P9 | low | Agregar's Categoría / Cuenta / Hacia fields set accessibilityLabel to the field label only, which overrides the visible value, so TalkBack reads 'Categoría, botón' without the chosen 'Mercado' or 'Nequi' (and no expanded state). | Agregar Field: accessibilityLabel '{label}: {value}', accessibilityState/aria-expanded. | Fixed (app) |  |
 | AU3-24 | design screens/06-perfil/cuentas-y-fuentes/movimientos-quitados/screen.json (Deshacer note | P8 | low | Design says Deshacer after Recuperar lasts 6 s; the app (and the owner's standing 8 s rule for every toast) uses 8 s. Design copy is stale. | movimientos-quitados Deshacer note 6 s → 8 s. | Fixed (design) |  |
+| AU3-25 | apps/mobile/src/app/cuentale.tsx (Cerrar on no-entendi-voz) | P6,P8 | medium | Found on the owner's phone 2026-12-17: on the voice "No te entendí bien" screen with a transcript ("Escuché …"), X did nothing. Cerrar set the descartar-texto confirm, but that screen never draws the sheet; with the new back guard (007a324) Android back was stuck the same way. | Design: from no-entendi-voz Cerrar closes at once (nothing was typed; Escribirlo keeps the transcript). App: `cuentaleLeaveGuard()` asks only for text in the box or drafts in Revisión, with tests. | Fixed (app) | Phone: X and back on a misheard sentence |
 
 ## AU4 — Loans, budgets and goals, Estadísticas, subscriptions
 

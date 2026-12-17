@@ -105,7 +105,7 @@
     {
       "label": "Cerrar",
       "to": "back",
-      "note": "Closes at once when the box is empty. With text typed (or a transcript), X or Android back shows descartar-texto: \"¿Descartar lo que me contaste?\" Descartar (red) / Seguir escribiendo (audit D-B-18)."
+      "note": "Closes at once when the box is empty. With text in the box (typed, or a transcript moved there), X or Android back shows descartar-texto: \"¿Descartar lo que me contaste?\" Descartar (red) / Seguir escribiendo (audit D-B-18). From no-entendi-voz (a transcript shown only as \"Escuché …\") it closes at once: nothing was typed, and Escribirlo is the way to keep it (owner's phone 2026-12-17: X there did nothing)."
     },
     {
       "label": "Ahora no",
