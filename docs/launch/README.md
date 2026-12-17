@@ -2,13 +2,14 @@
 
 Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing has been submitted.** Each file cites the official sources it was checked against and marks what is uncertain. The responsable is the owner as a natural person (filled in 2026-12-16); address and phone are still placeholders.
 
-**Domain (owner, 2026-12-15): `web-projects.app`.** Luca's site is `https://luca.web-projects.app` (home, `/privacidad`, `/terminos`); `web-projects.app` is the domain verified with Google (authorized domain) and Microsoft (publisher domain); the forwarding inbox is `<random>@alertas.web-projects.app`. The domain is on the owner's Cloudflare account. **Live since 2026-12-15:** a "Muy pronto en Android" page at https://luca.web-projects.app (source `luca-app/apps/site`). The privacy policy and terms go up once the company details are filled in.
+**Domain (owner, 2026-12-15): `web-projects.app`.** Luca's site is `https://luca.web-projects.app` (home, `/privacidad`, `/terminos`); `web-projects.app` is the domain verified with Google (authorized domain) and Microsoft (publisher domain); the forwarding inbox for bank alerts will be `<random>@alertas.web-projects.app` (designed, **not built**: no Email Worker yet). **Public email (2026-12-17):** `soporte@`, `privacidad@` and `desarrollo@web-projects.app` receive through Cloudflare Email Routing (live); sending through Mailgun on `mg.web-projects.app` waits on owner steps. See [`email-setup.md`](email-setup.md). The domain is on the owner's Cloudflare account. **Live since 2026-12-15:** a "Muy pronto en Android" page at https://luca.web-projects.app (source `luca-app/apps/site`). The privacy policy and terms go up once the company details are filled in.
 
 | File | What it is | Needs |
 | --- | --- | --- |
 | [`politica-de-privacidad.md`](politica-de-privacidad.md) | Privacy policy in Spanish under Ley 1581 de 2012 and Decreto 1377 de 2013, including Google's "Limited Use" disclosure for Gmail data | Company details, a lawyer's review (points listed at the top), an English version for Google's reviewers |
 | [`google-play-permissions.md`](google-play-permissions.md) | Play Permissions Declaration for `READ_SMS`/`RECEIVE_SMS` under the "SMS-based money management" exception, in-app disclosure text, demo video checklist, notification-listener notes, Data safety answers | Retention and logging decisions; accepting that the SMS exception can be refused |
 | [`gmail-oauth-verification.md`](gmail-oauth-verification.md) | Google OAuth restricted-scope verification for `gmail.readonly`: justification, consent-screen fields, demo video script, CASA analysis, timeline (about 6 weeks plus CASA) | Verified domain, budget for CASA Tier 2 |
+| [`email-setup.md`](email-setup.md) | Public addresses on web-projects.app: Email Routing (live), Mailgun sending, SPF/DKIM/DMARC, Google consent-screen and Play contact fields, owner click paths | Mailgun account, a DNS token (or records by hand), Google consent-screen edits |
 | [`microsoft-publisher-verification.md`](microsoft-publisher-verification.md) | Microsoft Entra publisher verification checklist and why `Mail.Read` (not `Mail.ReadBasic`) | AI Cloud Partner Program account, work account, DNS-verified domain |
 
 ## Key findings
@@ -18,7 +19,7 @@ Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing ha
 - **International transfers:** the SIC lists the US as adequate (Circular Externa 005 de 2017); the policy also asks for express consent and relies on processor contracts.
 
 ## Open decisions for the owner
-1. ~~Company legal name, NIT and privacy email~~ Given 2026-12-16: the responsable is the owner as a natural person (no company yet), NIT [NIT], privacy email given; NIT and email are held off this public repo until publication (owner, 2026-12-16), like the address and phone. **Still missing: address and phone** for the policy. Microsoft's partner programme still needs a legal entity.
+1. ~~Company legal name, NIT and privacy email~~ Given 2026-12-16: the responsable is the owner as a natural person (no company yet), NIT [NIT]; the NIT is held off this public repo until publication; the privacy email is now the public `privacidad@web-projects.app` (2026-12-17) (owner, 2026-12-16), like the address and phone. **Still missing: address and phone** for the policy. Microsoft's partner programme still needs a legal entity.
 2. Retention periods and Cloudflare logs (change the Data safety answers). *Decided 2026-12-15/16 ([0007](../decisions/0007-crash-reports-and-backup-scope.md)):* a crash reporter ships: Sentry, on by default.
 3. ~~Whether movements read from Gmail go into the encrypted backup~~ Decided 2026-12-15: yes, end-to-end encrypted like any movement ([0007](../decisions/0007-crash-reports-and-backup-scope.md)).
 4. Budget for CASA; company documents for Microsoft's partner programme.

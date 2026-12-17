@@ -33,7 +33,7 @@
 
 - [ ] Colombian legal entity: none yet (the owner operates as a natural person, NIT [NIT]). CPP enrollment requires "authority to sign agreements on the organization's behalf and can produce legal documents during the verification process". Some countries also require a Registration ID; for Colombia, expect the NIT. *Verify in Partner Center.* Source: https://learn.microsoft.com/en-us/partner-center/enroll/mpn-create-a-partner-center-account
 - [ ] Own the domain `web-projects.app` (the same one used for Google verification).
-- [ ] Set up a mailbox on that domain (e.g. `admin@web-projects.app`) for CPP verification. Microsoft rejects personal mail domains (gmail.com, outlook.com…) and `*.onmicrosoft.com` for this purpose.
+- [x] Set up a mailbox on that domain for CPP verification: `desarrollo@web-projects.app` (Cloudflare Email Routing, live 2026-12-17; [email-setup.md](email-setup.md)). Microsoft rejects personal mail domains (gmail.com, outlook.com…) and `*.onmicrosoft.com` for this purpose.
 
 ### B. Microsoft Entra tenant (work account)
 

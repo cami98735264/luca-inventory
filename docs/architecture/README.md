@@ -77,6 +77,7 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
   1. The user forwards bank emails to `<random>@alertas.web-projects.app`.
   2. Email Routing hands each message to an Email Worker. The Worker runs `@luca/parsers` and **seals the movement to the user's device public key**, so only the phone can open it. It stores the sealed movement in the user's Durable Object and **drops the raw email**.
   3. This is the promise on the `reenvio-sin-cuenta` screen.
+  4. Status 2026-12-17: **not built** (no Email Worker). Email Routing is enabled only at the apex for Luca's public addresses (`soporte@`, `privacidad@`, `desarrollo@`, see [email-setup](../launch/email-setup.md)); the forwarding inbox will add its own routing on the `alertas` subdomain without touching those records.
 - **AI proxy:** the free cloud AI option (the design names Groq) needs Luca's own provider key, which can't ship inside the app. The Worker forwards the request without storing it and rate-limits per device. "Tu propia clave" calls the provider straight from the phone with the user's key, so the Worker isn't involved.
 
 ## 3. Data model (phone)

@@ -56,13 +56,13 @@
 | Field | Draft value |
 |---|---|
 | App name | **Luca** (must match the Play listing and the in-app name; do not use "Google"/"Gmail" in the name) |
-| User support email | [CORREO DE SOPORTE] |
+| User support email | `soporte@web-projects.app` (Google lists only the signed-in account and its Google Groups, so soporte@ is first made a Google account and given access to the project; steps in [email-setup.md](email-setup.md)) |
 | App logo | 120×120 px PNG of the Luca logo. A logo triggers brand verification, which is required anyway. |
 | Application home page | https://luca.web-projects.app/ |
 | Application privacy policy link | https://luca.web-projects.app/privacidad |
 | Application terms of service link | https://luca.web-projects.app/terminos (optional) |
 | Authorized domains | web-projects.app |
-| Developer contact information | [CORREO DEV] + a second owner |
+| Developer contact information | `desarrollo@web-projects.app` + a second owner |
 | User type | External |
 | Publishing status | Testing (≤100 test users) → In production after verification |
 
@@ -152,7 +152,7 @@ Requirements come from the restricted-scope-verification page and the "Verificat
 1. Confirm the Gmail query strategy. Server-side search by `from:` list is fine, but the client must never fetch non-financial messages.
 2. ~~Decide whether the backup of Gmail-derived movements is acceptable~~ Decided 2026-12-15 ([0007](../decisions/0007-crash-reports-and-backup-scope.md)): they go into the end-to-end encrypted backup like any movement.
 3. Budget for a CASA Tier 2 (or Tier 3) assessment.
-4. Domain name, support email, and an English privacy page.
+4. Domain name, support email (`soporte@web-projects.app`, live since 2026-12-17: [email-setup.md](email-setup.md)), and an English privacy page.
 
 ## Sources
 

@@ -33,7 +33,7 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 | [`themes.yaml`](themes.yaml) | User-selectable colour schemes (source) |
 | [`docs/architecture/`](docs/architecture/) | Architecture (local-first, phone + Cloudflare), data model, security, and the [stack](docs/architecture/stack.md) with free-tier budget. Accepted; Android first |
 | [`docs/decisions/`](docs/decisions/) | Decision log: loans, default categories, credit cards, app architecture, balances and review, scan flow, crash reports, statements, organizing detected accounts, UX-audit owner decisions, Luca's reader without AI, compras a cuotas, local notifications and background checks, account sign-in and sync, balance checkpoints, stack, backup keys, Android first (0001–0015 and A1–A3 accepted) |
-| [`docs/launch/`](docs/launch/) | Launch paperwork drafts (not submitted): privacy policy (Ley 1581), Google Play SMS declaration, Gmail verification, Microsoft publisher verification |
+| [`docs/launch/`](docs/launch/) | Launch paperwork drafts (not submitted): privacy policy (Ley 1581), Google Play SMS declaration, Gmail verification, Microsoft publisher verification, public email on web-projects.app |
 | [`docs/research/`](docs/research/) | Expert review round 1 (done), usability test plan (postponed) and results template for the clickable prototype |
 | [`docs/audits/`](docs/audits/) | UX audits of the design and the app against the principles, with each finding's status |
 | [`docs/design/`](docs/design/) | UX principles (P1–P12), colour schemes, dark mode, motion, large text, data visualization rules, voice/AI-setup flows, component-library recommendation |
