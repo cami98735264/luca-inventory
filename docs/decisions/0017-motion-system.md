@@ -166,9 +166,9 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 
 | # | Moment | Where | Motion | Tokens | RM | App today |
 | --- | --- | --- | --- | --- | --- | --- |
-| I1 | Load under 300 ms | Every data screen | Nothing loading-related | — | — | Not built (0016) |
-| I2 | Skeleton | 17 `cargando` states | One shared opacity pulse 1 → 0.45 | `duration-skeleton`, `ease-pulse` | static | Not built |
-| I3 | Skeleton → content | Same | Amounts appear at once; labels, icons and rows may fade in | `duration-fast` | instant | Not built |
+| I1 | Load under 300 ms | Every data screen | Nothing loading-related | — | — | ✓ (0016, luca-app b5d6d26) |
+| I2 | Skeleton | 17 `cargando` states | One shared opacity pulse 1 → 0.45 | `duration-skeleton`, `ease-pulse` | static | ✓ (0016, luca-app b5d6d26; ease-in-out) |
+| I3 | Skeleton → content | Same | Amounts appear at once; labels, icons and rows may fade in | `duration-fast` | instant | Instant (no fade yet) |
 | I4 | Last-known data refreshed | Returning to a tab, back from a detail | New values replace old in place, no animation (amounts) | — | — | Instant ✓ |
 | I5 | Saving / connecting | Spinner inside the pressed button | Linear rotation, 1 s per turn | `ease-linear` | keeps turning (it carries information) | `ActivityIndicator` ✓ |
 
@@ -250,7 +250,7 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 | --- | --- | --- | --- | --- | --- | --- |
 | R1 | Alert / note appears | `Alert` (info, warning, error, success) | Fade + `distance-alert` slide | `duration-base`, `ease-enter` | fade 150 | Instant |
 | R2 | Field error | Forms | Fade in under the field; **no shake** | `duration-fast` | instant | Instant ✓ (no shake) |
-| R3 | Load error replaces a skeleton | `error-carga` (0016) | Fade | `duration-fast` | instant | Not built |
+| R3 | Load error replaces a skeleton | `error-carga` (0016) | Fade | `duration-fast` | instant | Instant (state built, no fade) |
 | R4 | Destructive confirmation opens | Eliminar, Desconectar, Borrar todos mis datos | Sheet (C1) + *warning/reject* haptic | as C1 | fade | Sheet pops |
 | R5 | Sync or source problem appears | Tu cuenta, Detalle de fuente | As R1 | `duration-base` | fade | Instant |
 | R6 | Wrong password / recovery code | Contraseña del extracto, código de recuperación | R2 only; no shake, no error haptic (reads as scolding) | `duration-fast` | instant | ✓ |
@@ -261,7 +261,7 @@ The `motion` group is now in the DESIGN.md front matter and generated like every
 | --- | --- | --- | --- | --- | --- | --- |
 | S1 | Scroll | Everywhere | Native scrolling and overscroll only: no parallax, no collapsing or shrinking headers, no scroll-linked animation; re-tapping the active tab scrolls to top with the native animation | native | native | ✓ |
 
-**Totals: 89 moments** — A 7, B 2, C 6, D 4, E 9, F 5, G 6, H 6, I 5, J 3, K 4, L 4, M 7, N 6, O 3, P 1, Q 4, R 6, S 1. In the app today 20 already behave as designed (A1, A2, E3, E7, F5, G6, I4, I5, J1, J3, K3, K4, L3, M5, N6, Q1, Q2, R2, R6, S1: native navigation, spinner, no shake, instant counts, native scrolling), 4 partly (A6, D2, H1, H6: a fade or a haptic missing), 2 don't apply (E8, P1), and the other 63 need the app work below (I1–I3 and R3 come with 0016).
+**Totals: 89 moments** — A 7, B 2, C 6, D 4, E 9, F 5, G 6, H 6, I 5, J 3, K 4, L 4, M 7, N 6, O 3, P 1, Q 4, R 6, S 1. In the app today 22 already behave as designed (A1, A2, E3, E7, F5, G6, I1, I2, I4, I5, J1, J3, K3, K4, L3, M5, N6, Q1, Q2, R2, R6, S1: native navigation, spinner, no shake, instant counts, native scrolling), 4 partly (A6, D2, H1, H6: a fade or a haptic missing), 2 don't apply (E8, P1), and the other 61 need the app work below (I3 and R3 have their 0016 states built and lack only the fade).
 
 ### 4. Navigation per route type
 

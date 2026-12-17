@@ -14,12 +14,12 @@ The owner asked for a full audit of the whole app, not only Cuéntale (2026-12-1
 
 | Status | High | Medium | Low | Total |
 | --- | --- | --- | --- | --- |
-| Fixed (app) | 10 | 40 | 45 | 95 |
+| Fixed (app) | 10 | 42 | 45 | 97 |
 | Owner decision | 0 | 0 | 3 | 3 |
 | Fixed (design) | 0 | 1 | 3 | 4 |
 | Partly fixed (app) | 0 | 1 | 0 | 1 |
-| Designed, app to build | 0 | 4 | 8 | 12 |
-| Open | 0 | 1 | 1 | 2 |
+| Designed, app to build | 0 | 3 | 8 | 11 |
+| Open | 0 | 0 | 1 | 1 |
 | **All** | 10 | 47 | 60 | 117 |
 
 ## Checked on the Android emulator (2026-12-17)
@@ -163,8 +163,8 @@ Measured by the performance audit on a throttled web build with ~4,200 movements
 
 | ID | Where | P | Sev. | Finding | Fix | Status | Phone check |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AU6-1 | apps/mobile: every data screen (queries run synchronously while rendering) | P4,P5 | medium | No screen has a loading state: SQLite reads run on the JS thread during render, so after a tap nothing changes, not even the header, until the queries end (Movimientos tab ~1.8 s, back from Cuentas ~4.8 s, Cuentas ~1 s, many screens 1–1.4 s; queries alone: Movimientos list 304 ms, Estadísticas year 249 ms, Inicio 241 ms). The tap looks ignored. | Decision 0016: frame on tap, load after the first paint (`useScreenData`), skeleton `cargando` after 300 ms (17 screens designed), last-known data when returning, slow note at 10 s, error with Intentar otra vez. | Designed (0016); app to build | Real-device timing |
-| AU6-2 | Movimientos › Filtros (03-movimientos/filtros) | P5,P6 | medium | Opening the Filtros sheet took ~10 s with no feedback: the sheet's options are read when it opens, on the JS thread, so the tap seems dead and a second tap queues another open. | Decision 0016 §7: sheets open at once with data the screen already has (load Filtros' accounts/categories with Movimientos); no skeleton inside sheets; the 10 s itself is a performance bug for the performance audit. | Open | Real-device timing |
+| AU6-1 | apps/mobile: every data screen (queries run synchronously while rendering) | P4,P5 | medium | No screen has a loading state: SQLite reads run on the JS thread during render, so after a tap nothing changes, not even the header, until the queries end (Movimientos tab ~1.8 s, back from Cuentas ~4.8 s, Cuentas ~1 s, many screens 1–1.4 s; queries alone: Movimientos list 304 ms, Estadísticas year 249 ms, Inicio 241 ms). The tap looks ignored. | Decision 0016: frame on tap, load after the first paint (`useScreenData`), skeleton `cargando` after 300 ms (17 screens designed), last-known data when returning, slow note at 10 s, error with Intentar otra vez. Built in luca-app b5d6d26 (useScreenData + `components/skeleton/` on the 17 screens; performance audit phase 2 also removed most of the slowness: docs/research/performance-audit.md). | Fixed (app) | Real-device timing |
+| AU6-2 | Movimientos › Filtros (03-movimientos/filtros) | P5,P6 | medium | Opening the Filtros sheet took ~10 s with no feedback: the sheet's options are read when it opens, on the JS thread, so the tap seems dead and a second tap queues another open. | Decision 0016 §7: sheets open at once with data the screen already has (load Filtros' accounts/categories with Movimientos); no skeleton inside sheets; the 10 s itself is a performance bug for the performance audit. Built in luca-app (perf phase 2): Filtros' accounts and categories load with Movimientos and its count is computed from the rows already loaded, so the sheet opens without reading anything (16.8 s → see performance-audit.md). | Fixed (app) | Real-device timing |
 
 ## AU7 — Motion (added 2026-12-17, [decision 0017](../decisions/0017-motion-system.md))
 
