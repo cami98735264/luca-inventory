@@ -17,6 +17,8 @@
 
 Open [`_prototype/index.html`](_prototype/index.html) (or any `screen.html?proto`) to tap through the screens: buttons follow the CTAs in each `screen.json`, plus the optional `prototype` hotspots (explicit taps, auto-advance) defined there. Press **H** to outline tappable areas. Used for the usability test in [`docs/research/usability-test-plan.md`](../docs/research/usability-test-plan.md). Looks: append `@<scheme>`, `@dark` or `@<scheme>.dark` to the hash.
 
+The prototype moves as [decision 0017](../docs/decisions/0017-motion-system.md) specifies (renders stay still frames): state and screen changes crossfade in 150 ms, sheets slide up over a fading scrim (250 ms in, 200 ms out), toasts rise and fade, pressed controls answer within 100 ms; everything is a 150 ms fade under *Reduce motion*. It uses cross-document View Transitions, so it animates in Chrome/Edge over http(s) (GitHub Pages or a local server) and switches instantly from `file://`. Every pattern, live with the real tokens: [`_kit/motion.html`](_kit/motion.html).
+
 ## System states: loading, empty, error
 
 How every screen loads, empties and fails, side by side: [`_boards/states.png`](_boards/states.png). Loading follows [decision 0016](../docs/decisions/0016-loading-states-and-skeletons.md): the frame paints on tap, nothing under 300 ms, then a `cargando` skeleton with the same layout (at least 500 ms); `cargando-lento` at 10 s and `error-carga` on failure (reference: `03-movimientos`). Each `cargando` state is also rendered in dark mode (`states/cargando@dark.png`).

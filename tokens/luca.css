@@ -49,5 +49,26 @@
   --rounded-lg: 20px;
   --rounded-xl: 28px;
   --rounded-full: 9999px;
+  --motion-duration-instant: 100ms;
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 250ms;
+  --motion-duration-base-exit: 200ms;
+  --motion-duration-slow: 350ms;
+  --motion-duration-slow-exit: 250ms;
+  --motion-duration-chart: 400ms;
+  --motion-duration-chart-stagger: 30ms;
+  --motion-duration-skeleton: 1200ms;
+  --motion-duration-toast: 5000ms;
+  --motion-duration-toast-undo: 8000ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-enter: cubic-bezier(0, 0, 0, 1);
+  --motion-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --motion-ease-pulse: cubic-bezier(0.42, 0, 0.58, 1);
+  --motion-ease-linear: cubic-bezier(0, 0, 1, 1);
+  --motion-scale-press: 0.97;
+  --motion-scale-press-fab: 0.94;
+  --motion-distance-toast: 16px;
+  --motion-distance-alert: 8px;
+  --motion-dismiss-fraction: 0.3;
+  --motion-dismiss-velocity: 800;
 }
-

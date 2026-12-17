@@ -327,10 +327,40 @@
   .ts-200 .bottom-bar{position:static;background:none}     /* a sticky bar may not take > 1/3 of the screen; it scrolls instead */
   .ts-200 .content{overflow:visible}
   .ts-130 .btn,.ts-200 .btn{height:auto;min-height:54px;padding-block:12px;line-height:1.2}
-  /* ---------- Motion tokens (docs/design/motion.md) for prototypes ---------- */
-  :root{--motion-instant:100ms;--motion-fast:150ms;--motion-base:250ms;--motion-slow:350ms;--motion-chart:400ms;
-    --ease-standard:cubic-bezier(.2,0,0,1);--ease-enter:cubic-bezier(0,0,0,1);--ease-exit:cubic-bezier(.3,0,1,1)}
-  @media (prefers-reduced-motion: reduce){:root{--motion-base:150ms;--motion-slow:150ms;--motion-chart:0ms}}
+  /* ---------- Motion in the clickable prototype (docs/design/motion.md, decision 0017). Values: the generated --motion-*
+     tokens in tokens/luca.css. Only ?proto moves (PNG/PDF renders stay still). State and screen changes are real page
+     loads, so kit.js turns on cross-document View Transitions (Chrome/Edge over http(s); file:// and other browsers just
+     switch instantly): the page crossfades 150 ms, a sheet slides up 250 ms over a fading scrim and leaves in 200 ms, a
+     toast rises 16 px and fades in. Reduce motion: everything is a 150 ms fade, no press scale. Live demo of every
+     pattern: _kit/motion.html. ---------- */
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--motion-duration-fast);animation-timing-function:var(--motion-ease-standard)}
+  ::view-transition-new(m-sheet):only-child{animation:m-sheet-in var(--motion-duration-base) var(--motion-ease-enter) both}
+  ::view-transition-old(m-sheet):only-child{animation:m-sheet-out var(--motion-duration-base-exit) var(--motion-ease-exit) both}
+  ::view-transition-group(m-sheet){animation-duration:var(--motion-duration-base);animation-timing-function:var(--motion-ease-standard)}
+  ::view-transition-new(m-scrim):only-child{animation:m-fade-in var(--motion-duration-base) var(--motion-ease-enter) both}
+  ::view-transition-old(m-scrim):only-child{animation:m-fade-out var(--motion-duration-base-exit) var(--motion-ease-exit) both}
+  ::view-transition-new(m-toast):only-child{animation:m-toast-in var(--motion-duration-base) var(--motion-ease-enter) both}
+  ::view-transition-old(m-toast):only-child{animation:m-fade-out var(--motion-duration-base-exit) var(--motion-ease-exit) both}
+  body.proto .proto-toast{animation:m-toast-in var(--motion-duration-base) var(--motion-ease-enter) both}
+  body.proto .proto-toast.m-out{animation:m-fade-out var(--motion-duration-base-exit) var(--motion-ease-exit) both}
+  /* Press feedback within 100 ms: buttons, chips and cards shrink to scale-press; full-width rows get a pressed tint
+     instead (Android ripple in the app), because a scaling row looks like it detaches from its list. */
+  body.proto .proto-hot{transition:transform var(--motion-duration-instant) var(--motion-ease-standard),box-shadow var(--motion-duration-instant) linear}
+  body.proto .proto-hot:active{transform:scale(var(--motion-scale-press))}
+  body.proto .voice-btn.proto-hot:active{transform:scale(var(--motion-scale-press-fab))}
+  body.proto :is(.tx,.mi,.src,.notif,.notif-row,.opt,.hbar,.tab).proto-hot:active{transform:none;box-shadow:inset 0 0 0 999px rgba(27,32,34,.07)}
+  [data-mode="dark"] body.proto :is(.tx,.mi,.src,.notif,.notif-row,.opt,.hbar,.tab).proto-hot:active,body.proto[data-mode="dark"] :is(.tx,.mi,.src,.notif,.notif-row,.opt,.hbar,.tab).proto-hot:active{box-shadow:inset 0 0 0 999px rgba(235,240,237,.09)}
+  @keyframes m-fade-in{from{opacity:0}}
+  @keyframes m-fade-out{to{opacity:0}}
+  @keyframes m-sheet-in{from{transform:translateY(100%)}}
+  @keyframes m-sheet-out{to{transform:translateY(100%)}}
+  @keyframes m-toast-in{from{opacity:0;transform:translateY(var(--motion-distance-toast))}}
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-new(m-sheet):only-child,::view-transition-new(m-toast):only-child,::view-transition-new(m-scrim):only-child,body.proto .proto-toast{animation:m-fade-in var(--motion-duration-fast) linear both}
+    ::view-transition-old(m-sheet):only-child,::view-transition-old(m-toast):only-child,::view-transition-old(m-scrim):only-child{animation:m-fade-out var(--motion-duration-fast) linear both}
+    ::view-transition-group(m-sheet){animation-duration:0s}
+    body.proto .proto-hot:active{transform:none}
+  }
   /* ---------- Clickable prototype (?proto) ---------- */
   body.proto{background:#1B201D;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:0}
   body.proto .state-label{display:none}
@@ -361,7 +391,6 @@
   .cal-grid button[disabled]{color:var(--color-ink-subtle);opacity:.45}
   /* ---------- Loading skeletons (decision 0016). A state with class is-loading: the frame (header, search, tabs, static labels) is real;
      data regions become skeleton primitives with the SAME box sizes, hidden from screen readers (aria-hidden), one role=status line per screen. ---------- */
-  :root{--motion-skeleton:1200ms}                                                         /* duration-skeleton, docs/design/motion.md */
   .screen{--sk-fill:var(--color-surface-sunken)}                                         /* every scheme, light and dark */
   .balance,.forest{--sk-fill:color-mix(in srgb,var(--color-on-brand-deep) 16%,transparent)} /* on the Forest hero */
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -376,7 +405,7 @@
   .screen .sk-card.sk-card{background:var(--color-surface)!important;color:var(--color-ink)}  /* tinted cards (tips, notes, questions) load neutral */
   .is-loading .btn:disabled:not(.btn-text):not(.btn-danger-text){background:var(--color-surface-sunken);color:var(--color-ink-muted);cursor:not-allowed}
   .is-loading .btn-text:disabled,.is-loading .btn-danger-text:disabled{color:var(--color-ink-subtle);cursor:not-allowed}   /* actions that need the data wait for it */
-  .sk-shape,.sk-bar::before{animation:sk-pulse var(--motion-skeleton) ease-in-out infinite alternate}
+  .sk-shape,.sk-bar::before{animation:sk-pulse var(--motion-duration-skeleton) var(--motion-ease-pulse) infinite alternate   /* duration-skeleton, ease-pulse (tokens/luca.css) */}
   @keyframes sk-pulse{from{opacity:1}to{opacity:.45}}
   @media (prefers-reduced-motion: reduce){.sk-shape,.sk-bar::before{animation:none}}      /* static under Reduce motion / Remove animations */
   body.single:not(.proto) .sk-shape,body.single:not(.proto) .sk-bar::before{animation:none} /* PNG/PDF renders: a still frame */

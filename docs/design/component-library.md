@@ -35,7 +35,7 @@ If the stack ends up being Flutter, the equivalent is Material 3 components them
 | `radio` / `radio-selected` | Radio Group |
 | `search-field` | Input (with leading icon) / Command for search suggestions |
 | `list-group`, `list-row` | Item / custom list built on Button (navigating rows) or Label + Switch (toggle rows) |
-| `bottom-sheet`, `scrim` | Drawer (Vaul) on web; Bottom Sheet (`@gorhom/bottom-sheet`) on React Native |
+| `bottom-sheet`, `scrim` | Drawer (Vaul) on web; on React Native luca-app keeps its own in-screen `components/Sheet.tsx` (a RN `Modal` loses the theme and the keyboard events) and animates it with Reanimated + Gesture Handler (`AnimatedSheet`, [decision 0017](../decisions/0017-motion-system.md)) rather than adding `@gorhom/bottom-sheet` |
 | `spinner` | Spinner (or `ActivityIndicator` on React Native) |
 | `skeleton` | Skeleton (shadcn/ui) on web; on React Native the app's own `components/skeleton/` primitives (one shared native-driver pulse, [decision 0016](../decisions/0016-loading-states-and-skeletons.md)) |
 | `tag` | Badge (`variant="secondary"`) |
@@ -47,6 +47,19 @@ If the stack ends up being Flutter, the equivalent is Material 3 components them
 | `sign-in-button` | Button (outline) + the provider's **official** mark; Apple: `AppleAuthenticationButton` (expo-apple-authentication, style `WHITE_OUTLINE`, type `CONTINUE`) so it matches the other two, never a hand-drawn Apple logo. Google on Android: Credential Manager / official button |
 | `brand-tile`, `bank-icon` | Avatar (square) showing an official file from `assets/third-party/` |
 | Charts | Chart (shadcn wrapper over Recharts) |
+
+## Motion primitives (React Native)
+
+Defined by [decision 0017](../decisions/0017-motion-system.md) and [`motion.md`](motion.md); built in luca-app `src/motion/` on **Reanimated 4** (UI thread) with tokens generated from the DESIGN.md `motion` group. No other animation library.
+
+| Primitive | What it does | Used by |
+| --- | --- | --- |
+| `PressableScale` / `PressableRow` | Press feedback within 100 ms: `scale-press` (buttons, chips, tiles; `scale-press-fab` for the voice button) or the Android ripple (rows, icon buttons) | `Button`, `Chip`, rows, `TabBar` |
+| `AnimatedSheet` | Slide up/down with scrim, drag to dismiss (`dismiss-fraction`, `dismiss-velocity`), rides on the keyboard | every `bottom-sheet` |
+| `AnimatedToast` | Rise 16 px + fade in, fade out; 5 s / 8 s with Deshacer | `Toast`, `FlashToast` |
+| `FadeIn`, `Collapse`, `Crossfade` | Content fade, expand/collapse with measured height, value swaps (amounts only crossfade) | cards, inline notes, Ocultar montos |
+| `rowEnter` / `rowExit` / `listLayout` | List row enter/exit and gap closing (siblings only in lists of ≤ 30 rows) | Por revisar, Cuéntale revisión, Movimientos que quitaste… |
+| `useReducedMotion` | Live Reduce motion / Remove animations; presets switch to 150 ms fades | all of the above |
 
 ## Theming
 

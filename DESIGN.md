@@ -128,6 +128,29 @@ spacing:
   xl: 32px
   xxl: 48px
   screen-margin: 20px
+motion:
+  duration-instant: 100ms
+  duration-fast: 150ms
+  duration-base: 250ms
+  duration-base-exit: 200ms
+  duration-slow: 350ms
+  duration-slow-exit: 250ms
+  duration-chart: 400ms
+  duration-chart-stagger: 30ms
+  duration-skeleton: 1200ms
+  duration-toast: 5000ms
+  duration-toast-undo: 8000ms
+  ease-standard: "cubic-bezier(0.2, 0, 0, 1)"
+  ease-enter: "cubic-bezier(0, 0, 0, 1)"
+  ease-exit: "cubic-bezier(0.3, 0, 1, 1)"
+  ease-pulse: "cubic-bezier(0.42, 0, 0.58, 1)"
+  ease-linear: "cubic-bezier(0, 0, 1, 1)"
+  scale-press: 0.97
+  scale-press-fab: 0.94
+  distance-toast: 16px
+  distance-alert: 8px
+  dismiss-fraction: 0.3
+  dismiss-velocity: 800
 components:
   screen-background:
     backgroundColor: "{colors.surface-alt}"
@@ -662,7 +685,7 @@ Luca is **mostly flat**. Depth comes from surface contrast (white cards on `surf
 - **Level 0:** screen background (`surface-alt`).
 - **Level 1:** cards and rows (`surface`), no shadow.
 - **Level 2:** bottom sheets, menus, tab bar and the voice button: `0 6px 20px rgba(15, 59, 40, 0.12)`.
-- **Motion:** platform-native screen transitions; sheets and toasts 250 ms in, 200 ms out; amounts never animate or count up; everything becomes a 150 ms fade under Reduce Motion. Tokens, patterns and haptics: [`docs/design/motion.md`](docs/design/motion.md).
+- **Motion:** platform-native screen transitions; sheets and toasts 250 ms in, 200 ms out; amounts never animate or count up; animation never delays a tap or data; everything becomes a 150 ms fade under Reduce Motion. The `motion` tokens in the front matter (durations, easings, press scale, distances, sheet-dismiss thresholds) are exported to `tokens/tokens.json` (group `motion`) and `tokens/luca.css` (`--motion-*`) by `npm run build:tokens`. Patterns and haptics: [`docs/design/motion.md`](docs/design/motion.md); every motion moment, the performance budget and the app contract: [decision 0017](docs/decisions/0017-motion-system.md).
 - **Dark mode:** shadows are dropped; elevation is shown by lighter surfaces (see Colors → Dark mode).
 - **Scrim** behind modals and bottom sheets: `rgba(15, 59, 40, 0.45)` (`scrim`, stored as `#0F3B2873`).
 

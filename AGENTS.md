@@ -43,7 +43,7 @@ logos/                     ← official SVGs: luca.svg (main), luca-reversed.svg
 logos/archive/             ← retired v1 logos (never use)
 logos/app/                 ← app icon set derived from luca-icon.svg (icon, adaptive layers, monochrome, notification, splash, favicon, Play 512); see docs/brand/logo.md
 docs/architecture/          ← system shape (local-first), components, data model, security, open questions; stack.md = accepted stack + free-tier budget
-docs/decisions/             ← decision log (README.md) + records: 0001 loans, 0002 categories, 0003 credit cards, 0004 app architecture, 0005 balances and review queue, 0006 scan flow, 0007 crash reports and backup scope, 0008 statements in the scan, 0009 organizing detected accounts, 0010 UX-audit owner decisions, 0011 Luca's reader without AI, 0012 compras a cuotas, 0013 local notifications, 0014 account sign-in and sync, 0015 balance checkpoints; A1 stack, A2 backup keys, A3 Android first (all accepted); 0016 loading states and skeletons (accepted 2026-12-17)
+docs/decisions/             ← decision log (README.md) + records: 0001 loans, 0002 categories, 0003 credit cards, 0004 app architecture, 0005 balances and review queue, 0006 scan flow, 0007 crash reports and backup scope, 0008 statements in the scan, 0009 organizing detected accounts, 0010 UX-audit owner decisions, 0011 Luca's reader without AI, 0012 compras a cuotas, 0013 local notifications, 0014 account sign-in and sync, 0015 balance checkpoints; A1 stack, A2 backup keys, A3 Android first (all accepted); 0016 loading states and skeletons (accepted 2026-12-17); 0017 motion system (recorded 2026-12-17, owner review pending)
 docs/launch/                ← launch paperwork drafts (privacy policy, Play SMS, Gmail, Microsoft, public email setup); not submitted
 docs/audits/                ← dated UX audits against P1–P12 (finding IDs, status); update a status when you fix one
 docs/research/              ← expert review (findings, open decisions), usability test plan (postponed) + results template
@@ -56,7 +56,7 @@ docs/design/               ← ux-principles.md (P1–P12, check every screen), 
                              (account/offline patterns + third-party mark rules live in DESIGN.md → Components)
 screens/                   ← SCREEN TREE: folder = screen, sub-folder = screen opened by a CTA, states/ = renders.
                              screen.json (spec, source) + screen.html (mockup) + generated README.md;
-                             index.json (machine-readable tree); _kit/ (shared mockup CSS/JS); _boards/ (overview, dark, schemes and system-states PNGs)
+                             index.json (machine-readable tree); _kit/ (shared mockup CSS/JS, motion.html = live motion reference); _boards/ (overview, dark, schemes and system-states PNGs)
 scripts/build-tokens.mjs   ← lint DESIGN.md + regenerate tokens/
 package.json               ← npm scripts
 ```
@@ -97,7 +97,7 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 
 ## Rules for changing things
 
-- **Changing a colour, font, spacing or radius:** edit the `DESIGN.md` front matter → `npm run build:tokens` → commit `DESIGN.md` and `tokens/` together. Update prose in `DESIGN.md` if the meaning changed, and the affected `screens/**/screen.html` if a component's look changed, then `npm run render:screens`.
+- **Changing a colour, font, spacing, radius or motion token:** edit the `DESIGN.md` front matter → `npm run build:tokens` → commit `DESIGN.md` and `tokens/` together. Update prose in `DESIGN.md` if the meaning changed, and the affected `screens/**/screen.html` if a component's look changed, then `npm run render:screens`.
 - **Adding or changing a screen:** follow "Adding a screen" in `screens/README.md`. Never hand-edit generated files (`screens/**/README.md`, `screens/index.json`); run `npm run build:screens`. A screen reachable from several places lives once; other CTAs link to it.
 - **Lint must stay at 0 errors and 0 warnings.** Every component text/background pair must pass WCAG AA (4.5:1).
 - **Adding a component:** add it under `components:` using only the allowed properties (`backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`). Reference tokens (`"{colors.primary}"`); never hard-code hex. Variants are siblings (`button-primary-pressed`), not nested. Describe it in the `## Components` section.
@@ -122,4 +122,4 @@ Requires Node ≥ 18. No `npm install` is needed; the CLI (`@google/design.md@0.
 ## Known tooling limitations
 
 - `fontFeature` (`"tnum" 1`) is in DESIGN.md but is **dropped by the CLI exports**. Consumers must apply tabular figures themselves (`font-variant-numeric: tabular-nums` / `fontVariant: ['tabular-nums']` in React Native).
-- `tokens/luca.css` (css-vars export) contains colours, spacing and radii only, without typography. Use `tokens/tokens.json` or `tokens/tailwind.theme.css` for type tokens.
+- `tokens/luca.css` (css-vars export) contains colours, spacing, radii and motion (`--motion-*`, added by `scripts/build-tokens.mjs` because the CLI doesn't export the `motion` group), without typography. Use `tokens/tokens.json` or `tokens/tailwind.theme.css` for type tokens.

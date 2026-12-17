@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Motion reference</title>
+<!-- Motion reference (decision 0017, docs/design/motion.md): every motion pattern, live, with the generated tokens
+     (tokens/luca.css --motion-*). Design artefact only: the app builds these with Reanimated on the UI thread. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/luca.css">
+<link rel="stylesheet" href="../../tokens/themes.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+  body{margin:0;padding:32px 24px 64px;background:#DCE3DF;font-family:var(--ff);color:var(--color-ink)}
+  [data-mode="dark"] body{background:#0B0F0D}
+  header{max-width:1180px;margin:0 auto 24px}
+  header h1{font:800 28px/1.2 var(--ff);margin:0 0 6px}
+  header p{margin:4px 0;font:500 14px/1.5 var(--ff);color:var(--color-ink-muted);max-width:820px}
+  .bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:12px;font:600 14px var(--ff)}
+  .bar label{display:flex;gap:8px;align-items:center;cursor:pointer}
+  main{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px}
+  .demo{background:var(--color-surface-alt);border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(15,59,40,.10)}
+  .demo h2{font:800 16px/1.3 var(--ff);margin:0 0 2px}
+  .demo .tok{font:600 12px/1.45 var(--ff);color:var(--color-ink-muted);margin:0 0 12px}
+  .demo .tok code{font:600 11.5px ui-monospace,monospace;background:var(--color-surface-sunken);padding:1px 5px;border-radius:6px}
+  .phone{position:relative;overflow:hidden;height:300px;border-radius:24px;background:var(--color-surface-alt);box-shadow:inset 0 0 0 1px var(--color-border)}
+  .pad{padding:12px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .press{transition:transform var(--motion-duration-instant) var(--motion-ease-standard),box-shadow var(--motion-duration-instant) linear}
+  .press:active{transform:scale(var(--motion-scale-press))}
+  .press.fab:active{transform:scale(var(--motion-scale-press-fab))}
+  .press.rowp:active{transform:none;box-shadow:inset 0 0 0 999px rgba(27,32,34,.07)}
+  .rm .press:active{transform:none}
+  .rm .press:not(.rowp):active{filter:brightness(.92)}
+  .demo .voice-btn{margin:0}
+  .list{background:var(--color-surface);border-radius:var(--rounded-lg);overflow:hidden}
+  .list .tx{background:var(--color-surface)}
+  .tx .x{margin-left:6px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--ff);color:var(--color-ink-muted)}
+  .dot{width:40px;height:40px;border-radius:50%;background:var(--color-primary-soft);flex:none}
+  .grow{flex:1;min-width:0}
+  .t1{font:700 15px/1.3 var(--ff)} .t2{font:500 13px/1.4 var(--ff);color:var(--color-ink-muted)}
+  .amt{font:700 15px/1.3 var(--ff);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .phone .toast{bottom:16px}
+  .sheetwrap{position:absolute;inset:0;display:none}
+  .sheetwrap.open{display:block}
+  .sheetwrap .scrim{opacity:0}
+  .sheetwrap .sheet{transform:translateY(100%);touch-action:none}
+  .sheet .grab{cursor:grab}
+  .acc{background:var(--color-surface);border-radius:var(--rounded-lg)}
+  .acc button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font:700 15px var(--ff);color:var(--color-ink)}
+  .acc .chev{transition:transform var(--motion-duration-base) var(--motion-ease-standard);display:inline-block}
+  .acc.open .chev{transform:rotate(180deg)}
+  .acc .body{overflow:hidden;height:0}
+  .acc .body p{margin:0;padding:0 16px 14px;font:500 14px/1.5 var(--ff);color:var(--color-ink-muted)}
+  .sw{width:52px;height:32px;border-radius:999px;background:var(--color-ink-subtle);position:relative;transition:background-color var(--motion-duration-fast) linear;cursor:pointer;flex:none}
+  .sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,59,40,.25);transition:transform var(--motion-duration-fast) var(--motion-ease-standard)}
+  .sw.on{background:var(--color-primary-strong)} .sw.on::after{transform:translateX(20px)}
+  .segm{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--color-surface-sunken);border-radius:999px;padding:4px;height:44px;width:100%;box-sizing:border-box}
+  .segm i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:var(--color-surface);box-shadow:0 1px 3px rgba(15,59,40,.12);transition:transform var(--motion-duration-fast) var(--motion-ease-standard)}
+  .segm button{position:relative;font:700 13px var(--ff);color:var(--color-ink-muted);transition:color var(--motion-duration-fast) linear}
+  .segm button.on{color:var(--color-ink)}
+  .chip{transition:background-color var(--motion-duration-fast) linear,color var(--motion-duration-fast) linear,border-color var(--motion-duration-fast) linear}
+  .rm .sw::after,.rm .segm i{transition-duration:0s}
+  .hero{background:var(--color-brand-deep);color:var(--color-on-brand-deep);border-radius:var(--rounded-lg);padding:16px}
+  .hero .lab{font:600 13px var(--ff);color:var(--color-on-brand-deep-muted)}
+  .hero .big{font:800 34px/1.1 var(--ff);font-variant-numeric:tabular-nums;letter-spacing:-.03em;display:grid}
+  .hero .big span{grid-area:1/1}
+  .chart{display:flex;align-items:flex-end;gap:10px;height:140px;padding:8px 4px 0;border-bottom:1px solid var(--color-border)}
+  .chart b{flex:1;background:var(--color-chart-expense, var(--color-ink));border-radius:6px 6px 0 0;transform-origin:bottom}
+  .chart b.sel{background:var(--color-accent)}
+  .vo{position:absolute;inset:0;background:var(--color-brand-deep);color:var(--color-on-brand-deep);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  .vo.open{display:flex}
+  .meter{display:flex;gap:5px;align-items:center;height:64px}
+  .meter i{width:5px;border-radius:3px;background:var(--color-on-brand-deep);height:12px;opacity:.85}
+  .burst{position:absolute;inset:0;pointer-events:none}
+  .burst i{position:absolute;left:50%;top:45%;width:9px;height:9px;border-radius:50%}
+  .note{font:500 12.5px/1.45 var(--ff);color:var(--color-ink-muted);margin-top:10px}
+  .sk{background:var(--color-surface-sunken);border-radius:8px;animation:sk-pulse var(--motion-duration-skeleton) var(--motion-ease-pulse) infinite alternate}
+  .rm .sk{animation:none}
+  .tabsdemo .tabc{position:relative;height:150px}
+  .tabsdemo .tabc>div{position:absolute;inset:0;padding:12px;background:var(--color-surface);border-radius:var(--rounded-lg)}
+  .tabsdemo nav{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}
+  .tabsdemo nav button{font:700 12px var(--ff);color:var(--color-ink-subtle);padding:10px 0;transition:color var(--motion-duration-fast) linear}
+  .tabsdemo nav button.on{color:var(--color-brand-ink)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Luca · Motion reference</h1>
+  <p>Every motion pattern of <a href="../../docs/decisions/0017-motion-system.md">decision 0017</a> and <a href="../../docs/design/motion.md">motion.md</a>, live, timed with the generated tokens (<code>tokens/luca.css</code> <code>--motion-*</code>). Every animation is interruptible: tap again mid-way and it reverses or jumps to the new state; nothing waits for an animation to finish. Amounts never roll, count or bounce.</p>
+  <p>The app builds these with Reanimated on the UI thread (contract in 0017); this page uses CSS transitions and the Web Animations API only to show timing and feel.</p>
+  <div class="bar">
+    <label><input type="checkbox" id="rm"> Reducir movimiento (simulate Reduce motion / Remove animations; on by itself when the system setting is on)</label>
+    <label><input type="checkbox" id="dark"> Modo oscuro</label>
+  </div>
+</header>
+<main>
+
+<section class="demo">
+  <h2>1 · Press feedback</h2>
+  <p class="tok">Within <code>duration-instant</code> 100 ms. Buttons, chips, cards: <code>scale-press</code> 0.97; coral voice button <code>scale-press-fab</code> 0.94; full-width rows: pressed tint (Android ripple in the app), never scale.</p>
+  <div class="row"><button class="btn btn-primary press" style="width:auto">Guardar</button><button class="chip press">Mercado</button><button class="voice-btn press fab" aria-label="Cuéntale a Luca">🎙</button></div>
+  <div class="list" style="margin-top:12px"><div class="tx press rowp" tabindex="0"><span class="dot"></span><span class="grow"><span class="t1">Éxito</span><br><span class="t2">Mercado · Nequi</span></span><span class="amt">−$84.300</span></div></div>
+</section>
+
+<section class="demo">
+  <h2>2 · Bottom sheet</h2>
+  <p class="tok">Enter <code>duration-base</code> 250 ms <code>ease-enter</code> with the scrim fading in; exit <code>duration-base-exit</code> 200 ms <code>ease-exit</code>. Drag the sheet: it follows the finger; release past <code>dismiss-fraction</code> 30 % of its height or faster than <code>dismiss-velocity</code> 800 px/s closes it, otherwise it settles back.</p>
+  <div class="phone" id="sh-phone"><div class="pad"><button class="btn btn-secondary press" id="sh-open">Filtros</button><p class="note">Close with the scrim, Listo, Esc (Android back) or a drag.</p></div>
+    <div class="sheetwrap" id="sh"><div class="scrim"></div><div class="sheet"><div class="grab"></div><p class="t-title" style="margin:0 0 12px">Filtros</p><div class="row"><button class="chip press">Nequi</button><button class="chip press">Lulo Bank</button><button class="chip press">Efectivo</button></div><button class="btn btn-primary press" style="margin-top:16px" id="sh-done">Listo</button></div></div>
+  </div>
+</section>
+
+<section class="demo">
+  <h2>3 · List remove · toast · Deshacer</h2>
+  <p class="tok">Row leaves: height + opacity, <code>duration-base-exit</code> 200 ms; rows below close the gap in the same move. Toast rises <code>distance-toast</code> 16 px and fades in (250 ms), stays <code>duration-toast-undo</code> 8 s with Deshacer (<code>duration-toast</code> 5 s without), fades out in 200 ms. Deshacer brings the row back where it was (250 ms).</p>
+  <div class="phone" id="ls-phone"><div class="pad"><div class="list" id="ls"></div></div></div>
+</section>
+
+<section class="demo">
+  <h2>4 · Expand / collapse</h2>
+  <p class="tok">Height <code>duration-base</code> 250 ms <code>ease-standard</code>, collapse 200 ms; chevron turns with it. Content below moves with the card, never jumps.</p>
+  <div class="acc" id="acc"><button class="press rowp" aria-expanded="false">Cómo llegamos a este saldo <span class="chev">⌄</span></button><div class="body"><p>Lo que dijiste el 1 dic: $1.250.000<br>+ 14 movimientos después: −$318.400<br>Saldo hoy: $931.600</p></div></div>
+  <div class="list" style="margin-top:10px"><div class="tx"><span class="dot"></span><span class="grow"><span class="t1">Nequi</span></span><span class="amt">$412.000</span></div></div>
+</section>
+
+<section class="demo">
+  <h2>5 · Switches, segmented control, chips</h2>
+  <p class="tok"><code>duration-fast</code> 150 ms: the thumb slides, the fill changes. Haptic selection tick in the app (if expo-haptics is added).</p>
+  <div class="row" style="justify-content:space-between;background:var(--color-surface);border-radius:var(--rounded-lg);padding:12px 14px"><span class="t1">Reportes de fallos</span><span class="sw on" id="sw" role="switch" aria-checked="true" tabindex="0"></span></div>
+  <div class="segm" id="seg" style="margin-top:12px"><i></i><button class="on">Semana</button><button>Mes</button><button>Año</button></div>
+  <div class="row" style="margin-top:12px" id="chips"><button class="chip on">Todos</button><button class="chip">Gastos</button><button class="chip">Ingresos</button></div>
+</section>
+
+<section class="demo">
+  <h2>6 · Loading → content (decision 0016)</h2>
+  <p class="tok">Nothing for 300 ms, then the skeleton (one shared pulse, <code>duration-skeleton</code> 1.2 s, static under Reduce motion) for ≥ 500 ms. Content replaces it: amounts appear at once, never animated; labels and rows may fade in <code>duration-fast</code> 150 ms.</p>
+  <button class="btn btn-secondary press" id="ld-go">Abrir Movimientos (carga de 1,2 s)</button>
+  <div class="list" id="ld" style="margin-top:12px;min-height:128px"></div>
+</section>
+
+<section class="demo">
+  <h2>7 · Amounts</h2>
+  <p class="tok">A changed amount replaces the old one with a crossfade of <code>duration-fast</code> 150 ms at most (here: Ocultar montos, Deshacer). Never a count-up, roll or slot-machine tick: it makes people doubt the figure.</p>
+  <div class="hero"><div class="lab">Saldo total</div><div class="big" id="amt"><span>$2.845.300</span></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn btn-secondary press" style="width:auto" id="amt-eye">Ocultar montos</button><button class="btn btn-text press" style="width:auto" id="amt-undo">Gastar $84.300 / Deshacer</button></div>
+</section>
+
+<section class="demo">
+  <h2>8 · Charts</h2>
+  <p class="tok">First time a chart is shown in the session: bars grow from the baseline, <code>duration-chart</code> 400 ms, <code>duration-chart-stagger</code> 30 ms per bar (max 8). Period change: crossfade 150 ms, no regrow. A tapped bar turns coral at once.</p>
+  <div class="chart" id="ch"></div>
+  <div class="row" style="margin-top:12px"><button class="chip on press" id="ch-p1">Este mes</button><button class="chip press" id="ch-p2">Mes pasado</button><button class="btn btn-text press" style="width:auto;height:36px" id="ch-new">Nueva sesión</button></div>
+</section>
+
+<section class="demo">
+  <h2>9 · Progress</h2>
+  <p class="tok">Determinate progress moves linearly (<code>ease-linear</code>, <code>duration-base</code>) to each real value Luca reports; it never runs ahead of the work. Spinner only inside a button, 1 s per turn.</p>
+  <div class="progress" style="height:10px"><i id="pg" style="width:0%"></i></div>
+  <p class="note" id="pg-l">Leyendo Gmail: 0 de 240 correos</p>
+  <button class="btn btn-secondary press" id="pg-go">Simular escaneo</button>
+</section>
+
+<section class="demo">
+  <h2>10 · Alerts and errors</h2>
+  <p class="tok">An alert appears with a <code>duration-base</code> 250 ms fade and a <code>distance-alert</code> 8 px slide. Never a shake, not even for a wrong password: it reads as scolding. Warning haptic only when a destructive confirmation opens.</p>
+  <button class="btn btn-secondary press" id="al-go">Probar la clave</button>
+  <div id="al" style="margin-top:12px"></div>
+</section>
+
+<section class="demo">
+  <h2>11 · Cuéntale a Luca (voice)</h2>
+  <p class="tok">Open: circular reveal from the coral button, <code>duration-slow</code> 350 ms <code>ease-standard</code>; close: the reverse in <code>duration-slow-exit</code> 250 ms. The level meter follows the real mic level, smoothed, ≤ 12 updates/s. Reduce motion: crossfade and static bars that change only their intensity.</p>
+  <div class="phone" id="vo-phone"><div class="pad" style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center"><button class="voice-btn press fab" id="vo-open" aria-label="Cuéntale a Luca">🎙</button></div>
+    <div class="vo" id="vo"><span class="t-title">Te escucho…</span><div class="meter" id="meter"></div><button class="btn btn-on-brand press" style="width:auto" id="vo-close">Terminar</button></div>
+  </div>
+</section>
+
+<section class="demo">
+  <h2>12 · Tabs · success · goal reached</h2>
+  <p class="tok">Tab content crossfades <code>duration-fast</code> 150 ms, never slides. Saving: the toast confirms (light haptic). A goal reached: one short burst of coral and green dots (≤ 1 s), once, never for ordinary saves; none under Reduce motion.</p>
+  <div class="tabsdemo"><div class="tabc" id="tabc"><div>Inicio</div></div><nav id="tabn"><button class="on">Inicio</button><button>Movimientos</button><button>Estadísticas</button><button>Perfil</button></nav></div>
+  <div class="phone" style="height:160px;margin-top:10px" id="gl-phone"><div class="pad"><button class="btn btn-primary press" id="gl-go">Anotar $150.000 a “Viaje a Cartagena”</button></div></div>
+</section>
+
+</main>
+<script>
+(() => {
+  const root = document.documentElement, $ = (s, r = document) => r.querySelector(s);
+  const css = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+  const ms = (n) => parseFloat(css("--motion-duration-" + n));
+  const ease = (n) => css("--motion-ease-" + n);
+  const num = (n) => parseFloat(css("--motion-" + n));
+  const mq = matchMedia("(prefers-reduced-motion: reduce)");
+  const rmBox = $("#rm"); rmBox.checked = mq.matches;
+  const setRm = () => root.classList.toggle("rm", rmBox.checked);
+  rmBox.onchange = setRm; mq.onchange = () => { rmBox.checked = mq.matches; setRm(); }; setRm();
+  $("#dark").onchange = (e) => { if (e.target.checked) root.dataset.mode = "dark"; else delete root.dataset.mode; };
+  const reduced = () => root.classList.contains("rm");
+  // Reduce motion: any movement becomes a 150 ms opacity fade (motion.md).
+  const fadeOpts = () => ({ duration: ms("fast"), easing: "linear", fill: "forwards" });
+
+  // 2 · Sheet (interruptible: every move starts from the current position)
+  const sh = $("#sh"), sheet = $(".sheet", sh), scrim = $(".scrim", sh);
+  let shAnim = [];
+  const ty = () => new DOMMatrix(getComputedStyle(sheet).transform).m42;
+  const moveSheet = (open, fromY) => {
+    shAnim.forEach((a) => { a.commitStyles?.(); a.cancel(); });
+    const h = sheet.offsetHeight, y0 = fromY ?? ty(), o0 = +getComputedStyle(scrim).opacity;
+    if (reduced()) {
+      sheet.style.transform = "translateY(0)";
+      shAnim = [sheet.animate([{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }], fadeOpts()), scrim.animate([{ opacity: o0 }, { opacity: open ? 1 : 0 }], fadeOpts())];
+    } else {
+      sheet.style.opacity = "";
+      const d = open ? ms("base") : ms("base-exit"), e = open ? ease("enter") : ease("exit");
+      shAnim = [sheet.animate([{ transform: `translateY(${y0}px)` }, { transform: `translateY(${open ? 0 : h}px)` }], { duration: d, easing: e, fill: "forwards" }),
+        scrim.animate([{ opacity: o0 }, { opacity: open ? 1 : 0 }], { duration: d, easing: e, fill: "forwards" })];
+    }
+    if (!open) shAnim[0].onfinish = () => { sh.classList.remove("open"); shAnim.forEach((a) => a.cancel()); sheet.style.transform = ""; sheet.style.opacity = ""; };
+  };
+  $("#sh-open").onclick = () => { sh.classList.add("open"); if (!shAnim.length || true) moveSheet(true, sheet.offsetHeight); };
+  scrim.onclick = () => moveSheet(false); $("#sh-done").onclick = () => moveSheet(false);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && sh.classList.contains("open")) moveSheet(false); });
+  let drag = null;
+  sheet.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; shAnim.forEach((a) => { a.commitStyles?.(); a.cancel(); }); shAnim = []; drag = { y: e.clientY, base: Math.max(0, ty()), t: e.timeStamp, v: 0, last: e.clientY }; sheet.setPointerCapture(e.pointerId); });
+  sheet.addEventListener("pointermove", (e) => { if (!drag) return; const dy = Math.max(0, drag.base + e.clientY - drag.y); sheet.style.transform = `translateY(${dy}px)`; scrim.style.opacity = String(1 - dy / sheet.offsetHeight); const dt = e.timeStamp - drag.t; if (dt > 0) drag.v = (e.clientY - drag.last) / dt * 1000; drag.t = e.timeStamp; drag.last = e.clientY; });
+  sheet.addEventListener("pointerup", () => { if (!drag) return; const y = ty(), h = sheet.offsetHeight; const close = y > h * num("dismiss-fraction") || drag.v > num("dismiss-velocity"); drag = null; moveSheet(!close, y); });
+
+  // 3 · List + toast + Deshacer
+  const ROWS = [["Éxito", "Mercado · Nequi", "−$84.300"], ["Uber", "Transporte · Lulo Bank", "−$18.900"], ["Rappi", "Domicilios · RappiCard", "−$42.000"], ["Nómina", "Salario · Bancolombia", "+$3.200.000"]];
+  const ls = $("#ls"), lsPhone = $("#ls-phone");
+  const rowEl = (r) => { const d = document.createElement("div"); d.className = "tx"; d.innerHTML = `<span class="dot"></span><span class="grow"><span class="t1">${r[0]}</span><br><span class="t2">${r[1]}</span></span><span class="amt">${r[2]}</span><button class="x press" aria-label="Quitar">✕</button>`; $(".x", d).onclick = () => removeRow(d, r); return d; };
+  ROWS.forEach((r) => ls.append(rowEl(r)));
+  let toastEl = null, toastTimer = 0;
+  const hideToast = (t) => { if (!t) return; const a = t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced() ? ms("fast") : ms("base-exit"), easing: ease("exit"), fill: "forwards" }); a.onfinish = () => t.remove(); };
+  const showToast = (phone, text, undo) => {
+    hideToast(toastEl); clearTimeout(toastTimer);
+    const t = document.createElement("div"); t.className = "toast"; t.innerHTML = `<span>${text}</span>${undo ? '<button class="undo press">Deshacer</button>' : ""}`;
+    phone.append(t); toastEl = t;
+    t.animate(reduced() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateY(${num("distance-toast")}px)` }, { opacity: 1, transform: "none" }], { duration: reduced() ? ms("fast") : ms("base"), easing: ease("enter") });
+    if (undo) $(".undo", t).onclick = () => { undo(); hideToast(t); toastEl = null; clearTimeout(toastTimer); };
+    toastTimer = setTimeout(() => { hideToast(t); if (toastEl === t) toastEl = null; }, undo ? ms("toast-undo") : ms("toast"));
+  };
+  const collapse = (el, open, d, e) => { const h = el.scrollHeight; return el.animate(reduced() ? [{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }] : [{ height: open ? "0px" : h + "px", opacity: open ? 0 : 1 }, { height: open ? h + "px" : "0px", opacity: open ? 1 : 0 }], { duration: reduced() ? ms("fast") : d, easing: e }); };
+  const removeRow = (d, r) => {
+    const next = d.nextSibling; d.style.overflow = "hidden";
+    const a = collapse(d, false, ms("base-exit"), ease("exit")); d.style.pointerEvents = "none";
+    a.onfinish = () => d.remove();
+    showToast(lsPhone, `Quitaste ${r[0]} · ${r[2]}`, () => { const n = rowEl(r); n.style.overflow = "hidden"; ls.insertBefore(n, next && next.parentNode ? next : null); collapse(n, true, ms("base"), ease("standard")).onfinish = () => (n.style.overflow = ""); });
+  };
+
+  // 4 · Accordion
+  const acc = $("#acc"), body = $(".body", acc), accBtn = $("button", acc); let accAnim = null;
+  accBtn.onclick = () => {
+    const open = !acc.classList.contains("open"); acc.classList.toggle("open", open); accBtn.setAttribute("aria-expanded", open);
+    const from = body.getBoundingClientRect().height; accAnim?.cancel(); const to = open ? body.scrollHeight : 0;
+    body.style.height = to + "px";
+    accAnim = body.animate(reduced() ? [{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }] : [{ height: from + "px" }, { height: to + "px" }], { duration: reduced() ? ms("fast") : open ? ms("base") : ms("base-exit"), easing: ease("standard") });
+  };
+
+  // 5 · Selection controls
+  const sw = $("#sw"); sw.onclick = sw.onkeydown = (e) => { if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return; e.preventDefault?.(); sw.classList.toggle("on"); sw.setAttribute("aria-checked", sw.classList.contains("on")); };
+  const seg = $("#seg"); [...seg.querySelectorAll("button")].forEach((b, i) => (b.onclick = () => { seg.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); $("i", seg).style.transform = `translateX(${i * 100}%)`; }));
+  const chips = $("#chips"); chips.querySelectorAll(".chip").forEach((c) => (c.onclick = () => chips.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === c))));
+
+  // 6 · Loading (decision 0016 timings)
+  const ld = $("#ld"); let ldRun = 0;
+  $("#ld-go").onclick = () => {
+    const run = ++ldRun; ld.innerHTML = ""; ld.setAttribute("aria-busy", "true"); let shownAt = 0;
+    const skT = setTimeout(() => { if (run !== ldRun) return; shownAt = performance.now(); ld.innerHTML = [0, 1].map(() => `<div class="tx" aria-hidden="true"><span class="sk" style="width:40px;height:40px;border-radius:50%"></span><span class="grow"><span class="sk" style="display:block;width:55%;height:12px"></span><span class="sk" style="display:block;width:38%;height:10px;margin-top:8px"></span></span><span class="sk" style="width:70px;height:12px"></span></div>`).join(""); }, 300);
+    setTimeout(() => {
+      if (run !== ldRun) return; clearTimeout(skT);
+      const wait = shownAt ? Math.max(0, 500 - (performance.now() - shownAt)) : 0;
+      setTimeout(() => {
+        if (run !== ldRun) return; ld.removeAttribute("aria-busy");
+        ld.innerHTML = ""; ROWS.slice(0, 2).forEach((r) => { const d = document.createElement("div"); d.className = "tx"; d.innerHTML = `<span class="dot"></span><span class="grow"><span class="t1">${r[0]}</span><br><span class="t2">${r[1]}</span></span><span class="amt">${r[2]}</span>`; ld.append(d); d.querySelectorAll(".dot,.grow").forEach((x) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms("fast"), easing: "linear" })); });
+      }, wait);
+    }, 1200);
+  };
+
+  // 7 · Amounts: crossfade ≤ 150 ms, never roll
+  const amt = $("#amt"); let hidden = false, spent = false;
+  const setAmount = (txt) => { const old = amt.lastElementChild, n = document.createElement("span"); n.textContent = txt; amt.append(n);
+    old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms("fast"), easing: "linear", fill: "forwards" }).onfinish = () => old.remove();
+    n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms("fast"), easing: "linear" }); };
+  const show = () => setAmount(hidden ? "$ •••••" : spent ? "$2.761.000" : "$2.845.300");
+  $("#amt-eye").onclick = (e) => { hidden = !hidden; e.target.textContent = hidden ? "Mostrar montos" : "Ocultar montos"; show(); };
+  $("#amt-undo").onclick = () => { spent = !spent; show(); };
+
+  // 8 · Chart: grow once per session, crossfade on period change
+  const ch = $("#ch"), P = [[62, 80, 45, 90, 70, 55, 85, 40], [40, 55, 75, 50, 60, 80, 35, 65]];
+  let grown = false;
+  const drawChart = (p, mode) => {
+    ch.innerHTML = P[p].map((v) => `<b style="height:${v}%"></b>`).join("");
+    ch.querySelectorAll("b").forEach((b, i) => (b.onclick = () => { ch.querySelectorAll("b").forEach((x) => x.classList.toggle("sel", x === b)); }));
+    if (mode === "grow" && !reduced()) ch.querySelectorAll("b").forEach((b, i) => b.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: ms("chart"), delay: Math.min(i, 7) * ms("chart-stagger"), easing: ease("enter"), fill: "backwards" }));
+    if (mode === "fade") ch.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms("fast"), easing: "linear" });
+  };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !grown) { grown = true; drawChart(0, "grow"); o.disconnect(); } }).observe(ch);
+  $("#ch-p1").onclick = (e) => { $("#ch-p2").classList.remove("on"); e.target.classList.add("on"); drawChart(0, "fade"); };
+  $("#ch-p2").onclick = (e) => { $("#ch-p1").classList.remove("on"); e.target.classList.add("on"); drawChart(1, "fade"); };
+  $("#ch-new").onclick = () => drawChart($("#ch-p2").classList.contains("on") ? 1 : 0, "grow");
+
+  // 9 · Progress follows real values
+  let pgT = 0; $("#pg-go").onclick = () => { clearInterval(pgT); let done = 0; const pg = $("#pg"); pg.style.transition = `width ${ms("base")}ms ${ease("linear")}`; pg.style.width = "0%";
+    pgT = setInterval(() => { done = Math.min(240, done + Math.round(10 + Math.random() * 40)); pg.style.width = (done / 240 * 100) + "%"; $("#pg-l").textContent = `Leyendo Gmail: ${done} de 240 correos`; if (done >= 240) clearInterval(pgT); }, 600); };
+
+  // 10 · Alert: fade + 8 px, no shake
+  $("#al-go").onclick = () => { const al = $("#al"); al.innerHTML = '<div class="alert alert-error" role="alert"><div class="grow"><strong>Esa clave no abrió el extracto</strong>Revisa que sea tu número de documento, sin puntos.</div></div>';
+    al.firstChild.animate(reduced() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateY(${-num("distance-alert")}px)` }, { opacity: 1, transform: "none" }], { duration: reduced() ? ms("fast") : ms("base"), easing: ease("enter") }); };
+
+  // 11 · Voice: circular reveal + meter
+  const vo = $("#vo"), meter = $("#meter"), BARS = [0.4, 0.7, 1, 0.8, 0.55, 0.9, 0.6];
+  meter.innerHTML = BARS.map(() => "<i></i>").join(""); let voT = 0, level = 0;
+  const revealFrom = () => { const p = $("#vo-phone").getBoundingClientRect(), b = $("#vo-open").getBoundingClientRect(); return `${b.left - p.left + b.width / 2}px ${b.top - p.top + b.height / 2}px`; };
+  $("#vo-open").onclick = () => { vo.classList.add("open");
+    vo.animate(reduced() ? [{ opacity: 0 }, { opacity: 1 }] : [{ clipPath: `circle(0px at ${revealFrom()})` }, { clipPath: `circle(150% at ${revealFrom()})` }], { duration: reduced() ? ms("fast") : ms("slow"), easing: ease("standard") });
+    clearInterval(voT); voT = setInterval(() => { const target = Math.random(); level = level * 0.6 + target * 0.4; // smoothed, ~8 updates/s (≤ 12)
+      meter.querySelectorAll("i").forEach((m, i) => { if (reduced()) { m.style.height = (12 + BARS[i] * 22) + "px"; m.style.opacity = String(0.4 + level * 0.6); } else { m.style.transition = `height 120ms linear`; m.style.height = (8 + BARS[i] * 48 * Math.max(0.15, level)) + "px"; m.style.opacity = ".85"; } }); }, 120); };
+  $("#vo-close").onclick = () => { clearInterval(voT);
+    vo.animate(reduced() ? [{ opacity: 1 }, { opacity: 0 }] : [{ clipPath: `circle(150% at ${revealFrom()})` }, { clipPath: `circle(0px at ${revealFrom()})` }], { duration: reduced() ? ms("fast") : ms("slow-exit"), easing: ease("exit") }).onfinish = () => vo.classList.remove("open"); };
+
+  // 12 · Tabs crossfade, goal burst
+  const tabc = $("#tabc"), tabn = $("#tabn");
+  tabn.querySelectorAll("button").forEach((b) => (b.onclick = () => { if (b.classList.contains("on")) return; tabn.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    const old = tabc.lastElementChild, n = document.createElement("div"); n.textContent = b.textContent; tabc.append(n);
+    n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms("fast"), easing: "linear" }); old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms("fast"), easing: "linear", fill: "forwards" }).onfinish = () => old.remove(); }));
+  let goalDone = false;
+  $("#gl-go").onclick = () => { const ph = $("#gl-phone");
+    showToast(ph, goalDone ? "Anotamos $150.000" : "¡Llegaste a tu meta Viaje a Cartagena!");
+    if (goalDone || reduced()) return; goalDone = true; // once, never repeated
+    const b = document.createElement("div"); b.className = "burst"; ph.append(b);
+    for (let i = 0; i < 18; i++) { const d = document.createElement("i"); d.style.background = i % 2 ? css("--color-accent") : css("--color-primary"); b.append(d);
+      const a = (i / 18) * Math.PI * 2, r = 50 + Math.random() * 40; d.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * r}px), calc(-50% + ${Math.sin(a) * r}px)) scale(.6)`, opacity: 0 }], { duration: 900, easing: ease("enter"), fill: "forwards" }); }
+    setTimeout(() => b.remove(), 1000); };
+})();
+</script>
+</body>
+</html>

@@ -44,12 +44,18 @@
   const D = JSON.parse(dataEl.textContent);
   const [rawState, look = ""] = decodeURIComponent(location.hash.slice(1)).split("@");
   const state = rawState || D.states[0];
-  const keep = (href) => href.replace("?proto", "?" + q.toString()).replace(/(#[^@]*)$/, "$1" + (look ? "@" + look : ""));
+  const qs = new URLSearchParams(q); qs.delete("t");
+  const keep = (href) => href.replace("?proto", "?" + qs.toString()).replace(/(#[^@]*)$/, "$1" + (look ? "@" + look : ""));
   const go = (href) => (location.href = keep(href));
-  const goState = (st) => { location.hash = st + (look ? "@" + look : ""); location.reload(); };
+  // A state change is a real navigation (new ?t=), not a reload, so the View Transition below can animate it.
+  const goState = (st) => { location.assign(location.pathname + location.search.replace(/&t=[^&]*/g, "") + "&t=" + Date.now().toString(36) + "#" + st + (look ? "@" + look : "")); };
   if (!rawState) { goState(state); return; }
   document.body.classList.add("single", "proto");
   const sec = document.querySelector(`.state-wrap.show section.screen`) || document.querySelector("section.screen");
+  // Motion (decision 0017, kit.css): cross-document View Transitions between states and screens; the visible sheet,
+  // scrim and toast get their own names so they slide/fade instead of crossfading with the page.
+  const vt = document.createElement("style"); vt.textContent = "@view-transition{navigation:auto}"; document.head.append(vt);
+  [["m-sheet", ".sheet"], ["m-scrim", ".scrim"], ["m-toast", ".toast"]].forEach(([n, sel]) => { const el = sec.querySelector(sel); if (el) el.style.viewTransitionName = n; });
   const norm = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
   const textOf = (el) => norm((el.getAttribute("aria-label") || "") + " " + el.textContent);
   const CLICKABLE = ".budget,.hbar,.legal u,button,a,[role=radio],[role=switch],[role=checkbox],.mi,.src,.tx,.opt,.scheme,.chip,.link,.alink,.tab,.voice-btn,.icon-btn,.ghost-btn,.notif,.avatar,.check,.engine,.insight .action";
@@ -57,7 +63,7 @@
   const els = live([...sec.querySelectorAll(CLICKABLE)]);
   const toast = (msg) => {
     const t = document.createElement("div"); t.className = "toast proto-toast"; t.textContent = msg;
-    sec.append(t); setTimeout(() => t.remove(), 2200);
+    sec.append(t); setTimeout(() => { t.classList.add("m-out"); setTimeout(() => t.remove(), 200); }, 2200);
   };
   const ALIAS = { campana: '[aria-label="Notificaciones"]', avatar: ".avatar", "boton de voz": ".voice-btn", "fila de movimiento": ".tx",
     volver: '[aria-label="Volver"]', cerrar: '[aria-label="Cerrar"]', "etiqueta de ia": ".engine", "tarjeta de cuenta": ".content > .card", "terminos / politica de privacidad": ".legal u", esquema: ".scheme", "barra de categoria": ".hbar",
