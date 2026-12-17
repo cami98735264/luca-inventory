@@ -49,7 +49,7 @@ Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca,
 | Nombre (persona natural responsable de Luca) | Cristián Camilo Rodríguez Montealegre |
 | NIT | [NIT] |
 | Domicilio y dirección | [DIRECCIÓN], [CIUDAD], Colombia |
-| Correo para privacidad y habeas data | privacidad@web-projects.app |
+| Correo para privacidad y habeas data | privacidad@luca.web-projects.app |
 | Teléfono | [TELÉFONO] |
 | Sitio web | https://luca.web-projects.app |
 | Quién atiende tus solicitudes | Cristián Camilo Rodríguez Montealegre, directamente |
@@ -176,13 +176,13 @@ Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso 
 
 | Tercero | País | Papel | Qué recibe |
 |---|---|---|---|
-| **Cloudflare, Inc.** | Estados Unidos (red global) | **Encargado** (procesa por cuenta de Luca) | Directorio de cuentas, copia de seguridad cifrada que no puede leer, alertas reenviadas mientras se procesan, solicitudes de IA en tránsito (sin guardarlas) y los correos que nos escribes a soporte@, privacidad@ o desarrollo@web-projects.app, que reenvía a nuestro buzón sin guardarlos |
+| **Cloudflare, Inc.** | Estados Unidos (red global) | **Encargado** (procesa por cuenta de Luca) | Directorio de cuentas, copia de seguridad cifrada que no puede leer, alertas reenviadas mientras se procesan, solicitudes de IA en tránsito (sin guardarlas) y los correos que nos escribes a soporte@, privacidad@ o desarrollo@luca.web-projects.app, que reenvía a nuestro buzón sin guardarlos |
 | **Groq, Inc.** | Estados Unidos | **Encargado**, solo si eliges "Gratis en la nube" (todavía no disponible) | El texto o audio que dictas |
 | **El proveedor de IA de tu propia llave** (OpenAI, Anthropic, Google, Groq, OpenRouter o el servidor que indiques) | Según el proveedor | Proveedor independiente que **tú** eliges y contratas, solo si pones tu llave | El texto que el lector de Luca no entendió, enviado directamente desde tu celular con tu llave |
 | **Hugging Face, Inc.** | Estados Unidos | Sitio de descarga, solo si descargas la IA para tu celular | Nada tuyo: tu celular descarga un archivo público (Hugging Face ve la dirección IP de la descarga) |
 | **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo), el dictado de voz de Android y Android Block Store | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular; tu voz, solo si le hablas a Luca y tu celular no tiene el español sin internet (servicio del sistema Android, bajo los términos de Google). La llave de respaldo va cifrada de extremo a extremo cuando el celular lo permite |
 | **Microsoft Corporation** | Estados Unidos | Proveedor independiente: inicio de sesión con Microsoft y Outlook (tu propio correo) | Igual que Google, directamente desde tu celular |
-| **Sinch Mailgun (Mailgun Technologies, Inc.)** | Estados Unidos | **Encargado**, solo si nos escribes | Envía nuestras respuestas desde soporte@ o privacidad@web-projects.app: tu dirección de correo y lo que nos escribiste |
+| **Sinch Mailgun (Mailgun Technologies, Inc.)** | Estados Unidos | **Encargado**, solo si nos escribes | Envía nuestras respuestas desde soporte@ o privacidad@luca.web-projects.app: tu dirección de correo y lo que nos escribiste |
 | **Functional Software, Inc. (Sentry)** | Estados Unidos | **Encargado** | Reportes técnicos de fallos, sin datos financieros (ver *Reportes de fallos*) |
 | Autoridades competentes | Colombia | Solo por obligación legal u orden judicial | Solo lo que podamos entregar; la copia cifrada no la podemos descifrar |
 
@@ -232,7 +232,7 @@ Ten en cuenta que no podemos ver ni corregir datos que solo existen en tu celula
 ## 12. Cómo presentar consultas y reclamos
 
 **Canales:**
-- Correo: privacidad@web-projects.app
+- Correo: privacidad@luca.web-projects.app
 - En la app: *Perfil > Privacidad y datos > Política de privacidad*
 - Dirección física: [DIRECCIÓN]
 
@@ -263,7 +263,7 @@ Si no estás conforme con la respuesta, puedes acudir a la **Superintendencia de
 
 ## 13. Niñas, niños y adolescentes
 
-Luca es para **personas mayores de 18 años**. No recolectamos a sabiendas datos de menores de edad. Si eres padre, madre o representante y crees que un menor nos dio datos, escríbenos a privacidad@web-projects.app y los borraremos.
+Luca es para **personas mayores de 18 años**. No recolectamos a sabiendas datos de menores de edad. Si eres padre, madre o representante y crees que un menor nos dio datos, escríbenos a privacidad@luca.web-projects.app y los borraremos.
 
 ## 14. Cambios a esta política
 
