@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Categorías**
 
-> Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden. Borrar categoría (audit AU3-2/3, 2026-12-17): a Devolución linked to a category counts as one of its movements. Deleting a custom category also removes its budget and the rules Luca learned into it (neither can outlive it): the confirm sheet names them ("También se borra su presupuesto de $500.000 al mes" / "… y 1 regla que Luca aprendió") and the toast "Borraste {nombre} · Deshacer" (8 s) brings the category, its budget and its rules back. Renaming keeps names unique within the type and offers Deshacer (AU3-22).
+> Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden. Borrar categoría (audit AU3-2/3, 2026-12-17): a Devolución linked to a category counts as one of its movements. Deleting a custom category also removes its budget and the rules Luca learned into it (neither can outlive it): the confirm sheet names them ("También se borra su presupuesto de $500.000 al mes" / "… y 1 regla que Luca aprendió") and the toast "Borraste {nombre} · Deshacer" (8 s) brings the category, its budget and its rules back. Renaming keeps names unique within the type and offers Deshacer (AU3-22). Loading (decision 0016, state cargando): the screen frame paints at once; the tabs, explanation and Nueva categoría stay real; the category lists and suggestions load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.
 
 - **Screen id:** `06-perfil/categorias`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -20,6 +20,7 @@
 | `editar-tuya` | Editar una tuya con movimientos | <img src="states/editar-tuya.png" width="160" alt="Categorías: Editar una tuya con movimientos"> |
 | `nueva` | Nueva categoría | <img src="states/nueva.png" width="160" alt="Categorías: Nueva categoría"> |
 | `borrar-tuya` | Confirmar borrar una tuya sin movimientos | <img src="states/borrar-tuya.png" width="160" alt="Categorías: Confirmar borrar una tuya sin movimientos"> |
+| `cargando` | Cargando | <img src="states/cargando.png" width="160" alt="Categorías: Cargando"> |
 
 **Dark mode** (first state): <img src="states/gastos@dark.png" width="160" alt="Categorías, modo oscuro">
 

@@ -1,6 +1,6 @@
 {
   "title": "Movimientos",
-  "summary": "Movements tab: full history grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a \"Por revisar\" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Data is on the phone and reads at once, so there is no loading state. Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself. Search (audit AU3-20) ignores accents and capitals (\"olimpica\" finds Olímpica, \"exito\" finds ÉXITO), also matches the category name, the person and the note, and an amount typed as digits (\"25000\", \"$25.000\") finds that amount. Opened for one account (Ver movimientos, Ver las compras) with nothing to list, sin-resultados reads \"{Cuenta} aún no tiene movimientos\" and Ver todos opens the whole list (the account and Estadísticas filters are cleared too, AU3-19).",
+  "summary": "Movements tab: full history grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a \"Por revisar\" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself. Search (audit AU3-20) ignores accents and capitals (\"olimpica\" finds Olímpica, \"exito\" finds ÉXITO), also matches the category name, the person and the note, and an amount typed as digits (\"25000\", \"$25.000\") finds that amount. Opened for one account (Ver movimientos, Ver las compras) with nothing to list, sin-resultados reads \"{Cuenta} aún no tiene movimientos\" and Ver todos opens the whole list (the account and Estadísticas filters are cleared too, AU3-19). Loading (decision 0016, state cargando): the screen frame paints at once; the title, Filtros, +, search and type chips stay real and usable; the review line, day headers and rows are skeleton rows that fill the screen, then the real list (virtualised) replaces them. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. After 10 s cargando-lento adds \"Esto está tardando más de lo normal…\"; a load that fails (or passes 30 s) shows error-carga with Intentar otra vez.",
   "states": [
     {
       "id": "default",
@@ -21,6 +21,18 @@
     {
       "id": "agregado",
       "label": "Movimiento agregado"
+    },
+    {
+      "id": "cargando",
+      "label": "Cargando"
+    },
+    {
+      "id": "cargando-lento",
+      "label": "Cargando, más lento de lo normal"
+    },
+    {
+      "id": "error-carga",
+      "label": "No se pudo cargar"
     }
   ],
   "ctas": [
@@ -74,6 +86,11 @@
       "label": "Deshacer (agregado)",
       "to": "self",
       "note": "agregado: back from Agregar movimiento the toast \"Guardamos {descripción} · {monto}\" (8 s) offers Deshacer, which deletes what was just saved (a loan or fiado too). The same toast shows on Inicio when the form was opened there (audit A-36)."
+    },
+    {
+      "label": "Intentar otra vez",
+      "to": "self",
+      "note": "error-carga: runs the load again (back to cargando). The error replaces the skeleton region only; search, chips, Filtros and + keep working."
     }
   ],
   "render": {
@@ -110,6 +127,21 @@
       "state": "agregado",
       "selector": ".toast .undo",
       "go": "state:default"
+    },
+    {
+      "state": "cargando",
+      "after": 1500,
+      "go": "state:default"
+    },
+    {
+      "state": "cargando-lento",
+      "after": 2500,
+      "go": "state:default"
+    },
+    {
+      "state": "error-carga",
+      "match": "Intentar otra vez",
+      "go": "state:cargando"
     }
   ]
 }

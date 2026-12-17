@@ -11,6 +11,7 @@
 | `duration-base` | 250 ms | Bottom sheets and toasts entering, expanding a card, an alert appearing |
 | `duration-slow` | 350 ms | Full-screen transitions: opening voice capture, onboarding steps |
 | `duration-chart` | 400 ms | First chart entrance only (+30 ms stagger per bar, max 8) |
+| `duration-skeleton` | 1200 ms | One skeleton pulse (opacity 1 → 0.45 and back), shared by every placeholder on the screen ([decision 0016](../decisions/0016-loading-states-and-skeletons.md)) |
 | `ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Things that move on screen |
 | `ease-enter` | `cubic-bezier(0, 0, 0, 1)` | Things arriving (decelerate) |
 | `ease-exit` | `cubic-bezier(0.3, 0, 1, 1)` | Things leaving (accelerate) |
@@ -33,7 +34,7 @@
   - **Amounts never count up, roll or tick.** Changes appear immediately with a 150 ms crossfade at most. Rolling numbers feel like a slot machine and make the user doubt the value.
   - Progress bars (scan, model download, backup) animate linearly to the real value, and never fake progress.
 - **Charts:** bars and lines grow in only the **first time a chart is shown in a session** (400 ms, small stagger). Changing period or filter crossfades (150 ms) without regrowing. Tapping a point highlights it in coral instantly.
-- **Loading:** `spinner` rotates linearly, 1 s per turn, only for waits under ~10 s. Skeletons pulse gently (1.2 s) and show the real layout.
+- **Loading** ([decision 0016](../decisions/0016-loading-states-and-skeletons.md)): the screen frame paints at once; nothing loading-related appears for the first 300 ms; after that the data regions show a skeleton that repeats the real layout and pulses gently (one shared 1.2 s opacity pulse, `duration-skeleton`), stays at least 500 ms, and is replaced by the real content with no animation (amounts never animate). `spinner` rotates linearly, 1 s per turn, only inside a button that is saving or while connecting (waits under ~10 s); long or measurable work uses determinate progress.
 - **Errors:** an alert appears with a 250 ms fade and a slight 8 px slide. **No shaking**, not even for a wrong app password: shaking reads as scolding.
 - **Celebration:** only when a savings goal is reached. One short burst of coral and green dots (≤ 1 s), never repeated, never for ordinary saves or for spending less.
 
@@ -49,11 +50,11 @@
 When the phone's "Reduce motion" (iOS) or "Remove animations" (Android) setting is on:
 - Every movement becomes a **150 ms opacity fade**; sheets and toasts fade in place.
 - The circular reveal becomes a crossfade, charts don't grow, and the voice level meter shows static bars that change only their colour intensity.
-- Spinners and determinate progress keep working (they carry information).
+- Spinners and determinate progress keep working (they carry information). Skeletons stop pulsing and stay still.
 - No celebration burst.
 
 ## Don't
 
-- Don't animate anything that loops forever as decoration.
+- Don't animate anything that loops forever as decoration. A skeleton is not forever: after 10 s it says the load is slow and at 30 s it becomes an error (decision 0016).
 - Don't use parallax, bouncy springs on money, or motion that delays a tap's result. The UI reacts within 100 ms, even if the data takes longer.
 - Don't make the user wait for an animation to finish before they can act.

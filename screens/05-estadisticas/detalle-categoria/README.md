@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Estadísticas](../) › **Detalle de categoría**
 
-> One category over time (6 periods, average line, current one in coral), key stats, its budget (or a way to set one), top places and its movements (5 + Ver todos). Amounts are written in full (Promedio $438.333). A category with no spending in the period says so (sin-gasto); with less than 6 periods of data the chart shows only the periods since Luca has movements (poco-historial). Change line (audit AU4-15): a closed period compares with the whole previous one ("7 % menos que noviembre"); the running period compares with the same number of days of the previous one ("7 % menos que a esta altura de noviembre", "… de la semana anterior", "… de 2025"), never a partial month with a whole one, and the dashed average uses only closed periods.
+> One category over time (6 periods, average line, current one in coral), key stats, its budget (or a way to set one), top places and its movements (5 + Ver todos). Amounts are written in full (Promedio $438.333). A category with no spending in the period says so (sin-gasto); with less than 6 periods of data the chart shows only the periods since Luca has movements (poco-historial). Change line (audit AU4-15): a closed period compares with the whole previous one ("7 % menos que noviembre"); the running period compares with the same number of days of the previous one ("7 % menos que a esta altura de noviembre", "… de la semana anterior", "… de 2025"), never a partial month with a whole one, and the dashed average uses only closed periods. Loading (decision 0016, state cargando): the screen frame paints at once; the category name and period come from the tap that opened it; the total, chart, budget, places and movements load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.
 
 - **Screen id:** `05-estadisticas/detalle-categoria`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,7 @@
 | `default` | Mercado | <img src="states/default.png" width="160" alt="Detalle de categoría: Mercado"> |
 | `sin-gasto` | Sin gasto este mes | <img src="states/sin-gasto.png" width="160" alt="Detalle de categoría: Sin gasto este mes"> |
 | `poco-historial` | Poco historial | <img src="states/poco-historial.png" width="160" alt="Detalle de categoría: Poco historial"> |
+| `cargando` | Cargando | <img src="states/cargando.png" width="160" alt="Detalle de categoría: Cargando"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Detalle de categoría, modo oscuro">
 

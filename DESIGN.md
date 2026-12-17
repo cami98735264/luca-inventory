@@ -465,6 +465,9 @@ components:
     textColor: "{colors.primary-strong}"
     rounded: "{rounded.full}"
     size: 44px
+  skeleton:
+    backgroundColor: "{colors.surface-sunken}"
+    rounded: "{rounded.sm}"
   step-indicator:
     backgroundColor: "{colors.surface-sunken}"
     rounded: "{rounded.full}"
@@ -716,7 +719,8 @@ Component tokens live in the front matter; names are stable and should map 1:1 t
 **Overlays and feedback**
 - **`bottom-sheet`** + **`bottom-sheet-handle`** over a **`scrim`**: filters, quick edits and every destructive confirmation. `xl` top corners, level-2 shadow, 34 px bottom inset. Dismiss by dragging, tapping the scrim or "Cancelar"; never the only way to reach important content.
 - **`empty-state`** + **`empty-state-icon`**: 72 px white tile with a Forest Lucide icon, a short title, one sentence on what will appear here and **one** action (e.g. "Conectar una fuente"). Copy in [`docs/brand/voice-and-tone.md`](docs/brand/voice-and-tone.md). Used instead of blank lists, empty charts and zero results.
-- **`spinner`**: 44 px ring, `surface-sunken` track with a `primary-strong` arc. Only for waits under ~10 s with no measurable progress (connecting an account); longer or measurable work (first scan, model download, backup upload) uses `progress-track` with a sentence saying what is happening.
+- **`spinner`**: 44 px ring, `surface-sunken` track with a `primary-strong` arc. Only for waits under ~10 s with no measurable progress (connecting an account, or inside the button that is saving); never for loading a screen's data, which uses `skeleton`; longer or measurable work (first scan, model download, backup upload) uses `progress-track` with a sentence saying what is happening.
+- **`skeleton`**: loading placeholder that repeats the real layout while a screen's data is read ([decision 0016](docs/decisions/0016-loading-states-and-skeletons.md)). Bars as tall as the text style they replace (bar = 0.72 em, box = one line height), circles and blocks the size of the real icon, chart or card, all in `surface-sunken` (on the Forest hero: `on-brand-deep` at 16 % opacity). No new colours, so every scheme and dark mode work. One shared 1.2 s opacity pulse (static with Reduce motion). Never shown for waits under 300 ms, never inside sheets, never with text or fake figures; the screen's header, tabs and static labels stay real.
 - **`budget-meter-track`** / **`-fill`**: 10 px pill. The fill is `primary`; when spending passes the budget it turns **`warning`** (`budget-meter-fill-over`), never `error` or coral: overspending is information, not a failure. The amount and "te pasaste por $X" are always written out.
 
 **Accounts and sign-in**: product rules in [`docs/product/description.md`](docs/product/description.md#accounts-with-an-account-or-fully-offline), screens in [`screens/01-bienvenida/elegir-cuenta/`](screens/01-bienvenida/elegir-cuenta/)

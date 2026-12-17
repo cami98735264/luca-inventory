@@ -5,6 +5,6 @@
 | Date | Scope | Findings |
 | --- | --- | --- |
 | 2026-12-15 | Every design screen and the Android app | [170 findings](2026-12-15-ux-audit.md) |
-| 2026-12-17 | The whole app: every section, screen and flow — UX (P1–P12), inner logic and edge cases, app vs design | [101 findings](2026-12-17-full-audit.md) |
+| 2026-12-17 | The whole app: every section, screen and flow — UX (P1–P12), inner logic and edge cases, app vs design | [103 findings](2026-12-17-full-audit.md) |
 
 When you fix a finding, change its status in the audit in the same commit. New gaps found while working go into the newest audit.

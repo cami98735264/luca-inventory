@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Lo que Luca aprendió**
 
-> Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules ("Rappi → Domicilios") and card-payment routes ("Lulo ahorros → RappiCard", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank ("Nequi"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed.
+> Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules ("Rappi → Domicilios") and card-payment routes ("Lulo ahorros → RappiCard", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank ("Nequi"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed. Loading (decision 0016, state cargando): the screen frame paints at once; the explanation and notes stay real; rule groups load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.
 
 - **Screen id:** `06-perfil/lo-que-luca-aprendio`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,7 @@
 | `default` | Reglas | <img src="states/default.png" width="160" alt="Lo que Luca aprendió: Reglas"> |
 | `regla-borrada` | Regla borrada (Deshacer) | <img src="states/regla-borrada.png" width="160" alt="Lo que Luca aprendió: Regla borrada (Deshacer)"> |
 | `vacio` | Sin reglas | <img src="states/vacio.png" width="160" alt="Lo que Luca aprendió: Sin reglas"> |
+| `cargando` | Cargando | <img src="states/cargando.png" width="160" alt="Lo que Luca aprendió: Cargando"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Lo que Luca aprendió, modo oscuro">
 

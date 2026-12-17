@@ -1,6 +1,6 @@
 # Full audit — 2026-12-17
 
-> Whole-app audit (every section, screen and flow) against the [UX principles](../design/ux-principles.md) P1–P12, the inner logic (calculations, data handling, edge cases, error states) and the design docs/decisions. 101 findings with IDs, severity, fix and status. Generated from the audit data by a script; update statuses there, not by hand.
+> Whole-app audit (every section, screen and flow) against the [UX principles](../design/ux-principles.md) P1–P12, the inner logic (calculations, data handling, edge cases, error states) and the design docs/decisions. 103 findings with IDs (AU6 added after the audit, with decision 0016), severity, fix and status. Generated from the audit data by a script; update statuses there, not by hand.
 
 ## Why
 The owner asked for a full audit of the whole app, not only Cuéntale (2026-12-17), together with the voice fixes recorded in [decision 0011](../decisions/0011-luca-reader-without-ai.md) (addendum *Listening ends on its own*).
@@ -18,7 +18,9 @@ The owner asked for a full audit of the whole app, not only Cuéntale (2026-12-1
 | Owner decision | 0 | 0 | 3 | 3 |
 | Fixed (design) | 0 | 1 | 1 | 2 |
 | Partly fixed (app) | 0 | 1 | 0 | 1 |
-| **All** | 10 | 42 | 49 | 101 |
+| Designed, app to build | 0 | 1 | 0 | 1 |
+| Open | 0 | 1 | 0 | 1 |
+| **All** | 10 | 44 | 49 | 103 |
 
 ## Checked on the Android emulator (2026-12-17)
 AU1-1, AU1-6, AU1-11, AU1-12, AU1-17, AU2-2, AU2-15, AU3-1, AU3-7, AU3-11, AU3-12, AU3-13, AU3-15, AU4-1, AU4-11, AU4-17, AU5-8, AU5-15, AU5-18 — opened on emulator-5554 over existing test data (migrations ran, no crash). The walk also found and fixed two new bugs: Cuéntale started Android's recognizer twice on every open (the abort's own *end* event restarted it), and the abono date limit read "Hasta el hoy". The rest are covered by unit tests; rows marked *Phone check* need the owner's phone (real voice, real bank alerts), and AU1-8/9/13/14, AU5-1, AU5-7, AU5-9/10 need a Google account, a local Worker, a Sentry DSN or the on-phone model on the emulator.
@@ -154,3 +156,12 @@ AU1-1, AU1-6, AU1-11, AU1-12, AU1-17, AU2-2, AU2-15, AU3-1, AU3-7, AU3-11, AU3-1
 | AU5-20 | apps/mobile/src/app/tu-propia-clave.tsx:26-150 | P6 | low | No unsaved-changes guard: a pasted API key, base URL or picked model is lost silently on back (header arrow or Android back) before Guardar. | tu-propia-clave tracks the saved config; beforeRemove + header arrow open the shared '¿Salir sin guardar?' sheet (Salir sin guardar / Seguir editando) when provider/key/URL/model changed; Guardar bypasses it. | Fixed (app) |  |
 | AU5-21 | apps/mobile/src/db/DbProvider.tsx:44; apps/mobile/src/background/tasks.ts:36-50 | P11 | low | purgeOldAlertText runs only when the app opens; the headless alert task and the periodic background check keep storing alert text but never purge, so a user who rarely opens Luca keeps alert text longer than the promised 30 days. | runBackgroundPass runs, once per JS runtime and only when Luca is set up, the text-reading repairs (declined, late duplicates, same-alert duplicates) then purgeOldAlertText. | Fixed (app) |  |
 | AU5-22 | apps/mobile/src/app/_layout.tsx:27-63; apps/mobile/src/lib/dates.ts:6 vs components/DatePi | P8 | low | Polish: auth, nueva-meta, nuevo-presupuesto and presupuestos-y-metas aren't listed in the root Stack (expo-router auto-adds them with default options, so they work but can't get modal presentation consistently). Two exported dayKey helpers have incompatible formats ('2026-0-5' in lib/dates vs '2026-01-05' in DatePicker); movimientos.tsx imports both (aliased), an easy trap for date comparisons. | _layout registers presupuestos-y-metas, nuevo-presupuesto, nueva-meta and auth (animation none); lib/dates dayKey is now the padded 'YYYY-MM-DD' (Date\|string) and DatePicker re-exports it, so both imports agree. | Fixed (app) |  |
+
+## AU6 — Loading and perceived speed (added 2026-12-17, [decision 0016](../decisions/0016-loading-states-and-skeletons.md))
+
+Measured by the performance audit on a throttled web build with ~4,200 movements. Root-cause speed fixes are tracked by that audit; these rows are about what the user sees meanwhile.
+
+| ID | Where | P | Sev. | Finding | Fix | Status | Phone check |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AU6-1 | apps/mobile: every data screen (queries run synchronously while rendering) | P4,P5 | medium | No screen has a loading state: SQLite reads run on the JS thread during render, so after a tap nothing changes, not even the header, until the queries end (Movimientos tab ~1.8 s, back from Cuentas ~4.8 s, Cuentas ~1 s, many screens 1–1.4 s; queries alone: Movimientos list 304 ms, Estadísticas year 249 ms, Inicio 241 ms). The tap looks ignored. | Decision 0016: frame on tap, load after the first paint (`useScreenData`), skeleton `cargando` after 300 ms (17 screens designed), last-known data when returning, slow note at 10 s, error with Intentar otra vez. | Designed (0016); app to build | Real-device timing |
+| AU6-2 | Movimientos › Filtros (03-movimientos/filtros) | P5,P6 | medium | Opening the Filtros sheet took ~10 s with no feedback: the sheet's options are read when it opens, on the JS thread, so the tap seems dead and a second tap queues another open. | Decision 0016 §7: sheets open at once with data the screen already has (load Filtros' accounts/categories with Movimientos); no skeleton inside sheets; the 10 s itself is a performance bug for the performance audit. | Open | Real-device timing |

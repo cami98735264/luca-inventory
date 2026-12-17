@@ -1,6 +1,6 @@
 {
   "title": "Préstamos",
-  "summary": "Loans between people (decision 0001), grouped into Te deben and Debes with totals, plus Cerrados (paid back or passed to spending) at the end when there are any. Money lent or borrowed is excluded from spending, income and budgets; a fiado's purchase is the exception: it counts as Gasto in its category on the day of the purchase (decision 0001 *Fiado*), and the footer says so: \"La plata que prestas o te prestan no cuenta como gasto ni como ingreso, ni en tus presupuestos. Lo que compras fiado sí cuenta como gasto en su categoría, el día que lo compras. Las tarjetas de crédito y los créditos del banco van aparte.\" (the empty state drops the last sentence and \", el día que lo compras\"). Bank credit and cards live elsewhere.",
+  "summary": "Loans between people (decision 0001), grouped into Te deben and Debes with totals, plus Cerrados (paid back or passed to spending) at the end when there are any. Money lent or borrowed is excluded from spending, income and budgets; a fiado's purchase is the exception: it counts as Gasto in its category on the day of the purchase (decision 0001 *Fiado*), and the footer says so: \"La plata que prestas o te prestan no cuenta como gasto ni como ingreso, ni en tus presupuestos. Lo que compras fiado sí cuenta como gasto en su categoría, el día que lo compras. Las tarjetas de crédito y los créditos del banco van aparte.\" (the empty state drops the last sentence and \", el día que lo compras\"). Bank credit and cards live elsewhere. Loading (decision 0016, state cargando): the screen frame paints at once; the explanation and Agregar préstamo stay real; group totals and loan rows load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
   "states": [
     {
       "id": "default",
@@ -21,6 +21,10 @@
     {
       "id": "vacio",
       "label": "Sin préstamos"
+    },
+    {
+      "id": "cargando",
+      "label": "Cargando"
     }
   ],
   "ctas": [
@@ -108,6 +112,11 @@
       "state": "default",
       "match": "Tienda Don José",
       "go": "02-inicio/prestamos/detalle-prestamo#fiado"
+    },
+    {
+      "state": "cargando",
+      "after": 1500,
+      "go": "state:default"
     }
   ]
 }

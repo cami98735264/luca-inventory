@@ -200,6 +200,9 @@ Luca is a **smart, calm friend who's good with money**.
 | Delete data | Borrar todos mis datos |
 | Delete confirmation | Listo. Borramos todos tus datos de Luca. |
 | Delete, account call failed | No pudimos borrar tu cuenta y tu copia. Revisa tu internet e inténtalo de nuevo. No borramos nada de este celular. · Intentar otra vez |
+| Loading (screen readers only, [decision 0016](../decisions/0016-loading-states-and-skeletons.md)) | Cargando tus movimientos… · Cargando tu inicio… · Cargando la cuenta… (one line per screen, "Cargando" + what the screen shows; never a visible "Cargando…" next to a skeleton) |
+| Loading slow (after 10 s) | Esto está tardando más de lo normal. Sigue cargando; puedes ir a otra pestaña y volver. |
+| Loading failed | No pudimos cargar tus movimientos · Tus datos siguen guardados en tu celular. Intenta otra vez; si sigue pasando, cierra y abre Luca. · Intentar otra vez |
 
 ## Taglines
 

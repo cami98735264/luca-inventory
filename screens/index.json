@@ -1115,7 +1115,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Tus saldos de hoy",
-      "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), una-cuenta-efectivo (Corregir saldo for Efectivo, owner 2026-12-16, audit D-B-38: the typed cash becomes its balance as said today; no statement import, no sobregiro, and it can't be left empty: Guardar saldo stays disabled with \"Escribe cuánto tienes\"), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\" Card statements with installment rows (decision 0012): the debt stays the statement's Pago total; the banner and the card row add \"Además, {monto} en cuotas que tu banco aún no te cobra\" (shown apart, never summed), name the purchases a cuotas found, and say when stated interest was recorded as a Gasto · Bancos y créditos. Decision 0015: every saved figure is kept as a checkpoint (a new one never erases an older one); state extracto-viejo: a statement dated more than 7 days before the first day Luca read isn't prefilled or counted (*Extracto del {fecha}: muy viejo* + warning), the user types today's. After a scan, this screen opens whenever the scan found an account, even if no movement was saved (Guardar solo mis cuentas).",
+      "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), una-cuenta-efectivo (Corregir saldo for Efectivo, owner 2026-12-16, audit D-B-38: the typed cash becomes its balance as said today; no statement import, no sobregiro, and it can't be left empty: Guardar saldo stays disabled with \"Escribe cuánto tienes\"), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\" Card statements with installment rows (decision 0012): the debt stays the statement's Pago total; the banner and the card row add \"Además, {monto} en cuotas que tu banco aún no te cobra\" (shown apart, never summed), name the purchases a cuotas found, and say when stated interest was recorded as a Gasto · Bancos y créditos. Decision 0015: every saved figure is kept as a checkpoint (a new one never erases an older one); state extracto-viejo: a statement dated more than 7 days before the first day Luca read isn't prefilled or counted (*Extracto del {fecha}: muy viejo* + warning), the user types today's. After a scan, this screen opens whenever the scan found an account, even if no movement was saved (Guardar solo mis cuentas). Loading (decision 0016, state cargando): the screen frame paints at once; the title and explanation stay real; one skeleton row per account until the accounts are read; Guardar saldos stays disabled until then. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -1151,6 +1151,11 @@
           "id": "extracto-viejo",
           "label": "Extracto muy viejo",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/extracto-viejo.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/cargando.png"
         }
       ],
       "ctas": [
@@ -1252,7 +1257,7 @@
       "id": "02-inicio",
       "parent": null,
       "title": "Inicio",
-      "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7). TIP RULE (type \"Cuando un gasto sube frente a la semana pasada\", the only tip type so far): for each expense category (not Sin categoría), compare what it spent this week so far (Monday to today, the Estadísticas numbers) with the whole previous week; a tip appears when this week is at least $50.000 and at least twice last week (last week above $0). Of those, the one with the largest increase is shown: \"Esta semana gastaste {monto} en {categoría}, el doble que la semana pasada.\" (\"el triple\" from 3 times). No tip when none qualifies, when the Consejos switch in Perfil → Notificaciones is off, when this type is hidden, or when this tip (type + category + week) was hidden. If the category already has a budget, the second action reads \"Cambiar mi límite\" and opens that budget's edit form (nuevo-presupuesto#editar). Headline figures explain themselves (audit D-A-03): Saldo total and the pill open Cuentas y fuentes, Entró / Salió open Movimientos filtered to this month's Ingresos / Gastos. A scan left running in the background shows its progress, then its review, as a banner above Saldo total (escaneando, escaneo-listo; D-A-01). At 200 % text the tab labels stay (capped at 150 %, up to two lines; D-A-08). Owner 2026-12-16 (decision 0015 addendum): the ⓘ next to *Saldo total* opens *Cómo sumamos tu saldo* (state como-sumamos): which accounts the total adds, which it doesn't and why (no balance yet; their movements still count in Entró/Salió and Estadísticas), cards apart, and *Agregar saldos de …* when some are missing. Tip type *sin saldo* (state consejo-sin-saldo), first in priority over week_up: confirmed movements in the last 7 days on an account without a balance → \"Te llegaron $X a {cuenta}\" / \"Pagaste $X desde {cuenta}\" / \"Tuviste {n} movimientos en {cuentas}\" + \", pero tu Saldo total no cambió: todavía no sabemos cuánto tienes ahí.\"; actions *Agregar saldo de {cuenta}* (Tus saldos for it) and *Por qué* (como-sumamos); ⋮ hides it until a new movement arrives on an account without a balance, or the whole type. Month totals, the due-date warning, tips and the bell's dot follow the calendar day: they are recomputed at midnight and when Luca comes back to the foreground, not only when new data arrives (audit AU2-12).",
+      "summary": "Home tab: balance of the money you have, a separate line for card debt and loans (only when not zero), at most one insight (tip), recent movements. The eye hides every amount in the app (decision 0010 §6); the tip opens its movements and can be hidden (decision 0010 §7). TIP RULE (type \"Cuando un gasto sube frente a la semana pasada\", the only tip type so far): for each expense category (not Sin categoría), compare what it spent this week so far (Monday to today, the Estadísticas numbers) with the whole previous week; a tip appears when this week is at least $50.000 and at least twice last week (last week above $0). Of those, the one with the largest increase is shown: \"Esta semana gastaste {monto} en {categoría}, el doble que la semana pasada.\" (\"el triple\" from 3 times). No tip when none qualifies, when the Consejos switch in Perfil → Notificaciones is off, when this type is hidden, or when this tip (type + category + week) was hidden. If the category already has a budget, the second action reads \"Cambiar mi límite\" and opens that budget's edit form (nuevo-presupuesto#editar). Headline figures explain themselves (audit D-A-03): Saldo total and the pill open Cuentas y fuentes, Entró / Salió open Movimientos filtered to this month's Ingresos / Gastos. A scan left running in the background shows its progress, then its review, as a banner above Saldo total (escaneando, escaneo-listo; D-A-01). At 200 % text the tab labels stay (capped at 150 %, up to two lines; D-A-08). Owner 2026-12-16 (decision 0015 addendum): the ⓘ next to *Saldo total* opens *Cómo sumamos tu saldo* (state como-sumamos): which accounts the total adds, which it doesn't and why (no balance yet; their movements still count in Entró/Salió and Estadísticas), cards apart, and *Agregar saldos de …* when some are missing. Tip type *sin saldo* (state consejo-sin-saldo), first in priority over week_up: confirmed movements in the last 7 days on an account without a balance → \"Te llegaron $X a {cuenta}\" / \"Pagaste $X desde {cuenta}\" / \"Tuviste {n} movimientos en {cuentas}\" + \", pero tu Saldo total no cambió: todavía no sabemos cuánto tienes ahí.\"; actions *Agregar saldo de {cuenta}* (Tus saldos for it) and *Por qué* (como-sumamos); ⋮ hides it until a new movement arrives on an account without a balance, or the whole type. Month totals, the due-date warning, tips and the bell's dot follow the calendar day: they are recomputed at midnight and when Luca comes back to the foreground, not only when new data arrives (audit AU2-12). Loading (decision 0016, state cargando): the screen frame paints at once; the header, greeting, Saldo total label, eye and Entró/Salió labels stay real; the balance, the cards/loans lines, the tip and the recent movements load as separate sections, each with its own skeleton. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -1328,6 +1333,11 @@
           "id": "texto-grande",
           "label": "Texto grande (200 %)",
           "png": "02-inicio/states/texto-grande.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "02-inicio/states/cargando.png"
         }
       ],
       "ctas": [
@@ -1507,7 +1517,7 @@
       "id": "02-inicio/notificaciones",
       "parent": "02-inicio",
       "title": "Notificaciones",
-      "summary": "Inbox of in-app notices, grouped Hoy / Ayer / Antes, the last 30 days. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget notice → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment or cut-off → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notices newer than the last visit are bold with a coral dot; opening the screen marks them read and clears the dot on Inicio's bell. A type switched off in Perfil → Notificaciones is neither sent to the phone nor listed here. Phone notifications are local (scheduled on the phone, never by a server; decision 0013) and use the same copy; with Ocultar montos on they carry no amounts (state sin-montos). WHEN EACH IS SENT: budget — once per budget and period when spent reaches its Avisarme al threshold (\"Vas en el {pct} % de tu presupuesto de {categoría}\" · \"Te quedan {resto} para {n} días.\") and once when it passes the limit (\"Te pasaste por {exceso} en {categoría}\" · \"Tu límite del mes es {límite}.\" / \"Tu límite de la semana es {límite}.\"; if both happen before Luca notices, only this one), checked whenever Luca has new movements; card payment — 9:00 a. m. three days before the due day (\"Paga tu {tarjeta} antes del {fecha}\" · \"Debes {deuda}.\", or \"Agrega lo que debes para saber cuánto pagar.\" when the debt is unknown; not sent when the card owes nothing); card cut-off — 9:00 a. m. on the cut-off day (\"Hoy es el corte de tu {tarjeta}\" · \"Lo que compres desde mañana va en tu próximo extracto.\"); loan — 9:00 a. m. on the Recordarme day of an open loan that still owes something, and on each repetition (Cada semana / Cada mes) (\"¿Ya te pagó {persona}?\" · \"Te debe {resto}. Si ya te pagó, registra el abono.\"; Me prestaron: \"Recuerda pagarle a {persona}\" · \"Le debes {resto}.\"; fiado: \"Recuerda pagar el fiado en {tienda}\" · \"Le debes {resto}.\"). With Ocultar montos the phone copy drops every figure: \"Te pasaste de tu presupuesto de {categoría}\" · \"Toca para verlo en Luca.\"; budget alert body \"Toca para ver cuánto te queda.\"; card payment body \"Toca para ver cuánto debes.\"; loan body \"Si ya te pagó, registra el abono.\" (Presté) / \"Toca para ver lo que debes.\" (Me prestaron, fiado) Example on 15 dic matches 06-perfil/presupuestos-y-metas (Transporte $265.400 of $250.000 → over by $15.400; Compras $98.000 of $120.000 = 82 %, 18 days left yesterday), Inicio (Nómina Acme yesterday, RappiCard $1.230.000 due 5 de enero, cut-off 20 dic) and Préstamos (tu hermano owes $50.000).",
+      "summary": "Inbox of in-app notices, grouped Hoy / Ayer / Antes, the last 30 days. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget notice → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment or cut-off → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notices newer than the last visit are bold with a coral dot; opening the screen marks them read and clears the dot on Inicio's bell. A type switched off in Perfil → Notificaciones is neither sent to the phone nor listed here. Phone notifications are local (scheduled on the phone, never by a server; decision 0013) and use the same copy; with Ocultar montos on they carry no amounts (state sin-montos). WHEN EACH IS SENT: budget — once per budget and period when spent reaches its Avisarme al threshold (\"Vas en el {pct} % de tu presupuesto de {categoría}\" · \"Te quedan {resto} para {n} días.\") and once when it passes the limit (\"Te pasaste por {exceso} en {categoría}\" · \"Tu límite del mes es {límite}.\" / \"Tu límite de la semana es {límite}.\"; if both happen before Luca notices, only this one), checked whenever Luca has new movements; card payment — 9:00 a. m. three days before the due day (\"Paga tu {tarjeta} antes del {fecha}\" · \"Debes {deuda}.\", or \"Agrega lo que debes para saber cuánto pagar.\" when the debt is unknown; not sent when the card owes nothing); card cut-off — 9:00 a. m. on the cut-off day (\"Hoy es el corte de tu {tarjeta}\" · \"Lo que compres desde mañana va en tu próximo extracto.\"); loan — 9:00 a. m. on the Recordarme day of an open loan that still owes something, and on each repetition (Cada semana / Cada mes) (\"¿Ya te pagó {persona}?\" · \"Te debe {resto}. Si ya te pagó, registra el abono.\"; Me prestaron: \"Recuerda pagarle a {persona}\" · \"Le debes {resto}.\"; fiado: \"Recuerda pagar el fiado en {tienda}\" · \"Le debes {resto}.\"). With Ocultar montos the phone copy drops every figure: \"Te pasaste de tu presupuesto de {categoría}\" · \"Toca para verlo en Luca.\"; budget alert body \"Toca para ver cuánto te queda.\"; card payment body \"Toca para ver cuánto debes.\"; loan body \"Si ya te pagó, registra el abono.\" (Presté) / \"Toca para ver lo que debes.\" (Me prestaron, fiado) Example on 15 dic matches 06-perfil/presupuestos-y-metas (Transporte $265.400 of $250.000 → over by $15.400; Compras $98.000 of $120.000 = 82 %, 18 days left yesterday), Inicio (Nómina Acme yesterday, RappiCard $1.230.000 due 5 de enero, cut-off 20 dic) and Préstamos (tu hermano owes $50.000). Loading (decision 0016, state cargando): the screen frame paints at once; the title and settings button stay real; day groups and notices load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -1528,6 +1538,11 @@
           "id": "sin-montos",
           "label": "En el celular, montos ocultos",
           "png": "02-inicio/notificaciones/states/sin-montos.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "02-inicio/notificaciones/states/cargando.png"
         }
       ],
       "ctas": [
@@ -1608,7 +1623,7 @@
       "id": "02-inicio/por-revisar",
       "parent": "02-inicio",
       "title": "Por revisar",
-      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17).",
+      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17). Loading (decision 0016, state cargando): the screen frame paints at once; the explanation stays real; draft cards load (skeleton fills the screen, not the whole queue). The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -1649,6 +1664,11 @@
           "id": "quitado",
           "label": "Movimiento quitado",
           "png": "02-inicio/por-revisar/states/quitado.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "02-inicio/por-revisar/states/cargando.png"
         }
       ],
       "ctas": [
@@ -1754,7 +1774,7 @@
       "id": "02-inicio/prestamos",
       "parent": "02-inicio",
       "title": "Préstamos",
-      "summary": "Loans between people (decision 0001), grouped into Te deben and Debes with totals, plus Cerrados (paid back or passed to spending) at the end when there are any. Money lent or borrowed is excluded from spending, income and budgets; a fiado's purchase is the exception: it counts as Gasto in its category on the day of the purchase (decision 0001 *Fiado*), and the footer says so: \"La plata que prestas o te prestan no cuenta como gasto ni como ingreso, ni en tus presupuestos. Lo que compras fiado sí cuenta como gasto en su categoría, el día que lo compras. Las tarjetas de crédito y los créditos del banco van aparte.\" (the empty state drops the last sentence and \", el día que lo compras\"). Bank credit and cards live elsewhere.",
+      "summary": "Loans between people (decision 0001), grouped into Te deben and Debes with totals, plus Cerrados (paid back or passed to spending) at the end when there are any. Money lent or borrowed is excluded from spending, income and budgets; a fiado's purchase is the exception: it counts as Gasto in its category on the day of the purchase (decision 0001 *Fiado*), and the footer says so: \"La plata que prestas o te prestan no cuenta como gasto ni como ingreso, ni en tus presupuestos. Lo que compras fiado sí cuenta como gasto en su categoría, el día que lo compras. Las tarjetas de crédito y los créditos del banco van aparte.\" (the empty state drops the last sentence and \", el día que lo compras\"). Bank credit and cards live elsewhere. Loading (decision 0016, state cargando): the screen frame paints at once; the explanation and Agregar préstamo stay real; group totals and loan rows load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -1780,6 +1800,11 @@
           "id": "vacio",
           "label": "Sin préstamos",
           "png": "02-inicio/prestamos/states/vacio.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "02-inicio/prestamos/states/cargando.png"
         }
       ],
       "ctas": [
@@ -1833,7 +1858,7 @@
       "id": "02-inicio/prestamos/detalle-prestamo",
       "parent": "02-inicio/prestamos",
       "title": "Detalle de préstamo",
-      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; instead \"Ya no tengo que pagarlo\" (audit L-6, owner 2026-12-16; also for a fiado) confirms in perdonar-deuda and turns what is left into an Ingreso · Otros ingresos dated today (no account balance moves: the money arrived with the loan, or never moved for a fiado), closing the loan as deuda-perdonada (Pasaste a ingreso row, Volver a abrir el préstamo, Deshacer toast). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010): state fiado reads \"Le debes a Tienda Don José\", Te fiaron, Qué fue (the category the purchase counts in; no account, because no money moved) and \"Ya cuenta como gasto en Mercado\"; its abonos leave an account and aren't counted again. Recordarme (recordarme, con-recordatorio, editar-recordatorio) stores a date and an optional repeat on the loan; the phone notification itself belongs to Notificaciones. The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3).",
+      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; instead \"Ya no tengo que pagarlo\" (audit L-6, owner 2026-12-16; also for a fiado) confirms in perdonar-deuda and turns what is left into an Ingreso · Otros ingresos dated today (no account balance moves: the money arrived with the loan, or never moved for a fiado), closing the loan as deuda-perdonada (Pasaste a ingreso row, Volver a abrir el préstamo, Deshacer toast). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010): state fiado reads \"Le debes a Tienda Don José\", Te fiaron, Qué fue (the category the purchase counts in; no account, because no money moved) and \"Ya cuenta como gasto en Mercado\"; its abonos leave an account and aren't counted again. Recordarme (recordarme, con-recordatorio, editar-recordatorio) stores a date and an optional repeat on the loan; the phone notification itself belongs to Notificaciones. The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3). Loading (decision 0016, state cargando): the screen frame paints at once; the person, amount and direction come from the row that opened it; the field values load, and Registrar abono / Ya no me lo va a pagar / Eliminar préstamo stay disabled until the loan is read. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "abierto",
@@ -1959,6 +1984,11 @@
           "id": "eliminar",
           "label": "Confirmar eliminar",
           "png": "02-inicio/prestamos/detalle-prestamo/states/eliminar.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/cargando.png"
         }
       ],
       "ctas": [
@@ -2124,7 +2154,7 @@
       "id": "02-inicio/tarjeta",
       "parent": "02-inicio",
       "title": "Tarjeta de crédito",
-      "summary": "One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans (decision 0012: Debes hoy is the whole debt, like the statement's saldo total, with a line for the cuotas not billed yet; Tu próximo pago adds one-cuota purchases since the last cut-off and this cut's cuotas, sin intereses, only with a cut-off day; Compras a cuotas lists each plan with its cuota number and Te falta), and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show \"—\" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png). Card dates (audit PH-4, 2026-12-16): Nu, RappiCard and AV Villas statements fill *Próximo corte* and *Fecha límite de pago* (their sub reads \"Día {n} · del extracto del {fecha}\", state extracto-cuotas), so card reminders work without typing them; days the user types read \"lo escribiste tú\" and a later statement never replaces them; changing only the cupo keeps the statement's days. A negative debt (paid beyond what was owed) reads \"Saldo a favor\" with the amount in the income colour and \"Pagaste más de lo que debías: tu banco te lo descuenta de las próximas compras.\" (audit AU2-2, decision 0003 addendum 2026-12-17).",
+      "summary": "One credit card (example: RappiCard) as an account that holds debt (decision 0003): debt now, available credit, cut-off and due dates, last payment, purchases since the last cut-off, installment plans (decision 0012: Debes hoy is the whole debt, like the statement's saldo total, with a line for the cuotas not billed yet; Tu próximo pago adds one-cuota purchases since the last cut-off and this cut's cuotas, sin intereses, only with a cut-off day; Compras a cuotas lists each plan with its cuota number and Te falta), and a manual payment. Purchases count as spending on the purchase date; paying the card never counts again. Values Luca doesn't know show \"—\" with a way to fill them (sin-datos, P7): the debt in Tus saldos, dates and cupo in the Fechas de tu tarjeta sheet; without a cut-off day the purchases are this calendar month's. Uses the official RappiCard icon (assets/third-party/banks/rappicard.png). Card dates (audit PH-4, 2026-12-16): Nu, RappiCard and AV Villas statements fill *Próximo corte* and *Fecha límite de pago* (their sub reads \"Día {n} · del extracto del {fecha}\", state extracto-cuotas), so card reminders work without typing them; days the user types read \"lo escribiste tú\" and a later statement never replaces them; changing only the cupo keeps the statement's days. A negative debt (paid beyond what was owed) reads \"Saldo a favor\" with the amount in the income colour and \"Pagaste más de lo que debías: tu banco te lo descuenta de las próximas compras.\" (audit AU2-2, decision 0003 addendum 2026-12-17). Loading (decision 0016, state cargando): the screen frame paints at once; the card name and logo come from the row that opened it; the debt, dates' values, purchases and installment plans load; Registrar pago stays disabled until then. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -2160,6 +2190,11 @@
           "id": "fechas-guardadas",
           "label": "Fechas guardadas",
           "png": "02-inicio/tarjeta/states/fechas-guardadas.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "02-inicio/tarjeta/states/cargando.png"
         }
       ],
       "ctas": [
@@ -2288,7 +2323,7 @@
       "id": "03-movimientos",
       "parent": null,
       "title": "Movimientos",
-      "summary": "Movements tab: full history grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a \"Por revisar\" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Data is on the phone and reads at once, so there is no loading state. Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself. Search (audit AU3-20) ignores accents and capitals (\"olimpica\" finds Olímpica, \"exito\" finds ÉXITO), also matches the category name, the person and the note, and an amount typed as digits (\"25000\", \"$25.000\") finds that amount. Opened for one account (Ver movimientos, Ver las compras) with nothing to list, sin-resultados reads \"{Cuenta} aún no tiene movimientos\" and Ver todos opens the whole list (the account and Estadísticas filters are cleared too, AU3-19).",
+      "summary": "Movements tab: full history grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a \"Por revisar\" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself. Search (audit AU3-20) ignores accents and capitals (\"olimpica\" finds Olímpica, \"exito\" finds ÉXITO), also matches the category name, the person and the note, and an amount typed as digits (\"25000\", \"$25.000\") finds that amount. Opened for one account (Ver movimientos, Ver las compras) with nothing to list, sin-resultados reads \"{Cuenta} aún no tiene movimientos\" and Ver todos opens the whole list (the account and Estadísticas filters are cleared too, AU3-19). Loading (decision 0016, state cargando): the screen frame paints at once; the title, Filtros, +, search and type chips stay real and usable; the review line, day headers and rows are skeleton rows that fill the screen, then the real list (virtualised) replaces them. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. After 10 s cargando-lento adds \"Esto está tardando más de lo normal…\"; a load that fails (or passes 30 s) shows error-carga with Intentar otra vez.",
       "states": [
         {
           "id": "default",
@@ -2314,6 +2349,21 @@
           "id": "agregado",
           "label": "Movimiento agregado",
           "png": "03-movimientos/states/agregado.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "03-movimientos/states/cargando.png"
+        },
+        {
+          "id": "cargando-lento",
+          "label": "Cargando, más lento de lo normal",
+          "png": "03-movimientos/states/cargando-lento.png"
+        },
+        {
+          "id": "error-carga",
+          "label": "No se pudo cargar",
+          "png": "03-movimientos/states/error-carga.png"
         }
       ],
       "ctas": [
@@ -2377,6 +2427,12 @@
           "label": "Deshacer (agregado)",
           "to": "self",
           "note": "agregado: back from Agregar movimiento the toast \"Guardamos {descripción} · {monto}\" (8 s) offers Deshacer, which deletes what was just saved (a loan or fiado too). The same toast shows on Inicio when the form was opened there (audit A-36).",
+          "type": "self"
+        },
+        {
+          "label": "Intentar otra vez",
+          "to": "self",
+          "note": "error-carga: runs the load again (back to cargando). The error replaces the skeleton region only; search, chips, Filtros and + keep working.",
           "type": "self"
         }
       ],
@@ -3131,7 +3187,7 @@
       "id": "05-estadisticas",
       "parent": null,
       "title": "Estadísticas",
-      "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003). Refunds lower spending: they have no category, so the footnote says how much was subtracted and the table lists them as Devoluciones (sum of categories − Devoluciones = total). A period with no spending says so (periodo-vacio), and spending Luca can't categorize yet shows honestly as Sin categoría (mucho-sin-categoria), never spread over other categories. There are no filters here: the Semana / Mes / Año switch is the period (audit D-B-13). Data is on the phone, so there is no loading state. Gasto diario promedio divides by the days that have passed in the current period (\"en 15 días de diciembre\" under the amount), and the previous period by all its days (audit D-B-22); days before Luca has data (its oldest movement or the day it started reading, whichever is earlier) never count, so a first month or the Año view of a new user isn't diluted (\"en 15 días de 2026\"), and the change against the previous period is shown only when that period is fully covered and both averages are above $0 (audit AU4-3). Spending never reads as a positive figure when refunds are larger (audit AU4-2, state solo-devoluciones): a period whose refunds exceed its spending (the purchase was in an earlier period) shows ¿En qué se me fue la plata? $0 with \"Te devolvieron {devoluciones} {periodo}, más de lo que gastaste.\" + Ver devoluciones (Movimientos filtered to the period's refunds) instead of the footnote's \"Ya se restaron…\"; Gasto diario promedio reads — / Sin gastos; in the cash flow the part of the refunds above the spending counts as Entró (that money did come in), so Salió never goes below $0 and \"te quedaron\" matches the columns.",
+      "summary": "Statistics tab: period switch, cash flow, spending by category, summary tiles. Each chart answers one question and drills down to its movements. Spending excludes transfers between own accounts, loans and card payments (decisions 0001, 0003). Refunds lower spending: they have no category, so the footnote says how much was subtracted and the table lists them as Devoluciones (sum of categories − Devoluciones = total). A period with no spending says so (periodo-vacio), and spending Luca can't categorize yet shows honestly as Sin categoría (mucho-sin-categoria), never spread over other categories. There are no filters here: the Semana / Mes / Año switch is the period (audit D-B-13). Gasto diario promedio divides by the days that have passed in the current period (\"en 15 días de diciembre\" under the amount), and the previous period by all its days (audit D-B-22); days before Luca has data (its oldest movement or the day it started reading, whichever is earlier) never count, so a first month or the Año view of a new user isn't diluted (\"en 15 días de 2026\"), and the change against the previous period is shown only when that period is fully covered and both averages are above $0 (audit AU4-3). Spending never reads as a positive figure when refunds are larger (audit AU4-2, state solo-devoluciones): a period whose refunds exceed its spending (the purchase was in an earlier period) shows ¿En qué se me fue la plata? $0 with \"Te devolvieron {devoluciones} {periodo}, más de lo que gastaste.\" + Ver devoluciones (Movimientos filtered to the period's refunds) instead of the footnote's \"Ya se restaron…\"; Gasto diario promedio reads — / Sin gastos; in the cash flow the part of the refunds above the spending counts as Entró (that money did come in), so Salió never goes below $0 and \"te quedaron\" matches the columns. Loading (decision 0016, state cargando): the screen frame paints at once; the period switch and the period name stay real; each chart card and the tiles load on their own, so changing the period never blanks the screen. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -3162,6 +3218,11 @@
           "id": "vacio",
           "label": "Sin datos",
           "png": "05-estadisticas/states/vacio.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "05-estadisticas/states/cargando.png"
         }
       ],
       "ctas": [
@@ -3269,7 +3330,7 @@
       "id": "05-estadisticas/detalle-categoria",
       "parent": "05-estadisticas",
       "title": "Detalle de categoría",
-      "summary": "One category over time (6 periods, average line, current one in coral), key stats, its budget (or a way to set one), top places and its movements (5 + Ver todos). Amounts are written in full (Promedio $438.333). A category with no spending in the period says so (sin-gasto); with less than 6 periods of data the chart shows only the periods since Luca has movements (poco-historial). Change line (audit AU4-15): a closed period compares with the whole previous one (\"7 % menos que noviembre\"); the running period compares with the same number of days of the previous one (\"7 % menos que a esta altura de noviembre\", \"… de la semana anterior\", \"… de 2025\"), never a partial month with a whole one, and the dashed average uses only closed periods.",
+      "summary": "One category over time (6 periods, average line, current one in coral), key stats, its budget (or a way to set one), top places and its movements (5 + Ver todos). Amounts are written in full (Promedio $438.333). A category with no spending in the period says so (sin-gasto); with less than 6 periods of data the chart shows only the periods since Luca has movements (poco-historial). Change line (audit AU4-15): a closed period compares with the whole previous one (\"7 % menos que noviembre\"); the running period compares with the same number of days of the previous one (\"7 % menos que a esta altura de noviembre\", \"… de la semana anterior\", \"… de 2025\"), never a partial month with a whole one, and the dashed average uses only closed periods. Loading (decision 0016, state cargando): the screen frame paints at once; the category name and period come from the tap that opened it; the total, chart, budget, places and movements load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -3285,6 +3346,11 @@
           "id": "poco-historial",
           "label": "Poco historial",
           "png": "05-estadisticas/detalle-categoria/states/poco-historial.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "05-estadisticas/detalle-categoria/states/cargando.png"
         }
       ],
       "ctas": [
@@ -3324,7 +3390,7 @@
       "id": "05-estadisticas/suscripciones",
       "parent": "05-estadisticas",
       "title": "Suscripciones",
-      "summary": "Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24.",
+      "summary": "Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24. Loading (decision 0016, state cargando): the screen frame paints at once; the card label and explanation stay real; the total and subscriptions load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -3340,6 +3406,11 @@
           "id": "vacio",
           "label": "Sin suscripciones",
           "png": "05-estadisticas/suscripciones/states/vacio.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "05-estadisticas/suscripciones/states/cargando.png"
         }
       ],
       "ctas": [
@@ -3534,7 +3605,7 @@
       "id": "06-perfil/categorias",
       "parent": "06-perfil",
       "title": "Categorías",
-      "summary": "Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden. Borrar categoría (audit AU3-2/3, 2026-12-17): a Devolución linked to a category counts as one of its movements. Deleting a custom category also removes its budget and the rules Luca learned into it (neither can outlive it): the confirm sheet names them (\"También se borra su presupuesto de $500.000 al mes\" / \"… y 1 regla que Luca aprendió\") and the toast \"Borraste {nombre} · Deshacer\" (8 s) brings the category, its budget and its rules back. Renaming keeps names unique within the type and offers Deshacer (AU3-22).",
+      "summary": "Default and custom categories by type (decision 0010 item 2, decision 0002; P1). Rename, change icon, hide (a hidden category leaves the pickers; its movements keep it), add a custom one or a suggested extra. Luca's defaults can't be deleted, only hidden; a custom one can be deleted only while it has no movements, otherwise hidden. Otros and Otros ingresos are the fallback and can't be hidden. Borrar categoría (audit AU3-2/3, 2026-12-17): a Devolución linked to a category counts as one of its movements. Deleting a custom category also removes its budget and the rules Luca learned into it (neither can outlive it): the confirm sheet names them (\"También se borra su presupuesto de $500.000 al mes\" / \"… y 1 regla que Luca aprendió\") and the toast \"Borraste {nombre} · Deshacer\" (8 s) brings the category, its budget and its rules back. Renaming keeps names unique within the type and offers Deshacer (AU3-22). Loading (decision 0016, state cargando): the screen frame paints at once; the tabs, explanation and Nueva categoría stay real; the category lists and suggestions load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "gastos",
@@ -3570,6 +3641,11 @@
           "id": "borrar-tuya",
           "label": "Confirmar borrar una tuya sin movimientos",
           "png": "06-perfil/categorias/states/borrar-tuya.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "06-perfil/categorias/states/cargando.png"
         }
       ],
       "ctas": [
@@ -4045,7 +4121,7 @@
       "id": "06-perfil/cuentas-y-fuentes",
       "parent": "06-perfil",
       "title": "Cuentas y fuentes",
-      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4). Every source shows the same status pattern: badge Activo (or Reconectar on error) and the last read in the subline (audit D-B-40). Efectivo y cuentas a mano (audit D-B-38, owner 2026-12-16) lists Efectivo with its balance and every account added by hand (cards included, subline \"{Tipo} · agregada a mano\"), then Agregar cuenta a mano (state agregar-cuenta): Nombre, Tipo (Cuenta de ahorros, Cuenta corriente, Billetera, Tarjeta de crédito, Otra: money outside a bank, like an alcancía), Banco (optional, from the banks Luca knows; Ninguno by default) and ¿Cuánto tienes hoy? (for a card ¿Cuánto debes hoy?), which becomes the balance as you said it today (decision 0005). Efectivo opens Detalle de cuenta with Ver movimientos and Corregir saldo (no rename, merge or stop following); an account added by hand opens Detalle de cuenta with Editar cuenta and Eliminar cuenta (no movements) or Dejar de seguir (with movements). An account whose balance Luca doesn't know shows \"sin saldo\" and an Agregar saldo link instead of an amount (decision 0005; state saldo-desconocido, audit D-B-39).",
+      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4). Every source shows the same status pattern: badge Activo (or Reconectar on error) and the last read in the subline (audit D-B-40). Efectivo y cuentas a mano (audit D-B-38, owner 2026-12-16) lists Efectivo with its balance and every account added by hand (cards included, subline \"{Tipo} · agregada a mano\"), then Agregar cuenta a mano (state agregar-cuenta): Nombre, Tipo (Cuenta de ahorros, Cuenta corriente, Billetera, Tarjeta de crédito, Otra: money outside a bank, like an alcancía), Banco (optional, from the banks Luca knows; Ninguno by default) and ¿Cuánto tienes hoy? (for a card ¿Cuánto debes hoy?), which becomes the balance as you said it today (decision 0005). Efectivo opens Detalle de cuenta with Ver movimientos and Corregir saldo (no rename, merge or stop following); an account added by hand opens Detalle de cuenta with Editar cuenta and Eliminar cuenta (no movements) or Dejar de seguir (with movements). An account whose balance Luca doesn't know shows \"sin saldo\" and an Agregar saldo link instead of an amount (decision 0005; state saldo-desconocido, audit D-B-39). Loading (decision 0016, state cargando): the screen frame paints at once; section titles and the Buscar movimientos nuevos / Agregar fuente / Agregar cuenta a mano actions stay real; sources and accounts load as skeleton rows. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -4081,6 +4157,11 @@
           "id": "cuenta-eliminada",
           "label": "Cuenta eliminada",
           "png": "06-perfil/cuentas-y-fuentes/states/cuenta-eliminada.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "06-perfil/cuentas-y-fuentes/states/cargando.png"
         }
       ],
       "ctas": [
@@ -4195,7 +4276,7 @@
       "id": "06-perfil/cuentas-y-fuentes/detalle-cuenta",
       "parent": "06-perfil/cuentas-y-fuentes",
       "title": "Detalle de cuenta",
-      "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove. Efectivo (state efectivo) has Ver movimientos and Corregir saldo (owner 2026-12-16, audit D-B-38), nothing to organize. An account added by hand (cuenta-a-mano) reads \"{Tipo} · Agregada a mano\" and organizes with Editar cuenta (name, type, bank; editar-cuenta) and Eliminar cuenta while it has no movements, or Dejar de seguir esta cuenta (decision 0009) once it has some; Unir con otra cuenta appears when a detected account of the same bank and kind exists. Decision 0015: *Cómo llegamos a este saldo* (state como-llegamos) explains today's balance as the last confirmed balance (checkpoint: Lo dijiste / Extracto / Certificado / Saldo inicial) + the movements since, and each earlier pair of checkpoints as what Luca saw vs what the balances say, with the gap labelled *Lo que Luca no vio* (computed, never spending). Figures add up: $1.250.000 − $69.500 = $1.180.500; $980.000 + $310.000 = $1.290.000 vs $1.250.000 → −$40.000. Saldo hoy keeps the minus of an overdraft or of Efectivo below $0 (−$42.000); a card the bank owes money reads \"Saldo a favor\" (audit AU2-2).",
+      "summary": "One account Luca detected (decision 0009): its balance and where it comes from, its movements, fix the balance, and organize it: rename, merge with a duplicate, or stop following it (undoable). Principle P1: what Luca creates, the user can correct or remove. Efectivo (state efectivo) has Ver movimientos and Corregir saldo (owner 2026-12-16, audit D-B-38), nothing to organize. An account added by hand (cuenta-a-mano) reads \"{Tipo} · Agregada a mano\" and organizes with Editar cuenta (name, type, bank; editar-cuenta) and Eliminar cuenta while it has no movements, or Dejar de seguir esta cuenta (decision 0009) once it has some; Unir con otra cuenta appears when a detected account of the same bank and kind exists. Decision 0015: *Cómo llegamos a este saldo* (state como-llegamos) explains today's balance as the last confirmed balance (checkpoint: Lo dijiste / Extracto / Certificado / Saldo inicial) + the movements since, and each earlier pair of checkpoints as what Luca saw vs what the balances say, with the gap labelled *Lo que Luca no vio* (computed, never spending). Figures add up: $1.250.000 − $69.500 = $1.180.500; $980.000 + $310.000 = $1.290.000 vs $1.250.000 → −$40.000. Saldo hoy keeps the minus of an overdraft or of Efectivo below $0 (−$42.000); a card the bank owes money reads \"Saldo a favor\" (audit AU2-2). Loading (decision 0016, state cargando): the screen frame paints at once; the account name and logo come from the row that opened it and show at once; the balance and the movement count load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -4246,6 +4327,11 @@
           "id": "como-llegamos",
           "label": "Cómo llegamos a este saldo",
           "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/como-llegamos.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-cuenta/states/cargando.png"
         }
       ],
       "ctas": [
@@ -4482,7 +4568,7 @@
       "id": "06-perfil/cuentas-y-fuentes/movimientos-quitados",
       "parent": "06-perfil/cuentas-y-fuentes",
       "title": "Movimientos que quitaste",
-      "summary": "Movements you left out of a scan or removed in Por revisar (No es un movimiento · Quitar, No, quitarlo). They are kept as dismissed: hidden, not counted, never recreated by the next alert or scan. Each has Recuperar: a removed draft goes back to Por revisar; a movement left out of a scan is saved and counts. The 30-day alert-text rule (decision 0004) still applies; the row stays. Decision 0010 §4, D-A-32. Movements Luca removed by itself with a repair (audit AU3-8, 2026-12-17) — a purchase the bank declined that an older version saved, or the same movement read from a second alert — are grouped under *Luca los quitó*, each with its reason (\"Compra rechazada: el banco no la cobró\", \"Repetido: ya está guardado desde otra alerta\") instead of \"Lo dejaste fuera del escaneo\". Their Recuperar asks first (state quitados-por-luca), because it counts the movement again. Transfers between two accounts the user merged (audit AU2-16) are grouped under *Al unir cuentas* (\"Lo quitamos al unir cuentas\"; note \"Eran transferencias entre las dos cuentas que uniste. Ahora serían de una cuenta a sí misma, así que no mueven plata.\"); Recuperar puts one back as a transfer to itself, which moves no money.",
+      "summary": "Movements you left out of a scan or removed in Por revisar (No es un movimiento · Quitar, No, quitarlo). They are kept as dismissed: hidden, not counted, never recreated by the next alert or scan. Each has Recuperar: a removed draft goes back to Por revisar; a movement left out of a scan is saved and counts. The 30-day alert-text rule (decision 0004) still applies; the row stays. Decision 0010 §4, D-A-32. Movements Luca removed by itself with a repair (audit AU3-8, 2026-12-17) — a purchase the bank declined that an older version saved, or the same movement read from a second alert — are grouped under *Luca los quitó*, each with its reason (\"Compra rechazada: el banco no la cobró\", \"Repetido: ya está guardado desde otra alerta\") instead of \"Lo dejaste fuera del escaneo\". Their Recuperar asks first (state quitados-por-luca), because it counts the movement again. Transfers between two accounts the user merged (audit AU2-16) are grouped under *Al unir cuentas* (\"Lo quitamos al unir cuentas\"; note \"Eran transferencias entre las dos cuentas que uniste. Ahora serían de una cuenta a sí misma, así que no mueven plata.\"); Recuperar puts one back as a transfer to itself, which moves no money. Loading (decision 0016, state cargando): the screen frame paints at once; group titles and notes stay real; the dismissed movements load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -4503,6 +4589,11 @@
           "id": "quitados-por-luca",
           "label": "Luca los quitó (Recuperar pregunta)",
           "png": "06-perfil/cuentas-y-fuentes/movimientos-quitados/states/quitados-por-luca.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "06-perfil/cuentas-y-fuentes/movimientos-quitados/states/cargando.png"
         }
       ],
       "ctas": [
@@ -4842,7 +4933,7 @@
       "id": "06-perfil/lo-que-luca-aprendio",
       "parent": "06-perfil",
       "title": "Lo que Luca aprendió",
-      "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank (\"Nequi\"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed.",
+      "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank (\"Nequi\"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed. Loading (decision 0016, state cargando): the screen frame paints at once; the explanation and notes stay real; rule groups load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -4858,6 +4949,11 @@
           "id": "vacio",
           "label": "Sin reglas",
           "png": "06-perfil/lo-que-luca-aprendio/states/vacio.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "06-perfil/lo-que-luca-aprendio/states/cargando.png"
         }
       ],
       "ctas": [
@@ -4989,7 +5085,7 @@
       "id": "06-perfil/presupuestos-y-metas",
       "parent": "06-perfil",
       "title": "Presupuestos y metas",
-      "summary": "Budgets per category (one per expense category, per week or month) and savings goals. A budget's spent amount is that category's bar in Estadísticas for the current period, with the same rules (confirmed movements of followed accounts, refunds subtract, card purchases on the purchase date, no transfers between your accounts, loans or card payments), so both screens always agree; the caption under the list says so. STATUS RULE for the line under each budget, first match wins (pct = round(spent ÷ limit × 100); elapsed = share of the period gone by, today included; n = days left, today included, \"1 día\"/\"n días\"): (1) spent > limit → \"Te pasaste por {spent − limit}\" in warning colour with a triangle icon, bar full in warning (a warning, never an error); (2) the alert is on and pct ≥ its threshold (80 %) → \"Vas en el {pct} %: te quedan {limit − spent} para {n} días\" in ink with a warning-coloured bell icon (this is the mark Avisarme al 80 % promises); (3) pct > elapsed + 15 → \"Te quedan {limit − spent} para {n} días\" (muted); (4) otherwise \"Vas bien: {pct} % a {comienzo | mitad | final} de {mes | semana}\" (comienzo while elapsed ≤ 33 %, mitad ≤ 66 %, final after). Example on 15 dic: 48 % of December gone, 17 days left; Mercado 72 % > 63 → rule 3, Comida fuera 54 % → rule 4, Compras 82 % → rule 2. Goals: saved = the linked account's known balance (decision 0005) or, for a goal kept with \"Lo anoto yo en Luca\", the sum of what the user noted. GOAL SUBTITLE RULE, first match wins: balance unknown → \"{cuenta} · agrega su saldo para ver cuánto llevas\", the amount reads \"—\" and no bar is drawn (an empty bar would claim $0, P7); reached → \"Ya llegaste a tu meta\" (brand ink, check icon); target month over → \"Ya pasó {mes año}: te faltan {resto}\" (no blame; Editar meta moves the date); 28+ days of pace history and money came in while tracking → \"A este ritmo, la cumples en {mes}\" (\"{mes} de {año}\" beyond 12 months) when that month is the target month or earlier; when the pace lands after the target month the line says so and what makes the date: \"A este ritmo llegas en {mes}: para {meta mes} necesitas {mensual} al mes\" (late pace, audit AU4-14); otherwise \"{cuenta}\" or \"Para {mes año}\", then \" · {mensual} al mes\" (what is left ÷ months left, rounded up to $1.000). PACE (audit AU4-5/AU4-6, 2026-12-17): the pace is money saved while Luca tracks the goal ÷ the months tracked, never what you already had. An account goal counts from its balance when the goal was created (or when its account changed); if that balance was unknown then, from the first balance you gave after that, and only from that day. A goal kept by hand counts what you noted after the first day you noted something: that first day is what you already had. A saved amount below $0 (an account in overdraft) reads with its minus (−$50.000) and an empty bar, never as savings (AU4-13). Every card has a ⋮ button (aria-label \"Opciones del presupuesto de {categoría}\" / \"Opciones de la meta {nombre}\", 44 pt target) opening a sheet with Editar / Borrar; Borrar acts at once with an 8 s Deshacer toast (P2), and Android back closes the sheet first (P6). The form screens confirm on return with a toast (\"Creaste tu presupuesto de {categoría}\", \"Creaste tu meta {nombre}\", \"Guardaste los cambios\"). Figures match 05-estadisticas (Diciembre 2026) and 06-perfil/cuentas-y-fuentes (Lulo Bank · Bolsillo Viaje $500.000). Not defined yet: taking money out of a goal kept by hand (the data model accepts a negative entry; the sheet only adds).",
+      "summary": "Budgets per category (one per expense category, per week or month) and savings goals. A budget's spent amount is that category's bar in Estadísticas for the current period, with the same rules (confirmed movements of followed accounts, refunds subtract, card purchases on the purchase date, no transfers between your accounts, loans or card payments), so both screens always agree; the caption under the list says so. STATUS RULE for the line under each budget, first match wins (pct = round(spent ÷ limit × 100); elapsed = share of the period gone by, today included; n = days left, today included, \"1 día\"/\"n días\"): (1) spent > limit → \"Te pasaste por {spent − limit}\" in warning colour with a triangle icon, bar full in warning (a warning, never an error); (2) the alert is on and pct ≥ its threshold (80 %) → \"Vas en el {pct} %: te quedan {limit − spent} para {n} días\" in ink with a warning-coloured bell icon (this is the mark Avisarme al 80 % promises); (3) pct > elapsed + 15 → \"Te quedan {limit − spent} para {n} días\" (muted); (4) otherwise \"Vas bien: {pct} % a {comienzo | mitad | final} de {mes | semana}\" (comienzo while elapsed ≤ 33 %, mitad ≤ 66 %, final after). Example on 15 dic: 48 % of December gone, 17 days left; Mercado 72 % > 63 → rule 3, Comida fuera 54 % → rule 4, Compras 82 % → rule 2. Goals: saved = the linked account's known balance (decision 0005) or, for a goal kept with \"Lo anoto yo en Luca\", the sum of what the user noted. GOAL SUBTITLE RULE, first match wins: balance unknown → \"{cuenta} · agrega su saldo para ver cuánto llevas\", the amount reads \"—\" and no bar is drawn (an empty bar would claim $0, P7); reached → \"Ya llegaste a tu meta\" (brand ink, check icon); target month over → \"Ya pasó {mes año}: te faltan {resto}\" (no blame; Editar meta moves the date); 28+ days of pace history and money came in while tracking → \"A este ritmo, la cumples en {mes}\" (\"{mes} de {año}\" beyond 12 months) when that month is the target month or earlier; when the pace lands after the target month the line says so and what makes the date: \"A este ritmo llegas en {mes}: para {meta mes} necesitas {mensual} al mes\" (late pace, audit AU4-14); otherwise \"{cuenta}\" or \"Para {mes año}\", then \" · {mensual} al mes\" (what is left ÷ months left, rounded up to $1.000). PACE (audit AU4-5/AU4-6, 2026-12-17): the pace is money saved while Luca tracks the goal ÷ the months tracked, never what you already had. An account goal counts from its balance when the goal was created (or when its account changed); if that balance was unknown then, from the first balance you gave after that, and only from that day. A goal kept by hand counts what you noted after the first day you noted something: that first day is what you already had. A saved amount below $0 (an account in overdraft) reads with its minus (−$50.000) and an empty bar, never as savings (AU4-13). Every card has a ⋮ button (aria-label \"Opciones del presupuesto de {categoría}\" / \"Opciones de la meta {nombre}\", 44 pt target) opening a sheet with Editar / Borrar; Borrar acts at once with an 8 s Deshacer toast (P2), and Android back closes the sheet first (P6). The form screens confirm on return with a toast (\"Creaste tu presupuesto de {categoría}\", \"Creaste tu meta {nombre}\", \"Guardaste los cambios\"). Figures match 05-estadisticas (Diciembre 2026) and 06-perfil/cuentas-y-fuentes (Lulo Bank · Bolsillo Viaje $500.000). Not defined yet: taking money out of a goal kept by hand (the data model accepts a negative entry; the sheet only adds). Loading (decision 0016, state cargando): the screen frame paints at once; the tabs and Nuevo presupuesto stay real; budget cards load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "presupuestos",
@@ -5045,6 +5141,11 @@
           "id": "metas-vacio",
           "label": "Sin metas",
           "png": "06-perfil/presupuestos-y-metas/states/metas-vacio.png"
+        },
+        {
+          "id": "cargando",
+          "label": "Cargando",
+          "png": "06-perfil/presupuestos-y-metas/states/cargando.png"
         }
       ],
       "ctas": [

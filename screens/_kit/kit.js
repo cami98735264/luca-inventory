@@ -53,7 +53,8 @@
   const norm = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
   const textOf = (el) => norm((el.getAttribute("aria-label") || "") + " " + el.textContent);
   const CLICKABLE = ".budget,.hbar,.legal u,button,a,[role=radio],[role=switch],[role=checkbox],.mi,.src,.tx,.opt,.scheme,.chip,.link,.alink,.tab,.voice-btn,.icon-btn,.ghost-btn,.notif,.avatar,.check,.engine,.insight .action";
-  const els = [...sec.querySelectorAll(CLICKABLE)];
+  const live = (list) => list.filter((el) => !el.closest('.is-loading [aria-hidden="true"]')); // skeleton placeholders are never tappable (decision 0016)
+  const els = live([...sec.querySelectorAll(CLICKABLE)]);
   const toast = (msg) => {
     const t = document.createElement("div"); t.className = "toast proto-toast"; t.textContent = msg;
     sec.append(t); setTimeout(() => t.remove(), 2200);
@@ -63,7 +64,7 @@
     presupuesto: ".budget", aviso: ".notif-row, .notif" };
   const find = (label, exact) => {
     const base = norm(label.replace(/\(.*?\)/g, ""));
-    if (ALIAS[base]) return exact ? [] : [...sec.querySelectorAll(ALIAS[base])];
+    if (ALIAS[base]) return exact ? [] : live([...sec.querySelectorAll(ALIAS[base])]);
     const alts = base.split(" / ").map((a) => a.split(" · ").map((p) => p.trim()).filter((p) => p.length > 1));
     const ok = (t, p) => p.includes(" n ") ? new RegExp("^" + p.replace(/ n /g, " \\d+ ") + (exact ? "$" : "")).test(t) : exact ? t === p : t.includes(p);
     const hits = els.filter((el) => !el.dataset.protoBound && alts.some((parts) => exact
@@ -86,7 +87,7 @@
   for (const h of D.hotspots) {
     if (h.state && h.state !== state) continue;
     if (h.after) { setTimeout(act(h), h.after); continue; }
-    const targets = h.selector ? [...sec.querySelectorAll(h.selector)] : find(h.match);
+    const targets = h.selector ? live([...sec.querySelectorAll(h.selector)]) : find(h.match);
     targets.forEach((el) => bind(el, act(h), h.go));
   }
   // 2. CTAs from screen.json: exact text matches first (buttons), then "contains" matches (rows), longest labels first

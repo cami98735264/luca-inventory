@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Movimientos**
 
-> Movements tab: full history grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a "Por revisar" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Data is on the phone and reads at once, so there is no loading state. Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself. Search (audit AU3-20) ignores accents and capitals ("olimpica" finds Olímpica, "exito" finds ÉXITO), also matches the category name, the person and the note, and an amount typed as digits ("25000", "$25.000") finds that amount. Opened for one account (Ver movimientos, Ver las compras) with nothing to list, sin-resultados reads "{Cuenta} aún no tiene movimientos" and Ver todos opens the whole list (the account and Estadísticas filters are cleared too, AU3-19).
+> Movements tab: full history grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a "Por revisar" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself. Search (audit AU3-20) ignores accents and capitals ("olimpica" finds Olímpica, "exito" finds ÉXITO), also matches the category name, the person and the note, and an amount typed as digits ("25000", "$25.000") finds that amount. Opened for one account (Ver movimientos, Ver las compras) with nothing to list, sin-resultados reads "{Cuenta} aún no tiene movimientos" and Ver todos opens the whole list (the account and Estadísticas filters are cleared too, AU3-19). Loading (decision 0016, state cargando): the screen frame paints at once; the title, Filtros, +, search and type chips stay real and usable; the review line, day headers and rows are skeleton rows that fill the screen, then the real list (virtualised) replaces them. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. After 10 s cargando-lento adds "Esto está tardando más de lo normal…"; a load that fails (or passes 30 s) shows error-carga with Intentar otra vez.
 
 - **Screen id:** `03-movimientos`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -18,6 +18,9 @@
 | `sin-resultados` | Búsqueda sin resultados | <img src="states/sin-resultados.png" width="160" alt="Movimientos: Búsqueda sin resultados"> |
 | `con-filtros` | Con filtros | <img src="states/con-filtros.png" width="160" alt="Movimientos: Con filtros"> |
 | `agregado` | Movimiento agregado | <img src="states/agregado.png" width="160" alt="Movimientos: Movimiento agregado"> |
+| `cargando` | Cargando | <img src="states/cargando.png" width="160" alt="Movimientos: Cargando"> |
+| `cargando-lento` | Cargando, más lento de lo normal | <img src="states/cargando-lento.png" width="160" alt="Movimientos: Cargando, más lento de lo normal"> |
+| `error-carga` | No se pudo cargar | <img src="states/error-carga.png" width="160" alt="Movimientos: No se pudo cargar"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Movimientos, modo oscuro">
 
@@ -36,6 +39,7 @@
 | N movimientos por revisar · Revisar | [Por revisar](../02-inicio/por-revisar/) | ↪ link | Only when drafts exist: "{n} movimiento(s) por revisar no se cuenta(n) aún en los totales." Draft rows (tag Por revisar, amount in muted ink) also open Por revisar. |
 | Fiado en la tienda | [Detalle de préstamo](../02-inicio/prestamos/detalle-prestamo/) | ↪ link | A fiado's purchase (tag Fiado) opens its fiado (state fiado), where the amount, what was bought and the date are changed and deleting removes the debt and the purchase together, so they never stop matching (audit L-5). The same for the Gasto · Otros left by a forgiven loan. |
 | Deshacer (agregado) | Changes state on this same screen | ↻ state | agregado: back from Agregar movimiento the toast "Guardamos {descripción} · {monto}" (8 s) offers Deshacer, which deletes what was just saved (a loan or fiado too). The same toast shows on Inicio when the form was opened there (audit A-36). |
+| Intentar otra vez | Changes state on this same screen | ↻ state | error-carga: runs the load again (back to cargando). The error replaces the skeleton region only; search, chips, Filtros and + keep working. |
 
 ## Child screens
 

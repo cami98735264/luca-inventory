@@ -1,6 +1,6 @@
 {
   "title": "Suscripciones",
-  "summary": "Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24.",
+  "summary": "Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24. Loading (decision 0016, state cargando): the screen frame paints at once; the card label and explanation stay real; the total and subscriptions load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
   "states": [
     {
       "id": "default",
@@ -13,6 +13,10 @@
     {
       "id": "vacio",
       "label": "Sin suscripciones"
+    },
+    {
+      "id": "cargando",
+      "label": "Cargando"
     }
   ],
   "ctas": [
@@ -49,6 +53,11 @@
     {
       "state": "quitada",
       "match": "Deshacer",
+      "go": "state:default"
+    },
+    {
+      "state": "cargando",
+      "after": 1500,
       "go": "state:default"
     }
   ]

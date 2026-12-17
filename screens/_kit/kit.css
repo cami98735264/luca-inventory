@@ -359,3 +359,24 @@
   .cal-grid button.today{box-shadow:inset 0 0 0 1.5px var(--color-ink-subtle)}
   .cal-grid button.on{background:var(--color-ink);color:var(--color-surface);box-shadow:none}
   .cal-grid button[disabled]{color:var(--color-ink-subtle);opacity:.45}
+  /* ---------- Loading skeletons (decision 0016). A state with class is-loading: the frame (header, search, tabs, static labels) is real;
+     data regions become skeleton primitives with the SAME box sizes, hidden from screen readers (aria-hidden), one role=status line per screen. ---------- */
+  :root{--motion-skeleton:1200ms}                                                         /* duration-skeleton, docs/design/motion.md */
+  .screen{--sk-fill:var(--color-surface-sunken)}                                         /* every scheme, light and dark */
+  .balance,.forest{--sk-fill:color-mix(in srgb,var(--color-on-brand-deep) 16%,transparent)} /* on the Forest hero */
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .sk-lines{display:block;flex:none;max-width:100%}                                       /* skeleton text: one bar per line of the type style it replaces */
+  .sk-bar{display:block;height:1lh;position:relative;max-width:100%}
+  .sk-bar::after{content:"\200b"}                                                           /* a text baseline, so inline rows keep their height */
+  .sk-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:.72em;margin-top:-.36em;border-radius:var(--rounded-sm);background:var(--sk-fill)}
+  .screen .sk-shape.sk-shape{background:var(--sk-fill)!important;background-image:none!important;color:transparent!important;border-color:transparent!important;box-shadow:none!important}
+  .sk-shape>*,.sk-hide{visibility:hidden}
+  .sk-img,.sk-chart{display:block;flex:none}
+  .sk-chart{border-radius:var(--rounded-md)}
+  .screen .sk-card.sk-card{background:var(--color-surface)!important;color:var(--color-ink)}  /* tinted cards (tips, notes, questions) load neutral */
+  .is-loading .btn:disabled:not(.btn-text):not(.btn-danger-text){background:var(--color-surface-sunken);color:var(--color-ink-muted);cursor:not-allowed}
+  .is-loading .btn-text:disabled,.is-loading .btn-danger-text:disabled{color:var(--color-ink-subtle);cursor:not-allowed}   /* actions that need the data wait for it */
+  .sk-shape,.sk-bar::before{animation:sk-pulse var(--motion-skeleton) ease-in-out infinite alternate}
+  @keyframes sk-pulse{from{opacity:1}to{opacity:.45}}
+  @media (prefers-reduced-motion: reduce){.sk-shape,.sk-bar::before{animation:none}}      /* static under Reduce motion / Remove animations */
+  body.single:not(.proto) .sk-shape,body.single:not(.proto) .sk-bar::before{animation:none} /* PNG/PDF renders: a still frame */

@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Inicio](../) › **Por revisar**
 
-> Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17).
+> Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17). Loading (decision 0016, state cargando): the screen frame paints at once; the explanation stays real; draft cards load (skeleton fills the screen, not the whole queue). The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.
 
 - **Screen id:** `02-inicio/por-revisar`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -21,6 +21,7 @@
 | `opciones` | Opciones de un movimiento | <img src="states/opciones.png" width="160" alt="Por revisar: Opciones de un movimiento"> |
 | `vacio` | Todo revisado | <img src="states/vacio.png" width="160" alt="Por revisar: Todo revisado"> |
 | `quitado` | Movimiento quitado | <img src="states/quitado.png" width="160" alt="Por revisar: Movimiento quitado"> |
+| `cargando` | Cargando | <img src="states/cargando.png" width="160" alt="Por revisar: Cargando"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Por revisar, modo oscuro">
 

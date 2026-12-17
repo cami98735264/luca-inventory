@@ -37,6 +37,7 @@ If the stack ends up being Flutter, the equivalent is Material 3 components them
 | `list-group`, `list-row` | Item / custom list built on Button (navigating rows) or Label + Switch (toggle rows) |
 | `bottom-sheet`, `scrim` | Drawer (Vaul) on web; Bottom Sheet (`@gorhom/bottom-sheet`) on React Native |
 | `spinner` | Spinner (or `ActivityIndicator` on React Native) |
+| `skeleton` | Skeleton (shadcn/ui) on web; on React Native the app's own `components/skeleton/` primitives (one shared native-driver pulse, [decision 0016](../decisions/0016-loading-states-and-skeletons.md)) |
 | `tag` | Badge (`variant="secondary"`) |
 | `credit-limit-track`, `credit-limit-fill` | Progress |
 | `recovery-code` | Custom block (monospace text + Copy/Share buttons); no library equivalent |
