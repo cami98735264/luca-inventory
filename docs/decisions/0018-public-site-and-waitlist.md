@@ -31,7 +31,7 @@
 ## Consequences
 
 - Deploying needs, from the owner (after the move to `luca-landing-website`): linking the repo to Cloudflare Workers Builds (build command `pnpm install && pnpm build:publish`, deploy `wrangler deploy`), `wrangler d1 create luca-site` (put its id in `apps/site/wrangler.toml`), `wrangler d1 migrations apply luca-site --remote`, the `RATE_LIMIT_SECRET` Worker secret, the policy placeholders filled, the owner's copy review (founder note included) and an answer on bank-mark permissions.
-- The policy's version id (`2026-12-draft`) is stored with each email until publication sets the real version.
+- The policy's version id is stored with each email: `2026-12-18` since publication (before it, `2026-12-draft`).
 
 ## Implementation status
 

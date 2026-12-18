@@ -194,7 +194,7 @@ Form fields: **Tu correo** (`type=email`, `autocomplete=email`, required), conse
 | Network error (JS) | — | — | *No pudimos conectarnos. Revisa tu internet e intenta otra vez.* |
 | Wrong method | 405, `Allow: POST` | 405 | — |
 
-- Stored: `waitlist(email PRIMARY KEY, created_at, consent_version)` only. Email trimmed and lower-cased, ≤ 254 characters. `consent_version` = the policy version accepted (`2026-12-draft` until publication, as in [0014](../decisions/0014-account-sign-in-and-sync.md)).
+- Stored: `waitlist(email PRIMARY KEY, created_at, consent_version)` only. Email trimmed and lower-cased, ≤ 254 characters. `consent_version` = the policy version accepted (`2026-12-18`, the published policy; the app keeps `2026-12-draft` until its next release, [0014](../decisions/0014-account-sign-in-and-sync.md)).
 - Rate limit: 5 posts per connection per 10 minutes. The key is an HMAC-SHA-256 of the IP with a Worker secret (truncated), in a separate table `rate_limit(key, count, expires_at)` with no email and nothing that links the two; expired rows are deleted on every request. Why D1 and not memory: a Worker isolate's memory is per location and short-lived, so an in-memory counter wouldn't limit anything reliably; why hashed: the IP itself is never stored.
 - No live counter, no confirmation email (sending isn't set up), no cookies.
 - Deletion on request: privacidad@luca.web-projects.app. The [privacy policy](../launch/politica-de-privacidad.md) lists the waitlist (what, purpose, retention, legal base, version).

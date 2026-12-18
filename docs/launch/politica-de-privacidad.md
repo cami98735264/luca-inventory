@@ -10,7 +10,7 @@ Points for the lawyer to review:
 5. Minimum age. The draft limits use to people 18+ (Ley 1581 art. 7; Decreto 1377 art. 12). Confirm this, or design a guardian-authorization flow instead.
 6. Retention periods. The values in §10 are proposals; the owner needs to confirm them.
 6b. Crash reports (decision 0007, 2026-12-15): scrubbed diagnostics, Sentry (US) as processor, on by default with an in-app switch. Check that on-by-default diagnostics without financial data fit the authorization the user gives at onboarding.
-6c. The responsable is a natural person (the owner, no company yet). Address and phone are still missing (Ley 1581 / Decreto 1377 art. 13 asks for them in the policy).
+6c. The responsable is a natural person (the owner, no company yet). Name, NIT, address and phone published 2026-12-18 with the owner's OK (decision 0018 item 5). Published version id: `2026-12-18`; the app still sends `2026-12-draft` until its next release (0014).
 7. Cookies/website analytics: the website (luca.web-projects.app) uses none (decision 0018); section 3.5 says so and covers the waitlist.
 8. Consumer-law issues (Ley 1480/2011) and terms of service are out of scope.
 
@@ -24,7 +24,7 @@ RNBD (SIC National Database Registry) — does it apply?
 
 # Política de Tratamiento de Datos Personales y Privacidad de Luca
 
-**Versión:** 1.0 · **Vigente desde:** [FECHA] · **Última actualización:** [FECHA]
+**Versión:** 1.0 · **Vigente desde:** 18 de diciembre de 2026 · **Última actualización:** 18 de diciembre de 2026
 
 Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca, para qué, dónde quedan y qué derechos tienes. Cumple la Ley Estatutaria 1581 de 2012 y su reglamentación (Decreto 1377 de 2013, compilado en el Decreto Único 1074 de 2015).
 
@@ -48,9 +48,9 @@ Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca,
 |---|---|
 | Nombre (persona natural responsable de Luca) | Cristián Camilo Rodríguez Montealegre |
 | NIT | [NIT] |
-| Domicilio y dirección | [DIRECCIÓN], [CIUDAD], Colombia |
+| Domicilio y dirección | [DIRECCION], Espinal, Tolima, Colombia |
 | Correo para privacidad y habeas data | privacidad@luca.web-projects.app |
-| Teléfono | [TELÉFONO] |
+| Teléfono | [TELEFONO] |
 | Sitio web | https://luca.web-projects.app |
 | Quién atiende tus solicitudes | Cristián Camilo Rodríguez Montealegre, directamente |
 
@@ -90,13 +90,15 @@ Te registras con Google o Microsoft (más adelante, Apple). Además de lo anteri
 | Lista de tus dispositivos: el nombre y modelo que le pone tu celular (por ejemplo "Galaxy Tab"), el sistema, cuándo entró y cuándo se conectó por última vez, y la **llave pública** de cada uno cuando el buzón de reenvío la necesite | Mostrarte tus dispositivos en *Tu cuenta* para que puedas quitar uno, sincronizar y sellar información para ellos | Directorio de cuentas |
 | **Copia de seguridad cifrada de extremo a extremo** (registro de cambios de tus movimientos, cuentas, categorías, préstamos, compras a cuotas, presupuestos, metas y algunas preferencias; y, por cada alerta ya procesada, una marca sin texto, remitente ni asunto: un código que la identifica y qué pasó con ella, para que otro celular no la vuelva a leer) | Que no pierdas tus datos si cambias o pierdes el celular | Cloudflare (Durable Objects). **Luca no la puede leer** |
 | Registro de tu autorización (versión de esta política, fecha y hora) | Probar que nos diste autorización, como exige la ley | Directorio de cuentas |
-| Datos técnicos mínimos de seguridad (por ejemplo, la dirección IP de la conexión, en registros de corta duración) [CONFIRMAR CONFIGURACIÓN DE LOGS] | Proteger el servicio contra abuso y ataques | Cloudflare |
+| Datos técnicos mínimos de seguridad (por ejemplo, la dirección IP de la conexión, en registros de corta duración) | Proteger el servicio contra abuso y ataques | Cloudflare |
 
-**Llaves:** la llave que abre tu copia de seguridad se guarda en tu celular, en su almacén seguro. Además te damos un **código de recuperación**, que se muestra una sola vez: con él abres tu copia en otro celular. Guárdalo bien: **Luca no tiene tus llaves ni tu código**. Si pierdes el código y tus dispositivos, no podemos recuperar tu copia. [CUANDO EXISTA (decisión A2): la llave también se respalda en tu cuenta de Google mediante Android Block Store, cifrada de extremo a extremo cuando tu celular tiene bloqueo de pantalla, y un celular Android nuevo abre tu copia sin el código. Hasta entonces, todo celular nuevo pide el código.]
+**Llaves:** la llave que abre tu copia de seguridad se guarda en tu celular, en su almacén seguro. Además te damos un **código de recuperación**, que se muestra una sola vez: con él abres tu copia en otro celular. Guárdalo bien: **Luca no tiene tus llaves ni tu código**. Si pierdes el código y tus dispositivos, no podemos recuperar tu copia. Hoy, todo celular nuevo te pide el código.
 
 **Tu correo:** el celular lo lee de Google o Microsoft al entrar, solo para mostrártelo en *Tu cuenta*; se queda en tu celular y no lo guardamos en nuestros servidores.
 
-### 3.3 Buzón de reenvío (opcional, solo con cuenta)
+### 3.3 Buzón de reenvío (opcional, solo con cuenta; todavía no disponible)
+
+Esta función todavía no existe. Si la activamos, funcionará así y te lo contaremos antes:
 
 Si lo activas, te damos una dirección de correo personal para que **reenvíes** alertas bancarias, por ejemplo desde un correo que la app no lee directamente. Así funciona:
 
@@ -119,7 +121,7 @@ Si dejas tu correo en https://luca.web-projects.app para que te avisemos cuando 
 
 | Dato | Para qué | Base | Cuánto tiempo | Dónde queda |
 |---|---|---|---|---|
-| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `2026-12-draft` hasta su publicación) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
+| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `2026-12-18`) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
 
 - Para frenar abusos, el sitio cuenta los envíos de cada conexión durante 10 minutos con un código derivado de la dirección IP (no la IP), guardado aparte de tu correo y sin nada que los una. Ese código se borra a los 10 minutos.
 - Para borrar tu correo, escribe a privacidad@luca.web-projects.app.
@@ -181,7 +183,7 @@ En concreto:
 - **Ninguna persona lee tus correos**, salvo que nos des tu acuerdo expreso para ver mensajes específicos (por ejemplo, para resolver un error que nos reportas), o cuando sea necesario por seguridad o para cumplir la ley.
 - Puedes quitar el acceso en cualquier momento desde Luca (*Perfil > Cuentas y fuentes > Gmail > Desconectar*) o desde https://myaccount.google.com/permissions.
 
-Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso `Mail.Read`. Puedes quitar el acceso en https://account.live.com/consent/Manage (cuentas personales) [VERIFICAR URL].
+Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso `Mail.Read`. Puedes quitar el acceso en https://account.live.com/consent/Manage (cuentas personales).
 
 ## 8. Con quién compartimos datos y transferencias internacionales
 
@@ -193,7 +195,7 @@ Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso 
 | **Groq, Inc.** | Estados Unidos | **Encargado**, solo si eliges "Gratis en la nube" (todavía no disponible) | El texto o audio que dictas |
 | **El proveedor de IA de tu propia llave** (OpenAI, Anthropic, Google, Groq, OpenRouter o el servidor que indiques) | Según el proveedor | Proveedor independiente que **tú** eliges y contratas, solo si pones tu llave | El texto que el lector de Luca no entendió, enviado directamente desde tu celular con tu llave |
 | **Hugging Face, Inc.** | Estados Unidos | Sitio de descarga, solo si descargas la IA para tu celular | Nada tuyo: tu celular descarga un archivo público (Hugging Face ve la dirección IP de la descarga) |
-| **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo) y el dictado de voz de Android [CUANDO EXISTA (decisión A2): y Android Block Store] | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular; tu voz, solo si le hablas a Luca y tu celular no tiene el español sin internet (servicio del sistema Android, bajo los términos de Google). [CUANDO EXISTA (decisión A2): la llave de respaldo, cifrada de extremo a extremo cuando el celular lo permite.] |
+| **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo) y el dictado de voz de Android | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular; tu voz, solo si le hablas a Luca y tu celular no tiene el español sin internet (servicio del sistema Android, bajo los términos de Google). |
 | **Microsoft Corporation** | Estados Unidos | Proveedor independiente: inicio de sesión con Microsoft y Outlook (tu propio correo) | Igual que Google, directamente desde tu celular |
 | **Sinch Mailgun (Mailgun Technologies, Inc.)** | Estados Unidos | **Encargado**, solo si nos escribes | Envía nuestras respuestas desde soporte@ o privacidad@luca.web-projects.app (tu dirección de correo y lo que nos escribiste) y el aviso de lanzamiento a la lista de espera (tu correo) |
 | **Functional Software, Inc. (Sentry)** | Estados Unidos | **Encargado** | Reportes técnicos de fallos, sin datos financieros (ver *Reportes de fallos*) |
@@ -224,9 +226,9 @@ Ningún sistema es 100 % seguro. Protege tu celular con bloqueo de pantalla y gu
 - **Texto original de las alertas de tu banco** (SMS, notificaciones, correos): se guarda cifrado **solo en tu celular durante 30 días**, para mostrarte de dónde salió cada movimiento, y luego se borra. Nunca se envía a Luca, no entra en la copia de seguridad y no se comparte con proveedores de IA. Los mensajes que no son de bancos o billeteras no se guardan.
 - **Lista de espera del sitio web:** tu correo, hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo (sección 3.5). El código derivado de la IP para frenar abusos se borra a los 10 minutos.
 - **Directorio de cuentas y copia cifrada:** mientras tengas la cuenta. Al eliminarla, los borramos de inmediato, salvo que una ley nos obligue a conservar algo.
-- **Alertas reenviadas:** el correo original se borra de inmediato. El movimiento cifrado se guarda hasta que tu dispositivo lo descargue, y luego [CONFIRMAR: se borra / se mantiene como parte de la copia].
-- **Registros técnicos de seguridad:** máximo [X] días [CONFIRMAR].
-- **Prueba de tu autorización y de tus solicitudes de habeas data:** el tiempo necesario para atender obligaciones legales [CONFIRMAR PLAZO].
+- **Alertas reenviadas** (cuando exista el buzón de reenvío): el correo original se borra de inmediato; el movimiento cifrado se guarda hasta que tu dispositivo lo descargue y luego se borra del servidor.
+- **Registros técnicos de seguridad:** Luca no guarda registros de conexiones. El código derivado de la IP de la lista de espera se borra a los 10 minutos. Cloudflare, como proveedor de red, puede tratar datos técnicos de la conexión según su propia política.
+- **Prueba de tu autorización y de tus solicitudes de habeas data:** mientras tratemos tus datos y, después, el tiempo que la ley exija para demostrar que nos diste la autorización y que atendimos tus solicitudes.
 
 ## 11. Tus derechos como titular
 
@@ -239,7 +241,7 @@ Según el artículo 8 de la Ley 1581 de 2012, tienes derecho a:
 5. **Revocar la autorización y/o pedir que borremos** tus datos cuando no se respeten los principios, derechos y garantías legales. También puedes hacerlo en cualquier momento siempre que no tengas un deber legal o contractual de permanecer en la base de datos (Decreto 1377, art. 9).
 6. **Acceder gratis** a tus datos.
 
-**En la app puedes hacerlo tú mismo:** *Perfil > Privacidad y datos > Descargar mis datos* (tus movimientos en una hoja de cálculo CSV, o una copia completa en JSON con tus cuentas, categorías, lo que Luca aprendió, los movimientos que quitaste, préstamos, presupuestos y metas; la copia temporal que la app hace para compartirlo se borra apenas cierras la ventana de compartir; el archivo se guarda donde tú elijas, o lo compartes con la app que tú elijas) y *Perfil > Privacidad y datos > Borrar todos mis datos* (borra los datos de tu celular; si tienes cuenta, también tu copia de seguridad y tu cuenta, aunque se haya cerrado tu sesión en ese celular: te pedimos entrar otra vez para borrarla, o puedes borrar solo el celular. Después, hasta que vuelvas a configurar Luca, la app no guarda ninguna alerta nueva). También puedes pedir que borremos tu cuenta desde [URL DE ELIMINACIÓN DE CUENTA].
+**En la app puedes hacerlo tú mismo:** *Perfil > Privacidad y datos > Descargar mis datos* (tus movimientos en una hoja de cálculo CSV, o una copia completa en JSON con tus cuentas, categorías, lo que Luca aprendió, los movimientos que quitaste, préstamos, presupuestos y metas; la copia temporal que la app hace para compartirlo se borra apenas cierras la ventana de compartir; el archivo se guarda donde tú elijas, o lo compartes con la app que tú elijas) y *Perfil > Privacidad y datos > Borrar todos mis datos* (borra los datos de tu celular; si tienes cuenta, también tu copia de seguridad y tu cuenta, aunque se haya cerrado tu sesión en ese celular: te pedimos entrar otra vez para borrarla, o puedes borrar solo el celular. Después, hasta que vuelvas a configurar Luca, la app no guarda ninguna alerta nueva). También puedes pedir que borremos tu cuenta escribiendo a privacidad@luca.web-projects.app desde el correo de tu cuenta.
 
 Ten en cuenta que no podemos ver ni corregir datos que solo existen en tu celular o que están cifrados en tu copia de seguridad. Esos los controlas tú directamente desde la app.
 
@@ -248,7 +250,7 @@ Ten en cuenta que no podemos ver ni corregir datos que solo existen en tu celula
 **Canales:**
 - Correo: privacidad@luca.web-projects.app
 - En la app: *Perfil > Privacidad y datos > Política de privacidad*
-- Dirección física: [DIRECCIÓN]
+- Dirección física: [DIRECCION], Espinal, Tolima, Colombia
 
 Pueden presentarlos tú, tus causahabientes o tu representante o apoderado debidamente acreditado.
 
@@ -281,11 +283,11 @@ Luca es para **personas mayores de 18 años**. No recolectamos a sabiendas datos
 
 ## 14. Cambios a esta política
 
-Si hacemos cambios sustanciales (por ejemplo, nuevas finalidades, nuevos proveedores o nuevas transferencias), te avisaremos **en la app y/o por correo antes de aplicarlos**. Cuando la ley lo exija, te pediremos una nueva autorización. Las versiones anteriores estarán disponibles en [URL HISTORIAL].
+Si hacemos cambios sustanciales (por ejemplo, nuevas finalidades, nuevos proveedores o nuevas transferencias), te avisaremos **en la app y/o por correo antes de aplicarlos**. Cuando la ley lo exija, te pediremos una nueva autorización. Las versiones anteriores estarán disponibles en https://github.com/cami98735264/luca-inventory/commits/master/docs/launch/politica-de-privacidad.md.
 
 ## 15. Vigencia
 
-Esta política rige desde el [FECHA]. Las bases de datos estarán vigentes mientras Luca preste el servicio o mientras sea necesario para las finalidades descritas, sin perjuicio de tu derecho a pedir su supresión.
+Esta política rige desde el 18 de diciembre de 2026. Las bases de datos estarán vigentes mientras Luca preste el servicio o mientras sea necesario para las finalidades descritas, sin perjuicio de tu derecho a pedir su supresión.
 
 ---
 
