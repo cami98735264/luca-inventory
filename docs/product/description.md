@@ -37,7 +37,7 @@ Luca is built for how money moves in Colombia: transfers between people, Bre-B k
 
 ## How it works
 
-1. **Email** — Luca connects to Gmail or Outlook with read-only access and only reads messages from known financial senders. Everything else is ignored.
+1. **Email** — Luca connects to Gmail and/or Outlook (one Google account, one or more Microsoft accounts; decision 0006 addendum *Several mailboxes*) with read-only access and only reads messages from known financial senders. Everything else is ignored.
 2. **SMS (Android)** — Luca reads transaction texts from banks and wallets that alert by SMS.
 3. **Push notifications (Android)** — Luca captures alerts from apps like Nequi or Daviplata the moment they arrive.
 4. **Smart parsing** — each alert becomes a structured record: amount, merchant, account, type and date. Luca removes duplicates when the same transaction arrives by both email and SMS, and matches transfers between your own accounts so they aren't counted as spending.
