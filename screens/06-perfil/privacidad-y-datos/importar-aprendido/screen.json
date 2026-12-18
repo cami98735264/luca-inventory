@@ -1,0 +1,77 @@
+{
+  "title": "Importar lo que Luca aprendió",
+  "summary": "Decision 0021 L11 (owner, chat 2026-12-18; details accepted the same day): brings back the rules Luca learned (category rules, routes, alert formats, destinations, dismissed subscriptions/income) from the Copia completa (.json) of Descargar mis datos — files from older versions (routes, categoryRules, formats lists) are read too. Only rules: never movements, accounts or balances. vista-previa counts what changes before anything is saved: \"Se agregarán {n} reglas\", \"{m} ya las tienes · {k} no aplican aquí\" (a route between accounts, or a rule into a category, this phone doesn't have), what kind they are, and conflicts (same key, another answer) with one choice for all: Dejar las mías (default) / Usar las importadas. Importar saves them in one step; importado shows the toast \"Importamos {n} reglas · Deshacer\" (8 s) that puts back exactly what was there. archivo-no-valido for any other file (not JSON, not Luca's, no rules, damaged). Nothing the file says runs as code; unknown kinds and malformed rules are skipped and counted as no aplican.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Elegir archivo"
+    },
+    {
+      "id": "vista-previa",
+      "label": "Vista previa"
+    },
+    {
+      "id": "importado",
+      "label": "Importado (Deshacer)"
+    },
+    {
+      "id": "archivo-no-valido",
+      "label": "Archivo no válido"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Elegir archivo",
+      "to": "system:file-picker",
+      "note": "Android's document picker (JSON); web: a file input. A valid file shows vista-previa; anything else archivo-no-valido."
+    },
+    {
+      "label": "Importar {n} reglas",
+      "to": "self",
+      "note": "Saves (one transaction) → importado. Disabled with \"No hay reglas nuevas\" when n = 0 and conflicts are kept."
+    },
+    {
+      "label": "Deshacer",
+      "to": "self",
+      "note": "Restores every touched rule as it was; back to default."
+    },
+    {
+      "label": "Ver lo que Luca aprendió",
+      "to": "06-perfil/lo-que-luca-aprendio"
+    },
+    {
+      "label": "Cancelar",
+      "to": "back"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 1000,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Elegir archivo",
+      "go": "state:vista-previa"
+    },
+    {
+      "state": "vista-previa",
+      "match": "Importar 12 reglas",
+      "go": "state:importado"
+    },
+    {
+      "state": "importado",
+      "selector": ".toast .undo",
+      "go": "state:default"
+    },
+    {
+      "state": "archivo-no-valido",
+      "match": "Elegir otro archivo",
+      "go": "state:vista-previa"
+    }
+  ]
+}

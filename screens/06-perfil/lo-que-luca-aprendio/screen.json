@@ -1,6 +1,6 @@
 {
   "title": "Lo que Luca aprendió",
-  "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank (\"Nequi\"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed. Loading (decision 0016, state cargando): the screen frame paints at once; the explanation and notes stay real; rule groups load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0019 addendum 2026-12-18 (learned alert formats; accepted by the owner in chat 2026-12-18; its extra details are decision 13 of docs/research/self-learning-review-2026-12-18.md), state formatos: group Formatos de alertas lists every format Luca learned from the same answer twice and every ambiguous one: \"{banco} · «{texto con $…}»\" (bell icon for app notifications, message icon for SMS; mockup examples are wordings Luca has no reader for, not real samples), under it \"Entró · {n} guardadas solas desde el {día}\" / \"Salió · …\" / \"No es un movimiento · {n} ignoradas desde el {día}\" / \"Siempre te pregunta: respondiste Entró y Salió\". The note under the group explains it. A format row doesn't open Movimientos (its movements carry Editar movimiento's note). Formats stay on the phone and in the user's own encrypted backup; never shared.",
+  "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank (\"Nequi\"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed. Loading (decision 0016, state cargando): the screen frame paints at once; the explanation and notes stay real; rule groups load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0019 addendum 2026-12-18 (learned alert formats; accepted by the owner in chat 2026-12-18; its extra details are decision 13 of docs/research/self-learning-review-2026-12-18.md), state formatos: group Formatos de alertas lists every format Luca learned from the same answer twice and every ambiguous one: \"{banco} · «{texto con $…}»\" (bell icon for app notifications, message icon for SMS; mockup examples are wordings Luca has no reader for, not real samples), under it \"Entró · {n} guardadas solas desde el {día}\" / \"Salió · …\" / \"No es un movimiento · {n} ignoradas desde el {día}\" / \"Siempre te pregunta: respondiste Entró y Salió\". The note under the group explains it. A format row doesn't open Movimientos (its movements carry Editar movimiento's note). Formats stay on the phone and in the user's own encrypted backup; never shared. Decision 0021 (self-learning v2; owner points and details accepted 2026-12-18): every rule lives in one engine (key → evidence → learned / ambiguous / Siempre te pregunta), so the groups share one row shape. Routes are per account (\"Lulo ahorros → RappiCard\"); a route an older version learned per bank, which couldn't be tied to exactly one account of each side, stays as \"{Banco} → {Banco} (cualquier cuenta)\" until forgotten (an account route always wins). Group Destinos (L3): where money out of an alert wording goes, learned after the same answer twice: \"{Banco} · «{texto}» → A otra persona\" / \"→ {Cuenta}\", sub \"{n} guardadas solas desde el {día}\" or \"Siempre te pregunta: respondiste A otra persona y {Cuenta}\"; Olvidar destino with Deshacer. A rule the user reversed twice (L5: Solo esta vez on what it categorised, changing the type of what it saved, Recuperar an alert it ignored) shows \"Siempre te pregunta · lo cambiaste 2 veces\" in its group: Luca no longer applies it and asks; deleting it (Olvidar) lets Luca learn it again from zero. Group Más: Alertas que Luca ignoró · {n} en los últimos 30 días (opens lo-que-luca-aprendio/alertas-ignoradas; hidden when there are none) and Importar lo que Luca aprendió (opens 06-perfil/privacidad-y-datos/importar-aprendido). Formatos de alertas rows (state formatos) carry the link \"Envíanos esta muestra\" (L12): opens 06-perfil/aportar with the bank, Notificación/SMS and the masked wording shown on the row in Pega el texto — never the alert's raw text.",
   "states": [
     {
       "id": "default",
@@ -52,6 +52,26 @@
       "label": "Olvidar formato",
       "to": "self",
       "note": "Trash button on a Formatos de alertas row (aria \"Olvidar formato {banco} · {texto}\"). Forgets it at once (its counters too): toast \"Olvidaste el formato de {banco} · Deshacer\" (8 s) restores it as it was. Nothing saved changes; the next alert with that wording is asked again from zero (Por revisar ¿Entró o salió plata? / its draft question)."
+    },
+    {
+      "label": "Alertas que Luca ignoró",
+      "to": "06-perfil/lo-que-luca-aprendio/alertas-ignoradas",
+      "note": "Row in Más (decision 0021 L4)."
+    },
+    {
+      "label": "Importar lo que Luca aprendió",
+      "to": "06-perfil/privacidad-y-datos/importar-aprendido",
+      "note": "Row in Más (decision 0021 L11); the same screen as Privacidad y datos' row."
+    },
+    {
+      "label": "Olvidar destino",
+      "to": "self",
+      "note": "Trash on a Destinos row: forgets it with the Deshacer toast \"Olvidaste a dónde va {texto} · Deshacer\"."
+    },
+    {
+      "label": "Envíanos esta muestra",
+      "to": "06-perfil/aportar",
+      "note": "Link on a Formatos de alertas row (state formatos): Ayúdanos a leer tu banco prefilled with the bank, how it arrived and the masked wording (decision 0021 L12)."
     }
   ],
   "render": {
@@ -61,8 +81,23 @@
   "prototype": [
     {
       "state": "default",
+      "match": "Alertas que Luca ignoró",
+      "go": "06-perfil/lo-que-luca-aprendio/alertas-ignoradas#default"
+    },
+    {
+      "state": "default",
+      "match": "Importar lo que Luca aprendió",
+      "go": "06-perfil/privacidad-y-datos/importar-aprendido#default"
+    },
+    {
+      "state": "default",
       "selector": ".menu .mi:first-child .grow",
       "go": "03-movimientos#default"
+    },
+    {
+      "state": "formatos",
+      "match": "Envíanos esta muestra",
+      "go": "06-perfil/aportar#default"
     },
     {
       "state": "cargando",

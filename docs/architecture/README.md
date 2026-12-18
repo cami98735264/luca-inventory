@@ -83,7 +83,7 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
 
 ## 3. Data model (phone)
 
-**Implemented** in luca-app `packages/db/src/schema.ts` (checked 2026-12-18): account, credit_card, category, loan, movement, alert_inbox, setting, budget, goal, goal_contribution, installment_plan, balance_check, notice, and the sync tables `sync_outbox`, `sync_version`, `sync_state` (migrations 0000–0018). **Sketch only, not built:** `statement` and `source` (sources are kept as settings, `source.<mailbox>.*`). `category_rule` was built without a table: learned rules are synced settings `category.rule.<kind>.<pattern>` ([0002](../decisions/0002-default-categories.md) addendum). Accounts added by hand are ordinary `account` rows marked by the synced setting `account.manual.<id>` ([0009](../decisions/0009-organizing-detected-accounts.md) addendum, no migration). If this sketch and the schema disagree, update both in the same change.
+**Implemented** in luca-app `packages/db/src/schema.ts` (checked 2026-12-18): account, credit_card, category, loan, movement, alert_inbox, setting, budget, goal, goal_contribution, installment_plan, balance_check, notice, learned_rule (decision 0021), and the sync tables `sync_outbox`, `sync_version`, `sync_state` (migrations 0000–0018). **Sketch only, not built:** `statement` and `source` (sources are kept as settings, `source.<mailbox>.*`). Learned rules (routes, category rules, alert formats, destinations, dismissed subscriptions/income) live in one synced table `learned_rule` ([0021](../decisions/0021-self-learning-v2.md)); the older synced settings `pair.route.*`, `category.rule.*`, `alert.format.*`, `subscription.dismissed.*` are migrated into it on app open (idempotent) and stay in the sync allowlist so a phone on an older version can still send them. Accounts added by hand are ordinary `account` rows marked by the synced setting `account.manual.<id>` ([0009](../decisions/0009-organizing-detected-accounts.md) addendum, no migration). If this sketch and the schema disagree, update both in the same change.
 
 Amounts are **integers in centavos** (`amount_cents`). Some bank alerts show `$50.000,00`, and integers avoid floating-point errors. The UI shows pesos without decimals, as in [voice-and-tone](../brand/voice-and-tone.md).
 
@@ -109,10 +109,13 @@ source(id, kind: gmail|outlook|sms|notification|statement|forwarding|voice|manua
 movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amount_cents (> 0), account_id,
          to_account_id? (transfer, card_payment), title, counterparty?, merchant?, category_id?, refund_of_category_id?,
          occurred_at, source: manual|voice|email|sms|notification|statement|forwarding, source_ref_hash?,
-         status: draft|confirmed|pending_review|dismissed, scan_id?, review_reason?, loan_id?, note?, alert_id?, parser_id?, parser_version?, rail?, created_at, updated_at)
+         status: draft|confirmed|pending_review|dismissed, scan_id?, review_reason?, loan_id?, note?, alert_id?, parser_id?, parser_version?, rail?, learned_by? (JSON rule ids, 0021), created_at, updated_at)
                                        -- review_reason: why it waits in Por revisar / why Luca removed it; rail: how the money moved (card, pse, bre-b…), used for pairing; versions for sync live in sync_version.hlc
                                        -- pending_review/scan_id: first-scan review, dismissed = left out, never re-imported (decisions/0006)
-category(id, kind: expense|income, name, icon, is_default, is_hidden, sort)   -- see decisions/0002 and 0010 §2; learned rules = settings category.rule.*
+category(id, kind: expense|income, name, icon, is_default, is_hidden, sort)   -- see decisions/0002 and 0010 §2; learned rules = learned_rule kind category
+learned_rule(id = <kind>:<key>, kind: route|category|format|destination|recurring, key, v, state: learning|learned|ambiguous|demoted, answer?,
+             evidence (JSON answer → count), reversals, data (JSON: label, masked wording…), first_at, learned_at?, updated_at)
+                                       -- decision 0021: one learning engine; synced; demoted = reversed twice, always asked
 loan(id, direction: lent|borrowed, kind: money|fiado|earlier, counterparty_name, principal_cents, opened_at,
      due_on? (Recordarme day, local YYYY-MM-DD), remind_every?: week|month, status: open|closed|forgiven, sender_alias?, note?)
                                        -- decisions/0001: money = has its own `loan` movement; fiado = the purchase is an expense
@@ -122,7 +125,7 @@ budget(id, category_id, period: week|month, limit_cents, alert_pct?)   -- one pe
 goal(id, name, icon, target_cents, target_month, account_id?, start_cents?)   -- saved = account balance, else Σ goal_contribution
 goal_contribution(id, goal_id, amount_cents, occurred_at)                   -- "Lo anoto yo en Luca"
 setting(key, value)                    -- appearance (ui.scheme, ui.mode), AI choice, source.<mailbox>.* cursors: phone only. Synced (allowlist in
-                                       -- @luca/app sync/policy.ts): pair.route.*, category.rule.*, alert.format.* (learned alert formats, 0019 addendum: masked wording + answer counts), subscription.dismissed.*, loan.suggest.no.*, ui.hide_amounts,
+                                       -- @luca/app sync/policy.ts): pair.route.*, category.rule.*, alert.format.*, subscription.dismissed.* (legacy learned rules, migrated into learned_rule by 0021), loan.suggest.no.*, ui.hide_amounts,
                                        -- source.<mailbox>.sender.*, notify.pref.*, notify.style.*, notify.timing.*, notify.quiet, reminder.item.<id> (0013 addendum
                                        -- 2026-12-18), tip.*, account.manual.<id>; notice.* (seen_at, movements_after, channel.<type>) stays on the phone
 notice(id, kind: budget_alert|budget_over|card_due|card_cutoff|loan|movement|movement_review|reminder|goal_reached|sync_reconnect, at, data)   -- decision 0013: Notificaciones inbox, device-local

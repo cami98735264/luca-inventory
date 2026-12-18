@@ -982,7 +982,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/revisar-escaneo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Revisa lo que encontramos",
-      "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, note, Es un préstamo, Dividir; the account is shown, not edited). Rule (audit A-33, owner 2026-12-16): the review sheet keeps the movement type and the account out; the type comes from the inline question, and both are changed after saving, in the movement itself (Movimientos › the movement). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio. Decision 0015: the scan's main value is finding accounts and sources, so importing the past is optional. *Guardar solo mis cuentas* (state solo-cuentas) keeps the detected accounts, dismisses every movement (recoverable in Movimientos que quitaste) and continues to Tus saldos de hoy, like Guardar. Tus saldos follows whenever the scan found an account, even with nothing saved. Coming back to it (audit AU1-6): movements waiting here are found from the data, not from the running scan, so after Luca was closed (or Salir) Inicio shows \"{n} movimientos esperan tu revisión · Revisar\" (same banner as 02-inicio#escaneo-listo) and the scan's notification opens this screen even on a cold start. Guardar applies only the movements the screen showed (audit AU1-15): one that arrives while it is open waits for the next review. Opened without dates (old notification, deep link) the subtitle names the dates of the movements themselves (audit AU1-17). Category learning (decision 0002 addendum, built from here since 2026-12-18): changing the category of a movement read from an alert in the edit sheet teaches Luca its merchant, exactly as Editar movimiento does. While the sheet is open the line under Categoría says what will happen (categoria-recordar): \"Luca recordará: {Comercio} → {Categoría}.\" + \"También lo pondrá en tus otros {n} movimientos de {Comercio} sin categoría.\" when there are some (no line for a movement with no merchant or whose name is a bank's: it is saved on that movement only). Listo fills the rows of this review with the same merchant that have no category or Otros, and shows \"Luca recordará: {Comercio} → {Categoría} · y lo puso en {n} movimientos más · Deshacer\" (categoria-aprendida; 8 s; Deshacer puts back that row's category and the rows it filled). Nothing is saved until Guardar, like every edit here: Guardar saves the rule (synced setting category.rule.*) and fills the merchant's movements already saved with no category or Otros; leaving without saving teaches nothing. The rule shows in Lo que Luca aprendió › Categorías.",
+      "summary": "Review before saving (decision 0006): every movement from the scan grouped by day, all selected by default; checkbox per row, select/deselect all, filter by account; tapping a row opens an edit sheet (amount, description, category, note, Es un préstamo, Dividir; the account is shown, not edited). Rule (audit A-33, owner 2026-12-16): the review sheet keeps the movement type and the account out; the type comes from the inline question, and both are changed after saving, in the movement itself (Movimientos › the movement). Doubtful movements (decision 0005) show their question inline, optional. Guardar confirms the selected ones; deselected ones are dismissed and never re-imported. Day totals add up the selected rows the way the app computes them: unanswered questions (drafts) and moves between the user's own accounts (shown as ⇄, not as an outflow) don't count. sin-alertas: the scan found no bank alert at all (first scan, wrong mailbox): Elegir otras fechas, Conectar otra fuente, Ir a mi inicio. Decision 0015: the scan's main value is finding accounts and sources, so importing the past is optional. *Guardar solo mis cuentas* (state solo-cuentas) keeps the detected accounts, dismisses every movement (recoverable in Movimientos que quitaste) and continues to Tus saldos de hoy, like Guardar. Tus saldos follows whenever the scan found an account, even with nothing saved. Coming back to it (audit AU1-6): movements waiting here are found from the data, not from the running scan, so after Luca was closed (or Salir) Inicio shows \"{n} movimientos esperan tu revisión · Revisar\" (same banner as 02-inicio#escaneo-listo) and the scan's notification opens this screen even on a cold start. Guardar applies only the movements the screen showed (audit AU1-15): one that arrives while it is open waits for the next review. Opened without dates (old notification, deep link) the subtitle names the dates of the movements themselves (audit AU1-17). Category learning (decision 0002 addendum, built from here since 2026-12-18): changing the category of a movement read from an alert in the edit sheet teaches Luca its merchant, exactly as Editar movimiento does. While the sheet is open the line under Categoría says what will happen (categoria-recordar): \"Luca recordará: {Comercio} → {Categoría}.\" + \"También lo pondrá en tus otros {n} movimientos de {Comercio} sin categoría.\" when there are some (no line for a movement with no merchant or whose name is a bank's: it is saved on that movement only). Listo fills the rows of this review with the same merchant that have no category or Otros, and shows \"Luca recordará: {Comercio} → {Categoría} · y lo puso en {n} movimientos más · Deshacer\" (categoria-aprendida; 8 s; Deshacer puts back that row's category and the rows it filled). Nothing is saved until Guardar, like every edit here: Guardar saves the rule (synced setting category.rule.*) and fills the merchant's movements already saved with no category or Otros; leaving without saving teaches nothing. The rule shows in Lo que Luca aprendió › Categorías. Decision 0021 L1 (owner, chat 2026-12-18): the line in categoria-recordar asks \"¿Siempre o solo esta vez?\" with two chips (Siempre selected by default, as the sheet's primary in Editar movimiento): Siempre teaches the rule exactly as described above; Solo esta vez changes only this row (no rule, no fill, categoria-aprendida's toast reads \"Guardamos los cambios\"). When the merchant already has a rule into another category the line reads \"¿Siempre o solo esta vez? Hoy Luca pone todo lo de {Comercio} en {Antes}. Con Siempre, …\".",
       "states": [
         {
           "id": "default",
@@ -1728,7 +1728,7 @@
       "id": "02-inicio/por-revisar",
       "parent": "02-inicio",
       "title": "Por revisar",
-      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert, a transfer between the user's own accounts, a movement read from a notification whose format Luca doesn't know yet), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17). Loading (decision 0016, state cargando): the screen frame paints at once; the explanation stays real; draft cards load (skeleton fills the screen, not the whole queue). The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0019 (accepted 2026-12-18): two alerts of the same amount from two of the user's institutions within 15 minutes on a transfer rail (never a card purchase) become ONE transfer that asks ¿Pasaste {monto} de {origen} a {destino}? with the evidence line naming both alerts and \"Salieron de {origen} y llegaron a {destino} con {n} minutos de diferencia.\" (state entre-mis-cuentas); two possible other halves are never guessed (the money out asks ¿A quién le enviaste esta plata? instead). A movement Luca inferred from an alert no reader knows yet carries the evidence line \"Luca entendió esto de una notificación que aún no conoce: «{texto}»\" (sparkles icon; amounts in the quote masked with Ocultar montos) and is always a draft, even on a learned route; when Luca can't tell which way the money went it asks ¿Entró o salió plata? (state formato-nuevo). Decision 0019 addendum 2026-12-18 (learned alert formats; accepted by the owner in chat 2026-12-18; its extra details are decision 13 of docs/research/self-learning-review-2026-12-18.md): the same answer twice for one alert format (app/sender + channel + its words with amounts, numbers, dates, times and names masked) teaches it; from then on that wording is saved on its own (or ignored) and never asked again until the user forgets it in Lo que Luca aprendió. After one answer, the next item with that wording says so under its question (state formato-repetido); two different answers make it ambiguous and always asked (state formato-ambiguo). Exact readers always win; declined/pending/promotion/code guards always run first; an alert with no amount is still asked. Times print with non-breaking spaces (\"5:54 a. m.\" never wraps between \"a.\" and \"m.\").",
+      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert, a transfer between the user's own accounts, a movement read from a notification whose format Luca doesn't know yet), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17). Loading (decision 0016, state cargando): the screen frame paints at once; the explanation stays real; draft cards load (skeleton fills the screen, not the whole queue). The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0019 (accepted 2026-12-18): two alerts of the same amount from two of the user's institutions within 15 minutes on a transfer rail (never a card purchase) become ONE transfer that asks ¿Pasaste {monto} de {origen} a {destino}? with the evidence line naming both alerts and \"Salieron de {origen} y llegaron a {destino} con {n} minutos de diferencia.\" (state entre-mis-cuentas); two possible other halves are never guessed (the money out asks ¿A quién le enviaste esta plata? instead). A movement Luca inferred from an alert no reader knows yet carries the evidence line \"Luca entendió esto de una notificación que aún no conoce: «{texto}»\" (sparkles icon; amounts in the quote masked with Ocultar montos) and is always a draft, even on a learned route; when Luca can't tell which way the money went it asks ¿Entró o salió plata? (state formato-nuevo). Decision 0019 addendum 2026-12-18 (learned alert formats; accepted by the owner in chat 2026-12-18; its extra details are decision 13 of docs/research/self-learning-review-2026-12-18.md): the same answer twice for one alert format (app/sender + channel + its words with amounts, numbers, dates, times and names masked) teaches it; from then on that wording is saved on its own (or ignored) and never asked again until the user forgets it in Lo que Luca aprendió. After one answer, the next item with that wording says so under its question (state formato-repetido); two different answers make it ambiguous and always asked (state formato-ambiguo). Exact readers always win; declined/pending/promotion/code guards always run first; an alert with no amount is still asked. Times print with non-breaking spaces (\"5:54 a. m.\" never wraps between \"a.\" and \"m.\"). Decision 0021 (self-learning v2): L3 learned destinations — an answer to ¿A quién le enviaste esta plata? (A otra persona, or A otra cuenta mía → {cuenta}) counts for the alert's destination key (its masked wording or parser, the person it names, the account it left); the same answer twice teaches it and the toast reads \"Luca aprendió a dónde va esta plata · Deshacer\" (Deshacer puts the counts back); the next alert with that key is saved that way by itself with its Por qué line in Editar movimiento. Two different answers make it always asked. Se la presté never teaches. L8: card-payment and transfer answers teach a route between the two accounts (\"Lulo ahorros → RappiCard\"), not between the banks. L4: No es un movimiento on an alert lists it in Lo que Luca aprendió › Alertas que Luca ignoró for 30 days, with Recuperar.",
       "states": [
         {
           "id": "default",
@@ -2943,7 +2943,7 @@
       "id": "03-movimientos/detalle-movimiento/editar-movimiento",
       "parent": "03-movimientos/detalle-movimiento",
       "title": "Editar movimiento",
-      "summary": "Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here. Audit 2026-12-17: the Categoría chips are the user's visible categories of the type, with their current names and custom ones (as Agregar and Cuéntale), plus the movement's own category when it is hidden (AU3-1). An amount with centavos (e.g. $25.000,50) is kept as it is unless the user edits the amount, so opening and leaving never counts as a change (AU3-9). Changing a card purchase to Ingreso clears the account (income never lands on a card): Guardar stays disabled with \"Elige una cuenta\" (AU3-10). Decision 0019 addendum 2026-12-18 (learned alert formats), state guardado-por-formato: a movement Luca saved on its own because it learned that alert's wording shows under the type \"Luca lo guardó solo porque aprendió este formato de {banco}. Puedes olvidarlo en Lo que Luca aprendió.\" (sparkles icon; the link opens Lo que Luca aprendió). Editing or deleting it works as for any movement.",
+      "summary": "Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here. Audit 2026-12-17: the Categoría chips are the user's visible categories of the type, with their current names and custom ones (as Agregar and Cuéntale), plus the movement's own category when it is hidden (AU3-1). An amount with centavos (e.g. $25.000,50) is kept as it is unless the user edits the amount, so opening and leaving never counts as a change (AU3-9). Changing a card purchase to Ingreso clears the account (income never lands on a card): Guardar stays disabled with \"Elige una cuenta\" (AU3-10). Decision 0019 addendum 2026-12-18 (learned alert formats) + decision 0021 L2/L12, state guardado-por-formato: a movement Luca saved on its own because it learned that alert's wording shows the Por qué Luca hizo esto card with the line \"Luca la guardó sola porque aprendió este formato de {banco}: «{texto con $…}».\" and the links Dejar de hacerlo (forgets the format) and Envíanos esta muestra (opens 06-perfil/aportar prefilled with the bank, how it arrived and the masked wording; never the raw alert). Editing or deleting it works as for any movement. Decision 0021 (self-learning v2), states por-que, dejo-de-hacerlo, siempre-o-solo: every movement Luca handled by itself shows the group \"Por qué Luca hizo esto\" under the type, one info note (sparkles) per reason, read from the rules recorded on the movement (never guessed): category rule \"La puso en {Categoría} porque aprendió: {Comercio} → {Categoría}.\"; route \"La guardó como transferencia entre tus cuentas porque ya le dijiste que {Cuenta} → {Cuenta} es entre tus cuentas.\" (\"como pago de tu tarjeta\" for card payments; a bank-level route says \"{Banco} → {Banco}\"); learned format (above); learned destination \"Supo a dónde fue porque ya le dijiste dos veces que esta alerta va a otra persona.\" / \"… va a {Cuenta}.\"; subscription \"La ve como suscripción: {Comercio} te cobra cada mes.\" (cada semana / cada quincena / cada año); loan sender \"Reconoce a {NOMBRE} como {persona} (Nombre en tus alertas).\"; account digits \"La puso en {Cuenta} ··{1234} porque tu alerta dice esos dígitos.\" with Ver cuenta instead of a stop. Dejar de hacerlo (No es una suscripción for a subscription) acts at once: the line goes, the movement keeps its fields, toast \"Luca dejó de {hacerlo} · Deshacer\" (8 s, state dejo-de-hacerlo; e.g. \"Luca dejó de poner Spotify en Suscripciones\"). Movements saved before decision 0021 show no card. siempre-o-solo (L1): when Guardar would create or change a merchant rule, the sheet \"¿Siempre o solo esta vez?\" asks first: body \"Cambiaste {Comercio} de {Antes} a {Nueva}. Hoy Luca pone todo lo de {Comercio} en {Antes}.\" (no rule yet: \"Cambiaste {Comercio} a {Nueva}.\"), primary \"Siempre: todo lo de {Comercio} va a {Nueva}\", outline \"Solo esta vez\", and when Siempre would fill others \"Con Siempre, Luca también pone en {Nueva} {n} movimientos de {Comercio} que no tienen categoría.\" Closing the sheet goes back to editing (nothing saved). Siempre → toast \"Luca recordará: {Comercio} → {Nueva} · y lo puso en {n} movimientos más · Deshacer\"; Solo esta vez → \"Guardamos los cambios · Deshacer\"; when that was the second time the user changed a movement the rule categorised (L5) the rule stops applying and the toast says \"Luca volverá a preguntarte por {Comercio}\". Changing the type of a pair a route saved, or of a movement a learned format or destination saved, counts the same way for that rule.",
       "states": [
         {
           "id": "default",
@@ -2984,6 +2984,21 @@
           "id": "guardado-por-formato",
           "label": "Guardado por un formato aprendido",
           "png": "03-movimientos/detalle-movimiento/editar-movimiento/states/guardado-por-formato.png"
+        },
+        {
+          "id": "por-que",
+          "label": "Por qué Luca hizo esto",
+          "png": "03-movimientos/detalle-movimiento/editar-movimiento/states/por-que.png"
+        },
+        {
+          "id": "dejo-de-hacerlo",
+          "label": "Dejó de hacerlo (Deshacer)",
+          "png": "03-movimientos/detalle-movimiento/editar-movimiento/states/dejo-de-hacerlo.png"
+        },
+        {
+          "id": "siempre-o-solo",
+          "label": "¿Siempre o solo esta vez?",
+          "png": "03-movimientos/detalle-movimiento/editar-movimiento/states/siempre-o-solo.png"
         }
       ],
       "ctas": [
@@ -3040,6 +3055,36 @@
           "to": "06-perfil/lo-que-luca-aprendio",
           "note": "From guardado-por-formato: opens the list where the format can be forgotten (state formatos).",
           "type": "link"
+        },
+        {
+          "label": "Dejar de hacerlo",
+          "to": "self",
+          "note": "On a Por qué Luca hizo esto line (por-que): forgets that rule at once and shows dejo-de-hacerlo with the Deshacer toast (8 s) that restores it exactly. Nothing saved changes.",
+          "type": "self"
+        },
+        {
+          "label": "No es una suscripción",
+          "to": "self",
+          "note": "On the subscription line: dismisses the subscription (05-estadisticas/suscripciones, Descartadas) with the same Deshacer toast.",
+          "type": "self"
+        },
+        {
+          "label": "Envíanos esta muestra",
+          "to": "06-perfil/aportar",
+          "note": "On the learned-format line (guardado-por-formato): opens Ayúdanos a leer tu banco with the bank, Notificación/SMS and the masked wording in Pega el texto (decision 0021 L12).",
+          "type": "link"
+        },
+        {
+          "label": "Siempre: todo lo de {Comercio} va a {Nueva}",
+          "to": "back",
+          "note": "siempre-o-solo: saves the movement and the rule (fills that merchant's movements with no category), goes back with the Luca recordará toast.",
+          "type": "back"
+        },
+        {
+          "label": "Solo esta vez",
+          "to": "back",
+          "note": "siempre-o-solo: saves only this movement; a reversal for the rule when the rule had categorised it (two → Siempre te pregunta).",
+          "type": "back"
         }
       ],
       "children": []
@@ -3243,7 +3288,7 @@
       "id": "04-cuentale/revision",
       "parent": "04-cuentale",
       "title": "Revisión de lo que entendió",
-      "summary": "What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line \"Entendido por: Lector de Luca\" / \"Entendido por: {proveedor}\". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note \"No pudimos usar {proveedor}; revisa lo que entendí\" (proveedor-fallo). Until the user answers any question, the note offers \"Intentar de nuevo con {proveedor}\" (audit D-B-63, owner 2026-12-16): it sends the same text to the provider again (busy while it runs); success replaces the drafts with the provider's, another failure keeps them and the note. After the first answer the link goes away, so nothing the user answered is thrown away. A draft dated before its account's last confirmed balance shows the same info note as Agregar (decision 0015 §4, audit BAL-8): \"Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio.\" Before saving, each card gets the same notes as Agregar movimiento (decision 0015 addendum 2026-12-17, audit AU3-15), full width under its fields (never inside the field grid): an account without a balance (\"{Cuenta} todavía no tiene saldo.\" + Agregar saldo de {Cuenta}), a savings/cash balance that would go below $0 counting the cards above it on the same account (\"Con esto, {Cuenta} quedaría en −$X.\" + Corregir saldo de {Cuenta}), and a transfer into an account without a balance (state sin-saldo). Saving is never blocked by them. Dates (audit AU3-12/13/14): the reader reads \"el 31\", \"el día 5\" (this month, or the last one when that day hasn't come), \"hace un mes\", \"este jueves\" (today on a Thursday); when the words don't settle one past day — an impossible date (31/02), \"el mes pasado\", \"el jueves\" said on a Thursday, a date without a year that would be about a year back (\"el 20 de diciembre\" said on 17 dic), or any date after today — Fecha shows Falta and the card asks \"¿Qué día fue?\" with chips (Hoy, Jueves 10 dic, 20 dic 2025…) and Otra fecha (DatePicker); for a date after today the prompt is \"Esa fecha todavía no llega. ¿Qué día fue?\" (state fecha-dudosa). Movements told by voice are saved as voice (Movimientos shows \"por voz\"). Category learning (decision 0002 addendum, 2026-12-18): when you pick a category on a card that differs from the one Luca's reader suggested (or it had none), and the card names a merchant or a person (its description is not just Gasto / Ingreso / Movimiento and not a bank's name), Guardar also saves the rule \"{Descripción} → {Categoría}\" (the same synced rule as Editar movimiento: new alerts from that merchant and the next sentence that names it get the category; the merchant's alert movements with no category or Otros are filled). guardado-aprendio says it under the summary: \"Luca recordará: {Descripción} → {Categoría}. La próxima vez que lo digas o llegue una alerta de {Descripción}, irá a {Categoría}.\" (+ \" Lo puso en {n} movimientos más.\" when it filled some); with several, one line per rule. No recordar removes only the rules (and puts back the movements they filled), the movements stay; the toast's Deshacer undoes the whole save, rules included. Fiados, loans, abonos and transfers teach nothing.",
+      "summary": "What Luca understood, as editable drafts, one card per movement. Drafts come from Luca's own reader (no AI, decision 0011) or, when an AI engine is set and the reader couldn't finish, from that provider; each draft says which with a small line \"Entendido por: Lector de Luca\" / \"Entendido por: {proveedor}\". Missing data becomes one short question with quick answers; saving is blocked until it is answered. If the provider fails or there's no connection, the reader's drafts are shown with their questions and the note \"No pudimos usar {proveedor}; revisa lo que entendí\" (proveedor-fallo). Until the user answers any question, the note offers \"Intentar de nuevo con {proveedor}\" (audit D-B-63, owner 2026-12-16): it sends the same text to the provider again (busy while it runs); success replaces the drafts with the provider's, another failure keeps them and the note. After the first answer the link goes away, so nothing the user answered is thrown away. A draft dated before its account's last confirmed balance shows the same info note as Agregar (decision 0015 §4, audit BAL-8): \"Tu saldo de {cuenta} del {fecha} ya incluye ese día: este movimiento no cambia el saldo de hoy, pero sí lo que Luca no vio.\" Before saving, each card gets the same notes as Agregar movimiento (decision 0015 addendum 2026-12-17, audit AU3-15), full width under its fields (never inside the field grid): an account without a balance (\"{Cuenta} todavía no tiene saldo.\" + Agregar saldo de {Cuenta}), a savings/cash balance that would go below $0 counting the cards above it on the same account (\"Con esto, {Cuenta} quedaría en −$X.\" + Corregir saldo de {Cuenta}), and a transfer into an account without a balance (state sin-saldo). Saving is never blocked by them. Dates (audit AU3-12/13/14): the reader reads \"el 31\", \"el día 5\" (this month, or the last one when that day hasn't come), \"hace un mes\", \"este jueves\" (today on a Thursday); when the words don't settle one past day — an impossible date (31/02), \"el mes pasado\", \"el jueves\" said on a Thursday, a date without a year that would be about a year back (\"el 20 de diciembre\" said on 17 dic), or any date after today — Fecha shows Falta and the card asks \"¿Qué día fue?\" with chips (Hoy, Jueves 10 dic, 20 dic 2025…) and Otra fecha (DatePicker); for a date after today the prompt is \"Esa fecha todavía no llega. ¿Qué día fue?\" (state fecha-dudosa). Movements told by voice are saved as voice (Movimientos shows \"por voz\"). Category learning (decision 0002 addendum, 2026-12-18): when you pick a category on a card that differs from the one Luca's reader suggested (or it had none), and the card names a merchant or a person (its description is not just Gasto / Ingreso / Movimiento and not a bank's name), Guardar also saves the rule \"{Descripción} → {Categoría}\" (the same synced rule as Editar movimiento: new alerts from that merchant and the next sentence that names it get the category; the merchant's alert movements with no category or Otros are filled). guardado-aprendio says it under the summary: \"Luca recordará: {Descripción} → {Categoría}. La próxima vez que lo digas o llegue una alerta de {Descripción}, irá a {Categoría}.\" (+ \" Lo puso en {n} movimientos más.\" when it filled some); with several, one line per rule. No recordar removes only the rules (and puts back the movements they filled), the movements stay; the toast's Deshacer undoes the whole save, rules included. Fiados, loans, abonos and transfers teach nothing. Decision 0021 L1 (owner, chat 2026-12-18): before Guardar saves a card whose category would create or change a rule, Luca asks with the same sheet as Editar movimiento (03-movimientos/detalle-movimiento/editar-movimiento#siempre-o-solo): \"¿Siempre o solo esta vez?\" · \"Cambiaste {Descripción} a {Categoría}.\" · Siempre: todo lo de {Descripción} va a {Categoría} / Solo esta vez; with several such cards, one sheet per card in order. Solo esta vez saves that card without a rule (guardado shows no Luca recordará line for it). No recordar in guardado-aprendio stays for the rules saved with Siempre.",
       "states": [
         {
           "id": "con-pregunta",
@@ -3589,12 +3634,17 @@
       "id": "05-estadisticas/suscripciones",
       "parent": "05-estadisticas",
       "title": "Suscripciones",
-      "summary": "Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24. Loading (decision 0016, state cargando): the screen frame paints at once; the card label and explanation stay real; the total and subscriptions load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
+      "summary": "Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24. Loading (decision 0016, state cargando): the screen frame paints at once; the card label and explanation stay real; the total and subscriptions load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0021 L6–L7 (owner, chat 2026-12-18; details accepted the same day): two tabs, Suscripciones · Ingresos fijos (state ingresos-fijos). Charges are grouped by the same merchant key as category rules (\"NETFLIX.COM 1234\" and \"NETFLIX.COM 5678\" are one). Cadences: cada semana (5–9 days), cada quincena (12–18), cada mes (24–38), cada año (330–400); weekly/biweekly/monthly need 3 charges, yearly 2; the row says \"Cada {semana|quincena|mes|año} · próximo {día} · {cuenta}\" and shows the amount per charge, while \"Te cuestan al mes\" converts each to a month (weekly × 52 / 12, biweekly × 26 / 12, yearly / 12). One price increase above 15 % (at most double) keeps the chain and adds \"Subió de precio: antes {monto}\" (trending-up icon); a decrease or a second change breaks it. Descartadas · {n} lists what the user dismissed, each with Restaurar (toast \"{nombre} vuelve a contar como suscripción · Deshacer\"). Ingresos fijos: the same rules on income Luca read from bank alerts (never typed by hand or loans), grouped by who sends it; card \"Te llegan al mes\"; each row has \"Ya no es un ingreso fijo\" (toast with Deshacer) and its own Descartadas list. Estadísticas' tile is unchanged (subscriptions only).",
       "states": [
         {
           "id": "default",
           "label": "Con suscripciones",
           "png": "05-estadisticas/suscripciones/states/default.png"
+        },
+        {
+          "id": "ingresos-fijos",
+          "label": "Ingresos fijos",
+          "png": "05-estadisticas/suscripciones/states/ingresos-fijos.png"
         },
         {
           "id": "quitada",
@@ -3635,6 +3685,24 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Ingresos fijos (pestaña)",
+          "to": "self",
+          "note": "Shows ingresos-fijos; Suscripciones goes back to default.",
+          "type": "self"
+        },
+        {
+          "label": "Restaurar",
+          "to": "self",
+          "note": "On a Descartadas row: the subscription (or income) is detected again; toast with Deshacer.",
+          "type": "self"
+        },
+        {
+          "label": "Ya no es un ingreso fijo",
+          "to": "self",
+          "note": "Same as No es una suscripción, for income.",
+          "type": "self"
         }
       ],
       "children": []
@@ -5691,7 +5759,7 @@
       "id": "06-perfil/lo-que-luca-aprendio",
       "parent": "06-perfil",
       "title": "Lo que Luca aprendió",
-      "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank (\"Nequi\"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed. Loading (decision 0016, state cargando): the screen frame paints at once; the explanation and notes stay real; rule groups load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0019 addendum 2026-12-18 (learned alert formats; accepted by the owner in chat 2026-12-18; its extra details are decision 13 of docs/research/self-learning-review-2026-12-18.md), state formatos: group Formatos de alertas lists every format Luca learned from the same answer twice and every ambiguous one: \"{banco} · «{texto con $…}»\" (bell icon for app notifications, message icon for SMS; mockup examples are wordings Luca has no reader for, not real samples), under it \"Entró · {n} guardadas solas desde el {día}\" / \"Salió · …\" / \"No es un movimiento · {n} ignoradas desde el {día}\" / \"Siempre te pregunta: respondiste Entró y Salió\". The note under the group explains it. A format row doesn't open Movimientos (its movements carry Editar movimiento's note). Formats stay on the phone and in the user's own encrypted backup; never shared.",
+      "summary": "Rules Luca learned from the user's corrections (decision 0010 item 1; P1, P12): category rules (\"Rappi → Domicilios\") and card-payment routes (\"Lulo ahorros → RappiCard\", decision 0003). Each row says how many movements it applied to, opens them, and can be deleted with Deshacer. Deleting changes nothing already saved; it only stops future automatic use. Audit 2026-12-17 (AU3-4/5/6): a rule is learned only from the merchant or the person an alert names, never from a movement titled with the bank (\"Nequi\"), and never on a bank's name or alias; rules older versions learned that way are removed when the app opens (nothing else changes). Counts and backfills only include movements that count (not drafts nor Movimientos que quitaste). A rule into a hidden category shows the category's name; a rule whose category was deleted does nothing and isn't listed. Loading (decision 0016, state cargando): the screen frame paints at once; the explanation and notes stay real; rule groups load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0019 addendum 2026-12-18 (learned alert formats; accepted by the owner in chat 2026-12-18; its extra details are decision 13 of docs/research/self-learning-review-2026-12-18.md), state formatos: group Formatos de alertas lists every format Luca learned from the same answer twice and every ambiguous one: \"{banco} · «{texto con $…}»\" (bell icon for app notifications, message icon for SMS; mockup examples are wordings Luca has no reader for, not real samples), under it \"Entró · {n} guardadas solas desde el {día}\" / \"Salió · …\" / \"No es un movimiento · {n} ignoradas desde el {día}\" / \"Siempre te pregunta: respondiste Entró y Salió\". The note under the group explains it. A format row doesn't open Movimientos (its movements carry Editar movimiento's note). Formats stay on the phone and in the user's own encrypted backup; never shared. Decision 0021 (self-learning v2; owner points and details accepted 2026-12-18): every rule lives in one engine (key → evidence → learned / ambiguous / Siempre te pregunta), so the groups share one row shape. Routes are per account (\"Lulo ahorros → RappiCard\"); a route an older version learned per bank, which couldn't be tied to exactly one account of each side, stays as \"{Banco} → {Banco} (cualquier cuenta)\" until forgotten (an account route always wins). Group Destinos (L3): where money out of an alert wording goes, learned after the same answer twice: \"{Banco} · «{texto}» → A otra persona\" / \"→ {Cuenta}\", sub \"{n} guardadas solas desde el {día}\" or \"Siempre te pregunta: respondiste A otra persona y {Cuenta}\"; Olvidar destino with Deshacer. A rule the user reversed twice (L5: Solo esta vez on what it categorised, changing the type of what it saved, Recuperar an alert it ignored) shows \"Siempre te pregunta · lo cambiaste 2 veces\" in its group: Luca no longer applies it and asks; deleting it (Olvidar) lets Luca learn it again from zero. Group Más: Alertas que Luca ignoró · {n} en los últimos 30 días (opens lo-que-luca-aprendio/alertas-ignoradas; hidden when there are none) and Importar lo que Luca aprendió (opens 06-perfil/privacidad-y-datos/importar-aprendido). Formatos de alertas rows (state formatos) carry the link \"Envíanos esta muestra\" (L12): opens 06-perfil/aportar with the bank, Notificación/SMS and the masked wording shown on the row in Pega el texto — never the alert's raw text.",
       "states": [
         {
           "id": "default",
@@ -5754,6 +5822,75 @@
           "to": "self",
           "note": "Trash button on a Formatos de alertas row (aria \"Olvidar formato {banco} · {texto}\"). Forgets it at once (its counters too): toast \"Olvidaste el formato de {banco} · Deshacer\" (8 s) restores it as it was. Nothing saved changes; the next alert with that wording is asked again from zero (Por revisar ¿Entró o salió plata? / its draft question).",
           "type": "self"
+        },
+        {
+          "label": "Alertas que Luca ignoró",
+          "to": "06-perfil/lo-que-luca-aprendio/alertas-ignoradas",
+          "note": "Row in Más (decision 0021 L4).",
+          "type": "child"
+        },
+        {
+          "label": "Importar lo que Luca aprendió",
+          "to": "06-perfil/privacidad-y-datos/importar-aprendido",
+          "note": "Row in Más (decision 0021 L11); the same screen as Privacidad y datos' row.",
+          "type": "link"
+        },
+        {
+          "label": "Olvidar destino",
+          "to": "self",
+          "note": "Trash on a Destinos row: forgets it with the Deshacer toast \"Olvidaste a dónde va {texto} · Deshacer\".",
+          "type": "self"
+        },
+        {
+          "label": "Envíanos esta muestra",
+          "to": "06-perfil/aportar",
+          "note": "Link on a Formatos de alertas row (state formatos): Ayúdanos a leer tu banco prefilled with the bank, how it arrived and the masked wording (decision 0021 L12).",
+          "type": "link"
+        }
+      ],
+      "children": [
+        "06-perfil/lo-que-luca-aprendio/alertas-ignoradas"
+      ]
+    },
+    {
+      "id": "06-perfil/lo-que-luca-aprendio/alertas-ignoradas",
+      "parent": "06-perfil/lo-que-luca-aprendio",
+      "title": "Alertas que Luca ignoró",
+      "summary": "Decision 0021 L4 (owner, chat 2026-12-18; details accepted the same day): every alert Luca set aside because of what the user taught it, newest first, for the 30 days Luca keeps alert text (decision 0004): alerts a learned \"No es un movimiento\" format ignored by itself (\"un formato que aprendió\") and alerts the user answered \"No es un movimiento\" in Por revisar (\"dijiste No es un movimiento\"). Row: bank icon (bell for app notifications, message for SMS), \"{Banco} · {monto}\" (the amount the alert states; \"Sin monto\" when none), \"{día} · {por qué}\", the masked wording in « » (amounts and names masked, like Formatos de alertas), and Recuperar. Declined, duplicate, promotion and code alerts are not listed (Luca's own guards, not something the user taught). Opened from Lo que Luca aprendió › Más.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Alertas ignoradas",
+          "png": "06-perfil/lo-que-luca-aprendio/alertas-ignoradas/states/default.png"
+        },
+        {
+          "id": "recuperada",
+          "label": "Recuperada (Deshacer)",
+          "png": "06-perfil/lo-que-luca-aprendio/alertas-ignoradas/states/recuperada.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin alertas ignoradas",
+          "png": "06-perfil/lo-que-luca-aprendio/alertas-ignoradas/states/vacio.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Recuperar",
+          "to": "self",
+          "note": "Sends the alert back to Por revisar with its question (¿Entró o salió plata?) and shows recuperada with the toast \"Volvió a Por revisar · Deshacer\" (8 s). For an alert a learned format ignored, it also counts a reversal for that format (decision 0021 L5): the second one makes the format Siempre te pregunta. Deshacer puts the alert and the format's counters back exactly.",
+          "type": "self"
+        },
+        {
+          "label": "Deshacer",
+          "to": "self",
+          "note": "Back to default.",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
         }
       ],
       "children": []
@@ -6455,7 +6592,7 @@
       "id": "06-perfil/privacidad-y-datos",
       "parent": "06-perfil",
       "title": "Privacidad y datos",
-      "summary": "The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion. Where the data lives also covers a session closed on this phone (account mode revoked; audit AU5-1): the row reads \"En este celular y en tu copia cifrada\" / \"Se cerró tu sesión aquí: este celular ya no se respalda, pero tu copia sigue en tu cuenta de Luca.\" and opens Tu cuenta (sesion-cerrada); Borrar todos mis datos then says \"De este celular y de tu cuenta\". Switches use the ink-subtle off track (audit AU5-15).",
+      "summary": "The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion. Where the data lives also covers a session closed on this phone (account mode revoked; audit AU5-1): the row reads \"En este celular y en tu copia cifrada\" / \"Se cerró tu sesión aquí: este celular ya no se respalda, pero tu copia sigue en tu cuenta de Luca.\" and opens Tu cuenta (sesion-cerrada); Borrar todos mis datos then says \"De este celular y de tu cuenta\". Switches use the ink-subtle off track (audit AU5-15). Tus datos also has Importar lo que Luca aprendió (decision 0021 L11) → privacidad-y-datos/importar-aprendido.",
       "states": [
         {
           "id": "con-cuenta",
@@ -6492,6 +6629,11 @@
           "type": "child"
         },
         {
+          "label": "Importar lo que Luca aprendió",
+          "to": "06-perfil/privacidad-y-datos/importar-aprendido",
+          "type": "child"
+        },
+        {
           "label": "Borrar todos mis datos",
           "to": "06-perfil/privacidad-y-datos/borrar-datos",
           "type": "child"
@@ -6522,7 +6664,8 @@
       ],
       "children": [
         "06-perfil/privacidad-y-datos/borrar-datos",
-        "06-perfil/privacidad-y-datos/exportar-datos"
+        "06-perfil/privacidad-y-datos/exportar-datos",
+        "06-perfil/privacidad-y-datos/importar-aprendido"
       ]
     },
     {
@@ -6679,6 +6822,70 @@
           "label": "Listo",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Cancelar",
+          "to": "back",
+          "type": "back"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/privacidad-y-datos/importar-aprendido",
+      "parent": "06-perfil/privacidad-y-datos",
+      "title": "Importar lo que Luca aprendió",
+      "summary": "Decision 0021 L11 (owner, chat 2026-12-18; details accepted the same day): brings back the rules Luca learned (category rules, routes, alert formats, destinations, dismissed subscriptions/income) from the Copia completa (.json) of Descargar mis datos — files from older versions (routes, categoryRules, formats lists) are read too. Only rules: never movements, accounts or balances. vista-previa counts what changes before anything is saved: \"Se agregarán {n} reglas\", \"{m} ya las tienes · {k} no aplican aquí\" (a route between accounts, or a rule into a category, this phone doesn't have), what kind they are, and conflicts (same key, another answer) with one choice for all: Dejar las mías (default) / Usar las importadas. Importar saves them in one step; importado shows the toast \"Importamos {n} reglas · Deshacer\" (8 s) that puts back exactly what was there. archivo-no-valido for any other file (not JSON, not Luca's, no rules, damaged). Nothing the file says runs as code; unknown kinds and malformed rules are skipped and counted as no aplican.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Elegir archivo",
+          "png": "06-perfil/privacidad-y-datos/importar-aprendido/states/default.png"
+        },
+        {
+          "id": "vista-previa",
+          "label": "Vista previa",
+          "png": "06-perfil/privacidad-y-datos/importar-aprendido/states/vista-previa.png"
+        },
+        {
+          "id": "importado",
+          "label": "Importado (Deshacer)",
+          "png": "06-perfil/privacidad-y-datos/importar-aprendido/states/importado.png"
+        },
+        {
+          "id": "archivo-no-valido",
+          "label": "Archivo no válido",
+          "png": "06-perfil/privacidad-y-datos/importar-aprendido/states/archivo-no-valido.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Elegir archivo",
+          "to": "system:file-picker",
+          "note": "Android's document picker (JSON); web: a file input. A valid file shows vista-previa; anything else archivo-no-valido.",
+          "type": "system"
+        },
+        {
+          "label": "Importar {n} reglas",
+          "to": "self",
+          "note": "Saves (one transaction) → importado. Disabled with \"No hay reglas nuevas\" when n = 0 and conflicts are kept.",
+          "type": "self"
+        },
+        {
+          "label": "Deshacer",
+          "to": "self",
+          "note": "Restores every touched rule as it was; back to default.",
+          "type": "self"
+        },
+        {
+          "label": "Ver lo que Luca aprendió",
+          "to": "06-perfil/lo-que-luca-aprendio",
+          "type": "link"
         },
         {
           "label": "Cancelar",
