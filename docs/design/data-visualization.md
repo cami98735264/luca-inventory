@@ -22,6 +22,20 @@
 | Este mes vs. el anterior | Paired bars or a stat tile with change arrow | Same category order in both periods |
 | ¿Qué días gasto más? | Calendar heatmap using Luca Green tints, 5 steps | Legend with ranges; tap a day for its movements |
 
+### ¿Cómo va mi saldo? — one account (Detalle de cuenta)
+
+Design: [`detalle-cuenta`](../../screens/06-perfil/cuentas-y-fuentes/detalle-cuenta/) states `default`, `grafica-dia`, `grafica-tabla`, `grafica-apertura`, `grafica-sin-movimientos`, `grafica-sin-saldo`, `cargando` ([decision 0015](../decisions/0015-balance-checkpoints.md) addendum *balance over time*).
+
+- **Only exact figures.** Each point is the balance at the end of that Bogotá day = the checkpoint in force + the account's confirmed movements up to the end of the day; the last point is today's balance (the same number as Saldo hoy and Tus saldos). The line starts on the first day Luca knows a figure (the opening balance on the first day read, else the first confirmed balance) and is never counted backwards before it; at most the last 90 days.
+- **Steps, not slopes.** A balance changes when a movement happens: draw a step line (horizontal for the day, vertical at the change), never a smoothed curve that invents in-between values.
+- **Checkpoints are visible.** A balance the user confirmed (typed, statement, certificate, *Saldo inicial*) or the opening Luca worked out is a hollow dot. On a checkpoint day the part of the jump that is *Lo que Luca no vio* is dashed (`ink-subtle`): it is not a movement and never spending.
+- **Colour:** line `brand-ink` (readable in light and dark), area under it at 12 % of the same colour down to $0, gridlines `chart-grid`, $0 drawn a little stronger when the line goes below it (an overdraft). Coral (`chart-highlight`) is today's point, or the tapped day instead.
+- **Headline in words with an arrow**, never colour alone: *Subió $200.500 desde el 15 nov* / *Bajó $35.000 desde el 10 dic* / *Sin cambios desde el 2 dic* (trending-up / trending-down / minus icon).
+- **Drill-down:** one touch area over the whole chart selects the nearest day (tooltip: date · balance, then *Entró / Salió · n movimientos*, *Confirmaste* and *Luca no vio* on checkpoint days); the tooltip opens Movimientos for that day. *Ver como tabla* lists only the days where something changed, newest first, each opening its movements.
+- **Empty and unknown:** no movements in the period → a flat line and *No hubo movimientos: tu saldo no cambió.*; a balance known only since today → no chart, *Luca sabe tu saldo desde hoy. Desde mañana verás aquí cómo cambia cada día.*; unknown or stale balance → no chart, *Cuando nos digas cuánto tienes en {cuenta}, aquí verás cómo cambia tu saldo cada día.* Credit cards: no chart (0015 §9).
+- **Text summary for screen readers:** *Tu saldo en {cuenta} pasó de {primero} el {fecha} a {hoy} hoy. El más bajo fue {mínimo} el {fecha}.* (+ *Luca no vio {x}* when the period has a gap). *Ocultar montos* hides the axis amounts and the tooltip figures, not the line.
+- **Motion:** the line appears with the data (no counting up, no drawing animation on the screen's first paint, [motion.md](motion.md)); selecting a day moves the coral dot instantly.
+
 Avoid: 3D charts, pie charts with more than 5 slices, dual axes, stacked areas with more than 3 series, and candlestick/trading charts.
 
 ## Colour
