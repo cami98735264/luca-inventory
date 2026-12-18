@@ -1,0 +1,37 @@
+{
+  "title": "Usuarios (Administración)",
+  "summary": "Decision 0020 §7. Owner only (GET /v1/admin/users checks the role; developers and users never see the row). Search by email (contains, case-insensitive), role chips (Todos · Personas · Desarrollo · Responsable) and status (Activas · Suspendidas), 25 per page with Cargar más. Each row: email (or 'Sin correo todavía' for accounts created before 0020, until their next sign-in), role, created, last sign-in, devices, samples sent, Suspendida tag. The footer line says the panel shows account data only: movements are end-to-end encrypted on each phone. No passwords anywhere (Google/Microsoft sign-in only).",
+  "states": [
+    {
+      "id": "default",
+      "label": "Usuarios"
+    },
+    {
+      "id": "buscar",
+      "label": "Buscar por correo"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin resultados"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "ana@example.com",
+      "to": "06-perfil/administracion/usuario"
+    },
+    {
+      "label": "Cargar más",
+      "to": "self",
+      "note": "Next 25 (cursor)."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 1000,
+    "schemes": false
+  }
+}
