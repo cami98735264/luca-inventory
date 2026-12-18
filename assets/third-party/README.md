@@ -8,7 +8,7 @@
 - Files are kept **unmodified**. Any sizing happens in CSS (e.g. `.gmark` in `screens/_kit/kit.css` sizes Google's standard G). Marks shown on themed surfaces must have a transparent background, so they read the same in light and dark mode.
 - **Before shipping the real app**, re-check each provider's current brand guidelines:
   - Sign-in buttons: [Google Identity branding](https://developers.google.com/identity/branding-guidelines), [Sign in with Apple HIG](https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple), [Microsoft identity branding](https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-branding-in-apps).
-  - Bank and wallet logos: written permission or partner guidelines from each institution before any public or production use.
+  - Bank and wallet logos: the owner decided (2026-12-18) to keep the official, unmodified marks on the public site and in the app without asking each bank first: they only identify which banks' alerts Luca reads (nominative use), never suggest a partnership or endorsement, and are never recoloured or redrawn. If a bank asks, the mark is removed and its name shown as text. A written permission or partner guideline is still worth having for a Play Store listing.
 
 ## Sources (retrieved 2026-12-14)
 
