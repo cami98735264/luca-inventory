@@ -100,3 +100,8 @@ Built after the phone session (owner: "follow and start your suggestion"; the ru
 
 ### Implementation status
 Built in luca-app (branch `balance-followups`, 2026-12-18): `@luca/db` `category-rules.ts` (one `learnRule` core behind `learnCategory` and the new `learnTellCategory`; `categoryRulePreview` for the review's sheet), `tell.ts` (`TellSaved.byDraft`, `learnTellCategories`), `@luca/app` reader (`TellContext.categoryRules`, applied before the keywords), app `(onboarding)/revisar.tsx` (note under Categoría, Listo fills the review's same-merchant rows with a *Deshacer* toast, Guardar saves each rule after `finishScan`), `cuentale.tsx` (*Luca recordará* line, *No recordar*, *Deshacer* also removes the rules), `lib/tell.ts` (rules in the reader's context). Tests: `packages/db/test/category-learning-review.test.ts` (preview before saving, bank names, Guardar + fill + Deshacer, Cuéntale rule → alerts and the next sentence, nothing learned from the reader's own category, generic descriptions, bank names or loans).
+
+## Addendum (2026-12-18): refined by decision 0021
+
+- **Status:** Accepted 2026-12-18 (owner, chat); details accepted 2026-12-18 (see [0021](0021-self-learning-v2.md)).
+- [Decision 0021](0021-self-learning-v2.md) (self-learning v2): category rules live in the learning engine (`learned_rule`, kind `category`); a category change asks *¿Siempre o solo esta vez?* first; *Solo esta vez* on a movement the rule categorised counts a reversal, and two reversals stop the rule (*Siempre te pregunta*).
