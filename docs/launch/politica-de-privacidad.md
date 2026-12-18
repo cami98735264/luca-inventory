@@ -24,7 +24,7 @@ RNBD (SIC National Database Registry) — does it apply?
 
 # Política de Tratamiento de Datos Personales y Privacidad de Luca
 
-**Versión:** 1.2 · **Vigente desde:** 18 de diciembre de 2026 · **Última actualización:** 18 de diciembre de 2026
+**Versión:** 1.2 · **Vigente desde:** 17 de diciembre de 2026 · **Última actualización:** 18 de diciembre de 2026
 
 Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca, para qué, dónde quedan y qué derechos tienes. Cumple la Ley Estatutaria 1581 de 2012 y su reglamentación (Decreto 1377 de 2013, compilado en el Decreto Único 1074 de 2015).
 
