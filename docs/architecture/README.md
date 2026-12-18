@@ -82,7 +82,7 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
 
 ## 3. Data model (phone)
 
-**Implemented** in luca-app `packages/db/src/schema.ts` (checked 2026-12-16): account, credit_card, category, loan, movement, alert_inbox, setting, budget, goal, goal_contribution, installment_plan, balance_check, notice, and the sync tables `sync_outbox`, `sync_version`, `sync_state` (migrations 0000–0016). **Sketch only, not built:** `statement`, `category_rule` (category learning, [0002](../decisions/0002-default-categories.md)) and `source` (sources are kept as settings, `source.<mailbox>.*`). Accounts added by hand are ordinary `account` rows marked by the synced setting `account.manual.<id>` ([0009](../decisions/0009-organizing-detected-accounts.md) addendum, no migration). If this sketch and the schema disagree, update both in the same change.
+**Implemented** in luca-app `packages/db/src/schema.ts` (checked 2026-12-18): account, credit_card, category, loan, movement, alert_inbox, setting, budget, goal, goal_contribution, installment_plan, balance_check, notice, and the sync tables `sync_outbox`, `sync_version`, `sync_state` (migrations 0000–0018). **Sketch only, not built:** `statement` and `source` (sources are kept as settings, `source.<mailbox>.*`). `category_rule` was built without a table: learned rules are synced settings `category.rule.<kind>.<pattern>` ([0002](../decisions/0002-default-categories.md) addendum). Accounts added by hand are ordinary `account` rows marked by the synced setting `account.manual.<id>` ([0009](../decisions/0009-organizing-detected-accounts.md) addendum, no migration). If this sketch and the schema disagree, update both in the same change.
 
 Amounts are **integers in centavos** (`amount_cents`). Some bank alerts show `$50.000,00`, and integers avoid floating-point errors. The UI shows pesos without decimals, as in [voice-and-tone](../brand/voice-and-tone.md).
 
@@ -92,7 +92,7 @@ account(id, institution, kind: savings|checking|wallet|credit_card|cash, name, l
         balance_anchor_cents, balance_anchor_at, balance_source,  -- decision 0005: user | certificate | statement | start; null = unknown, never invented
                                        -- since 0015 a cache of the newest balance_check row, kept by database triggers
         merged_into_id, unfollowed_at)  -- decision 0009: merged alias (alerts with its digits land in the target) / stopped following (hidden, never recreated)
-credit_card(account_id, cutoff_day, due_day, limit_cents?)   -- see decisions/0003
+credit_card(account_id, cutoff_day, due_day, limit_cents?, dates_from_statement?)   -- see decisions/0003; dates_from_statement = statement date when a statement set the days (audit PH-4), null when typed
 balance_check(id, account_id → account, cents, at, source: user|statement|certificate|start, created_at, updated_at)
                                        -- decisions/0015: every confirmed balance, never overwritten; balance at t = last check ≤ t + confirmed
                                        -- movements after it; gap between two checks ("Lo que Luca no vio") is computed, never stored
@@ -106,9 +106,10 @@ source(id, kind: gmail|outlook|sms|notification|statement|forwarding|voice|manua
 movement(id, type: expense|income|transfer|card_payment|loan|loan_repayment, amount_cents (> 0), account_id,
          to_account_id? (transfer, card_payment), title, counterparty?, merchant?, category_id?, refund_of_category_id?,
          occurred_at, source: manual|voice|email|sms|notification|statement|forwarding, source_ref_hash?,
-         status: draft|confirmed|pending_review|dismissed, scan_id?, loan_id?, note?, alert_id?, parser_id?, parser_version?, created_at, updated_at, hlc)
+         status: draft|confirmed|pending_review|dismissed, scan_id?, review_reason?, loan_id?, note?, alert_id?, parser_id?, parser_version?, rail?, created_at, updated_at)
+                                       -- review_reason: why it waits in Por revisar / why Luca removed it; rail: how the money moved (card, pse, bre-b…), used for pairing; versions for sync live in sync_version.hlc
                                        -- pending_review/scan_id: first-scan review, dismissed = left out, never re-imported (decisions/0006)
-category(…)  category_rule(…)          -- see decisions/0002
+category(id, kind: expense|income, name, icon, is_default, is_hidden, sort)   -- see decisions/0002 and 0010 §2; learned rules = settings category.rule.*
 loan(id, direction: lent|borrowed, kind: money|fiado|earlier, counterparty_name, principal_cents, opened_at,
      due_on? (Recordarme day, local YYYY-MM-DD), remind_every?: week|month, status: open|closed|forgiven, sender_alias?, note?)
                                        -- decisions/0001: money = has its own `loan` movement; fiado = the purchase is an expense
@@ -118,13 +119,14 @@ budget(id, category_id, period: week|month, limit_cents, alert_pct?)   -- one pe
 goal(id, name, icon, target_cents, target_month, account_id?, start_cents?)   -- saved = account balance, else Σ goal_contribution
 goal_contribution(id, goal_id, amount_cents, occurred_at)                   -- "Lo anoto yo en Luca"
 setting(key, value)                    -- appearance (ui.scheme, ui.mode), AI choice, source.<mailbox>.* cursors: phone only. Synced (allowlist in
-                                       -- @luca/app sync/policy.ts): pair.route.*, subscription.dismissed.*, loan.suggest.no.*, ui.hide_amounts,
+                                       -- @luca/app sync/policy.ts): pair.route.*, category.rule.*, subscription.dismissed.*, loan.suggest.no.*, ui.hide_amounts,
                                        -- source.<mailbox>.sender.*, notify.pref.*, tip.*, account.manual.<id>; notice.seen_at stays on the phone (0013)
 notice(id, kind: budget_alert|budget_over|card_due|card_cutoff|loan, at, data)   -- decision 0013: Notificaciones inbox, device-local
                                        -- (never synced; each phone derives its own), id = idempotency key (e.g. budget_over:<budget>:<period>)
 sync_outbox(seq, tbl, pk, at) · sync_version(tbl, pk, hlc) · sync_state(key, value)   -- account mode only (luca-app sync-protocol.md §5)
 alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subject?, text, received_at,
-            status: pending|saved|review|ignored|failed, reason?, parser_id?, parser_version?, processed_at?)
+            status: pending|held|saved|review|ignored|failed, reason?, parser_id?, parser_version?, movement_id?, processed_at?, mailbox?)
+                                       -- held = read by a scan, waits for its review (reason scan:<id>, audit AU1-2); mailbox = which Gmail/Outlook read it
                                        -- decision 0004; text deleted after 30 days; text never synced (only an encrypted processed-alert marker)
 ```
 
@@ -149,7 +151,7 @@ alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subje
 | # | Question | Blocks |
 | --- | --- | --- |
 | O1 | Do iOS Shortcuts automations still pass bank SMS text to apps reliably? (half-day spike; deferred to the iPhone phase, A3) | iPhone SMS screen |
-| O2 | Can a ~1B-parameter local model on a mid-range Android phone (4 GB RAM) parse Colombian voice notes in under 3 s? | "Local" AI option and its default. **Partial (2026-12-16, emulator on the owner's PC):** llama.rn + Qwen2.5 0.5B/1.5B Q4_K_M work; ~6 s per sentence after a 41–44 s cold first prompt, 0.6/1.3 GB RAM; with Luca's reader first (decision 0011) 29/30 bench sentences right, no new unsafe drafts. Warm-up when Cuéntale opens (2026-12-16) removes the cold first prompt (first sentence 44 s → 4 s on the emulator: 825 → 19 prompt tokens), and the native libraries are trimmed to 3 arm64 CPU builds (+44 MB APK instead of ~115 MB). Real-phone speed still unmeasured; the arm64 test APK is ready (luca-app `docs/research/on-phone-ai-spike.md`) |
+| O2 | Can a ~1B-parameter local model on a mid-range Android phone (4 GB RAM) parse Colombian voice notes in under 3 s? | "Local" AI option and its default. **Partial (2026-12-16, emulator on the owner's PC):** llama.rn + Qwen2.5 0.5B/1.5B Q4_K_M work; ~6 s per sentence after a 41–44 s cold first prompt, 0.6/1.3 GB RAM; with Luca's reader first (decision 0011) 29/30 bench sentences right, no new unsafe drafts. Warm-up when Cuéntale opens (2026-12-16) removes the cold first prompt (first sentence 44 s → 4 s on the emulator: 825 → 19 prompt tokens), and the native libraries are trimmed to 3 arm64 CPU builds (+44 MB APK instead of ~115 MB). **Measured on the owner's phone (2026-12-16, Redmi Note 13 Pro, 8 GB):** 0.5B ~6.8 s per sentence, ~0.9 GB, 27/30; 1.5B ~10.6 s, ~2.25 GB, 29/30 — over 3 s, so the user picks *Rápida* / *Más precisa* and Luca recommends one ([0011](../decisions/0011-luca-reader-without-ai.md) addendum); still only in `LUCA_LOCAL_AI=1` builds. Voice is Android's speech recognizer, not a local model (0011 addendum 2026-12-17). Numbers: luca-app `docs/research/on-phone-ai-spike.md` |
 | O3 | Does a typical HTML bank email parse within the Workers Free plan's **10 ms CPU** limit? If not, forwarding needs Workers Paid (USD 5/month) | Free-only forwarding |
 | O4 | ~~Keep raw alert text for 7 days or never?~~ **Resolved by 0004:** 30 days, encrypted, phone only | Privacy copy |
 | O5 | Groq's free tier is shared by every user of the free cloud AI option. At what usage does it run out, and what's the fallback? | "Gratis en la nube" |
