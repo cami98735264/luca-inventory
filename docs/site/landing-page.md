@@ -252,7 +252,7 @@ Mobile first (360–430 px) up to large desktop; Lighthouse ≥ 95 on mobile in 
 
 > Decision [0020](../decisions/0020-sample-contributions-roles-and-admin.md) (recorded 2026-12-18, owner review pending). Built in `luca-landing-website` behind `CONTRIBUTIONS_LIVE` (off): the publish build leaves the pages and links out until the owner approves privacy policy 1.3 and the terms `aportes-1.0`.
 
-**Pages:** `/aportar` (form), `/aportar/gracias`, `/aportar/revisa?error=<code>` (no-JS results), `/aportar/condiciones` (built from [`condiciones-aportes.md`](../launch/condiciones-aportes.md)). Until the form is live (`CONTRIBUTIONS_LIVE`), the publish build still writes `/aportar` as a *not yet* page (**Todavía no recibimos muestras** — *Muy pronto podrás mandarnos capturas de las alertas de tu banco desde aquí. Mientras tanto, cuéntanos qué banco te falta en soporte@luca.web-projects.app.* · *Volver al inicio*, same copy as the app's `no-disponible`) and `/aportar/condiciones`, both `noindex`, because policy 1.3 links them. Linked, once live, from the nav (*Aporta muestras*), the footer and the FAQ answer *¿Funciona con mi banco?* (*…Si el tuyo no está, [ayúdanos a leerlo](/aportar).*).
+**Pages:** `/aportar` (form), `/aportar/gracias`, `/aportar/revisa?error=<code>` (no-JS results), `/aportar/condiciones` (built from [`condiciones-aportes.md`](../launch/condiciones-aportes.md)). Until the form is live (`CONTRIBUTIONS_LIVE`, owner decision 2026-12-18), the publish build writes **none** of these pages (they 404) and nothing links to them; `check-publish` refuses policy 1.3 without the pages or the pages without policy 1.3, so both ship in one deploy. Linked, once live, from the nav (*Aporta muestras*), the footer and the FAQ answer *¿Funciona con mi banco?* (*…Si el tuyo no está, [ayúdanos a leerlo](/aportar).*).
 
 **Copy (es-CO):**
 - H1 **Ayúdanos a leer tu banco** · lead: *Luca anota tus movimientos leyendo las alertas de tu banco. Para leer un banco nuevo necesitamos ver cómo escribe: mándanos capturas de sus notificaciones, SMS o correos y lo agregamos.*
@@ -278,7 +278,7 @@ States: idle · filled · sending (*Enviando…*, button disabled) · sent · ea
 
 ## 10. Envíanos una idea
 
-> Decision [0020 §9](../decisions/0020-sample-contributions-roles-and-admin.md) (recorded 2026-12-18, owner review pending). Same switch as §9: built in `luca-landing-website` behind `CONTRIBUTIONS_LIVE`; until then the publish build writes `/ideas` as a `noindex` *not yet* page. Never called "Sugerencias" (decision 0015 uses that word for Luca's own suggestions).
+> Decision [0020 §9](../decisions/0020-sample-contributions-roles-and-admin.md) (recorded 2026-12-18, owner review pending). Same switch as §9: built in `luca-landing-website` behind `CONTRIBUTIONS_LIVE`; until then `/ideas*` is not built (404) and not linked. Never called "Sugerencias" (decision 0015 uses that word for Luca's own suggestions).
 
 **Pages:** `/ideas` (form), `/ideas/gracias`, `/ideas/revisa?error=<code>` (no-JS results). Linked, once live, from the footer (*Envíanos una idea*) and the FAQ (*¿Le falta algo a Luca?* → *[Envíanos una idea](/ideas)*). The consent links to `/aportar/condiciones` (the terms cover samples and ideas).
 
@@ -294,7 +294,7 @@ States: idle · filled · sending (*Enviando…*, button disabled) · sent · ea
 | Screenshots | same copy as §9 (*Una de las capturas pesa más de 5 MB…* · *Solo PNG, JPG o WebP.* · *Máximo 3 capturas.*) |
 | Refused by the filter (422) | *No pudimos aceptar tu idea así. Tiene imágenes o palabras que no podemos guardar. Revisa el texto y las capturas e inténtalo otra vez.* |
 | Rate limited (429) | *Recibimos varias ideas seguidas desde tu conexión. Intenta otra vez en una hora.* |
-| Busy / closed (503) | *Ahora no estamos recibiendo ideas. Intenta otra vez más tarde.* (closed page: **Todavía no recibimos ideas** — *Muy pronto podrás contarnos qué le falta a Luca desde aquí. Mientras tanto, escríbenos a soporte@luca.web-projects.app.*) |
+| Busy / closed (503) | *Ahora no estamos recibiendo ideas. Intenta otra vez más tarde.* |
 | Network / server | as §9 |
 
 States, a11y and claims: as §9 (axe 0, light/dark, 390/1440; *"Quitamos la ubicación y la fecha que traen las fotos"* — same code).
