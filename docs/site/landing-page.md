@@ -1,8 +1,8 @@
 # Public site: landing page "El punto"
 
-> Design of Luca's public landing page at `https://luca.web-projects.app` (built in luca-app `apps/site`): every chapter with its final Spanish copy, each motion moment with its token and its reduced-motion version, every interaction state, the waitlist, the privacy page, and the claims the page may make. Decision record: [0018](../decisions/0018-public-site-and-waitlist.md).
+> Design of Luca's public landing page at `https://luca.web-projects.app` (code in the public repo `cami98735264/luca-landing-website`): every chapter with its final Spanish copy, each motion moment with its token and its reduced-motion version, every interaction state, the waitlist, the privacy page, and the claims the page may make. Decision record: [0018](../decisions/0018-public-site-and-waitlist.md).
 
-**Status:** designed 2026-12-17/18 from the approved proposal ("El punto") and the owner's decisions of 2026-12-17 ([0018](../decisions/0018-public-site-and-waitlist.md)); built in luca-app `apps/site` (self-contained, to move to the public repo `luca-landing-website` after approval; deploys from there through Cloudflare Workers Builds), **not deployed**. Copy review by the owner is pending; the founder note is a **draft for owner review**.
+**Status:** designed 2026-12-17/18 from the approved proposal ("El punto") and the owner's decisions of 2026-12-17 ([0018](../decisions/0018-public-site-and-waitlist.md)); built in luca-app `apps/site`, **live since 2026-12-18** and moved the same day to the public repo `cami98735264/luca-landing-website` (deploys from there through Cloudflare Workers Builds once linked). The owner approved the copy, including the founder note (2026-12-18).
 
 There are no separate static mockups for the site: the built page is the mockup, and the verification screenshots (390 px and 1440 px, light and dark, reduced motion, no JS) are the review material.
 
@@ -127,7 +127,7 @@ Results are announced through a polite live region.
 - *Saldos desde tus extractos: Davivienda, Nequi, Nu, RappiCard, RappiCuenta, AV Villas y Global66.*
 - **Pronto:** Bancolombia, DaviPlata.
 - **Lo que viene:** *Play Store, más bancos y, después, iPhone. Sin fechas todavía.*
-- **Founder note (DRAFT for owner review):**
+- **Founder note (approved by the owner 2026-12-18):**
   > Hice Luca porque quería saber en qué se me iba la plata sin anotar cada gasto. Las alertas del banco ya me lo decían, pero regadas entre el SMS, el correo y el celular. Y no quería darle la clave de mi banco a ninguna app para verlo todo junto. Luca lee esas alertas en tu celular y te lo muestra en un solo lugar.
   >
   > — Cristián, quien hace Luca
@@ -180,7 +180,7 @@ Fonts are preloaded (four ~10 KB WOFF2 subsets) with `font-display: block`, so t
 
 Form fields: **Tu correo** (`type=email`, `autocomplete=email`, required), consent checkbox (unchecked, required): *Acepto que Luca guarde mi correo para avisarme cuando salga, como dice la [política de privacidad](/privacidad).*, and a hidden honeypot field (`sitio_web`, off-screen, `tabindex=-1`, `autocomplete=off`). Button: **Avísame cuando salga**.
 
-`POST /avisame` (the only server code; a Cloudflare Worker in `apps/site`, D1 database `luca-site`):
+`POST /avisame` (the only server code; a Cloudflare Worker in `luca-landing-website`, D1 database `luca-site`):
 
 | Case | Without JS (form post) | With JS (fetch, `Accept: application/json`) | Copy |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # 0018: Public site and waitlist
 
-- **Status:** Recorded 2026-12-17; owner decisions 1–8 given (7–8 on 2026-12-17: own public repo, Workers Builds), copy review pending. Built in luca-app `apps/site` (not deployed).
+- **Status:** Accepted (owner, 2026-12-18: "I like it. Publish it"; decisions 1–8 given 2026-12-17). Live at https://luca.web-projects.app since 2026-12-18; code in the public repo `cami98735264/luca-landing-website`.
 - **Affects:** [`docs/site/landing-page.md`](../site/landing-page.md) (the page design, copy, motion, states and claims), [`docs/launch/politica-de-privacidad.md`](../launch/politica-de-privacidad.md) (waitlist section; the site uses no cookies or analytics), [`docs/launch/README.md`](../launch/README.md), luca-app `apps/site` (static page + a Worker for `POST /avisame`, D1 `luca-site`).
 - **Principles checked:** P9 (WCAG AA light and dark, keyboard, reduced motion), P7 (honest data: only verified claims, no invented figures), P11 (privacy: no cookies, no analytics, no third-party requests, an email stored only with consent).
 
@@ -30,9 +30,9 @@
 
 ## Consequences
 
-- Deploying needs, from the owner (after the move to `luca-landing-website`): linking the repo to Cloudflare Workers Builds (build command `pnpm install && pnpm build:publish`, deploy `wrangler deploy`), `wrangler d1 create luca-site` (put its id in `apps/site/wrangler.toml`), `wrangler d1 migrations apply luca-site --remote`, the `RATE_LIMIT_SECRET` Worker secret, the policy placeholders filled, the owner's copy review (founder note included) and an answer on bank-mark permissions.
+- Deployed 2026-12-18 by the agent (`wrangler deploy`): D1 `luca-site` created and migrated, `RATE_LIMIT_SECRET` set, privacy policy published (responsable details filled, version `2026-12-18`), owner approved the copy and the founder note. Still from the owner: linking `luca-landing-website` to Cloudflare Workers Builds (build `pnpm install && pnpm build:publish`, deploy `npx wrangler deploy`) and an answer on bank-mark permissions.
 - The policy's version id is stored with each email: `2026-12-18` since publication (before it, `2026-12-draft`).
 
 ## Implementation status
 
-Built in luca-app `apps/site` (build script, Worker, migration, Vitest tests for the endpoint and the build), verified locally with headless Chrome, Lighthouse and axe; not deployed.
+Built in luca-app `apps/site` (build script, Worker, migration, Vitest tests for the endpoint and the build), verified locally with headless Chrome, Lighthouse and axe; deployed 2026-12-18 and checked live (pages 200, CSP and HSTS headers, no cookies, waitlist: plain post → /gracias, duplicate → /gracias, no consent → /avisame/revisa, GET → 405, a test row written then deleted). Moved the same day to the public repo `luca-landing-website` (CI: typecheck, publish build, tests) and removed from luca-app; the reader bundle is refreshed from luca-app with `scripts/vendor-site-tell.mjs`. Open: smoothness under 4× CPU throttle and Lighthouse performance re-measure on a quiet machine; demo name/initials in the app mockups.
