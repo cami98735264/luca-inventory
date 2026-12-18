@@ -62,5 +62,5 @@ The scan's main value is finding accounts and alert sources. The review gets *Gu
 - **Cancelar (AU1-16)** shows *Cancelando…* at once and cuts a rate-limit wait short. Opening the scan or the review without dates (old notification, link) never crashes: the scan screen shows the running scan or goes to the range; the review uses its movements' own dates (AU1-17). Cross-channel de-duplication no longer depends on which channel arrived first (AU1-18).
 
 ## Addendum (2026-12-18): what the account already had before the range ([0015](0015-balance-checkpoints.md) addendum)
-- **Status:** Recorded 2026-12-18; owner review pending.
+- **Status:** Accepted by the owner on 2026-12-18 ("yes to all"), with the 0015 addendum.
 - When the user saves a real balance in Tus saldos after the scan, Luca also keeps the account's balance on the first day of the range (real balance − the movements read), and says it in one line under the amount: *"$200.000 de esto lo vio Luca en tus movimientos; $2.150.000 ya estaban antes del 1 dic."* Skipping (*Ahora no*) saves nothing and loses nothing. Users who passed the scan before this rule get the *Unir lo de antes* suggestion on Inicio. Details and reasons in 0015.

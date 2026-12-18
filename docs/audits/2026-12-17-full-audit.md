@@ -188,7 +188,7 @@ Checked read-only in luca-app on 2026-12-17 against [motion.md](../design/motion
 | AU7-14 | DESIGN.md front matter; tokens/ | P8 | low | Motion values existed only as prose in motion.md and a hand copy in `screens/_kit/kit.css`: not in the DESIGN.md front matter and not in `tokens/`, so luca-app could not generate them and the kit could drift. | `motion` group added to the DESIGN.md front matter; `scripts/build-tokens.mjs` exports it to `tokens/tokens.json` (group `motion`) and `tokens/luca.css` (`--motion-*`); the kit uses the generated variables (hand copy removed). | Fixed (design) |  |
 
 ## BAL-OPEN — Balance before the scan range and Luca's suggestions (added 2026-12-18, [0015 addendum](../decisions/0015-balance-checkpoints.md))
-A tester and the owner reported that the balance worked out from the scanned movements is wrong because accounts already had money before the range. Checked against the app and docs on 2026-12-18; fixes recorded as *owner review pending*. Not counted in the summary above.
+A tester and the owner reported that the balance worked out from the scanned movements is wrong because accounts already had money before the range. Checked against the app and docs on 2026-12-18; fixes accepted by the owner on 2026-12-18. Not counted in the summary above.
 
 | ID | Where | P | Sev. | Finding | Fix | Status | Phone check |
 | --- | --- | --- | --- | --- | --- | --- | --- |
