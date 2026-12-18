@@ -31,13 +31,14 @@ There are no separate static mockups for the site: the built page is the mockup,
 - H1: **Por fin sabes en qué se te va la plata** + the coral dot as its full stop (a drawn circle; the real "." is in the accessible text).
 - Line: *Luca lee las alertas que tus bancos ya te mandan y te muestra todo junto. Sin escribir cada gasto. Sin claves de tu banco.*
 - Waitlist form (section 5): label *Tu correo*, button **Avísame cuando salga**, consent box, privacy line *Sin cookies, sin rastreadores. Solo tu correo, para avisarte.*
-- Bank chips: **¿Qué bancos usas?** · helper *Elige los tuyos y te mostramos sus alertas más abajo. No guardamos lo que elijas.* Chips: Nequi, Lulo Bank, Davivienda, AV Villas, Nu, RappiCard, Transfiya and Bancolombia, DaviPlata with a **Pronto** tag. Chips are toggle buttons (`aria-pressed`); hidden without JS (the static alerts in chapter 2 stand in).
+- Bank chips: **¿Qué bancos usas?** · helper *Elige los tuyos y te mostramos sus alertas más abajo. No guardamos lo que elijas.* Chips (best-known first): Nequi, Davivienda, Nu, RappiCard, AV Villas, Lulo Bank, Transfiya and Bancolombia, DaviPlata with a **Pronto** tag. Chips are toggle buttons (`aria-pressed`); hidden without JS (the static alerts in chapter 2 stand in).
 - Visual: the real Inicio screen (`screens/02-inicio`, state `default`, in the current scheme and mode) in a phone frame, slightly tilted on desktop. Below it: **Míralo con tus colores** — 5 scheme swatches (radio group) and *Claro / Oscuro*. Choosing repaints the whole page and the phone.
 
 ### 2. Tu plata está regada (normal scroll)
 
 - H2: **Tu plata está regada.**
-- Text: *Una alerta de Nequi por SMS. Otra de Nu en el correo. Lulo te avisa en el celular. Y lo que pagaste en efectivo no queda en ningún lado.*
+- Text: *Una alerta de Davivienda por SMS. Otra de Nu en el correo. Nequi te avisa en el celular. Y lo que pagaste en efectivo no queda en ningún lado.*
+- Examples use well-known banks (owner, 2026-12-18: Lulo is little known); Lulo Bank stays only in the factual lists of banks Luca reads.
 - Visual: a collage of alert cards in each bank's real format (texts below; the visitor's chosen banks first), an *Efectivo* note and a Bre-B transfer, in three depth layers. At the back, a spreadsheet scrap and a notes scrap, with the caption *Lo intentaste con Excel. Duró dos semanas.*
 - Alert texts (wording of real, anonymised alerts in luca-app `packages/parsers/fixtures/`; amounts and merchants are examples):
 
@@ -45,12 +46,12 @@ There are no separate static mockups for the site: the built page is the mockup,
 | --- | --- |
 | Nequi · SMS | `Nequi: Pagaste $42900.00 en RAPPI .` |
 | Nu · correo | *¡Ya entró tu pago!* — `Recibimos el pago que hiciste de tu Tarjeta de crédito Nu. Tu pago fue de $250.000,00` |
-| Lulo Bank · notificación | *¡Envío con Bre-B exitoso! 💸* — `$45,000 a CAMILA R. Y lo mejor, ¡tu plata llegó de una!` |
+| Nequi · notificación | *Te enviaron plata por Bre-B* — `Te enviaron $45.000. Entra a tu app y revisa tu saldo.` |
 | Davivienda · SMS | `DAVIVIENDA . Compra en Establecimiento, $180,000, Cta de Ahorros *1234,Hora 17:47,Lugar SUPERMERCADO.` |
 | AV Villas · SMS | `AVVillas. 12/12/26 13:05 COMPRA CON TU TARJETA CREDITO 1234 POR $ 68,000 EN DROGUERIA` |
 | RappiCard · correo | *RappiCard - Resumen de transacción* — `Realizaste una compra con tu RappiCard. Monto $84.500` |
 | Transfiya · SMS | `CAMILA te envio $ 26.500 por Transfiya. Revisa el saldo en tu cuenta de NEQUI.` |
-| Nequi · correo (Bre-B) | *¡Enviaste plata por Bre-B!* — `Enviaste de manera exitosa 68.500 a la llave @lulo… de CAMILA R.` |
+| Nequi · correo (Bre-B) | *¡Enviaste plata por Bre-B!* — `Enviaste de manera exitosa 68.500 a la llave @… de CAMILA R.` |
 | Efectivo (note) | *Efectivo: el tinto, el bus, la tienda… no queda en ningún lado.* |
 
 - A chosen **Pronto** bank adds a neutral note: *Bancolombia todavía no: te avisamos cuando Luca lea sus alertas.* (same for DaviPlata).
@@ -61,9 +62,9 @@ There are no separate static mockups for the site: the built page is the mockup,
 - The content is an ordered list (always readable, also without JS); the phone beside it is a drawn Movimientos list (HTML, not an image) that follows the active step:
   1. **Llegan las alertas.** *La compra de $180.000 en Davivienda llega dos veces: por SMS y por correo.* (the phone shows both rows only in this step; the duplicate and the intermediate labels are `aria-hidden`, so text readers get the list, not the animation frames)
   2. **El mismo gasto por SMS y por correo cuenta una vez.** *La compra de $180.000 en Davivienda llegó dos veces; en tu lista aparece una.*
-  3. **Pagar tu tarjeta desde Lulo no es un gasto.** *El pago a tu RappiCard queda como* Entre tus cuentas *(⇄). La primera vez Luca te pregunta; después lo une solo.*
+  3. **Pagar tu tarjeta no es un gasto.** *Si pagas tu tarjeta Nu desde Nequi, queda como* Entre tus cuentas *(⇄). La primera vez Luca te pregunta; después lo une solo.*
   4. **Una alerta de compra rechazada no cuenta.** *Si el banco dice rechazada, Luca no la suma.*
-- Phone rows (final state): *Supermercado* · Davivienda · `−$180.000` (tag *SMS + correo: cuenta una vez*); *Pago RappiCard* · Lulo Bank → RappiCard · `⇄ $265.000` (tag *Entre tus cuentas*); *Compra rechazada* · Lulo Bank · `$71.500` struck through (tag *No cuenta*); *Rappi* · Nequi · `−$42.900`; *Bre-B de Camila* · Nequi · `+$45.000`.
+- Phone rows (final state): *Supermercado* · Davivienda · `−$180.000` (tag *SMS + correo: cuenta una vez*); *Pago Tarjeta Nu* · Nequi → Nu · `⇄ $250.000` (tag *Entre tus cuentas*; the same $250.000 as Nu's *¡Ya entró tu pago!* card in chapter 2); *Compra declinada* · Davivienda SMS · `$135.000` in AMAZON MARKETPLACE struck through (tag *No cuenta*); *Rappi* · Nequi · `−$42.900`; *Bre-B de Camila* · Nequi · `+$45.000`.
 
 ### 4. Míralo por dentro (sticky phone on desktop; stacked on mobile)
 
@@ -85,7 +86,7 @@ Each screen image has `alt` text saying what it shows. Mobile: no pinning, each 
 - Field label *Cuéntale a Luca*, placeholder *Por ejemplo: pagué 25 mil de almuerzo con Nequi*, button **Leer**.
 - Suggestion chips: *le presté 50 mil a mi hermano* · *compré mercado por 180 mil y 12 mil de taxi* · *me pagaron 3 millones de nómina*.
 - Line under it: *Esto pasa en tu navegador. No se envía nada.*
-- Accounts the reader knows: *Cuentas de ejemplo:* the visitor's chosen banks (Transfiya excluded: it's a transfer service, not an account) + Efectivo; default Nequi, Lulo Bank, Davivienda, RappiCard and Efectivo. Pronto banks are never offered as accounts.
+- Accounts the reader knows: *Cuentas de ejemplo:* the visitor's chosen banks (Transfiya excluded: it's a transfer service, not an account) + Efectivo; default Nequi, Davivienda, Tarjeta Nu, RappiCard and Efectivo. Pronto banks are never offered as accounts.
 - Engine: Luca's real reader (`readTell` + `validateDrafts` from luca-app `packages/app/src/tell`, decision [0011](../decisions/0011-luca-reader-without-ai.md)), bundled for the browser, loaded when the chapter nears the viewport.
 
 | State | What shows |
@@ -122,8 +123,8 @@ Results are announced through a polite live region.
 ### 8. Hoy, con honestidad
 
 - H2: **Hoy, con honestidad.** *Luca está en prueba, primero en Android.*
-- **Lee hoy** (table: banco · por dónde): Nequi (SMS, correo, notificación) · Lulo Bank (SMS, correo, notificación) · Davivienda (SMS, correo) · AV Villas (SMS) · Nu (correo) · RappiCard (correo) · Transfiya (SMS).
-- *Transferencias Bre-B: desde Lulo Bank, Davivienda y Nequi.*
+- **Lee hoy** (table: banco · por dónde): Nequi (SMS, correo, notificación) · Davivienda (SMS, correo) · Nu (correo) · RappiCard (correo) · AV Villas (SMS) · Lulo Bank (SMS, correo, notificación) · Transfiya (SMS).
+- *Transferencias Bre-B: desde Nequi, Davivienda y Lulo Bank.*
 - *Saldos desde tus extractos: Davivienda, Nequi, Nu, RappiCard, RappiCuenta, AV Villas y Global66.*
 - **Pronto:** Bancolombia, DaviPlata.
 - **Lo que viene:** *Play Store, más bancos y, después, iPhone. Sin fechas todavía.*
@@ -142,7 +143,7 @@ Results are announced through a polite live region.
 ### Preguntas (FAQ, plain `<details>`)
 
 - **¿Me van a robar los datos?** *Luca no tiene tus claves y no puede mover plata. Tus movimientos viven cifrados en tu celular, y el respaldo sale cifrado: nosotros no lo podemos leer.*
-- **¿Funciona con mi banco?** *Hoy Luca lee alertas de Nequi, Lulo Bank, Davivienda, AV Villas, Nu, RappiCard y Transfiya. Bancolombia y DaviPlata vienen pronto. Lo que no te llegue por alerta se lo puedes contar a Luca.*
+- **¿Funciona con mi banco?** *Hoy Luca lee alertas de Nequi, Davivienda, Nu, RappiCard, AV Villas, Lulo Bank y Transfiya. Bancolombia y DaviPlata vienen pronto. Lo que no te llegue por alerta se lo puedes contar a Luca.*
 - **¿Y el efectivo?** *Se lo cuentas a Luca, por voz o escribiendo.*
 - **¿Cuánto cuesta?** *Luca es gratis.* (owner, 2026-12-17)
 - **¿Qué pasa si cambio de celular o borro la app?** *Con tu cuenta y tu código de recuperación, vuelve todo. Sin cuenta, tus datos viven solo en ese celular y se pierden si borras la app.*
@@ -151,6 +152,8 @@ Results are announced through a polite live region.
 ### Footer
 
 *Luca · Sin cookies ni analítica · Política de privacidad · soporte@luca.web-projects.app*
+
+Second line (owner, 2026-12-18): *Luca no está afiliado a los bancos que muestra; sus marcas son de sus dueños.*
 
 ## 3. Motion
 
@@ -228,7 +231,7 @@ Mobile first (360–430 px) up to large desktop; Lighthouse ≥ 95 on mobile in 
 | Bre-B transfers from Lulo Bank, Davivienda and Nequi | luca-app `packages/parsers/src/banks/lulo.ts`, `davivienda.ts`, `others.ts`; fixtures `lulo.notification`, `davivienda.sms/02`, `nequi.email` |
 | Balances from statements: Davivienda, Nequi, Nu, RappiCard, RappiCuenta, AV Villas, Global66 | luca-app `packages/parsers/statement-fixtures/` |
 | The same purchase by SMS and email counts once | luca-app `packages/db/test/late-email-dedupe.test.ts` |
-| Paying your card from Lulo isn't spending; the first time Luca asks, then pairs on its own | luca-app `packages/parsers/src/pair.ts`; decision 0010 (learned routes) |
+| Paying your card (Nu from Nequi in the example) isn't spending; the first time Luca asks, then pairs on its own | luca-app `packages/parsers/src/pair.ts` (any movable outgoing + a card payment at another institution, same amount, ≤ 15 min), `packages/parsers/test/pair-site-example.test.ts` (the real Nequi Bre-B + Nu *¡Ya entró tu pago!* formats); decision 0010 (learned routes) |
 | Declined purchases never count | `@luca/core` `isDeclinedAlert`, luca-app `packages/db/test/declined.test.ts` |
 | Never asks for bank passwords; can't move money | no bank login in luca-app; Gmail scope read-only; no payment/transfer function |
 | Never calls you; never asks for codes by message | company promises (owner, 2026-12-17, decision 0018) |
