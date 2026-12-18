@@ -1,4 +1,4 @@
-> Contribution terms (`aportes-1.0`) that people accept before sending samples of their bank's alerts or an idea (decision 0020 §2 and §9). Spanish text shown on the site (`/aportar/condiciones`) and in the app (*Leer condiciones*). Recorded 2026-12-18; owner review pending; not published.
+> Contribution terms (`aportes-1.0`) that people accept before sending samples of their bank's alerts or an idea (decision 0020 §2 and §9). Spanish text shown on the site (`/aportar/condiciones`) and in the app (*Leer condiciones*). Approved by the owner in chat 2026-12-18 with privacy policy 1.3 (*Vigente desde* 18 de diciembre de 2026); published with it, when both forms opened.
 
 # Condiciones para aportar muestras e ideas
 
