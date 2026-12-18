@@ -1712,7 +1712,7 @@
       "id": "02-inicio/por-revisar",
       "parent": "02-inicio",
       "title": "Por revisar",
-      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17). Loading (decision 0016, state cargando): the screen frame paints at once; the explanation stays real; draft cards load (skeleton fills the screen, not the whole queue). The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
+      "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert, a transfer between the user's own accounts, a movement read from a notification whose format Luca doesn't know yet), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17). Loading (decision 0016, state cargando): the screen frame paints at once; the explanation stays real; draft cards load (skeleton fills the screen, not the whole queue). The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0019 (recorded 2026-12-18, owner review pending): two alerts of the same amount from two of the user's institutions within 15 minutes on a transfer rail (never a card purchase) become ONE transfer that asks ¿Pasaste {monto} de {origen} a {destino}? with the evidence line naming both alerts and \"Salieron de {origen} y llegaron a {destino} con {n} minutos de diferencia.\" (state entre-mis-cuentas); two possible other halves are never guessed (the money out asks ¿A quién le enviaste esta plata? instead). A movement Luca inferred from an alert no reader knows yet carries the evidence line \"Luca entendió esto de una notificación que aún no conoce: «{texto}»\" (sparkles icon; amounts in the quote masked with Ocultar montos) and is always a draft, even on a learned route; when Luca can't tell which way the money went it asks ¿Entró o salió plata? (state formato-nuevo).",
       "states": [
         {
           "id": "default",
@@ -1755,6 +1755,21 @@
           "png": "02-inicio/por-revisar/states/quitado.png"
         },
         {
+          "id": "entre-mis-cuentas",
+          "label": "Entre tus cuentas",
+          "png": "02-inicio/por-revisar/states/entre-mis-cuentas.png"
+        },
+        {
+          "id": "formato-nuevo",
+          "label": "Notificación que Luca aún no conoce",
+          "png": "02-inicio/por-revisar/states/formato-nuevo.png"
+        },
+        {
+          "id": "transferencia-guardada",
+          "label": "Transferencia guardada",
+          "png": "02-inicio/por-revisar/states/transferencia-guardada.png"
+        },
+        {
           "id": "cargando",
           "label": "Cargando",
           "png": "02-inicio/por-revisar/states/cargando.png"
@@ -1774,9 +1789,15 @@
           "type": "self"
         },
         {
-          "label": "No (¿Esta plata se movió entre tus cuentas?)",
+          "label": "Sí, es entre mis cuentas",
           "to": "self",
-          "note": "Audit AU2-1 (decision 0005 addendum 2026-12-17): the two alerts were paired into one transfer; No means two unrelated movements, not that one didn't happen. The money that left stays as spending in its account (asks the category, state elegir-categoria) and the money the other account's alert reported arriving is saved there as income (its own movement, recoverable like any other). The note reads \"Guardado como gasto. Los {monto} que entraron a {cuenta} quedaron como ingreso.\" Same in the first-scan review (revisar-escaneo): Guardar saves both.",
+          "note": "Decision 0019, state entre-mis-cuentas: ¿Pasaste {monto} de {origen} a {destino}? (the account names Luca shows; the line under it says how far apart the two alerts were). Confirms the transfer between own accounts (not spending, not income) and learns the route {origen} → {destino}, so the next pair on that route is saved on its own — unless one of its halves was inferred from an unknown format, which is always asked. Toast \"Guardamos la transferencia de {origen} a {destino} · Deshacer\" (8 s, state transferencia-guardada): Deshacer brings the question back and forgets the route if this answer taught it. Same question and answers in the first-scan review (revisar-escaneo).",
+          "type": "self"
+        },
+        {
+          "label": "No, son movimientos distintos",
+          "to": "self",
+          "note": "Audit AU2-1 (decision 0005 addendum 2026-12-17): the two alerts were paired into one transfer; No, son movimientos distintos (decision 0019 copy; was \"No\" under ¿Esta plata se movió entre tus cuentas?) means two unrelated movements, not that one didn't happen. The money that left stays as spending in its account (asks the category, state elegir-categoria) and the money the other account's alert reported arriving is saved there as income (its own movement, recoverable like any other). The note reads \"Guardado como gasto. Los {monto} que entraron a {cuenta} quedaron como ingreso.\" Same in the first-scan review (revisar-escaneo): Guardar saves both.",
           "type": "self"
         },
         {
@@ -1854,6 +1875,18 @@
           "label": "No",
           "to": "self",
           "note": "From cuotas-pagadas: the plan stays open; never asked again for that payment.",
+          "type": "self"
+        },
+        {
+          "label": "Entró / Salió",
+          "to": "self",
+          "note": "Decision 0019, state formato-nuevo: a notification or SMS no reader knows, with an amount in pesos and an institution, but no clear direction (\"Movimiento en tu cuenta por $20.000\"). Entró saves income in that institution's account (confirmed: the user said it). Salió saves money out as a draft that asks ¿A quién le enviaste esta plata? next. No es un movimiento quits it (Deshacer, as any alert item). An alert with no amount keeps ¿Fue un movimiento de plata? (Sí, lo agrego / No es un movimiento).",
+          "type": "self"
+        },
+        {
+          "label": "Deshacer (transferencia guardada)",
+          "to": "self",
+          "note": "Decision 0019: after Sí, es entre mis cuentas. The pair goes back to Por revisar with its question; a route learned by that answer is forgotten. State transferencia-guardada.",
           "type": "self"
         }
       ],
