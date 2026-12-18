@@ -33,6 +33,8 @@
 - Deployed 2026-12-18 by the agent (`wrangler deploy`): D1 `luca-site` created and migrated, `RATE_LIMIT_SECRET` set, privacy policy published (responsable details filled, version `2026-12-18`), owner approved the copy and the founder note. Still from the owner: linking `luca-landing-website` to Cloudflare Workers Builds (build `pnpm install && pnpm build:publish`, deploy `npx wrangler deploy`) and an answer on bank-mark permissions.
 - The policy's version id is stored with each email: `1.1` since the corrected policy of 2026-12-17 (Colombia); `2026-12-18` marks the first published text 1.0, whose effective date was the UTC one (one sign-up holds it); before publication, `2026-12-draft`.
 
+- **Addendum 2026-12-18 (owner):** the page shows how many people are on the waitlist (*Ya hay {n} personas en la lista de espera.*), from `GET /avisame/cuantos` (a count only, cached 60 s). It replaces the brief's "no live counter".
+
 ## Implementation status
 
 Built in luca-app `apps/site` (build script, Worker, migration, Vitest tests for the endpoint and the build), verified locally with headless Chrome, Lighthouse and axe; deployed 2026-12-18 and checked live (pages 200, CSP and HSTS headers, no cookies, waitlist: plain post → /gracias, duplicate → /gracias, no consent → /avisame/revisa, GET → 405, a test row written then deleted). Moved the same day to the public repo `luca-landing-website` (CI: typecheck, publish build, tests) and removed from luca-app; the reader bundle is refreshed from luca-app with `scripts/vendor-site-tell.mjs`. Open: smoothness under 4× CPU throttle and Lighthouse performance re-measure on a quiet machine; demo name/initials in the app mockups.
