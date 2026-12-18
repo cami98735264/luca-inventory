@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca · Usuarios</title>
+<meta name="luca-screen-height" content="1000">
+<!-- DESIGN-PHASE MOCKUP, not app code. Spec: screen.json in this folder. Open without a hash to see every state;
+     #<state> shows one state, #<state>@<scheme> renders it in a colour scheme from themes.yaml. Decision 0020. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../tokens/luca.css">
+<link rel="stylesheet" href="../../../tokens/themes.css">
+<link rel="stylesheet" href="../../_kit/kit.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>.redact{background:var(--color-ink);color:transparent;border-radius:3px;padding:0 2px;-webkit-user-select:none}
+.notif-demo{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--rounded-md);padding:12px;display:flex;gap:10px}
+.notif-demo .ic{width:32px;height:32px;border-radius:8px;background:var(--color-primary-soft);color:var(--color-brand-ink);display:grid;place-items:center;flex:none}
+.notif-demo .ic svg.lucide{width:18px;height:18px}
+.guide li{display:flex;gap:8px;margin-top:8px;font:500 calc(.875rem*var(--ts,1))/1.4 var(--ff)}
+.guide li svg.lucide{width:18px;height:18px;flex:none;color:var(--color-brand-ink);margin-top:1px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shot{position:relative;aspect-ratio:9/16;border-radius:var(--rounded-md);background:var(--color-surface-sunken);border:1px solid var(--color-border);overflow:hidden;padding:8px;display:grid;align-content:start;gap:6px}
+.shot i.l{display:block;height:6px;border-radius:3px;background:var(--color-border)}
+.shot .n{background:var(--color-surface);border-radius:8px;padding:6px;display:grid;gap:4px}
+.shot .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;background:var(--color-ink);color:var(--color-surface);display:grid;place-items:center}
+.shot .x svg.lucide{width:16px;height:16px}
+.add-shot{aspect-ratio:9/16;border-radius:var(--rounded-md);border:2px dashed var(--color-border);display:grid;place-items:center;align-content:center;gap:6px;color:var(--color-primary-strong);font:700 calc(.8125rem*var(--ts,1)) var(--ff);text-align:center}
+.textarea{min-height:96px;border-radius:var(--rounded-md);background:var(--color-surface);border:1px solid var(--color-border);padding:12px 16px;font:500 calc(.9375rem*var(--ts,1))/1.45 var(--ff)}
+.textarea .ph{color:var(--color-ink-subtle)}
+.err{color:var(--color-error);font:600 calc(.8125rem*var(--ts,1))/1.4 var(--ff);margin-top:8px;display:flex;gap:6px}
+.err svg.lucide{width:16px;height:16px;flex:none;margin-top:1px}
+.input.bad,.textarea.bad{border-color:var(--color-error);box-shadow:0 0 0 1px var(--color-error)}
+.consent{display:flex;gap:12px;align-items:flex-start;font:500 calc(.875rem*var(--ts,1))/1.45 var(--ff)}
+.consent a{color:var(--color-primary-strong);font-weight:700;text-decoration:underline}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8125rem;line-height:1.5;white-space:pre-wrap;background:var(--color-surface-sunken);border-radius:var(--rounded-md);padding:12px}
+.st{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:var(--rounded-full);font:700 calc(.75rem*var(--ts,1)) var(--ff);background:var(--color-surface-sunken);color:var(--color-ink-muted)}
+.st.warn{background:var(--color-warning-soft);color:var(--color-warning)}
+.st.ok{background:var(--color-primary-soft);color:var(--color-brand-ink)}
+.st.err{background:var(--color-error-soft);color:var(--color-error);margin:0}
+.st svg.lucide{width:14px;height:14px}
+.row-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.blurwrap{position:relative;border-radius:var(--rounded-md);overflow:hidden}
+.blurwrap .shot{filter:blur(14px);aspect-ratio:9/12}
+.blurwrap .veil{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;background:rgba(15,59,40,.35);color:#fff;font:700 .875rem var(--ff);padding:16px}
+.big-shot{aspect-ratio:9/12}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--color-primary-soft);color:var(--color-brand-ink);display:grid;place-items:center;font:800 15px var(--ff);flex:none}
+.radio-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.radio-row+.radio-row{border-top:1px solid var(--color-border)}
+.rdot{width:22px;height:22px;border-radius:50%;border:2px solid var(--color-ink-subtle);flex:none;margin-top:2px}
+.rdot.on{border:7px solid var(--color-primary-strong)}
+.log{padding:12px 0;display:flex;gap:12px}
+.log+.log{border-top:1px solid var(--color-border)}
+.log .ic{width:36px;height:36px;border-radius:10px;background:var(--color-surface-sunken);display:grid;place-items:center;color:var(--color-brand-ink);flex:none}
+.log .ic svg.lucide{width:18px;height:18px}</style>
+</head>
+<body>
+<section class="screen" data-theme="bosque" data-state="default" aria-label="Usuarios" data-height="1000"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:60px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><h1 class="t-title grow" style="margin-left:4px">Usuarios</h1><span style=width:34px></span></div><div class="search mt16"><i data-lucide="search"></i>Buscar por correo</div><div class="chips-row mt16" role="radiogroup" aria-label="Rol"><button class="chip on" role="radio" aria-checked="true">Todos</button><button class="chip" role="radio" aria-checked="false">Personas</button><button class="chip" role="radio" aria-checked="false">Desarrollo</button><button class="chip" role="radio" aria-checked="false">Responsable</button></div><div class="chips-row mt8"><button class="chip">Activas</button><button class="chip">Suspendidas · 1</button></div><p class="t-body-sm muted mt16">128 cuentas · 1 suspendida</p><div class="menu mt8"><div class="mi"><span class="ava" aria-hidden="true">A</span><div class="grow"><p class="t-label-lg" style="font-weight:700">ana@example.com</p><p class="t-body-sm muted">Persona · desde 16 dic · último ingreso hoy</p><div class=row-meta><span class="st">2 dispositivos</span><span class="st">1 muestra</span></div></div><span class="end"><i data-lucide="chevron-right"></i></span></div><div class="mi"><span class="ava" aria-hidden="true">D</span><div class="grow"><p class="t-label-lg" style="font-weight:700">dev@example.com</p><p class="t-body-sm muted">Desarrollo · desde 16 dic · último ingreso ayer</p><div class=row-meta><span class="st">1 dispositivo</span></div></div><span class="end"><i data-lucide="chevron-right"></i></span></div><div class="mi"><span class="ava" aria-hidden="true">P</span><div class="grow"><p class="t-label-lg" style="font-weight:700">pedro@example.com</p><p class="t-body-sm muted">Persona · desde 17 dic · último ingreso 17 dic</p><div class=row-meta><span class="st warn"><i data-lucide="ban"></i>Suspendida</span></div></div><span class="end"><i data-lucide="chevron-right"></i></span></div><div class="mi"><span class="ava" aria-hidden="true">—</span><div class="grow"><p class="t-label-lg" style="font-weight:700">Sin correo todavía</p><p class="t-body-sm muted">Persona · desde 15 dic · aparece en su próximo ingreso</p></div><span class="end"><i data-lucide="chevron-right"></i></span></div></div><button class="btn btn-text mt8">Cargar más</button><p class="t-caption muted mt16 center">Aquí ves solo datos de las cuentas. Los movimientos de cada persona están cifrados en su celular: nadie más puede verlos.</p></div></section>
+<section class="screen" data-theme="bosque" data-state="buscar" aria-label="Buscar por correo" data-height="844"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:60px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><h1 class="t-title grow" style="margin-left:4px">Usuarios</h1><span style=width:34px></span></div><div class="search mt16"><i data-lucide="search"></i><span class=val>ana</span></div><div class="chips-row mt16" role="radiogroup" aria-label="Rol"><button class="chip on" role="radio" aria-checked="true">Todos</button><button class="chip" role="radio" aria-checked="false">Personas</button><button class="chip" role="radio" aria-checked="false">Desarrollo</button><button class="chip" role="radio" aria-checked="false">Responsable</button></div><div class="chips-row mt8"><button class="chip">Activas</button><button class="chip">Suspendidas · 1</button></div><div class="menu mt16"><div class="mi"><span class="ava" aria-hidden="true">A</span><div class="grow"><p class="t-label-lg" style="font-weight:700">ana@example.com</p><p class="t-body-sm muted">Persona · desde 16 dic · último ingreso hoy</p><div class=row-meta><span class="st">2 dispositivos</span><span class="st">1 muestra</span></div></div><span class="end"><i data-lucide="chevron-right"></i></span></div></div></div></section>
+<section class="screen" data-theme="bosque" data-state="vacio" aria-label="Sin resultados" data-height="844"><div class="statusbar"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="content" style="padding-bottom:60px;padding-top:8px"><div class="topbar"><button class="icon-btn" aria-label="Volver"><i data-lucide="arrow-left"></i></button><h1 class="t-title grow" style="margin-left:4px">Usuarios</h1><span style=width:34px></span></div><div class="search mt16"><i data-lucide="search"></i><span class=val>xyz</span></div><div class="chips-row mt16" role="radiogroup" aria-label="Rol"><button class="chip on" role="radio" aria-checked="true">Todos</button><button class="chip" role="radio" aria-checked="false">Personas</button><button class="chip" role="radio" aria-checked="false">Desarrollo</button><button class="chip" role="radio" aria-checked="false">Responsable</button></div><div class="chips-row mt8"><button class="chip">Activas</button><button class="chip">Suspendidas · 1</button></div><div class="empty"><span class="big"><i data-lucide="search-x"></i></span><p class="t-title">No hay cuentas con «xyz»</p><p class="t-body-md muted">Revisa el correo o quita los filtros.</p></div></div></section>
+<script type="application/json" id="luca-proto">{"id":"06-perfil/administracion","states":["default","buscar","vacio"],"tabs":{"Inicio":"../../02-inicio/screen.html?proto#default","Movimientos":"../../03-movimientos/screen.html?proto#default","Estadísticas":"../../05-estadisticas/screen.html?proto#default","Perfil":"../screen.html?proto#con-cuenta","Cuéntale a Luca":"../../04-cuentale/screen.html?proto#escribiendo"},"ctas":[{"label":"ana@example.com","to":"06-perfil/administracion/usuario","note":"","href":"usuario/screen.html?proto#default"},{"label":"Cargar más","to":"self","note":"Next 25 (cursor).","href":null},{"label":"Volver","to":"back","note":"","href":null}],"hotspots":[]}</script>
+<script src="../../_kit/kit.js"></script>
+</body>
+</html>

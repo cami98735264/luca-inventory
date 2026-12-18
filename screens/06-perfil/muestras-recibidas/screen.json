@@ -1,0 +1,42 @@
+{
+  "title": "Muestras recibidas",
+  "summary": "Decision 0020 §6. Owner (review) and developer (read-only, state solo-lectura) only; GET /v1/admin/contributions checks the role again. Filters: status chips (Por revisar with its count · Aprobadas · Usadas · Rechazadas · Todas) and Origen (Sitio/App), Tipo (Notificación/SMS/Correo), Banco sheets. Rows newest first: bank logo (official file when it exists), bank · kind, movement · captures · source · time; tags En cuarentena (filter unsure or unavailable) and No parece de banco. 20 per page, Cargar más (cursor). Rejected-by-filter submissions show under Rechazadas with no images.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Por revisar"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin muestras"
+    },
+    {
+      "id": "solo-lectura",
+      "label": "Solo lectura (desarrollo)"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Davivienda · SMS",
+      "to": "06-perfil/muestras-recibidas/detalle"
+    },
+    {
+      "label": "Nequi · Notificación",
+      "to": "06-perfil/muestras-recibidas/detalle",
+      "note": "Opens with the quarantined image blurred (detalle state cuarentena)."
+    },
+    {
+      "label": "Cargar más",
+      "to": "self",
+      "note": "Next 20 (cursor)."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

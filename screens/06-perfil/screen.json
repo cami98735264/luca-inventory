@@ -1,6 +1,6 @@
 {
   "title": "Perfil",
-  "summary": "Profile tab and settings hub. The top card reflects the account mode: signed-in (backup status) or offline (with a backup CTA).",
+  "summary": "Profile tab and settings hub. The top card reflects the account mode: signed-in (backup status) or offline (with a backup CTA). Luca group: Ayúdanos a leer tu banco (decision 0020, everyone). Administración group (state responsable; decision 0020 §5): only for role owner — Muestras recibidas (count por revisar), Usuarios (accounts · suspended), Registro de cambios; a developer sees Muestras recibidas (read-only) and Ideas recibidas; users never see the group. The role comes from GET /v1/me after sign-in and the server checks it on every admin call. Luca group also has Envíanos una idea (decision 0020 §9, everyone; sub '¿Qué le falta a Luca?'; not Luca's own suggestions of decision 0015). Administración adds Ideas recibidas (count of nuevas) for developer and owner. Server switch (owner decision 2026-12-18, decision 0020 §8): the rows Ayúdanos a leer tu banco and Envíanos una idea show only after GET /v1/config answered contributionsOpen = true (fails closed: offline or unknown = hidden); the Administración rows don't depend on it.",
   "states": [
     {
       "id": "con-cuenta",
@@ -9,6 +9,10 @@
     {
       "id": "sin-cuenta",
       "label": "Sin cuenta"
+    },
+    {
+      "id": "responsable",
+      "label": "Con cuenta (responsable)"
     }
   ],
   "ctas": [
@@ -72,10 +76,38 @@
       "label": "Tus saldos",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
       "note": "Opens Tus saldos de hoy outside onboarding: Guardar returns here (audit A-45)."
+    },
+    {
+      "label": "Ayúdanos a leer tu banco",
+      "to": "06-perfil/aportar"
+    },
+    {
+      "label": "Muestras recibidas",
+      "to": "06-perfil/muestras-recibidas",
+      "note": "Owner and developer only (developer read-only)."
+    },
+    {
+      "label": "Usuarios",
+      "to": "06-perfil/administracion",
+      "note": "Owner only."
+    },
+    {
+      "label": "Registro de cambios",
+      "to": "06-perfil/administracion/registro",
+      "note": "Owner only."
+    },
+    {
+      "label": "Envíanos una idea",
+      "to": "06-perfil/idea"
+    },
+    {
+      "label": "Ideas recibidas",
+      "to": "06-perfil/ideas-recibidas",
+      "note": "Developer and owner (only the owner deletes)."
     }
   ],
   "render": {
-    "height": 1140,
+    "height": 1290,
     "schemes": false
   }
 }
