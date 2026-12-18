@@ -152,7 +152,9 @@ Results are announced through a polite live region.
 
 ### Footer
 
-*Luca · Sin cookies ni analítica · Política de privacidad · soporte@luca.web-projects.app*
+*Luca 0.7.412 · versión de prueba · Sin cookies ni analítica · Política de privacidad · soporte@luca.web-projects.app*
+
+Version (decision [0022](../decisions/0022-app-version-and-release-channel.md)): the first item shows the latest released app version, read from `GET /v1/version` when the site is built for publication; offline or failing, the committed `release.json` (last known release, written by the release step) is used, so the page builds offline and needs no JS. Before the first release it is just *Luca*. No visitor-side refresh (no extra request per visit).
 
 Second line (owner, 2026-12-18): *Luca no está afiliado a los bancos que muestra; sus marcas son de sus dueños.*
 
