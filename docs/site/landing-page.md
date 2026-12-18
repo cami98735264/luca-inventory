@@ -4,91 +4,127 @@
 
 **Status:** designed 2026-12-17/18 from the approved proposal ("El punto") and the owner's decisions of 2026-12-17 ([0018](../decisions/0018-public-site-and-waitlist.md)); built in luca-app `apps/site`, **live since 2026-12-18** and moved the same day to the public repo `cami98735264/luca-landing-website` (deploys from there through Cloudflare Workers Builds once linked). The owner approved the copy, including the founder note (2026-12-18).
 
+**v2 (2026-12-18): shorter page with a demo video**, from a client's feedback (section 2). Recorded 2026-12-18; owner review pending ([0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-18-shorter-page-and-a-demo-video)). Built on the site branch `landing-v2` (not deployed); v1 stays live until the owner approves.
+
 There are no separate static mockups for the site: the built page is the mockup, and the verification screenshots (390 px and 1440 px, light and dark, reduced motion, no JS) are the review material.
 
 ## 1. Rules the page follows
 
 - **Identity:** Luca Forest (`brand-deep`) for hero surfaces, `primary-strong` for actions, Luca Coral (`accent`) only as **the dot**: one coral focal point per view, never coral text. Plus Jakarta Sans only (self-hosted subsets, weights 400, 500, 700 and 800; only 800 is preloaded). Amounts are ExtraBold with tabular figures, formatted `$180.000`, `−$42.900` (U+2212), `+$3.200.000`. Sentence case, tú, simple words ([voice and tone](../brand/voice-and-tone.md)).
 - **Logos:** the reversed wordmark "luca." in the header (alone, never next to the icon); the icon only as the favicon. Bank marks only from [`assets/third-party/banks/`](../../assets/third-party/README.md), unmodified; a bank with no file there is shown as its name in text, never a drawn mark (Transfiya got its official file on 2026-12-18).
-- **Colour:** tokens come from `tokens/luca.css` + `tokens/themes.css` (generated). The page follows the visitor's light/dark preference without JS and can be switched live between the 5 schemes (Bosque, Café, Caribe, Orquídea, Páramo) × light/dark ([color schemes](../design/color-schemes.md), [dark mode](../design/dark-mode.md)).
+- **Colour:** tokens come from `tokens/luca.css` + `tokens/themes.css` (generated). The page follows the visitor's light/dark preference without JS and can be switched live between light and dark (v2 dropped the 5-scheme picker; [color schemes](../design/color-schemes.md), [dark mode](../design/dark-mode.md)).
 - **Shapes and icons:** squircle-ish radii from the tokens (`lg` cards, `xl` hero and phone, `full` pills), Lucide icons inlined as SVG (2 px stroke), flat depth (level 2 shadow only on the phone frame, none in dark mode). The phone frame is a dark device bezel in BOTH modes (it never takes the ink colour, which turns near-white in dark mode); in dark mode a 1 px `border`-coloured edge keeps it visible against the dark page (owner bug report 2026-12-18: the frame turned white after switching to dark).
-- **Privacy:** no cookies, no analytics, no storage in the browser (the bank chips, the scheme and the mode live in memory only), no third-party requests: fonts, icons, images and scripts are served by the site itself. Strict Content-Security-Policy and security headers on every response.
+- **Privacy:** no cookies, no analytics, no storage in the browser (the mode lives in memory only), no third-party requests: fonts, icons, images, the video and scripts are served by the site itself (CSP `media-src 'self'`). Strict Content-Security-Policy and security headers on every response.
 - **Honesty:** only the claims in section 8. No statistics, testimonials, store badges, download counts, prices or comparisons with other apps. Unsupported banks never look like they work.
-- **No JS = the complete page:** every chapter, the static example of the reader, the sample month (initial state), the FAQ (`<details>`) and the waitlist form (plain POST) work without JavaScript.
+- **No JS = the complete page:** every section, the video (native controls) plus a still-per-step walkthrough in `<noscript>`, the FAQ (`<details>`), the waitlist form (plain POST) and `/pruebalo`'s static example work without JavaScript.
 
-## 2. Structure and copy (es-CO)
+## 2. Structure and copy (es-CO), v2
+
+**v2 (2026-12-18, from a client's feedback; [0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-18-shorter-page-and-a-demo-video), owner review pending).** The client liked the idea but felt saturated: the page kept explaining what he had already understood, some things repeated, the copy was general, and he asked twice for *un video de la aplicación* explaining step by step what you can do. v2 shows the real app in a 50-second captioned video right in the hero, names concrete actions instead of benefits, and says each idea once.
+
+Measured on the live v1 page (headless Chrome, viewport by viewport, 2026-12-18): 11 blocks, 1,152 words in `<main>`, 16,965 px = **20.1 screens at 390 px** and 12,414 px = 13.8 screens at 1440 px; the first app screen appears 1.3 screens down on a phone. v2 targets: ≤ 8 sections, ≤ 550 words in `<main>`, ≤ 10 screens at 390 px, the video's play button visible within the first scroll on a phone.
+
+**What v1 said more than once (and where v2 says it once):**
+
+| Idea | v1 said it in | v2 says it in |
+| --- | --- | --- |
+| Luca reads the alerts your banks already send, scattered over SMS/correo/notification | hero line, §2 *Tu plata está regada* text + 9 alert cards, §3 intro, data-flow list (§7), founder note | hero line + video step 1 |
+| Which banks Luca reads | hero bank chips (9), §2 alert cards, §8 table, FAQ *¿Funciona con mi banco?* | §3 *Bancos* only (the hero names three as examples) |
+| No bank passwords | hero line, §7 *Luca nunca…*, founder note, FAQ *¿Me van a robar los datos?* | hero facts + §4 *Luca nunca…* |
+| Encrypted on the phone, backup the server can't read | §7 data flow, FAQ *¿Me van a robar los datos?* | §4 one line |
+| Changing phones / recovery code | §7 *¿Cambias de celular?*, FAQ | FAQ only |
+| Cash: tell Luca | §2 *Efectivo* card, §5 *¿Pagaste en efectivo? Cuéntaselo.*, FAQ *¿Y el efectivo?* | video step 3 (+ the optional `/pruebalo` page) |
+| One list for everything | hero *todo junto*, §3 *una sola lista*, §4 Movimientos, founder note | video step 1 |
+| "En qué se te va la plata" | H1, §2 eyebrow, §6 H2, §4 Estadísticas, closing H2, founder note | video step 5 |
+| Cuotas / préstamos y fiado | §4 Tarjeta + Préstamos, §6 toggles, Pruébalo chip | §2 *Y también* list |
+| SMS + correo counted once | §3 steps 1 **and** 2 (same $180.000 told twice) | §2 *Y también* list |
+| Free | FAQ only (collapsed) | hero facts only |
+| Android first / iPhone later | §8 status, *Lo que viene*, FAQ | closing status line + FAQ *¿Hay app para iPhone?* |
+| Waitlist form | three CTAs (hero, sample month, closing) | two (hero, closing) |
+
+**Cut or merged:** §2 *Tu plata está regada* (alert collage, Excel/notes scraps) — cut, the video shows a real alert arriving; hero bank chips and *Míralo con tus colores* (5 schemes) — cut, light/dark stays in the bar; §3 *Luca lo junta* (drawn scene) and §4 *Míralo por dentro* (6 screens) — replaced by the video and its 5 steps; §5 *Pruébalo* — moved to its own page `/pruebalo` (same reader, linked once); §6 sample month — cut (hypothetical, repeated cuotas and fiado); §7 *Confianza* and §8 *Hoy, con honestidad* — merged into §4 *Privacidad* + the closing status line; the four-sentence founder note — its first sentence only, in the closing (owner decision L-V3); FAQ *¿Me van a robar los datos?*, *¿Funciona con mi banco?*, *¿Y el efectivo?*, *¿Cuánto cuesta?* — answered on the page already.
 
 ### 0. Barra fija
 
 - Left: the reversed wordmark `luca.` (link to the top, `aria-label="Luca, inicio"`).
-- Chapter jump menu: **Cómo funciona** (→ 3) · **Pruébalo** (→ 5) · **Confianza** (→ 7) · **Preguntas** (→ FAQ). Desktop: inline links. Mobile (< 960 px): a `<details>` "Capítulos" menu (works without JS).
-- **Modo oscuro** toggle (button with `aria-pressed`; hidden without JS because it can't work).
-- **Avísame** (button-on-brand, links to the closing form).
-- Skip link "Saltar al contenido" first in the tab order.
+- Links: **Cómo funciona** (→ 2) · **Bancos** (→ 3) · **Privacidad** (→ 4) · **Preguntas** (→ FAQ) · **Aporta muestras** (`/aportar`). Mobile (< 960 px): the same links in a `<details>` menu (works without JS).
+- **Modo oscuro** toggle (`aria-pressed`, hidden without JS) and **Avísame** (→ closing form). Skip link *Saltar al contenido* first.
 
-### 1. Hero (Forest, above the fold at 360 × 640)
+### 1. Hero (Forest; the video is the visual)
 
-- H1: **Por fin sabes en qué se te va la plata** + the coral dot as its full stop (a drawn circle; the real "." is in the accessible text).
-- Line: *Luca lee las alertas que tus bancos ya te mandan y te muestra todo junto. Sin escribir cada gasto. Sin claves de tu banco.*
-- Waitlist form (section 5): label *Tu correo*, button **Avísame cuando salga**, consent box, privacy line *Sin cookies, sin rastreadores. Solo tu correo, para avisarte.*
-- Bank chips: **¿Qué bancos usas?** · helper *Elige los tuyos y te mostramos sus alertas más abajo. No guardamos lo que elijas.* Chips (best-known first): Nequi, Davivienda, Nu, RappiCard, AV Villas, Lulo Bank, Transfiya and Bancolombia, DaviPlata with a **Pronto** tag. Chips are toggle buttons (`aria-pressed`); hidden without JS (the static alerts in chapter 2 stand in).
-- Visual: the real Inicio screen (`screens/02-inicio`, state `default`, in the current scheme and mode) in a phone frame, slightly tilted on desktop. Below it: **Míralo con tus colores** — 5 scheme swatches (radio group) and *Claro / Oscuro*. Choosing repaints the whole page and the phone.
+- H1: **Tus gastos se anotan solos** + the coral dot as its full stop.
+- Line: *Luca lee en tu celular Android las alertas que te mandan Nequi, Davivienda, Nu y otros bancos, y anota cada movimiento por ti.*
+- Facts (one row of three, icons): *Luca es gratis* · *Sin claves de tu banco* · *Tus movimientos solo los ves tú*.
+- Waitlist form (section 5 of this doc): **Avísame cuando salga**, consent, privacy line, waitlist count.
+- Visual: **the demo video** (below) in a rounded card; on phones it follows the form, so its play button is inside the first scroll.
 
-### 2. Tu plata está regada (normal scroll)
+### Video: *Así funciona Luca* (50 s)
 
-- H2: **Tu plata está regada.**
-- Text: *Una alerta de Davivienda por SMS. Otra de Nu en el correo. Nequi te avisa en el celular. Y lo que pagaste en efectivo no queda en ningún lado.*
-- Examples use well-known banks (owner, 2026-12-18: Lulo is little known); Lulo Bank stays only in the factual lists of banks Luca reads.
-- Visual: a collage of alert cards in each bank's real format (texts below; the visitor's chosen banks first), an *Efectivo* note and a Bre-B transfer, in three depth layers. At the back, a spreadsheet scrap and a notes scrap, with the caption *Lo intentaste con Excel. Duró dos semanas.*
-- Alert texts (wording of real, anonymised alerts in luca-app `packages/parsers/fixtures/`; amounts and merchants are examples):
+Real footage of the app (web export of luca-app with `?demo=video`, scripted in headless Chrome, never a mock-up; the only overlay is a tap marker like Android's *Mostrar toques*), captions burned in a Forest band above the app (with *PASO n DE 5*; a thin light rule separates it from the app) so it reads without sound and in any player, also fullscreen and without JS; the same captions as a WebVTT track (`kind="captions"`, `srclang="es"`, not `default` so they never show twice; with JS its cues also mark the active step in section 2). No sound track. `preload="none"`, poster image, native controls, `playsinline`; never autoplays (reduced motion needs nothing extra: poster + play button is the default). Files self-hosted: H.264 MP4 + VP9 WebM, each ≤ 3 MB.
 
-| Bank · channel | Card text |
-| --- | --- |
-| Nequi · SMS | `Nequi: Pagaste $42900.00 en RAPPI .` |
-| Nu · correo | *¡Ya entró tu pago!* — `Recibimos el pago que hiciste de tu Tarjeta de crédito Nu. Tu pago fue de $250.000,00` |
-| Nequi · notificación | *Te enviaron plata por Bre-B* — `Te enviaron $45.000. Entra a tu app y revisa tu saldo.` |
-| Davivienda · SMS | `DAVIVIENDA . Compra en Establecimiento, $180,000, Cta de Ahorros *1234,Hora 17:47,Lugar SUPERMERCADO.` |
-| AV Villas · SMS | `AVVillas. 12/12/26 13:05 COMPRA CON TU TARJETA CREDITO 1234 POR $ 68,000 EN DROGUERIA` |
-| RappiCard · correo | *RappiCard - Resumen de transacción* — `Realizaste una compra con tu RappiCard. Monto $84.500` |
-| Transfiya · SMS | `CAMILA te envio $ 26.500 por Transfiya. Revisa el saldo en tu cuenta de NEQUI.` |
-| Nequi · correo (Bre-B) | *¡Enviaste plata por Bre-B!* — `Enviaste de manera exitosa 68.500 a la llave @… de CAMILA R.` |
-| Efectivo (note) | *Efectivo: el tinto, el bus, la tienda… no queda en ningún lado.* |
+Demo data (`seedDemo` variant `video`, luca-app `packages/db/src/demo.ts`): Nequi, Davivienda *1234, RappiCard (debt $1.230.000) and Efectivo; Saldo total $2.122.300; no names, no owner identifiers. The two alerts that arrive are `VIDEO_DEMO_ALERTS`, real fixture wordings with the demo's amounts, fed through the real pipeline (`ingestAlerts` → inbox → `processInbox`) by the web-only hook `lucaDemo.alert(key)`; `packages/db/test/demo-video.test.ts` proves each wording matches a fixture template and what it produces.
 
-- A chosen **Pronto** bank adds a neutral note: *Bancolombia todavía no: te avisamos cuando Luca lea sus alertas.* (same for DaviPlata).
+| # | Time | What the app shows (real) | Caption (burned + VTT) |
+| --- | --- | --- | --- |
+| 1 | 0:00–0:04 | Movimientos, today's list | *Te llega una alerta de Nequi: «Pagaste $42900.00 en RAPPI .»* |
+| 1 | 0:04–0:09 | the alert goes through the pipeline; *RAPPI · Domicilios · −$42.900* appears at the top | *Luca la anota sola en Movimientos, con su categoría.* |
+| 2 | 0:09–0:16 | tab Inicio: Saldo total $2.079.400, accounts, Tarjetas | *En Inicio ves cuánto tienes hoy, sumando todas tus cuentas.* |
+| 3 | 0:16–0:24 | coral button → Cuéntale a Luca; *pagué 12 mil de taxi en efectivo* is typed | *¿Pagaste en efectivo? Cuéntaselo a Luca en una frase.* |
+| 3 | 0:24–0:31 | the draft *Taxi · Transporte · Efectivo · −$12.000* → Guardar → saved | *Luca arma el movimiento y lo guardas con un toque.* |
+| 4 | 0:31–0:35 | after *Ver mis movimientos*, Nequi's *Envío de plata exitoso* ($50.000) arrives: a *Por revisar* row and the banner *1 movimiento por revisar no se cuenta aún en los totales* | *Llega «Envío de plata exitoso» de Nequi, pero no dice a quién.* |
+| 4 | 0:35–0:43 | *Revisar* → Por revisar: *¿A quién le enviaste esta plata?* → *A otra persona* (*Guardado como gasto.*) | *Luca te pregunta en Por revisar y respondes con un toque.* |
+| 5 | 0:43–0:50 | *Volver* → tab Estadísticas: this month, *¿En qué se me fue la plata?* by category | *En Estadísticas ves en qué se te fue la plata este mes.* |
 
-### 3. Luca lo junta (short sticky scene, ~150 vh on desktop)
+Poster: the Inicio frame with the band *Así funciona Luca · 50 s*. Without JS: the `<video controls>` still plays, and a `<noscript>` strip shows one still per step with its caption (the walkthrough). The capture and encode scripts live in luca-app `scripts/site-video/` (like `vendor-site-tell.mjs`, they write into the site repo's `public/video/`); re-run them when an app screen in the video changes.
 
-- H2: **Luca lo junta.** Intro: *Luca lee esas alertas en tu celular y las vuelve una sola lista.*
-- The content is an ordered list (always readable, also without JS); the phone beside it is a drawn Movimientos list (HTML, not an image) that follows the active step:
-  1. **Llegan las alertas.** *La compra de $180.000 en Davivienda llega dos veces: por SMS y por correo.* (the phone shows both rows only in this step; the duplicate and the intermediate labels are `aria-hidden`, so text readers get the list, not the animation frames)
-  2. **El mismo gasto por SMS y por correo cuenta una vez.** *La compra de $180.000 en Davivienda llegó dos veces; en tu lista aparece una.*
-  3. **Pagar tu tarjeta no es un gasto.** *Si pagas tu tarjeta Nu desde Nequi, queda como* Entre tus cuentas *(⇄). La primera vez Luca te pregunta; después lo une solo.*
-  4. **Una alerta de compra rechazada no cuenta.** *Si el banco dice rechazada, Luca no la suma.*
-- Phone rows (final state): *Supermercado* · Davivienda · `−$180.000` (tag *SMS + correo: cuenta una vez*); *Pago Tarjeta Nu* · Nequi → Nu · `⇄ $250.000` (tag *Entre tus cuentas*; the same $250.000 as Nu's *¡Ya entró tu pago!* card in chapter 2); *Compra declinada* · Davivienda SMS · `$135.000` in AMAZON MARKETPLACE struck through (tag *No cuenta*); *Rappi* · Nequi · `−$42.900`; *Bre-B de Camila* · Nequi · `+$45.000`.
+### 2. Lo que haces con Luca (id `como-funciona`)
 
-### 4. Míralo por dentro (sticky phone on desktop; stacked on mobile)
+- H2: **Lo que haces con Luca**
+- Ordered list = the video's five steps (always readable; with JS each step has a *▶ 0:09* button that plays the video from there, and the step playing is marked):
+  1. **Te llega una alerta y Luca la anota.** *Pagaste $42.900 en Rappi con Nequi: aparece en Movimientos con su categoría, sin que escribas nada.*
+  2. **Ves cuánto tienes hoy.** *Inicio suma Nequi, Davivienda y tu efectivo, y aparte lo que debes en tus tarjetas.*
+  3. **Le cuentas lo que pagaste en efectivo.** *Escribes o dices «pagué 12 mil de taxi en efectivo» y Luca arma el movimiento. Nada se guarda sin tu OK.*
+  4. **Respondes lo que Luca no sabe.** *Si una alerta no dice a quién le enviaste plata, Luca te lo pregunta en Por revisar.*
+  5. **Ves en qué se te fue la plata.** *Estadísticas te muestra el mes por categoría.*
+- **Y también** (short list with icons): *Tus tarjetas: cuánto debes y tus compras a cuotas, una por una.* · *Préstamos y fiado: quién te debe, con recordatorio.* · *Presupuestos y metas.* · *La misma compra por SMS y por correo cuenta una vez.* · *Pagar tu tarjeta desde otra cuenta no es un gasto: la primera vez Luca te pregunta.* · *Una compra rechazada no cuenta.*
+- Link: **Prueba el lector de Luca en tu navegador** (→ `/pruebalo`).
 
-Real rendered screens from `screens/` (light, or `@dark` in dark mode; Inicio also per scheme):
+### 3. Bancos (id `bancos`)
 
-1. **Inicio** (`02-inicio`): *Cuánto tienes hoy, en todas tus cuentas.*
-2. **Movimientos** (`03-movimientos`): *Todo en una sola lista, con filtros por cuenta y categoría.*
-3. **Estadísticas** (`05-estadisticas`): *En qué se fue la plata este mes, por categoría.*
-4. **Tarjeta** (`02-inicio/tarjeta`): *Cuánto te queda por pagar, con tus cuotas una por una.*
-5. **Préstamos** (`02-inicio/prestamos`): *¿Quién te debe? Préstamos y fiado, con recordatorio.*
-6. **Presupuestos y metas** (`06-perfil/presupuestos-y-metas`, state `presupuestos`): *Llegar a fin de mes con algo guardado.*
+- H2: **Bancos que Luca lee hoy**
+- Table (banco · por dónde), best-known first: Nequi (SMS, correo, notificación) · Davivienda (SMS, correo) · Nu (correo) · RappiCard (correo) · AV Villas (SMS) · Lulo Bank (SMS, correo, notificación) · Transfiya (SMS).
+- *Transferencias Bre-B: desde Nequi, Davivienda y Lulo Bank.* · *Saldos desde tus extractos: Davivienda, Nequi, Nu, RappiCard, RappiCuenta, AV Villas y Global66.* · *Pronto: Bancolombia y DaviPlata.*
+- *¿Tu banco no está? [Ayúdanos a leerlo](/aportar).*
 
-Each screen image has `alt` text saying what it shows. Mobile: no pinning, each step is caption + screen.
-On phones the steps are separated by 56 px so a step's number never touches the previous phone (owner bug 2026-12-18; desktop keeps no gap, the sticky phone carries the spacing).
+### 4. Privacidad (Forest, id `privacidad`)
 
-### 5. Cuéntale a Luca (Pruébalo)
+- H2: **Tu plata no se mueve. Tus movimientos solo los ves tú.**
+- **Luca nunca…** *te pide las claves de tu banco* · *mueve tu plata: no tiene botón para transferir* · *te llama* · *te pide códigos por mensaje.*
+- *Tus movimientos se guardan cifrados en tu celular. Tu respaldo sale cifrado: nuestro servidor no lo puede leer.*
+- *Nuestra [política de privacidad](/privacidad) sigue la Ley 1581 de 2012.*
 
-- H2: **¿Pagaste en efectivo? Cuéntaselo.**
-- Text: *Escribe un movimiento como se lo dirías a un amigo. Luca lo vuelve un borrador y te pregunta lo que falte. Nada se guarda sin tu OK.*
-- Field label *Cuéntale a Luca*, placeholder *Por ejemplo: pagué 25 mil de almuerzo con Nequi*, button **Leer**.
-- Suggestion chips: *le presté 50 mil a mi hermano* · *compré mercado por 180 mil y 12 mil de taxi* · *me pagaron 3 millones de nómina*.
-- Line under it: *Esto pasa en tu navegador. No se envía nada.*
-- Accounts the reader knows: *Cuentas de ejemplo:* the visitor's chosen banks (Transfiya excluded: it's a transfer service, not an account) + Efectivo; default Nequi, Davivienda, Tarjeta Nu, RappiCard and Efectivo. Pronto banks are never offered as accounts.
-- Engine: Luca's real reader (`readTell` + `validateDrafts` from luca-app `packages/app/src/tell`, decision [0011](../decisions/0011-luca-reader-without-ai.md)), bundled for the browser, loaded when the chapter nears the viewport.
+### 5. Cierre (Forest; the dot comes to rest; id `avisame-final`)
+
+- H2: **Avísame cuando salga** + the coral dot.
+- Status: *Luca está en prueba, primero en Android. Leer Gmail para cualquier persona necesita la verificación de Google, y leer SMS desde la Play Store, la aprobación de Google Play; por ahora funciona solo para quienes invitamos.*
+- Waitlist form (CTA #2) + privacy line.
+- Founder line (first sentence of the approved note): *«Hice Luca porque quería saber en qué se me iba la plata sin anotar cada gasto.» — Cristián, quien hace Luca*
+
+### Preguntas (FAQ, plain `<details>`)
+
+- **¿Qué pasa si cambio de celular o borro la app?** *Con tu cuenta y tu código de recuperación, vuelve todo. Sin cuenta, tus datos viven solo en ese celular y se pierden si borras la app.*
+- **¿Hay app para iPhone?** *Todavía no. Luca sale primero en Android; después vienen la Play Store, más bancos e iPhone. Sin fechas todavía.*
+- **¿Y si mi banco no está?** *Mándanos capturas de sus alertas y aprendemos a leerlo: [ayúdanos a leer tu banco](/aportar). Mientras tanto, esos movimientos se los cuentas a Luca.*
+- **¿Le falta algo a Luca?** *Cuéntanos: [envíanos una idea](/ideas). La leemos nosotros, las personas que hacemos Luca.*
+- *¿Preguntas? Escríbenos a soporte@luca.web-projects.app*
+
+### Footer
+
+Unchanged: *Luca · Sin cookies ni analítica · Política de privacidad · Aporta muestras de tu banco · Envíanos una idea · soporte@luca.web-projects.app* and *Luca no está afiliado a los bancos que muestra; sus marcas son de sus dueños.*
+
+### Página `/pruebalo` (moved from v1 §5)
+
+Same copy, states and engine as v1 *Pruébalo* (H1 **¿Pagaste en efectivo? Cuéntaselo.**, the line, the field, the three suggestion chips, *Esto pasa en tu navegador. No se envía nada.*, accounts Nequi, Davivienda, Tarjeta Nu, RappiCard, Efectivo; states table below). Linked once from section 2; the reader bundle loads only on that page.
 
 | State | What shows |
 | --- | --- |
@@ -102,60 +138,6 @@ On phones the steps are separated by 56 px so a step's number never touches the 
 
 Results are announced through a polite live region.
 
-### 6. ¿En qué se me va? (sample month)
-
-- H2: **¿En qué se me va?** Intro: *Un mes de ejemplo, en pesos. Súmale lo que suele pasar y mira cómo cambia.*
-- Base month (*Mes de ejemplo*): Ingresos `+$3.200.000` (Nómina). Gastos `−$2.545.900`: Vivienda $1.100.000 (`chart-1`), Mercado $620.000 (`chart-2`), Transporte $240.000 (`chart-3`), Domicilios $180.000 (`chart-4`), Comida fuera $150.000 (`chart-5`), Otros $255.900 (Servicios + Suscripciones, `chart-other`). Budget meter: *Presupuesto de Comida fuera* $250.000.
-- Toggle buttons (`aria-pressed`, pressing again removes it):
-  - **+ Un tinto diario**: Comida fuera + $105.000. Note: *Un tinto de $3.500 cada día son $105.000 al mes.* The budget meter passes $250.000 → `warning` fill and *Te pasaste por $5.000* (never red or coral).
-  - **+ Una compra a 12 cuotas**: a new *Compras* row $1.200.000 (`chart-other`). Note: *Un celular de $1.200.000 a 12 cuotas con tu RappiCard: Luca lo cuenta completo el día que lo compras, y en tu tarjeta ves lo que falta por facturar.* ([0012](../decisions/0012-installment-purchases.md))
-  - **+ Le fiaste a alguien**: spending unchanged; a line *Te deben $50.000*. Note: *Le fiaste $50.000 a tu vecina. No es un gasto: Luca lo guarda como préstamo en ¿Quién te debe?* ([0001](../decisions/0001-loans-between-people.md))
-- End state, beside the second CTA: **Así se vería tu mes en Luca** + *Te quedarían $654.100 a fin de mes.* (ingresos − gastos − lo que prestaste; *…, y te deben $50.000.* when lent). Below zero: *Te faltarían $700.900 para cerrar el mes.* Amounts change in place; **they never count up**.
-- CTA #2: **Avísame cuando salga** (links to the closing form).
-
-### 7. Confianza (Forest)
-
-- H2: **Tu plata no se mueve. Tus movimientos solo los ves tú.** (was *Tus datos no se van*, changed 2026-12-17: crash reports and the encrypted backup do leave the phone)
-- Data flow (ordered list with Lucide icons): *La alerta llega a tu celular* → *Luca la lee ahí mismo* → *Se guarda cifrada en tu celular* → *Tu respaldo sale cifrado: nuestro servidor no lo puede leer.*
-- **Luca nunca…** *te pide las claves de tu banco* · *mueve tu plata: no tiene botón para transferir* · *te llama* · *te pide códigos por mensaje.* (The last two are company promises, approved by the owner on 2026-12-17.)
-- *¿Cambias de celular? Entras con tu cuenta y tu código de recuperación, y vuelve todo.*
-- *Nuestra política de privacidad sigue la Ley 1581 de 2012.* · link **Política de privacidad** (`/privacidad`).
-
-### 8. Hoy, con honestidad
-
-- H2: **Hoy, con honestidad.** *Luca está en prueba, primero en Android.*
-- **Lee hoy** (table: banco · por dónde): Nequi (SMS, correo, notificación) · Davivienda (SMS, correo) · Nu (correo) · RappiCard (correo) · AV Villas (SMS) · Lulo Bank (SMS, correo, notificación) · Transfiya (SMS).
-- *Transferencias Bre-B: desde Nequi, Davivienda y Lulo Bank.*
-- *Saldos desde tus extractos: Davivienda, Nequi, Nu, RappiCard, RappiCuenta, AV Villas y Global66.*
-- **Pronto:** Bancolombia, DaviPlata.
-- **Lo que viene:** *Play Store, más bancos y, después, iPhone. Sin fechas todavía.*
-- **Antes de abrir a todos:** *Leer Gmail para cualquier persona necesita la verificación de Google; por ahora funciona solo para quienes invitamos. Leer SMS desde la Play Store necesita la aprobación de Google Play.*
-- **Founder note (approved by the owner 2026-12-18):**
-  > Hice Luca porque quería saber en qué se me iba la plata sin anotar cada gasto. Las alertas del banco ya me lo decían, pero regadas entre el SMS, el correo y el celular. Y no quería darle la clave de mi banco a ninguna app para verlo todo junto. Luca lee esas alertas en tu celular y te lo muestra en un solo lugar.
-  >
-  > — Cristián, quien hace Luca
-- *¿Preguntas? Escríbenos a soporte@luca.web-projects.app*
-
-### 9. Cierre (Forest; the dot comes to rest)
-
-- H2: **Empieza a saber en qué se te va** + the coral dot as its full stop.
-- Waitlist form (CTA #3) + privacy line.
-
-### Preguntas (FAQ, plain `<details>`)
-
-- **¿Me van a robar los datos?** *Luca no tiene tus claves y no puede mover plata. Tus movimientos viven cifrados en tu celular, y el respaldo sale cifrado: nosotros no lo podemos leer.*
-- **¿Funciona con mi banco?** *Hoy Luca lee alertas de Nequi, Davivienda, Nu, RappiCard, AV Villas, Lulo Bank y Transfiya. Bancolombia y DaviPlata vienen pronto. Lo que no te llegue por alerta se lo puedes contar a Luca.*
-- **¿Y el efectivo?** *Se lo cuentas a Luca, por voz o escribiendo.*
-- **¿Cuánto cuesta?** *Luca es gratis.* (owner, 2026-12-17)
-- **¿Qué pasa si cambio de celular o borro la app?** *Con tu cuenta y tu código de recuperación, vuelve todo. Sin cuenta, tus datos viven solo en ese celular y se pierden si borras la app.*
-- **¿Hay app para iPhone?** *Todavía no. Luca sale primero en Android; iPhone viene después.*
-
-### Footer
-
-*Luca · Sin cookies ni analítica · Política de privacidad · soporte@luca.web-projects.app*
-
-Second line (owner, 2026-12-18): *Luca no está afiliado a los bancos que muestra; sus marcas son de sus dueños.*
-
 ## 3. Motion
 
 Every moment uses the DESIGN.md motion tokens (`--motion-*` in `tokens/luca.css`), moves only `transform`, `opacity` or `clip-path`, never hijacks scroll speed or direction, and never carries text that isn't also in the page. Amounts never count up or roll ([0017](../decisions/0017-motion-system.md)).
@@ -164,20 +146,15 @@ Every moment uses the DESIGN.md motion tokens (`--motion-*` in `tokens/luca.css`
 | --- | --- | --- | --- | --- |
 | M1 | Hero dot appears, then the H1 and line | CSS keyframes on load (no delay to the text: the H1 is visible from the first frame, only the dot scales in) | `duration-slow`, `ease-enter` | dot static; 150 ms fade (`duration-fast`) |
 | M2 | Section reveals | `animation-timeline: view()`: a 16 px rise only (transform; **text is never hidden**, so headings read the same in a full-page capture, in print and before any animation runs); fallback: IntersectionObserver toggles a class | `ease-enter`, distance `distance-toast` | no rise; content static |
-| M3 | Chapter 2 depth layers | `view()` parallax, 3 layers at different `translateY` | `ease-linear` | static collage |
 | M4 | Progress dot (desktop) | `animation-timeline: scroll(root)` moves a small coral dot down the right edge | `ease-linear` | hidden |
-| M5 | Chapter 3 steps | sticky phone; IntersectionObserver marks the active step with a `primary-strong` bar on its left (captions are never dimmed, so they keep AA contrast); rows enter, merge (two Davivienda cards → one row), pair (⇄) and strike through | `duration-base`, `ease-standard`; exits `duration-base-exit`, `ease-exit` | phone shows the final list; steps as a plain list |
-| M6 | New-movement pulse | one coral pulse on the newest row (2 cycles, then stops) | `ease-pulse`, `duration-skeleton` | none |
-| M7 | Chapter 4 screen change | opacity crossfade of the sticky phone's screens (a document-wide View Transition would freeze the page mid-scroll, so View Transitions are kept for M13 and page-to-page navigation) | `duration-base` | 150 ms fade |
-| M8 | Pruébalo drafts | cards fade/rise in | `duration-base`, `ease-enter`, `distance-alert` | 150 ms fade |
-| M9 | Sample-month bars | `transform: scaleX()` grows to the new width; amounts swap in place | `duration-chart`, `ease-standard`, stagger `duration-chart-stagger` | width changes in a 150 ms fade |
+| M5 | Video step marker (v2) | while the video plays, the step whose cue is showing gets a `primary-strong` bar on its left (text never dimmed) | `duration-base`, `ease-standard` | instant |
+| M8 | `/pruebalo` drafts | cards fade/rise in | `duration-base`, `ease-enter`, `distance-alert` | 150 ms fade |
 | M10 | Press feedback | `:active` scale on buttons and chips | `scale-press`, `duration-instant` | none |
 | M11 | Magnetic primary button (desktop, fine pointer) | button follows the pointer by up to 6 px | `duration-fast`, `ease-standard` | off |
-| M12 | Pointer-follow phone tilt (desktop, fine pointer) | hero phone rotates up to 6° toward the pointer | `duration-base`, `ease-standard` | off |
-| M13 | Scheme/mode change | View Transition of the page | `duration-base` | instant |
+| M13 | Mode change | View Transition of the page | `duration-base` | instant |
 | M14 | Closing dot rests | dot of the closing H2 scales in when the section enters | `duration-slow`, `ease-enter` | static |
 
-Pinned scenes (chapters 3 and 4) are desktop-only, short, between normal sections, and carry their information in the list beside them.
+v2 has no pinned scenes: the video carries the walkthrough (v1's M3, M6, M7, M9, M12 and the chapter 3/4 scenes are gone with their sections). The video never autoplays, so reduced motion needs no other version.
 
 Fonts are preloaded (four ~10 KB WOFF2 subsets) with `font-display: block`, so text never reflows when a font arrives (CLS 0); `swap` measured layout shifts of 0.1–0.26 on the hero form.
 
@@ -211,17 +188,16 @@ Built from [`docs/launch/politica-de-privacidad.md`](../launch/politica-de-priva
 
 ## 6. Quality bars
 
-Mobile first (360–430 px) up to large desktop; Lighthouse ≥ 95 on mobile in every category; LCP < 2 s on throttled 4G; CLS ≈ 0 (every image has width and height); total JS ≤ 35 KB gzip, deferred or lazy; WCAG AA in light and dark (axe 0 violations), keyboard and screen-reader friendly (skip link, visible focus ring `primary`, live regions for results).
+Mobile first (360–430 px) up to large desktop; Lighthouse ≥ 95 on mobile in every category; LCP < 2 s on throttled 4G; CLS ≈ 0 (every image has width and height); total JS ≤ 35 KB gzip, deferred or lazy; the video ≤ 3 MB per format, `preload="none"`, never autoplays; WCAG AA in light and dark (axe 0 violations), keyboard and screen-reader friendly (skip link, visible focus ring `primary`, live regions for results).
 
 ## 7. Interaction states (summary)
 
 | Element | States |
 | --- | --- |
-| Bank chip | off · on (`category-chip-selected`) · Pronto (tag; pressing it adds the "todavía no" note, never an alert card) · focus |
-| Scheme swatch | 5 radios, checked one ringed in `primary-strong` · focus |
+| Video | poster + play (idle) · playing (native controls; the active step marked) · paused · ended (poster frame stays) · failed to load (the steps and the `<noscript>` stills still tell it) |
+| Step *▶ 0:09* button (JS) | plays the video from that step's cue · focus |
 | Mode toggle | Claro / Oscuro (`aria-pressed`) |
-| Pruébalo | inicial (static example) · leyendo · borradores · con preguntas · guardado · no entendí · vacío · lector no cargó |
-| Sample month | base · any combination of the three toggles · below zero |
+| `/pruebalo` | inicial (static example) · leyendo · borradores · con preguntas · guardado · no entendí · vacío · lector no cargó |
 | Waitlist | idle · sending (button shows *Enviando…*, disabled) · ok/duplicate · invalid email · no consent · rate limited · error · network error |
 
 ## 8. Claims the page makes (and where each is verified)
@@ -239,18 +215,22 @@ Mobile first (360–430 px) up to large desktop; Lighthouse ≥ 95 on mobile in 
 | Data encrypted on the phone | SQLCipher (luca-app ROADMAP milestone 1) |
 | Backup the server can't read; a new phone restores with the account + recovery code | decision 0014 |
 | Tell Luca by voice or text; nothing saved without your OK | decision 0011 |
-| Cuotas: counted in full on the purchase date, the card shows what's left to bill | decision 0012 |
+| Cards: what you owe and your cuotas one by one | decision 0012, luca-app `packages/db/src/installments.ts` |
 | Loans between people aren't spending ("¿Quién te debe?"), with reminders | decisions 0001, 0013 |
 | Budgets and goals | luca-app `packages/db/src/budgets.ts`, `goals.ts` |
 | Without an account, data lives only on that phone and is lost with the app | product description, decision 0014 |
-| 5 colour schemes + dark mode | `themes.yaml` |
 | Luca is free | owner, 2026-12-17 (decision 0018) |
+| Video: a Nequi purchase SMS is saved in Movimientos with its category, without typing | luca-app `packages/db/test/demo-video.test.ts` (fixture template `nequi.sms`, parser `nequi.sms`, category rule *rappi → Domicilios*) |
+| Video: Inicio sums your accounts (Nequi, Davivienda, Efectivo) and shows card debt apart | decision 0005; `balanceTotal`, test above |
+| Video: an alert that doesn't say who received the money is asked in Por revisar | `who_received` in `@luca/app` review.ts; test above (fixture `nequi.notification/02`) |
+| Video: Estadísticas shows the month by category | luca-app `packages/db/src/stats.ts` `spendingBreakdown` |
+| The video is real footage | luca-app `scripts/site-video/` (capture of the web export with `?demo=video`; no drawn screens) |
 | Android first, iPhone later; Play Store not yet | decision A3; no Play listing exists |
 | `/aportar`, `/ideas`: "Quitamos la ubicación y la fecha que traen las fotos" | luca-app `apps/api/src/contrib/images.ts` (server) + the browser re-encode (decision 0020) |
 | `/aportar`: "Solo las ve quien hace Luca" (and, read-only, developers he names) | luca-app `PERMISSIONS` in `apps/api/src/roles.ts` |
 | `/aportar`: "Se borran a más tardar 90 días después de revisarlas" | luca-app `purgeContributions` (daily cron); policy 1.3 §3.6 |
 
-**Never claimed:** Bancolombia or DaviPlata alerts (shown as *Pronto*), iPhone, a Play Store listing, a daily "spend today" number, on-phone AI, cloud AI, email forwarding, Gmail connection for everyone, statistics about Colombians, comparisons with other apps.
+**Never claimed:** Bancolombia or DaviPlata alerts (shown as *Pronto*; the video shows only banks Luca reads), iPhone, a Play Store listing, a daily "spend today" number, on-phone AI, cloud AI, email forwarding, Gmail connection for everyone, statistics about Colombians, comparisons with other apps.
 
 ## 9. Aportar muestras
 
