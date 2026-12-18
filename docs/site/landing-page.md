@@ -247,3 +247,30 @@ Mobile first (360–430 px) up to large desktop; Lighthouse ≥ 95 on mobile in 
 | Android first, iPhone later; Play Store not yet | decision A3; no Play listing exists |
 
 **Never claimed:** Bancolombia or DaviPlata alerts (shown as *Pronto*), iPhone, a Play Store listing, a daily "spend today" number, on-phone AI, cloud AI, email forwarding, Gmail connection for everyone, statistics about Colombians, comparisons with other apps.
+
+## 9. Aportar muestras
+
+> Decision [0020](../decisions/0020-sample-contributions-roles-and-admin.md) (recorded 2026-12-18, owner review pending). Built in `luca-landing-website` behind `CONTRIBUTIONS_LIVE` (off): the publish build leaves the pages and links out until the owner approves privacy policy 1.3 and the terms `aportes-1.0`.
+
+**Pages:** `/aportar` (form), `/aportar/gracias`, `/aportar/revisa?error=<code>` (no-JS results), `/aportar/condiciones` (built from [`condiciones-aportes.md`](../launch/condiciones-aportes.md)). Linked, once live, from the nav (*Aporta muestras*), the footer and the FAQ answer *¿Funciona con mi banco?* (*…Si el tuyo no está, [ayúdanos a leerlo](/aportar).*).
+
+**Copy (es-CO):**
+- H1 **Ayúdanos a leer tu banco** · lead: *Luca anota tus movimientos leyendo las alertas de tu banco. Para leer un banco nuevo necesitamos ver cómo escribe: mándanos capturas de sus notificaciones, SMS o correos y lo agregamos.*
+- **Qué capturar:** *Una alerta de un movimiento: enviaste plata, te llegó plata, compraste, pagaste la tarjeta, sacaste plata o te rechazaron un pago. Si puedes, una de cada tipo.*
+- **Antes de subirla, tapa tus datos** (with a drawn example that names no real bank: a notification *Tu banco · Transferiste $50.000 a ████ ███ desde tu cuenta ****1234* with the name and all but the last 4 digits covered, amount and wording visible; it illustrates covering, not a format Luca reads): *Tu nombre y el de otras personas · Números de cuenta, tarjeta o celular (deja solo los últimos 4) · Tu número de documento · Códigos o claves: Luca nunca te los pide.* — *Deja a la vista el banco, el monto, el comercio y las palabras del mensaje.*
+- Fields (same as the app, decision 0020 §2): **¿De qué banco o app es?** (`<input list>` over the bank list + *Otra* → **¿Cuál?**), **¿Cómo te llegó?** (radios), **¿Qué movimiento es?** (optional select), **País** (Colombia), **Capturas** (*De 1 a 5 imágenes PNG, JPG o WebP, hasta 5 MB cada una.* With JS: previews with *Quitar*, shrunk to 2,000 px and re-encoded in the browser, so the location and date the photo carries are dropped), **Texto del mensaje (opcional)** *Si puedes, copia y pega el texto exacto: nos ayuda mucho.*, **Nota (opcional)**, **Tu correo (opcional)** *Solo si quieres que te avisemos cuando Luca lea tu banco.*, consent *Acepto las [condiciones para aportar muestras](/aportar/condiciones) y la [política de privacidad](/privacidad).*, honeypot `sitio_web`. Button **Enviar muestra**.
+- The form posts straight to the API (`https://luca.api.web-projects.app/v1/contributions`, multipart; CSP `form-action`/`connect-src` allow that one origin). Without JS the API answers 303 to `/aportar/gracias` or `/aportar/revisa`.
+
+| Case | Copy |
+| --- | --- |
+| Sent | **¡Gracias! Recibimos tu muestra.** *La revisamos a mano. Si la usamos, Luca empezará a leer ese mensaje en una próxima versión.* · *Enviar otra* |
+| Missing field | the field's message (*Elige el banco o app.* · *Escribe el nombre del banco.* · *Elige cómo te llegó.* · *Sube al menos una captura.* · *Marca la casilla para poder enviarla.*) |
+| Too big / wrong type / too small / too many | *Esta imagen pesa más de 5 MB.* · *Solo PNG, JPG o WebP.* · *La imagen es muy pequeña para leer el mensaje.* · *Máximo 5 capturas.* |
+| Refused by the filter (422) | *No pudimos aceptar estas imágenes. Parece que no son capturas de un mensaje de tu banco o tienen contenido que no podemos guardar. Revisa que sean las capturas correctas e inténtalo otra vez.* |
+| Rate limited (429) | *Recibimos varias muestras seguidas desde tu conexión. Intenta otra vez en una hora.* |
+| Busy / closed (503) | *Ahora no estamos recibiendo muestras. Intenta otra vez más tarde.* |
+| Network / server | *No pudimos conectarnos. Revisa tu internet e intenta otra vez.* · *Algo falló de nuestro lado. Intenta otra vez en un rato.* |
+
+States: idle · filled · sending (*Enviando…*, fields disabled) · sent · each error above (focus moves to the message, `role=alert`). Axe 0 violations, light and dark, 390 and 1440 px. No new third-party request: Turnstile stays off (decision 0020, owner decision 4).
+
+**Claims on this page** (add to §8 when published): *"Quitamos la ubicación y la fecha que traen las fotos"* — `apps/api/src/contrib/images.ts` (server) + the browser re-encode; *"Solo las ve quien hace Luca"* — `PERMISSIONS` in `apps/api/src/roles.ts`; *"Se borran a más tardar 90 días después de revisarlas"* — `purgeContributions` (daily cron).

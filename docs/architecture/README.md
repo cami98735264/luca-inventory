@@ -69,9 +69,10 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
 ### Cloud (account mode only)
 - **Worker API:**
   - Verifies Google, Apple and Microsoft ID tokens against each provider's published keys, then issues Luca's own short-lived session token.
-  - Endpoints: `POST /v1/session` (+ `/refresh`, `/logout`), `POST /v1/sync/push`, `GET /v1/sync/pull`, `GET|PUT /v1/keys`, `POST /v1/sync/reset` (Empezar de cero), `GET /v1/devices`, `DELETE /v1/devices/:id`, `DELETE /v1/account` (luca-app `docs/architecture/sync-protocol.md`).
-  - An account is created only with the accepted privacy-policy version (the phone's consent checkbox, [0014](../decisions/0014-account-sign-in-and-sync.md)); the directory keeps no email or name.
-- **D1:** small directory tables (`user`, `device`, `identity`, `forwarding_address`). No money data.
+  - Endpoints: `POST /v1/session` (+ `/refresh`, `/logout`), `POST /v1/sync/push`, `GET /v1/sync/pull`, `GET|PUT /v1/keys`, `POST /v1/sync/reset` (Empezar de cero), `GET /v1/devices`, `DELETE /v1/devices/:id`, `DELETE /v1/account` (luca-app `docs/architecture/sync-protocol.md`); decision [0020](../decisions/0020-sample-contributions-roles-and-admin.md): `GET /v1/me` (role), `POST /v1/contributions` (sample uploads, anonymous or with a session), `/v1/admin/contributions*` and `/v1/admin/users*`, `/v1/admin/audit` (role-checked).
+  - An account is created only with the accepted privacy-policy version (the phone's consent checkbox, [0014](../decisions/0014-account-sign-in-and-sync.md)); the directory keeps no name; since decision 0020 it keeps the verified sign-in email, last sign-in, role (`user`/`developer`/`owner`) and status (`active`/`suspended`) for the owner-only admin panel.
+- **D1:** small directory tables (`user`, `device`, `identity`, `forwarding_address`; decision 0020 adds `owner_binding`, `contribution`, `contribution_image`, append-only `admin_audit`). No money data.
+- **Contribution images (decision 0020):** a SQLite-backed Durable Object `ContributionStore` behind a `BlobStore` port (R2 later by adding a binding); checked on arrival by Workers AI (`@cf/cloudflare/clef-flash`); a daily cron deletes them 90 days after review.
 - **Durable Object per user:** the encrypted change log (opaque blobs with sequence numbers) and the queue of forwarded alerts. One object per user also isolates users from each other and keeps every user's writes in order.
 - **Forwarding inbox:**
   1. The user forwards bank emails to `<random>@alertas.web-projects.app`.

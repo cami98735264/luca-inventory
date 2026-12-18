@@ -1,0 +1,24 @@
+{
+  "title": "Registro de cambios (Administración)",
+  "summary": "Decision 0020 §7. Read-only, newest first (GET /v1/admin/audit, 30 per page, Cargar más; ?target= when opened from a Cuenta). Every admin action: who (masked email + role), what, target (masked), before → after, when. Table admin_audit is append-only (UPDATE/DELETE refused by triggers); emails are stored masked (t•••@example.com) so a deleted account's address doesn't stay in the log.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Registro"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Cargar más",
+      "to": "self"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}

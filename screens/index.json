@@ -3544,7 +3544,7 @@
       "id": "06-perfil",
       "parent": null,
       "title": "Perfil",
-      "summary": "Profile tab and settings hub. The top card reflects the account mode: signed-in (backup status) or offline (with a backup CTA).",
+      "summary": "Profile tab and settings hub. The top card reflects the account mode: signed-in (backup status) or offline (with a backup CTA). Luca group: Ayúdanos a leer tu banco (decision 0020, everyone). Administración group (state responsable; decision 0020 §5): only for role owner — Muestras recibidas (count por revisar), Usuarios (accounts · suspended), Registro de cambios; a developer sees only Muestras recibidas (read-only); users never see the group. The role comes from GET /v1/me after sign-in and the server checks it on every admin call.",
       "states": [
         {
           "id": "con-cuenta",
@@ -3555,6 +3555,11 @@
           "id": "sin-cuenta",
           "label": "Sin cuenta",
           "png": "06-perfil/states/sin-cuenta.png"
+        },
+        {
+          "id": "responsable",
+          "label": "Con cuenta (responsable)",
+          "png": "06-perfil/states/responsable.png"
         }
       ],
       "ctas": [
@@ -3632,19 +3637,211 @@
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
           "note": "Opens Tus saldos de hoy outside onboarding: Guardar returns here (audit A-45).",
           "type": "link"
+        },
+        {
+          "label": "Ayúdanos a leer tu banco",
+          "to": "06-perfil/aportar",
+          "type": "child"
+        },
+        {
+          "label": "Muestras recibidas",
+          "to": "06-perfil/muestras-recibidas",
+          "note": "Owner and developer only (developer read-only).",
+          "type": "child"
+        },
+        {
+          "label": "Usuarios",
+          "to": "06-perfil/administracion",
+          "note": "Owner only.",
+          "type": "child"
+        },
+        {
+          "label": "Registro de cambios",
+          "to": "06-perfil/administracion/registro",
+          "note": "Owner only.",
+          "type": "link"
         }
       ],
       "children": [
+        "06-perfil/administracion",
         "06-perfil/apariencia",
+        "06-perfil/aportar",
         "06-perfil/categorias",
         "06-perfil/cuenta",
         "06-perfil/cuentas-y-fuentes",
         "06-perfil/inteligencia-artificial",
         "06-perfil/lo-que-luca-aprendio",
+        "06-perfil/muestras-recibidas",
         "06-perfil/preferencias-notificaciones",
         "06-perfil/presupuestos-y-metas",
         "06-perfil/privacidad-y-datos"
       ]
+    },
+    {
+      "id": "06-perfil/administracion",
+      "parent": "06-perfil",
+      "title": "Usuarios (Administración)",
+      "summary": "Decision 0020 §7. Owner only (GET /v1/admin/users checks the role; developers and users never see the row). Search by email (contains, case-insensitive), role chips (Todos · Personas · Desarrollo · Responsable) and status (Activas · Suspendidas), 25 per page with Cargar más. Each row: email (or 'Sin correo todavía' for accounts created before 0020, until their next sign-in), role, created, last sign-in, devices, samples sent, Suspendida tag. The footer line says the panel shows account data only: movements are end-to-end encrypted on each phone. No passwords anywhere (Google/Microsoft sign-in only).",
+      "states": [
+        {
+          "id": "default",
+          "label": "Usuarios",
+          "png": "06-perfil/administracion/states/default.png"
+        },
+        {
+          "id": "buscar",
+          "label": "Buscar por correo",
+          "png": "06-perfil/administracion/states/buscar.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin resultados",
+          "png": "06-perfil/administracion/states/vacio.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "ana@example.com",
+          "to": "06-perfil/administracion/usuario",
+          "type": "child"
+        },
+        {
+          "label": "Cargar más",
+          "to": "self",
+          "note": "Next 25 (cursor).",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "06-perfil/administracion/registro",
+        "06-perfil/administracion/usuario"
+      ]
+    },
+    {
+      "id": "06-perfil/administracion/registro",
+      "parent": "06-perfil/administracion",
+      "title": "Registro de cambios (Administración)",
+      "summary": "Decision 0020 §7. Read-only, newest first (GET /v1/admin/audit, 30 per page, Cargar más; ?target= when opened from a Cuenta). Every admin action: who (masked email + role), what, target (masked), before → after, when. Table admin_audit is append-only (UPDATE/DELETE refused by triggers); emails are stored masked (t•••@example.com) so a deleted account's address doesn't stay in the log.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Registro",
+          "png": "06-perfil/administracion/registro/states/default.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Cargar más",
+          "to": "self",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/administracion/usuario",
+      "parent": "06-perfil/administracion",
+      "title": "Cuenta (Administración)",
+      "summary": "Decision 0020 §7. Account metadata only (GET /v1/admin/users/:id): status, role, provider, created, last sign-in, devices (name, last seen), active sessions, samples sent; never movements, balances or backup contents; no 'ver como', no passwords. Actions (each writes an admin_audit row): Cambiar rol (sheet with what each role may do; granting Responsable asks hacer-responsable; toast with Deshacer), Suspender cuenta (confirm; sign-in, refresh, sync and uploads refused with account_suspended; toast with Deshacer = Reactivar), Reactivar, Cerrar sesión en todos sus dispositivos (confirm; devices + refresh tokens revoked, backup kept; no Deshacer), Eliminar cuenta (confirm sheet where the email must be typed; account + E2E backup + linked samples; says it can't be undone). Your own account (tu-cuenta): actions limited, the last owner can't remove his role; suspending/deleting yourself is done from Tu cuenta, never here. Ver su registro de cambios opens Registro filtered to this account.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Cuenta",
+          "png": "06-perfil/administracion/usuario/states/default.png"
+        },
+        {
+          "id": "cambiar-rol",
+          "label": "Cambiar rol",
+          "png": "06-perfil/administracion/usuario/states/cambiar-rol.png"
+        },
+        {
+          "id": "hacer-responsable",
+          "label": "Dar rol de responsable (confirmar)",
+          "png": "06-perfil/administracion/usuario/states/hacer-responsable.png"
+        },
+        {
+          "id": "rol-cambiado",
+          "label": "Rol cambiado + Deshacer",
+          "png": "06-perfil/administracion/usuario/states/rol-cambiado.png"
+        },
+        {
+          "id": "suspender",
+          "label": "Suspender (confirmar)",
+          "png": "06-perfil/administracion/usuario/states/suspender.png"
+        },
+        {
+          "id": "suspendida",
+          "label": "Suspendida + Deshacer",
+          "png": "06-perfil/administracion/usuario/states/suspendida.png"
+        },
+        {
+          "id": "cerrar-sesiones",
+          "label": "Cerrar sesión en todo (confirmar)",
+          "png": "06-perfil/administracion/usuario/states/cerrar-sesiones.png"
+        },
+        {
+          "id": "eliminar",
+          "label": "Eliminar cuenta (escribir el correo)",
+          "png": "06-perfil/administracion/usuario/states/eliminar.png"
+        },
+        {
+          "id": "tu-cuenta",
+          "label": "Tu propia cuenta (único responsable)",
+          "png": "06-perfil/administracion/usuario/states/tu-cuenta.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Cambiar rol",
+          "to": "self",
+          "note": "Sheet (state cambiar-rol); Responsable → hacer-responsable confirm; saved → rol-cambiado toast with Deshacer.",
+          "type": "self"
+        },
+        {
+          "label": "Suspender cuenta",
+          "to": "self",
+          "note": "Confirm sheet (state suspender) → suspendida.",
+          "type": "self"
+        },
+        {
+          "label": "Reactivar cuenta",
+          "to": "self",
+          "type": "self"
+        },
+        {
+          "label": "Cerrar sesión en todos sus dispositivos",
+          "to": "self",
+          "note": "Confirm sheet (state cerrar-sesiones).",
+          "type": "self"
+        },
+        {
+          "label": "Eliminar cuenta",
+          "to": "self",
+          "note": "Confirm sheet with the email typed (state eliminar); Eliminar cuenta stays disabled until it matches; after it, back to Usuarios with 'Eliminaste la cuenta' (no Deshacer).",
+          "type": "self"
+        },
+        {
+          "label": "Ver su registro de cambios",
+          "to": "06-perfil/administracion/registro",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
     },
     {
       "id": "06-perfil/apariencia",
@@ -3697,6 +3894,108 @@
           "to": "system:settings",
           "note": "Tamaño del texto: opens Android's display settings (Ajustes › Pantalla › Tamaño de fuente). Not shown where the system has no such screen (web).",
           "type": "system"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/aportar",
+      "parent": "06-perfil",
+      "title": "Ayúdanos a leer tu banco",
+      "summary": "Decision 0020: anyone (with or without an account) sends 1–5 screenshots of a bank/wallet notification, SMS or email so Luca can add that bank. Intro + 'Qué capturar' + 'Antes de subirla, tapa tus datos' (drawn example naming no real bank: name and all but the last 4 digits covered). Fields: ¿De qué banco o app es? (required; searchable sheet over @luca/core CONTRIBUTION_APPS + Otra → ¿Cuál?), ¿Cómo te llegó? (required chips), ¿Qué movimiento es? (optional), País (Colombia), Capturas (1–5 PNG/JPG/WebP ≤ 5 MB each after the phone shrinks them to 2,000 px; server strips metadata), Texto del mensaje and Nota (optional), Asociar a mi cuenta (switch, only signed in, default off), consent checkbox to condiciones-aportes (aportes-1.0) + privacy policy. Validation on Enviar muestra with the message under each field (Elige el banco o app · Escribe el nombre del banco · Elige cómo te llegó · Sube al menos una captura · Marca la casilla para poder enviarla). Errors keep everything filled: too big / wrong type / too small / too many (under Capturas), sin conexión, rate limited (wait time), servidor; refused by the content filter = calm warning (rechazado). Leaving with anything filled asks Salir sin enviar. Closed uploads or a build without the API → no-disponible. Dark mode via tokens.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Vacío",
+          "png": "06-perfil/aportar/states/default.png"
+        },
+        {
+          "id": "elegir-banco",
+          "label": "Elegir banco (buscar)",
+          "png": "06-perfil/aportar/states/elegir-banco.png"
+        },
+        {
+          "id": "lleno",
+          "label": "Lleno",
+          "png": "06-perfil/aportar/states/lleno.png"
+        },
+        {
+          "id": "enviando",
+          "label": "Enviando",
+          "png": "06-perfil/aportar/states/enviando.png"
+        },
+        {
+          "id": "error",
+          "label": "Error: imagen muy pesada",
+          "png": "06-perfil/aportar/states/error.png"
+        },
+        {
+          "id": "enviado",
+          "label": "Enviado",
+          "png": "06-perfil/aportar/states/enviado.png"
+        },
+        {
+          "id": "rechazado",
+          "label": "Rechazado por el filtro",
+          "png": "06-perfil/aportar/states/rechazado.png"
+        },
+        {
+          "id": "sin-conexion",
+          "label": "Sin conexión / demasiadas",
+          "png": "06-perfil/aportar/states/sin-conexion.png"
+        },
+        {
+          "id": "salir-sin-enviar",
+          "label": "Salir sin enviar",
+          "png": "06-perfil/aportar/states/salir-sin-enviar.png"
+        },
+        {
+          "id": "no-disponible",
+          "label": "Todavía no disponible",
+          "png": "06-perfil/aportar/states/no-disponible.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "¿De qué banco o app es?",
+          "to": "self",
+          "note": "Opens the search sheet (state elegir-banco). Otra shows a ¿Cuál? text field (≤ 60 chars, required).",
+          "type": "self"
+        },
+        {
+          "label": "Agregar captura",
+          "to": "system:file-picker",
+          "note": "System picker (images only, several at once up to 5). Each image is shown as a thumbnail with Quitar (x). On the web the browser shrinks and re-encodes it.",
+          "type": "system"
+        },
+        {
+          "label": "condiciones para aportar muestras",
+          "to": "system:browser",
+          "note": "Opens https://luca.web-projects.app/aportar/condiciones (text: docs/launch/condiciones-aportes.md).",
+          "type": "system"
+        },
+        {
+          "label": "Enviar muestra",
+          "to": "self",
+          "note": "Validates, then POST /v1/contributions (multipart). States enviando → enviado, or error / rechazado / sin-conexion.",
+          "type": "self"
+        },
+        {
+          "label": "Enviar otra",
+          "to": "self",
+          "note": "Clears the form (keeps the bank and kind) and goes back to default.",
+          "type": "self"
+        },
+        {
+          "label": "Volver a Perfil",
+          "to": "06-perfil",
+          "type": "link"
+        },
+        {
+          "label": "Cerrar",
+          "to": "back",
+          "note": "With anything filled opens Salir sin enviar first (useLeaveGuard).",
+          "type": "back"
         }
       ],
       "children": []
@@ -3833,7 +4132,7 @@
       "id": "06-perfil/cuenta",
       "parent": "06-perfil",
       "title": "Tu cuenta",
-      "summary": "Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA. Sync status (decision 0014): the backup card shows Última copia, Cambios sin respaldar when the outbox isn't empty, and one alert for the last error: sin-conexion (info, retried by itself), error-fecha (clock_skew: Revisa la fecha de tu celular, Reintentar), error-espacio (quota_exceeded, 50 MB). Respaldar ahora runs a sync round with a spinner and ends in a toast (Respaldado). A device removed elsewhere (device_revoked) shows sesion-cerrada. Este celular has no chevron; other devices open quitar-dispositivo. codigo-pendiente: accounts whose code was never confirmed (made before the code became mandatory, or Luca closed on mostrar) get a warning at the top, \"Guarda tu código de recuperación. Sin este código, si pierdes el celular pierdes tu copia.\", with Crear mi código (a new code at once, then mostrar), plus the row badge; the Perfil row says \"Guarda tu código de recuperación\" (decision 0014, owner 2026-12-16). error-llave (audit M6-5): another phone made a new key (Empezar de cero or Crear un código nuevo with a new key), so this phone can't decrypt new changes; the alert asks to sign out and back in with the recovery code. Cerrar sesión says it backs up first, removes this phone's data, and the copy opens again with the recovery code (Block Store isn't built, audit M6-1).",
+      "summary": "Account details. Signed-in: provider, backup status, recovery code (saved date only, decision A2), devices, sign out, delete account. Eliminar mi cuenta offers two choices (decision 0010 item 16): Solo la cuenta y el respaldo en la nube (Luca keeps working on this phone, local-only) or Todo (goes to Borrar todos mis datos). Offline: what is stored and the risk, with a backup CTA. Sync status (decision 0014): the backup card shows Última copia, Cambios sin respaldar when the outbox isn't empty, and one alert for the last error: sin-conexion (info, retried by itself), error-fecha (clock_skew: Revisa la fecha de tu celular, Reintentar), error-espacio (quota_exceeded, 50 MB). Respaldar ahora runs a sync round with a spinner and ends in a toast (Respaldado). A device removed elsewhere (device_revoked) shows sesion-cerrada. Este celular has no chevron; other devices open quitar-dispositivo. codigo-pendiente: accounts whose code was never confirmed (made before the code became mandatory, or Luca closed on mostrar) get a warning at the top, \"Guarda tu código de recuperación. Sin este código, si pierdes el celular pierdes tu copia.\", with Crear mi código (a new code at once, then mostrar), plus the row badge; the Perfil row says \"Guarda tu código de recuperación\" (decision 0014, owner 2026-12-16). error-llave (audit M6-5): another phone made a new key (Empezar de cero or Crear un código nuevo with a new key), so this phone can't decrypt new changes; the alert asks to sign out and back in with the recovery code. Cerrar sesión says it backs up first, removes this phone's data, and the copy opens again with the recovery code (Block Store isn't built, audit M6-1). Suspended account (decision 0020 §7): the API answers 403 account_suspended to sign-in, refresh, sync and uploads; Tu cuenta shows state suspendida (data stays on the phone, backup untouched, Escribir a soporte opens mail to soporte@luca.web-projects.app).",
       "states": [
         {
           "id": "con-cuenta",
@@ -3904,6 +4203,11 @@
           "id": "sesion-cerrada",
           "label": "Sesión cerrada",
           "png": "06-perfil/cuenta/states/sesion-cerrada.png"
+        },
+        {
+          "id": "suspendida",
+          "label": "Cuenta suspendida",
+          "png": "06-perfil/cuenta/states/suspendida.png"
         },
         {
           "id": "no-disponible",
@@ -4024,6 +4328,12 @@
           "to": "06-perfil/cuenta/codigo-recuperacion",
           "note": "From codigo-pendiente: Luca can't show the old code, so this creates a new one at once (codigo-recuperacion creando → mostrar, mandatory). The Código de recuperación row opens state sin-guardar instead.",
           "type": "child"
+        },
+        {
+          "label": "Escribir a soporte",
+          "to": "system:browser",
+          "note": "mailto:soporte@luca.web-projects.app (state suspendida).",
+          "type": "system"
         }
       ],
       "children": [
@@ -5134,6 +5444,127 @@
           "to": "03-movimientos",
           "note": "From vacio: rules are created by changing a movement's category chip.",
           "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/muestras-recibidas",
+      "parent": "06-perfil",
+      "title": "Muestras recibidas",
+      "summary": "Decision 0020 §6. Owner (review) and developer (read-only, state solo-lectura) only; GET /v1/admin/contributions checks the role again. Filters: status chips (Por revisar with its count · Aprobadas · Usadas · Rechazadas · Todas) and Origen (Sitio/App), Tipo (Notificación/SMS/Correo), Banco sheets. Rows newest first: bank logo (official file when it exists), bank · kind, movement · captures · source · time; tags En cuarentena (filter unsure or unavailable) and No parece de banco. 20 per page, Cargar más (cursor). Rejected-by-filter submissions show under Rechazadas with no images.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Por revisar",
+          "png": "06-perfil/muestras-recibidas/states/default.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin muestras",
+          "png": "06-perfil/muestras-recibidas/states/vacio.png"
+        },
+        {
+          "id": "solo-lectura",
+          "label": "Solo lectura (desarrollo)",
+          "png": "06-perfil/muestras-recibidas/states/solo-lectura.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Davivienda · SMS",
+          "to": "06-perfil/muestras-recibidas/detalle",
+          "type": "child"
+        },
+        {
+          "label": "Nequi · Notificación",
+          "to": "06-perfil/muestras-recibidas/detalle",
+          "note": "Opens with the quarantined image blurred (detalle state cuarentena).",
+          "type": "child"
+        },
+        {
+          "label": "Cargar más",
+          "to": "self",
+          "note": "Next 20 (cursor).",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "06-perfil/muestras-recibidas/detalle"
+      ]
+    },
+    {
+      "id": "06-perfil/muestras-recibidas/detalle",
+      "parent": "06-perfil/muestras-recibidas",
+      "title": "Muestra (detalle)",
+      "summary": "Decision 0020 §6. Images fetched with the session (GET /v1/admin/contributions/:id/images/:imageId, no-store); a quarantined image stays blurred behind 'Puede tener contenido inadecuado · Toca para ver' until tapped (state cuarentena); the filter's reason is spelled out. Pasted text in monospace with Copiar texto; data (movement, country, note, contact or 'Asociada a una cuenta', filter result, terms version). Owner actions: Aprobar, Marcar como usada (a parser was written from it), Rechazar — each saves at once and shows an 8 s toast with Deshacer (back to the previous status); Nota de revisión saves on blur; Eliminar opens a confirm sheet (images deleted for good, text/note/contact cleared, can't be undone). Developers see the same screen without the Revisión block.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Por revisar",
+          "png": "06-perfil/muestras-recibidas/detalle/states/default.png"
+        },
+        {
+          "id": "cuarentena",
+          "label": "En cuarentena (imagen tapada)",
+          "png": "06-perfil/muestras-recibidas/detalle/states/cuarentena.png"
+        },
+        {
+          "id": "aprobada",
+          "label": "Aprobada + Deshacer",
+          "png": "06-perfil/muestras-recibidas/detalle/states/aprobada.png"
+        },
+        {
+          "id": "eliminar",
+          "label": "Eliminar (confirmar)",
+          "png": "06-perfil/muestras-recibidas/detalle/states/eliminar.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Aprobar",
+          "to": "self",
+          "note": "PATCH status approved; toast Aprobaste la muestra · Deshacer (state aprobada).",
+          "type": "self"
+        },
+        {
+          "label": "Marcar como usada",
+          "to": "self",
+          "note": "PATCH status used; toast · Deshacer.",
+          "type": "self"
+        },
+        {
+          "label": "Rechazar",
+          "to": "self",
+          "note": "PATCH status rejected; toast · Deshacer.",
+          "type": "self"
+        },
+        {
+          "label": "Eliminar",
+          "to": "self",
+          "note": "Opens the confirm sheet (state eliminar); Eliminar → DELETE, back to the list with 'Eliminaste la muestra' (no Deshacer).",
+          "type": "self"
+        },
+        {
+          "label": "Copiar texto",
+          "to": "self",
+          "type": "self"
+        },
+        {
+          "label": "Toca para ver",
+          "to": "self",
+          "note": "Unblurs the quarantined image for this visit.",
+          "type": "self"
         },
         {
           "label": "Volver",
