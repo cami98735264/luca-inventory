@@ -275,3 +275,26 @@ Mobile first (360–430 px) up to large desktop; Lighthouse ≥ 95 on mobile in 
 States: idle · filled · sending (*Enviando…*, button disabled) · sent · each error above (focus moves to the message, `role=alert`; a field's message clears as soon as it's fixed, the summary with the last one). Axe 0 violations, light and dark, 390 and 1440 px. No new third-party request: Turnstile stays off (decision 0020, owner decision 4).
 
 **Claims on this page** (add to §8 when published): *"Quitamos la ubicación y la fecha que traen las fotos"* — `apps/api/src/contrib/images.ts` (server) + the browser re-encode; *"Solo las ve quien hace Luca"* — `PERMISSIONS` in `apps/api/src/roles.ts`; *"Se borran a más tardar 90 días después de revisarlas"* — `purgeContributions` (daily cron).
+
+## 10. Envíanos una idea
+
+> Decision [0020 §9](../decisions/0020-sample-contributions-roles-and-admin.md) (recorded 2026-12-18, owner review pending). Same switch as §9: built in `luca-landing-website` behind `CONTRIBUTIONS_LIVE`; until then the publish build writes `/ideas` as a `noindex` *not yet* page. Never called "Sugerencias" (decision 0015 uses that word for Luca's own suggestions).
+
+**Pages:** `/ideas` (form), `/ideas/gracias`, `/ideas/revisa?error=<code>` (no-JS results). Linked, once live, from the footer (*Envíanos una idea*) and the FAQ (*¿Le falta algo a Luca?* → *[Envíanos una idea](/ideas)*). The consent links to `/aportar/condiciones` (the terms cover samples and ideas).
+
+**Copy (es-CO):**
+- H1 **Envíanos una idea** · lead: *¿Qué le falta a Luca? ¿Algo te estorba o no funciona? Cuéntanos: lo leemos nosotros, las personas que hacemos Luca.*
+- Info: **Leemos todo, pero no podemos responder a cada persona.** *Si hacemos tu idea, la verás en una próxima versión.* · Warning: **No incluyas datos de tu plata.** *Ni saldos, ni números de cuenta o tarjeta, ni claves. Si mandas capturas, tapa esos datos.* · Note: *Si Luca se cerró solo, eso ya nos llega por los reportes de fallos (si los activaste); aquí cuéntanos qué estabas haciendo.*
+- Fields (same as the app, `06-perfil/idea`): **¿De qué se trata?** (radios: Idea nueva · Algo no funciona · Mejorar algo existente · Banco o app que falta · Otro; *Banco o app que falta* adds *Si tienes capturas de sus alertas, [ayúdanos a leer tu banco](/aportar).*), **Título** (≤ 80, placeholder *Por ejemplo: Separar los gastos de un viaje*), **Cuéntanos más** (10–2,000, placeholder *¿Qué te gustaría que Luca hiciera, o qué pasó? Si algo falló, cuéntanos qué estabas haciendo y qué esperabas que pasara.*), **Capturas (opcional)** (*Hasta 3 imágenes PNG, JPG o WebP de hasta 5 MB. Quitamos la ubicación y la fecha que traen las fotos.*; previews with *Quitar*, shrunk and re-encoded in the browser), **Tu correo (opcional)** *Solo si quieres que te preguntemos algo de tu idea.*, consent *Acepto las [condiciones para aportar](/aportar/condiciones) y la [política de privacidad](/privacidad).*, honeypot `sitio_web`. Button **Enviar idea**. Posts to `POST /v1/suggestions` (same CSP origin as §9).
+
+| Case | Copy |
+| --- | --- |
+| Sent | **¡Gracias! Recibimos tu idea.** *La leemos con calma junto con las demás. No podemos responder a cada persona, pero si la hacemos, la verás en una próxima versión.* · *Enviar otra* |
+| Missing field | summary *Revisa los campos marcados.* + *Elige de qué se trata.* · *Ponle un título corto.* · *Cuéntanos un poco más.* (or *…con una frase basta.* when under 10 characters) · *Marca la casilla para poder enviarla.* |
+| Screenshots | same copy as §9 (*Una de las capturas pesa más de 5 MB…* · *Solo PNG, JPG o WebP.* · *Máximo 3 capturas.*) |
+| Refused by the filter (422) | *No pudimos aceptar tu idea así. Tiene imágenes o palabras que no podemos guardar. Revisa el texto y las capturas e inténtalo otra vez.* |
+| Rate limited (429) | *Recibimos varias ideas seguidas desde tu conexión. Intenta otra vez en una hora.* |
+| Busy / closed (503) | *Ahora no estamos recibiendo ideas. Intenta otra vez más tarde.* (closed page: **Todavía no recibimos ideas** — *Muy pronto podrás contarnos qué le falta a Luca desde aquí. Mientras tanto, escríbenos a soporte@luca.web-projects.app.*) |
+| Network / server | as §9 |
+
+States, a11y and claims: as §9 (axe 0, light/dark, 390/1440; *"Quitamos la ubicación y la fecha que traen las fotos"* — same code).
