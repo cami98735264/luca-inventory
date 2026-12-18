@@ -131,7 +131,7 @@ Built in luca-app (branch `balances-opening`, 2026-12-18): `@luca/db` `opening-b
 
 
 ## Addendum (2026-12-18, owner decisions 3–4): balance over time, and the opening from Importar extracto
-- **Status:** Owner decisions 2026-12-18 ("yes to all": design and build a balance-over-time chart for Detalle de cuenta; save the opening balance when a statement is imported from Perfil › Importar extracto). The chart's details below were designed by the agent: recorded 2026-12-18; owner review pending.
+- **Status:** Owner decisions 2026-12-18 ("yes to all": design and build a balance-over-time chart for Detalle de cuenta; save the opening balance when a statement is imported from Perfil › Importar extracto). The chart's details below were designed by the agent (recorded 2026-12-18): accepted by the owner 2026-12-18 ("yes to all": exact end-of-day balances only from the first known day, steps, dashed jump for *Lo que Luca no vio*, tap a day → its movements, *Ver como tabla*, no chart for cards).
 - **Affects:** [`detalle-cuenta`](../../screens/06-perfil/cuentas-y-fuentes/detalle-cuenta/) (card *¿Cómo va tu saldo?* in `default`, `efectivo`, `cuenta-a-mano`, `cargando`; new states `grafica-dia`, `grafica-tabla`, `grafica-apertura`, `grafica-sin-movimientos`, `grafica-sin-saldo`), [data-visualization.md](../design/data-visualization.md) (*¿Cómo va mi saldo? — one account*), [`importar-extracto`](../../screens/06-perfil/importar-extracto/), audit row BAL-OPEN-6.
 
 ### Balance over time (closes G14)
