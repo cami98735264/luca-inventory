@@ -85,5 +85,5 @@ Lulo sent the SMS for a recurring Contabo charge at 1:52 a. m. and the email abo
 - [ ] Microsoft publisher verification.
 - [ ] Play SMS declaration form and disclosure video; test build with SMS removed.
 - [ ] iOS Shortcuts spike (half a day).
-- [ ] Statement parsers: top 5 banks and wallets first (Bancolombia, Nequi, Davivienda/DaviPlata, AV Villas, Lulo Bank).
+- [ ] Statement parsers: top 5 banks and wallets first (Bancolombia, Nequi, Davivienda/DaviPlata, AV Villas, Lulo Bank). **Partly done (2026-12-16):** 9 readers built from real statements (Nu account and card, RappiCard, RappiPay, AV Villas account and card, Davivienda, Nequi, Global66; luca-app `packages/parsers/statement-fixtures`); Bancolombia, DaviPlata and Lulo Bank wait for real samples.
 - [ ] Lawyer review: Ley 1581 consent for forwarding and cloud AI, and the open-finance receiver path.

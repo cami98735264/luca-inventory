@@ -51,7 +51,7 @@ How to declare: *Declare permissions for your app* — https://support.google.co
 
 **Describe your app's core functionality (English draft):**
 
-> Luca is a personal-finance and budgeting app for users in Colombia. Its core feature is automatic expense and income tracking. Colombian banks and wallets (Bancolombia, Nequi, DaviPlata, AV Villas, Lulo Bank, RappiCard, etc.) notify every card purchase, transfer and deposit by SMS. Luca reads those transaction SMS on the device, extracts amount, merchant, date, account and type, and records the movement in the user's budget automatically. Without SMS access, users of banks that send alerts only by SMS would have to type every movement by hand, and the app's main promise (automatic budget tracking) would not work for them.
+> Luca is a personal-finance and budgeting app for users in Colombia. Its core feature is automatic expense and income tracking. Colombian banks and wallets (Davivienda, Nequi, AV Villas, Lulo Bank, Transfiya transfers and others) notify every card purchase, transfer and deposit by SMS. Luca reads those transaction SMS on the device, extracts amount, merchant, date, account and type, and records the movement in the user's budget automatically. Without SMS access, users of banks that send alerts only by SMS would have to type every movement by hand, and the app's main promise (automatic budget tracking) would not work for them.
 
 **Why do you need READ_SMS / RECEIVE_SMS?**
 
@@ -93,7 +93,7 @@ Requirements: *User Data* policy → "Prominent Disclosure & Consent Requirement
 
 > **Registra tus gastos con los SMS de tu banco**
 >
-> Luca lee los **SMS que te mandan tus bancos y billeteras** (por ejemplo Bancolombia, Nequi o DaviPlata) para **anotar automáticamente tus compras, pagos y transferencias** en tu presupuesto, incluso cuando no tienes la app abierta. Cuando lo activas, también revisa una sola vez los SMS bancarios que ya tienes, para que empieces con tu historial reciente.
+> Luca lee los **SMS que te mandan tus bancos y billeteras** (por ejemplo Davivienda, AV Villas o Nequi) para **anotar automáticamente tus compras, pagos y transferencias** en tu presupuesto, incluso cuando no tienes la app abierta. Cuando lo activas, también revisa una sola vez los SMS bancarios que ya tienes, para que empieces con tu historial reciente.
 >
 > - Solo procesamos mensajes de **remitentes bancarios conocidos**. Tus SMS personales, códigos de verificación y publicidad **se ignoran y no se guardan**.
 > - De cada alerta tomamos el **monto, comercio, fecha, cuenta y tipo de movimiento**. El texto del SMS bancario se guarda cifrado en tu celular **30 días**, para mostrarte de dónde salió cada movimiento, y luego se borra.

@@ -72,7 +72,7 @@ Data access (scopes): `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.pr
 
 ## 4. Scope justification (for "How will the scopes be used?")
 
-> **What Luca is.** Luca is an Android personal-finance app for users in Colombia. It builds the user's budget automatically from the transaction alerts that Colombian banks and wallets (Bancolombia, Nequi, DaviPlata, AV Villas, Lulo Bank, RappiCard…) send by email for every purchase, transfer and deposit.
+> **What Luca is.** Luca is an Android personal-finance app for users in Colombia. It builds the user's budget automatically from the transaction alerts that Colombian banks and wallets (today Davivienda, Nequi, Lulo Bank, RappiCard and Nu; more as their real formats are added) send by email for every purchase, transfer and deposit.
 >
 > **How gmail.readonly is used.** After the user taps "Connect Gmail" and grants consent, the Luca Android app itself calls the Gmail API (users.messages.list with a query restricted to known financial sender addresses, then users.messages.get) **directly from the phone**. Each matching alert email body is parsed **on the device** to extract amount, merchant, date, account and movement type. Monthly account statements that the same financial senders attach as PDFs are opened on the device to read the closing balance; the PDF and its text are not stored. That movement is shown to the user in their budget, categories and spending reports, which are the main screens of the app. Emails from non-financial senders are never fetched. Besides the user-started scans, the app checks for new financial emails in an Android background job every 15–30 minutes (only messages newer than the last read, same sender-restricted query, never PDF attachments), so budget alerts stay current; the user can turn this off in the app (Perfil → Notificaciones → *Revisar mi correo en segundo plano*).
 >
@@ -102,7 +102,7 @@ Requirements come from the restricted-scope-verification page and the "Verificat
 | 4 | 0:35 | Google account chooser → **consent screen in English** | Zoom on "Luca" app name and the requested permission "Read all your email…"/`gmail.readonly`. |
 | 5 | 0:45 | Show the **URL / client_id** (Custom Tab address bar or expanded URL) | "The client ID matches the project submitted for verification." *If the Android Credential Manager/AuthorizationClient flow hides the URL, record via a Custom Tab flow, or show the client ID in Cloud Console side by side.* |
 | 6 | 0:55 | User taps Allow → back in app → picks dates (Este mes) → live scan progress → review of what was found | "The phone calls the Gmail API directly; no Luca server is involved. The user approves every movement before it's saved." |
-| 7 | 1:10 | Inbox (in Gmail app) shows a Bancolombia alert → Luca shows the same movement with amount/merchant/category | "Each bank alert becomes a movement in the budget." |
+| 7 | 1:10 | Inbox (in Gmail app) shows a Davivienda alert (a sender Luca reads today) → Luca shows the same movement with amount/merchant/category | "Each bank alert becomes a movement in the budget." |
 | 8 | 1:30 | Show a non-financial email that does NOT appear in Luca | "Only known financial senders are read." |
 | 9 | 1:40 | Budget / reports screen using these movements | "This is the user-facing feature the scope enables." |
 | 10 | 1:55 | Perfil → Cuentas y fuentes → Gmail → Desconectar; then Perfil → Privacidad y datos → Borrar todos mis datos | "Users can revoke access and delete all data." |
