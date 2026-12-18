@@ -46,8 +46,8 @@
 | Volver | Back to the previous screen | ← back |  |
 | Código de recuperación | [Código de recuperación](codigo-recuperacion/) | ⤵ child | Decision A2 and 0010 item 17: Luca never stores the code, so it shows when it was saved and offers Crear un código nuevo. Opens state ya-guardado. |
 | Respaldar ahora | Changes state on this same screen | ↻ state | Runs a sync round now (spinner on the button); toast Respaldado ✓ or the matching error alert. Reintentar in error-fecha does the same. |
-| Galaxy Tab de Camilo | Changes state on this same screen | ↻ state | Any device other than this one → quitar-dispositivo. |
-| Quitar dispositivo | Changes state on this same screen | ↻ state | DELETE /v1/devices/:id; the device stops at once (its next request gets device_revoked → sesion-cerrada there). Toast Quitaste Galaxy Tab de Camilo. Confirmed, not undoable (P2): it can sign in again. |
+| Galaxy Tab de Laura | Changes state on this same screen | ↻ state | Any device other than this one → quitar-dispositivo. |
+| Quitar dispositivo | Changes state on this same screen | ↻ state | DELETE /v1/devices/:id; the device stops at once (its next request gets device_revoked → sesion-cerrada there). Toast Quitaste Galaxy Tab de Laura. Confirmed, not undoable (P2): it can sign in again. |
 | Intentar otra vez | Changes state on this same screen | ↻ state | From cerrar-sin-respaldo: sync round again, then signs out if it worked. |
 | Cerrar sesión de todos modos | [Bienvenida](../../01-bienvenida/) | ↪ link | From cerrar-sin-respaldo: unsent changes are lost with the local data. |
 | Volver a entrar | [Respaldar con una cuenta](respaldar/) | ⤵ child | From sesion-cerrada: Respaldar in its volver mode ("Vuelve a entrar a tu cuenta"). With the same account and the key still on the phone it goes straight to subiendo, pushing what is pending; after Empezar de cero elsewhere it asks the new code (pedir-codigo). |

@@ -30,7 +30,7 @@
 
 - **Outlook / Hotmail:** Microsoft Graph delegated `Mail.Read` works with personal Microsoft accounts. Become a **verified publisher**, because unverified apps can be blocked by user-consent settings in work and school tenants ([Graph permissions overview](https://learn.microsoft.com/en-us/graph/permissions-overview)).
 - **Yahoo, iCloud, work mail:** IMAP on the phone with an **app password** the user creates with their mail provider. It is not their mail password and not a bank password, and it is stored encrypted on the device. This works in offline mode. Screen: [`otro-correo`, state `desde-celular`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo/).
-- **Forwarding to a personal Luca address** (for example `cami.r7k2@alertas.web-projects.app`) is the "just works" option for any provider. It **requires an account** and mail **does pass through Luca's servers**. The screen says so before the user commits: forwarded alerts are parsed, deleted right away, and only the encrypted movement is kept. Offline users see why it isn't available and are offered the phone option (state `reenvio-sin-cuenta`).
+- **Forwarding to a personal Luca address** (for example `laura.m7k2@alertas.web-projects.app`) is the "just works" option for any provider. It **requires an account** and mail **does pass through Luca's servers**. The screen says so before the user commits: forwarded alerts are parsed, deleted right away, and only the encrypted movement is kept. Offline users see why it isn't available and are offered the phone option (state `reenvio-sin-cuenta`).
 
 ## 3. Android SMS: plan for Play review
 
