@@ -22,7 +22,7 @@ Luca is a Colombian personal-finance app that automatically tracks every peso yo
 
 This repo is the **design**: specs, decisions, tokens and mockups. The app is built from it in [`luca-app`](https://github.com/cami98735264/luca-app) (private), which mounts this repo as `design/`; design changes land here first.
 
-<!-- luca:version -->Current app version: not released under [decision 0022](docs/decisions/0022-app-version-and-release-channel.md) yet (every test APK so far was `1.0.0`); the first release will be **0.7.2**. Source: `GET https://luca.api.web-projects.app/v1/version`.<!-- /luca:version -->
+<!-- luca:version -->Current app version: **0.7.2** (build 2), released 2026-12-18 ([decision 0022](docs/decisions/0022-app-version-and-release-channel.md)). Source: `GET https://luca.api.web-projects.app/v1/version`; written by luca-app's release step.<!-- /luca:version -->
 
 | Milestone (luca-app ROADMAP) | State |
 | --- | --- |
