@@ -85,5 +85,5 @@ Copy is es-CO, "tú". Every removal offers *Deshacer* or asks first (P2).
 
 ## Addendum (2026-12-18): refined by decision 0021
 
-- **Status:** Accepted 2026-12-18 (owner, chat); details owner review pending (see [0021](0021-self-learning-v2.md)).
+- **Status:** Accepted 2026-12-18 (owner, chat); details accepted 2026-12-18 (see [0021](0021-self-learning-v2.md)).
 - [Decision 0021](0021-self-learning-v2.md) (self-learning v2): §1 *Lo que Luca aprendió* gains Destinos, *Siempre te pregunta* rows, *Alertas que Luca ignoró* and *Importar*; routes are learned per account (per-bank routes kept as a fallback); §9 subscriptions use the category rules' merchant key, accept one price increase (*Subió de precio*), detect weekly/biweekly/yearly charges and *Ingresos fijos*, and list *Descartadas* with *Restaurar*.

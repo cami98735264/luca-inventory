@@ -103,5 +103,5 @@ Built in luca-app (branch `balance-followups`, 2026-12-18): `@luca/db` `category
 
 ## Addendum (2026-12-18): refined by decision 0021
 
-- **Status:** Accepted 2026-12-18 (owner, chat); details owner review pending (see [0021](0021-self-learning-v2.md)).
+- **Status:** Accepted 2026-12-18 (owner, chat); details accepted 2026-12-18 (see [0021](0021-self-learning-v2.md)).
 - [Decision 0021](0021-self-learning-v2.md) (self-learning v2): category rules live in the learning engine (`learned_rule`, kind `category`); a category change asks *¿Siempre o solo esta vez?* first; *Solo esta vez* on a movement the rule categorised counts a reversal, and two reversals stop the rule (*Siempre te pregunta*).

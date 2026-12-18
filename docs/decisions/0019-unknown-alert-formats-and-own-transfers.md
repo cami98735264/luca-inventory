@@ -83,5 +83,5 @@ Built in luca-app 2026-12-18 (local commit after 90e0303; web export `?demo=form
 
 ## Addendum (2026-12-18): refined by decision 0021
 
-- **Status:** Accepted 2026-12-18 (owner, chat); details owner review pending (see [0021](0021-self-learning-v2.md)).
+- **Status:** Accepted 2026-12-18 (owner, chat); details accepted 2026-12-18 (see [0021](0021-self-learning-v2.md)).
 - [Decision 0021](0021-self-learning-v2.md) (self-learning v2): learned formats and routes move to the learning engine (`learned_rule`, kinds `format` and `route`; the old settings are migrated on app open); a format's movements explain themselves in *Por qué Luca hizo esto* with *Dejar de hacerlo* and *Envíanos esta muestra*; recovering an alert a format ignored counts a reversal.
