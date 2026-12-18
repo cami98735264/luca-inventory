@@ -93,4 +93,4 @@ From a learned alert wording (its row in *Lo que Luca aprendió › Formatos de 
 - Import is a merge, never a restore; the E2E backup remains the way to move a whole phone.
 
 ## Implementation status
-Designed 2026-12-18 in this repository (screens above). luca-app: built on branch `learning-v2` (not merged); see luca-app `docs/logs/2026-12-18.md` and the commit that pins this design.
+Designed 2026-12-18 in this repository (screens above). luca-app: built 2026-12-18 on branch `learning-v2` (not merged): every point L1–L9, L11–L13; drizzle migrations `0019_learned_rules` (table `learned_rule`, `movement.learned_by`) and `0020_learned_rules_sync` (sync triggers), renumbered at merge time if another branch lands migrations first; old settings moved by the app-open repair `migrateLearnedSettings`. Web-checked on `?demo=aprendio`; phone check pending (luca-app `docs/OWNER-TODO.md`). Details in luca-app `docs/logs/2026-12-18.md`.
