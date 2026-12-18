@@ -123,7 +123,7 @@ Si dejas tu correo en https://luca.web-projects.app para que te avisemos cuando 
 
 | Dato | Para qué | Base | Cuánto tiempo | Dónde queda |
 |---|---|---|---|---|
-| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `1.2`) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
+| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `1.3`) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
 
 - Para frenar abusos, el sitio cuenta los envíos de cada conexión durante 10 minutos con un código derivado de la dirección IP (no la IP), guardado aparte de tu correo y sin nada que los una. Ese código se borra a los 10 minutos.
 - Para borrar tu correo, escribe a privacidad@luca.web-projects.app.
