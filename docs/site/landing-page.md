@@ -130,6 +130,10 @@ Version (decision [0022](../decisions/0022-app-version-and-release-channel.md)):
 
 Same copy, states and engine as v1 *Pruébalo* (H1 **¿Pagaste en efectivo? Cuéntaselo.**, the line, the field, the three suggestion chips, *Esto pasa en tu navegador. No se envía nada.*, accounts Nequi, Davivienda, Tarjeta Nu, RappiCard, Efectivo; states table below). Linked once from section 2; the reader bundle loads only on that page.
 
+Layout fixes from the owner's phone review (2026-12-18): the field's placeholder is the example itself (*pagué 25 mil de almuerzo con Nequi*, no *Por ejemplo:* prefix) so it fits a 390 px field; from 960 px the card sits in a narrow column, so *Leer* goes under the field instead of beside it; the closing link **Volver a ver cómo funciona Luca** spans the page width and uses the same 20 px arrow as *Prueba el lector de Luca en tu navegador*.
+
+**Site-wide rules from the same review:** every icon has a size (the build gives each icon `1em` by default, so an icon without its own rule stays text-sized and can never fill the page, as the back arrow did); the file inputs on `/aportar` and `/ideas` show the browser's button as a pill (same shape as the chips) inside a dashed field, with no JS.
+
 | State | What shows |
 | --- | --- |
 | Sin JS / inicial | A static example: *"pagué 25 mil de almuerzo con Nequi"* → draft card *Almuerzo · Gasto · Comida fuera · Nequi · Hoy · `−$25.000`* |
