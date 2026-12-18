@@ -11,7 +11,7 @@ Points for the lawyer to review:
 6. Retention periods. The values in §10 are proposals; the owner needs to confirm them.
 6b. Crash reports (decision 0007, 2026-12-15): scrubbed diagnostics, Sentry (US) as processor. Since 2026-12-18 (0007 addendum, owner) they are OFF until the person says yes in a one-time question in the app (prior, express consent), with a switch to change it later.
 6c. The responsable is a natural person (the owner, no company yet). Published 2026-12-17 (Colombia) with name and city only: NIT, street address and personal phone removed the same night after an outside review (NIT isn't required; Decreto 1377 art. 13 asks for an address and phone, which can be business ones: pending owner, see OWNER-TODO). Version ids: `2026-12-18` = text 1.0 as first published (one waitlist sign-up carries it), `1.1` = the corrected text (same night); `1.2` = crash reports off until the person says yes (2026-12-18; not yet on the site: publish it there and set the site's CONSENT_VERSION to `1.2`); the app sends `1.2` from its next release (0014; older accounts keep `2026-12-draft`).
-6d. Version 1.3 (recorded 2026-12-18; owner review pending, decision 0020): adds §3.6 (samples people send to add banks: screenshots, pasted text, optional contact; checked by Cloudflare Workers AI; seen by the owner and, read-only, developers he names; images deleted 90 days after review), and in §3.2 the account email, last sign-in, role and status the operator sees to run the service (support, suspensions for abuse, deletion requests), never movements. "Vigente desde" stays a placeholder on purpose: the site's check-publish refuses to deploy until the owner approves the text and the date is set (Colombia's date). At publication: the site's CONSENT_VERSION and the app's PRIVACY_POLICY_VERSION become `1.3`, and the contribution terms `aportes-1.0` (condiciones-aportes.md) go live with it.
+6d. Version 1.3 (recorded 2026-12-18; owner review pending, decision 0020): adds §3.7 (ideas people send from *Envíanos una idea*: title, description, up to 3 screenshots, optional contact; read and triaged by the owner and developers he names, deleted only by the owner; screenshots 90 days after review, contact 90 days after closing, ideas 24 months after closing) and §3.6 (samples people send to add banks: screenshots, pasted text, optional contact; checked by Cloudflare Workers AI; seen by the owner and, read-only, developers he names; images deleted 90 days after review), and in §3.2 the account email, last sign-in, role and status the operator sees to run the service (support, suspensions for abuse, deletion requests), never movements. "Vigente desde" stays a placeholder on purpose: the site's check-publish refuses to deploy until the owner approves the text and the date is set (Colombia's date). At publication: the site's CONSENT_VERSION and the app's PRIVACY_POLICY_VERSION become `1.3`, and the contribution terms `aportes-1.0` (condiciones-aportes.md) go live with it.
 7. Cookies/website analytics: the website (luca.web-projects.app) uses none (decision 0018); section 3.5 says so and covers the waitlist.
 8. Consumer-law issues (Ley 1480/2011) and terms of service are out of scope.
 
@@ -143,6 +143,22 @@ En *Perfil > Ayúdanos a leer tu banco* en la app, o en https://luca.web-project
 - **Quién las ve:** solo quien hace Luca (el responsable) y, en modo de solo lectura, las personas de desarrollo que él autorice. Nadie más.
 - **Filtro automático:** al llegar, cada imagen y el texto pasan por un modelo de **Cloudflare Workers AI** (Cloudflare, Estados Unidos, como encargado; sin retención de datos según Cloudflare) que revisa si tienen contenido sexual, violento u ofensivo y si parecen un mensaje de banco. Si el contenido es claramente inadecuado, **no guardamos la muestra**: solo una huella del archivo (un código que no permite reconstruirlo) y el motivo, durante 180 días, para no recibir el mismo archivo otra vez.
 - **Para borrar tu muestra** antes de tiempo, escribe a privacidad@luca.web-projects.app con la fecha y el banco (o desde la cuenta asociada). Si eliminas tu cuenta, se borran las muestras asociadas a ella.
+
+### 3.7 Ideas que nos envías (opcional)
+
+En *Perfil > Envíanos una idea* en la app, o en https://luca.web-projects.app/ideas, puedes proponernos una idea o contarnos algo que no funciona. **No incluyas datos de tu plata** (saldos, números de cuenta o tarjeta, claves) y tápalos si mandas capturas.
+
+| Dato | Para qué | Base | Cuánto tiempo | Dónde queda |
+|---|---|---|---|---|
+| El tipo (idea, algo no funciona, mejora, banco que falta, otro), el título y la descripción | Decidir qué mejorar en Luca | Tu autorización: marcas la casilla de las [condiciones para aportar](https://luca.web-projects.app/aportar/condiciones) antes de enviar | Hasta 24 meses después de que la cerremos (hecha o descartada) | Cloudflare (D1), Estados Unidos |
+| Hasta 3 capturas (opcionales; sin la ubicación ni la fecha que traen las fotos) | Entender mejor la idea o el problema | Tu autorización | Hasta 90 días después de leerla (180 si nadie la leyó) | Cloudflare (Durable Objects) |
+| Tu correo, si lo dejas en el sitio, o tu cuenta, si en la app marcas *Asociar a mi cuenta* (opcionales) | Preguntarte algo de tu idea | Tu autorización | Hasta 90 días después de cerrarla; con tu cuenta, hasta que la elimines | Cloudflare (D1) |
+| Un código derivado de la dirección IP (no la IP) | Frenar envíos masivos | Interés en la seguridad del servicio | 30 días | Cloudflare (D1) |
+
+- **Quién las lee:** quien hace Luca (el responsable) y las personas de desarrollo que él autorice; pueden cambiar su estado y dejar notas internas, pero solo el responsable las borra. No podemos responder a cada persona.
+- **Filtro automático:** el texto y las capturas pasan por el mismo filtro de Cloudflare Workers AI que las muestras (§3.6). Si el contenido es claramente inadecuado, no la guardamos: solo una huella de las capturas y el motivo, durante 180 días.
+- **No reemplaza los reportes de fallos** (sección 6): esos solo se envían si los activaste.
+- **Para borrarla** antes de tiempo, escribe a privacidad@luca.web-projects.app con la fecha y el título. Si eliminas tu cuenta, se borran las ideas asociadas a ella.
 
 ## 4. Para qué usamos tus datos (finalidades)
 

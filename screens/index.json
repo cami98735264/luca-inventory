@@ -3544,7 +3544,7 @@
       "id": "06-perfil",
       "parent": null,
       "title": "Perfil",
-      "summary": "Profile tab and settings hub. The top card reflects the account mode: signed-in (backup status) or offline (with a backup CTA). Luca group: Ayúdanos a leer tu banco (decision 0020, everyone). Administración group (state responsable; decision 0020 §5): only for role owner — Muestras recibidas (count por revisar), Usuarios (accounts · suspended), Registro de cambios; a developer sees only Muestras recibidas (read-only); users never see the group. The role comes from GET /v1/me after sign-in and the server checks it on every admin call.",
+      "summary": "Profile tab and settings hub. The top card reflects the account mode: signed-in (backup status) or offline (with a backup CTA). Luca group: Ayúdanos a leer tu banco (decision 0020, everyone). Administración group (state responsable; decision 0020 §5): only for role owner — Muestras recibidas (count por revisar), Usuarios (accounts · suspended), Registro de cambios; a developer sees Muestras recibidas (read-only) and Ideas recibidas; users never see the group. The role comes from GET /v1/me after sign-in and the server checks it on every admin call. Luca group also has Envíanos una idea (decision 0020 §9, everyone; sub '¿Qué le falta a Luca?'; not Luca's own suggestions of decision 0015). Administración adds Ideas recibidas (count of nuevas) for developer and owner.",
       "states": [
         {
           "id": "con-cuenta",
@@ -3660,6 +3660,17 @@
           "to": "06-perfil/administracion/registro",
           "note": "Owner only.",
           "type": "link"
+        },
+        {
+          "label": "Envíanos una idea",
+          "to": "06-perfil/idea",
+          "type": "child"
+        },
+        {
+          "label": "Ideas recibidas",
+          "to": "06-perfil/ideas-recibidas",
+          "note": "Developer and owner (only the owner deletes).",
+          "type": "child"
         }
       ],
       "children": [
@@ -3669,6 +3680,8 @@
         "06-perfil/categorias",
         "06-perfil/cuenta",
         "06-perfil/cuentas-y-fuentes",
+        "06-perfil/idea",
+        "06-perfil/ideas-recibidas",
         "06-perfil/inteligencia-artificial",
         "06-perfil/lo-que-luca-aprendio",
         "06-perfil/muestras-recibidas",
@@ -5077,6 +5090,188 @@
           "label": "Deshacer (toast)",
           "to": "self",
           "note": "Puts the movement back in this list as dismissed for 8 s (principle P2).",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/idea",
+      "parent": "06-perfil",
+      "title": "Envíanos una idea",
+      "summary": "Decision 0020 §9: anyone (with or without an account; also on the site at /ideas) proposes an idea or reports something to the team. Named 'Envíanos una idea' (Perfil row, sub '¿Qué le falta a Luca?') so it never clashes with Luca's own suggestions (decision 0015: what Luca proposes from your data, e.g. the opening balance). Intro: read by the team; we can't answer everyone; don't include money data (balances, account/card numbers, keys), cover them in screenshots; a crash is already sent by crash reports if you turned them on (this form does not replace them). Fields: ¿De qué se trata? (required chips: Idea nueva · Algo no funciona · Mejorar algo existente · Banco o app que falta · Otro), Título (required, ≤ 80), Cuéntanos más (required, 10–2,000; placeholder asks what you'd like or what happened, what you were doing and what you expected), Capturas (optional 0–3, same checks and content filter as the samples, without the bank-message flag), Asociar a mi cuenta (only signed in), consent to condiciones-aportes (aportes-1.0) + privacy policy. Errors: summary + per field (Elige de qué se trata · Ponle un título corto · Cuéntanos un poco más · Marca la casilla…), too big/wrong type under Capturas, rate limited (Recibimos varias ideas seguidas…), offline, closed (Ahora no estamos recibiendo ideas…), refused by the filter (rechazado); closed uploads → no-disponible (*Todavía no recibimos ideas*). Leaving with anything filled asks Salir sin enviar (same sheet as Aportar). 'Banco o app que falta' shows a hint linking to Ayúdanos a leer tu banco. Dark mode via tokens.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Vacío",
+          "png": "06-perfil/idea/states/default.png"
+        },
+        {
+          "id": "lleno",
+          "label": "Lleno",
+          "png": "06-perfil/idea/states/lleno.png"
+        },
+        {
+          "id": "enviando",
+          "label": "Enviando",
+          "png": "06-perfil/idea/states/enviando.png"
+        },
+        {
+          "id": "error",
+          "label": "Faltan datos",
+          "png": "06-perfil/idea/states/error.png"
+        },
+        {
+          "id": "enviado",
+          "label": "Enviada",
+          "png": "06-perfil/idea/states/enviado.png"
+        },
+        {
+          "id": "rechazado",
+          "label": "Rechazada por el filtro",
+          "png": "06-perfil/idea/states/rechazado.png"
+        },
+        {
+          "id": "no-disponible",
+          "label": "Todavía no disponible",
+          "png": "06-perfil/idea/states/no-disponible.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Agregar captura",
+          "to": "system:file-picker",
+          "note": "Images only, up to 3.",
+          "type": "system"
+        },
+        {
+          "label": "condiciones para aportar",
+          "to": "system:browser",
+          "note": "https://luca.web-projects.app/aportar/condiciones",
+          "type": "system"
+        },
+        {
+          "label": "Enviar idea",
+          "to": "self",
+          "note": "Validates, then POST /v1/suggestions (multipart). enviando → enviado, or error / rechazado.",
+          "type": "self"
+        },
+        {
+          "label": "Enviar otra",
+          "to": "self",
+          "type": "self"
+        },
+        {
+          "label": "Volver a Perfil",
+          "to": "06-perfil",
+          "type": "link"
+        },
+        {
+          "label": "Cerrar",
+          "to": "back",
+          "note": "With anything filled asks Salir sin enviar first.",
+          "type": "back"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "06-perfil/ideas-recibidas",
+      "parent": "06-perfil",
+      "title": "Ideas recibidas",
+      "summary": "Decision 0020 §9. Roles developer and owner (GET /v1/admin/suggestions checks again; users get 403). Status chips (Nuevas with count · En revisión · Planeadas · Hechas · Descartadas · Todas), Tipo (category) and Origen (Sitio/App) sheets. Rows newest first: category icon, title, category · captures · source · time; tags 'N parecidas' (duplicates folded into this one) and En cuarentena. 20 per page, Cargar más.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Nuevas",
+          "png": "06-perfil/ideas-recibidas/states/default.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin ideas",
+          "png": "06-perfil/ideas-recibidas/states/vacio.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Separar los gastos de un viaje",
+          "to": "06-perfil/ideas-recibidas/detalle",
+          "type": "child"
+        },
+        {
+          "label": "Cargar más",
+          "to": "self",
+          "type": "self"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": [
+        "06-perfil/ideas-recibidas/detalle"
+      ]
+    },
+    {
+      "id": "06-perfil/ideas-recibidas/detalle",
+      "parent": "06-perfil/ideas-recibidas",
+      "title": "Idea (detalle)",
+      "summary": "Decision 0020 §9. Title, status pill, category · time · source; the text as sent; screenshots via GET /v1/admin/suggestions/:id/images/:imageId (quarantined ones blurred until tapped, as in Muestra); data (contact or 'Asociada a una cuenta', duplicates count, filter, terms). Revisión (developer and owner): Estado sheet (Nueva · En revisión · Planeada · Hecha · Descartada) saves at once with a toast and Deshacer; Nota interna saves on blur (never shown to the sender); 'Marcar como parecida a otra' opens a search over recent ideas and folds this one into it (PATCH duplicateOf; only into an original, not into a copy; Deshacer). Eliminar only for the owner (state desarrollo has no Eliminar; the API answers 403): confirm sheet, text/screenshots/contact deleted for good. Every change goes to the Registro de cambios.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Nueva (responsable)",
+          "png": "06-perfil/ideas-recibidas/detalle/states/default.png"
+        },
+        {
+          "id": "estado",
+          "label": "Cambiar estado",
+          "png": "06-perfil/ideas-recibidas/detalle/states/estado.png"
+        },
+        {
+          "id": "planeada",
+          "label": "Planeada + Deshacer",
+          "png": "06-perfil/ideas-recibidas/detalle/states/planeada.png"
+        },
+        {
+          "id": "parecida",
+          "label": "Parecida a otra",
+          "png": "06-perfil/ideas-recibidas/detalle/states/parecida.png"
+        },
+        {
+          "id": "desarrollo",
+          "label": "Desarrollo (sin Eliminar)",
+          "png": "06-perfil/ideas-recibidas/detalle/states/desarrollo.png"
+        },
+        {
+          "id": "eliminar",
+          "label": "Eliminar (responsable)",
+          "png": "06-perfil/ideas-recibidas/detalle/states/eliminar.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Estado",
+          "to": "self",
+          "note": "Opens the status sheet (state estado); Guardar → PATCH status, toast with Deshacer (state planeada).",
+          "type": "self"
+        },
+        {
+          "label": "Marcar como parecida a otra",
+          "to": "self",
+          "note": "Search sheet over recent ideas; choosing one → PATCH duplicateOf (state parecida).",
+          "type": "self"
+        },
+        {
+          "label": "Eliminar",
+          "to": "self",
+          "note": "Owner only; confirm sheet (state eliminar) → DELETE, back to the list with 'Eliminaste la idea'.",
           "type": "self"
         },
         {

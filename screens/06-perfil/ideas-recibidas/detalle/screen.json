@@ -1,0 +1,82 @@
+{
+  "title": "Idea (detalle)",
+  "summary": "Decision 0020 §9. Title, status pill, category · time · source; the text as sent; screenshots via GET /v1/admin/suggestions/:id/images/:imageId (quarantined ones blurred until tapped, as in Muestra); data (contact or 'Asociada a una cuenta', duplicates count, filter, terms). Revisión (developer and owner): Estado sheet (Nueva · En revisión · Planeada · Hecha · Descartada) saves at once with a toast and Deshacer; Nota interna saves on blur (never shown to the sender); 'Marcar como parecida a otra' opens a search over recent ideas and folds this one into it (PATCH duplicateOf; only into an original, not into a copy; Deshacer). Eliminar only for the owner (state desarrollo has no Eliminar; the API answers 403): confirm sheet, text/screenshots/contact deleted for good. Every change goes to the Registro de cambios.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Nueva (responsable)"
+    },
+    {
+      "id": "estado",
+      "label": "Cambiar estado"
+    },
+    {
+      "id": "planeada",
+      "label": "Planeada + Deshacer"
+    },
+    {
+      "id": "parecida",
+      "label": "Parecida a otra"
+    },
+    {
+      "id": "desarrollo",
+      "label": "Desarrollo (sin Eliminar)"
+    },
+    {
+      "id": "eliminar",
+      "label": "Eliminar (responsable)"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Estado",
+      "to": "self",
+      "note": "Opens the status sheet (state estado); Guardar → PATCH status, toast with Deshacer (state planeada)."
+    },
+    {
+      "label": "Marcar como parecida a otra",
+      "to": "self",
+      "note": "Search sheet over recent ideas; choosing one → PATCH duplicateOf (state parecida)."
+    },
+    {
+      "label": "Eliminar",
+      "to": "self",
+      "note": "Owner only; confirm sheet (state eliminar) → DELETE, back to the list with 'Eliminaste la idea'."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 1650,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Estado:",
+      "go": "state:estado"
+    },
+    {
+      "state": "estado",
+      "match": "Guardar",
+      "go": "state:planeada"
+    },
+    {
+      "state": "planeada",
+      "selector": ".toast .undo",
+      "go": "state:default"
+    },
+    {
+      "state": "default",
+      "selector": ".btn-danger-text",
+      "go": "state:eliminar"
+    },
+    {
+      "state": "eliminar",
+      "match": "Cancelar",
+      "go": "state:default"
+    }
+  ]
+}

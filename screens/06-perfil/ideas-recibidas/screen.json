@@ -1,0 +1,32 @@
+{
+  "title": "Ideas recibidas",
+  "summary": "Decision 0020 §9. Roles developer and owner (GET /v1/admin/suggestions checks again; users get 403). Status chips (Nuevas with count · En revisión · Planeadas · Hechas · Descartadas · Todas), Tipo (category) and Origen (Sitio/App) sheets. Rows newest first: category icon, title, category · captures · source · time; tags 'N parecidas' (duplicates folded into this one) and En cuarentena. 20 per page, Cargar más.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Nuevas"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin ideas"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Separar los gastos de un viaje",
+      "to": "06-perfil/ideas-recibidas/detalle"
+    },
+    {
+      "label": "Cargar más",
+      "to": "self"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  }
+}
