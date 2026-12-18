@@ -69,9 +69,16 @@ Perfil › *Administración* group (only for owner/developer) › *Muestras reci
 
 ### 8. Privacy and publication
 - Privacy policy **1.3 draft** (Recorded 2026-12-18; owner review pending): §3.6 *Muestras que nos envías* (what, why, retention, who sees it = the owner and, read-only, developers he names; Cloudflare Workers AI checks the images; deletion via privacidad@luca.web-projects.app), §3.7 *Ideas que nos envías* (what, why, retention, who sees it = the owner and developers he names, who can't delete), §3.2 adds the account email/status the operator sees, §4/§8/§10 updated. Contribution terms `aportes-1.0` in [condiciones-aportes.md](../launch/condiciones-aportes.md).
-- **Not published yet:** the site's `/aportar` is built but excluded from the publish build and the nav until `CONTRIBUTIONS_LIVE` is turned on with policy 1.3; the API answers `503 closed` until `CONTRIBUTIONS_OPEN` is set. The app row shows *Todavía no disponible* while closed.
+- **One switch, closed until policy 1.3 is approved (owner decision 2026-12-18):** both public forms (*Ayúdanos a leer tu banco* and *Envíanos una idea*) stay **hidden** in the app and on the site until the owner approves and publishes policy 1.3.
+  - **Server:** the Worker variable `CONTRIBUTIONS_OPEN` (`"app,site"` = open; unset = closed) is the switch. `GET /v1/config` (public, cached 60 s) answers `{ "contributionsOpen": true|false }`; `POST /v1/contributions` and `POST /v1/suggestions` answer `503 closed` while it's unset. Opening = set the variable and publish policy 1.3; **no new APK**.
+  - **App:** Perfil shows the two rows only after `/v1/config` said open (fails closed: offline, an older server or a build without the API = hidden). A deep link to the forms while closed shows *Todavía no recibimos muestras / ideas* (`no-disponible`).
+  - **Site:** `CONTRIBUTIONS_LIVE` in `scripts/site-data.ts` (build-time). Off = `/aportar*`, `/ideas*` are not built (404) and nothing links to them; the CSP keeps `form-action 'self'`. `check-publish` refuses a policy that links the forms without them, or the forms without that policy, so policy 1.3 and the forms go live in the same deploy.
+  - **Staff screens stay:** *Muestras recibidas*, *Ideas recibidas* and *Administración* keep working for their roles while closed (the review endpoints don't depend on the switch).
+  - **Consent version:** the app keeps recording `1.2` until the APK after publication moves `PRIVACY_POLICY_VERSION` to `1.3`; the site's `CONSENT_VERSION` moves to `1.3` in the same deploy that publishes it.
 
 ## Owner decisions (numbered, each with a recommendation)
+**Answered 2026-12-18 (chat):** forms hidden behind one server switch until policy 1.3 is approved (§8); the server changes ship with the next APK, with `OWNER_EMAILS` set from the owner's list (deployed by the agent with the owner's OK); free Cloudflare options only (Durable Object storage, Workers AI within the free allowance; R2 stays a binding away); no emulator walk this time, so API tests and web-export checks cover the flows (owner panel, role gating, hidden forms when closed).
+
 1. Approve policy 1.3 + terms `aportes-1.0`, then open uploads (`CONTRIBUTIONS_OPEN="app,site"`, site `CONTRIBUTIONS_LIVE`). *Recommend:* yes, after reading §3.6 and the terms.
 2. Retention: images 90 days after review / 180 unreviewed. *Recommend:* keep.
 3. Developer role = read-only review. *Recommend:* keep; widen per permission later.
