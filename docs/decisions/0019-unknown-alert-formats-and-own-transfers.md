@@ -74,7 +74,7 @@ Built in luca-app 90e0303 (2026-12-18; web-export checked, no emulator available
 
 *Details recorded 2026-12-18 (for the owner: self-learning review decision 13):*
 - **Money out with no destination still asks where it went.** A learned *Salió* answers "which way"; when the words name no destination (an unstated transfer, Bre-B/Transfiya), the movement is still the draft **¿A quién le enviaste esta plata?** — the same question an exact reader's money-out asks. Card purchases, withdrawals and payments are saved. (Learning destinations is a separate proposal: [self-learning review](../research/self-learning-review-2026-12-18.md).)
-- **A transfer pair's answer doesn't teach a format** (it answers about two alerts at once); first-scan review answers don't either (the scan review saves in bulk).
+- **A transfer pair's answer doesn't teach a format** (it answers about two alerts at once); first-scan review answers don't either (the scan review saves in bulk); nor does the answer to the *¿A quién le enviaste esta plata?* draft that the user's own *Salió* left (that alert already counted once; found on the web check).
 - **Where the user sees an automatic save.** Editar movimiento shows **"Luca lo guardó solo porque aprendió este formato de {banco}. Puedes olvidarlo en Lo que Luca aprendió."** (state `guardado-por-formato`); its evidence is kept like every alert's (30 days of text).
 - **Sync conflicts.** Two phones answering the same format offline keep the newest write of the setting (last writer wins, like every synced setting); at worst one answer is asked again.
 
