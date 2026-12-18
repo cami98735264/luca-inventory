@@ -3978,7 +3978,7 @@
           "type": "self"
         },
         {
-          "label": "Galaxy Tab de Camilo",
+          "label": "Galaxy Tab de Laura",
           "to": "self",
           "note": "Any device other than this one → quitar-dispositivo.",
           "type": "self"
@@ -3986,7 +3986,7 @@
         {
           "label": "Quitar dispositivo",
           "to": "self",
-          "note": "DELETE /v1/devices/:id; the device stops at once (its next request gets device_revoked → sesion-cerrada there). Toast Quitaste Galaxy Tab de Camilo. Confirmed, not undoable (P2): it can sign in again.",
+          "note": "DELETE /v1/devices/:id; the device stops at once (its next request gets device_revoked → sesion-cerrada there). Toast Quitaste Galaxy Tab de Laura. Confirmed, not undoable (P2): it can sign in again.",
           "type": "self"
         },
         {

@@ -119,14 +119,14 @@
       "note": "Runs a sync round now (spinner on the button); toast Respaldado ✓ or the matching error alert. Reintentar in error-fecha does the same."
     },
     {
-      "label": "Galaxy Tab de Camilo",
+      "label": "Galaxy Tab de Laura",
       "to": "self",
       "note": "Any device other than this one → quitar-dispositivo."
     },
     {
       "label": "Quitar dispositivo",
       "to": "self",
-      "note": "DELETE /v1/devices/:id; the device stops at once (its next request gets device_revoked → sesion-cerrada there). Toast Quitaste Galaxy Tab de Camilo. Confirmed, not undoable (P2): it can sign in again."
+      "note": "DELETE /v1/devices/:id; the device stops at once (its next request gets device_revoked → sesion-cerrada there). Toast Quitaste Galaxy Tab de Laura. Confirmed, not undoable (P2): it can sign in again."
     },
     {
       "label": "Intentar otra vez",
@@ -191,7 +191,7 @@
     },
     {
       "state": "con-cuenta",
-      "match": "Galaxy Tab de Camilo",
+      "match": "Galaxy Tab de Laura",
       "go": "state:quitar-dispositivo"
     },
     {
