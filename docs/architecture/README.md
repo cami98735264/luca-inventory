@@ -93,7 +93,9 @@ account(id, institution, kind: savings|checking|wallet|credit_card|cash, name, l
                                        -- since 0015 a cache of the newest balance_check row, kept by database triggers
         merged_into_id, unfollowed_at)  -- decision 0009: merged alias (alerts with its digits land in the target) / stopped following (hidden, never recreated)
 credit_card(account_id, cutoff_day, due_day, limit_cents?, dates_from_statement?)   -- see decisions/0003; dates_from_statement = statement date when a statement set the days (audit PH-4), null when typed
-balance_check(id, account_id → account, cents, at, source: user|statement|certificate|start, created_at, updated_at)
+balance_check(id, account_id → account, cents, at, source: user|statement|certificate|start|opening, created_at, updated_at)
+                                       -- opening (0015 addendum 2026-12-18): one per account (id opening:<account>) on the first day read;
+                                       -- its amount is recomputed from the first real balance after it, never a movement
                                        -- decisions/0015: every confirmed balance, never overwritten; balance at t = last check ≤ t + confirmed
                                        -- movements after it; gap between two checks ("Lo que Luca no vio") is computed, never stored
 statement(…)                                                   -- see decisions/0003 (not built)
