@@ -54,7 +54,7 @@ Code structure (layers, ports, composition root) and the alert pipeline are deci
 
 ### Mobile app
 - **Alert readers** run in the background and write every bank alert to the **inbox** first (idempotent, retried after a crash), then the pipeline parses it ([0004](../decisions/0004-app-architecture.md)):
-  - Gmail and Outlook are read through their APIs, with tokens kept in the secure store and calls made from the phone.
+  - Gmail and Outlook are read through their APIs, with tokens kept in the secure store and calls made from the phone. Several mailboxes can be connected (one Google account, one or more Microsoft accounts); each has its own token, cursor and background marks (decision 0006 addendum).
   - **First scan ([0006](../decisions/0006-scan-flow.md)):** the user picks the dates (default: the 1st of this month to today); sources report progress, wait out provider rate limits (Gmail's per-user quota, Graph 429) instead of failing, and save everything as `pending_review` under one `scan_id` until the user approves it in Revisa lo que encontramos. Later reads of new alerts are saved directly, with doubtful ones in Por revisar ([0005](../decisions/0005-balances-and-review.md)).
   - Android SMS and notification listeners are custom native modules (Kotlin, Expo Modules API). They queue each bank alert and start a Headless JS task that saves it through the pipeline and posts any notice it causes, even with Luca closed; a periodic background check (expo-background-task, ≥ 15 min) catches what a headless start missed ([0013](../decisions/0013-local-notifications.md), *Background checks*). Email has no push to the phone: the same periodic check reads each connected mailbox from its last read (sender-restricted queries, no statements, switch *Revisar mi correo en segundo plano*), and scans read it on demand; instant email alerts would need forwarding (later).
   - Statement import (PDF, Excel, CSV) includes PDFs with passwords. *Built so far:* PDF statements read for balances during the scan and in Importar extracto (balance-only), plus RappiCard installment rows ([0008](../decisions/0008-statements-in-the-scan.md), [0012](../decisions/0012-installment-purchases.md)); statement movements, Excel and CSV are not read yet.
@@ -130,7 +130,7 @@ notice(id, kind: budget_alert|budget_over|card_due|card_cutoff|loan|movement|mov
 sync_outbox(seq, tbl, pk, at) · sync_version(tbl, pk, hlc) · sync_state(key, value)   -- account mode only (luca-app sync-protocol.md §5)
 alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subject?, text, received_at,
             status: pending|held|saved|review|ignored|failed, reason?, parser_id?, parser_version?, movement_id?, processed_at?, mailbox?)
-                                       -- held = read by a scan, waits for its review (reason scan:<id>, audit AU1-2); mailbox = which Gmail/Outlook read it
+                                       -- held = read by a scan, waits for its review (reason scan:<id>, audit AU1-2); mailbox = which mailbox read it (gmail, outlook, outlook-2…; decision 0006 addendum *Several mailboxes*)
                                        -- decision 0004; text deleted after 30 days; text never synced (only an encrypted processed-alert marker)
 ```
 

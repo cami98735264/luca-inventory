@@ -22,7 +22,8 @@
   "ctas": [
     {
       "label": "Correo · Conectar",
-      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo"
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+      "note": "Conecta tu correo. With a mailbox connected the row shows Conectado and still opens it (state varios-correos there): another mailbox is added from that screen (decision 0006 addendum *Several mailboxes*)."
     },
     {
       "label": "SMS · Conectar",
