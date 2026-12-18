@@ -42,5 +42,6 @@ The launch paperwork had two open questions that change what Luca declares to us
 - **Status:** Accepted by the owner on 2026-12-17.
 - **Decision:** the Sentry SDK (~1.6 MB of start-up JS) is no longer loaded before Luca's first frame. It is imported and started right after Inicio (or the first screen) has painted, still only when *Reportes de fallos* is on and a DSN exists. The scrubber and the native-handler rules of the addendum above are unchanged.
 - **Cost, accepted:** a crash in the moment between launch and that first frame is not reported. Start-up crashes are rare and also show up in Play Console's Android vitals.
+- **Implementation status:** built in luca-app 481bf29 (2026-12-17): app `src/adapters/crash-reporter.ts` imports the SDK with `import()` after the first screen has painted, only with reports on and a DSN; tests check no load before the first frame, without a DSN or while off. No DSN is set yet (luca-app `docs/OWNER-TODO.md`), so no report leaves today; on the emulator (2026-12-17) no JS SDK started.
 - **Why:** faster start-up (speed audit phase 2, luca-app `docs/research/performance-audit.md`, cause C8; target cold start ≤ 2 s).
 

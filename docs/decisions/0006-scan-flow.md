@@ -35,7 +35,7 @@
 
 ## Consequences
 - 0005's "first scan reads 90 days" is replaced by the chosen range (default this month). Later automatic reads (new alerts) are not reviewed in bulk. They are saved as before, with doubtful ones in Por revisar.
-- Data model: movements from a scan are created as `pending_review` with a `scan_id`. Guardar turns the selected ones into `confirmed`, or `draft` if a question is unanswered, and the rest into `dismissed`. `dismissed` rows keep their `alert_hash`, so a rescan skips them.
+- Data model: movements from a scan are created as `pending_review` with a `scan_id`. Guardar turns the selected ones into `confirmed`, or `draft` if a question is unanswered, and the rest into `dismissed`. `dismissed` rows keep their alert link (`alert_id`, `source_ref_hash`; the alert stays in `alert_inbox`), so a rescan skips them.
 - Sources report progress (`onProgress({source, step, done, total, waitSeconds})`) and accept a date range (`after`, `before`) instead of a day count.
 - New screens: `conectar-fuentes/rango-escaneo` (states `default`, `personalizado`), `conectar-fuentes/revisar-escaneo` (states `default`, `editando`). `primer-escaneo` states become `escaneando`, `pausa`.
 

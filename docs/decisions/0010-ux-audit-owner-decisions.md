@@ -54,7 +54,7 @@ Copy is es-CO, "tú". Every removal offers *Deshacer* or asks first (P2).
 - **Outlook:** disconnecting deletes the token on the phone; Microsoft's consent isn't revoked from the app, so the sheet doesn't claim it.
 
 ## Consequences
-- Data model: `category.hidden`, custom categories (`category.custom`); `movement.status = 'dismissed'` kept instead of deleted; `subscription_dismissal`; `source_sender_setting` (per mailbox, per sender); settings `ui.hide_amounts`, `forward.active`.
+- Data model: `category.hidden`, custom categories (`category.custom`); `movement.status = 'dismissed'` kept instead of deleted; `subscription_dismissal`; `source_sender_setting` (per mailbox, per sender); settings `ui.hide_amounts`, `forward.active`. *As built in luca-app:* columns `category.is_hidden` / `category.is_default` (custom = not default); dismissed subscriptions and per-sender switches are synced settings `subscription.dismissed.<key>` and `source.<mailbox>.sender.<domain>` (no tables); `forward.active` waits for the forwarding inbox.
 - Learned rules (`category_rule`, card-payment routes) get a list/delete API.
 - Design screens and states per item above; the audit marks each finding *Designed* then *Fixed*.
 
@@ -73,6 +73,10 @@ Copy is es-CO, "tú". Every removal offers *Deshacer* or asks first (P2).
 ## Implementation status update (luca-app, Perfil audit batch, 2026-12-16)
 - **Now built:** Descargar mis datos (`exportar-datos`: CSV of movements or a complete JSON copy, saved through Android's folder picker or the browser download; *Compartir* (share sheet) approved by the owner 2026-12-16 (audit D-B-62): designed in `exportar-datos#listo` and built behind a lazy expo-sharing lookup; `expo-sharing` is installed in luca-app since 2026-12-16, so builds from then on show it) and the con-cuenta deletion (§18: `borrar-datos#confirmar/borrado/error`, the account and backup are deleted on the server before the phone is wiped).
 - Still waiting: forwarding address, category learning, and the notices listed above.
+
+## Implementation status update (luca-app, 2026-12-18 alignment check)
+- **Now built:** category learning (2026-12-16, [0002](0002-default-categories.md) addendum): the *Categorías* group in Lo que Luca aprendió and *Luca recordará: {comercio} → {categoría} · Deshacer* when a category is changed in Editar movimiento (Detalle de movimiento itself isn't built, audit D-B-03).
+- Still waiting: the forwarding address, and the income, new-movement, subscription-renewal, weekly-summary and *Gmail se desconectó* notices.
 
 ## Addendum (2026-12-17, full audit): Categorías and Movimientos que quitaste
 **Status:** Recorded 2026-12-17; owner review pending.
