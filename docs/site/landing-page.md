@@ -198,7 +198,7 @@ Form fields: **Tu correo** (`type=email`, `autocomplete=email`, required), conse
 | Network error (JS) | — | — | *No pudimos conectarnos. Revisa tu internet e intenta otra vez.* |
 | Wrong method | 405, `Allow: POST` | 405 | — |
 
-- Stored: `waitlist(email PRIMARY KEY, created_at, consent_version)` only. Email trimmed and lower-cased, ≤ 254 characters. `consent_version` = the policy version accepted (`1.1` today, the published policy; `1.2` once the site publishes the 2026-12-18 text, which asks before sending crash reports; the app stores `1.2` from its next release, [0014](../decisions/0014-account-sign-in-and-sync.md)).
+- Stored: `waitlist(email PRIMARY KEY, created_at, consent_version)` only. Email trimmed and lower-cased, ≤ 254 characters. `consent_version` = the policy version accepted (`1.1` today, the published policy; `1.2` once the site publishes the 2026-12-18 text, which asks before sending crash reports; the app stores `1.2` from its next release, [0014](../decisions/0014-account-sign-in-and-sync.md)). *Update 2026-12-18:* policy **1.3** (decision 0020: samples, ideas box, what the admin panel sees; *Vigente desde* 18 de diciembre de 2026) is published with both forms; the site's `CONSENT_VERSION` is `1.3` and the app stores `1.3` for new acceptances from its next release.
 - Rate limit: 5 posts per connection per 10 minutes. The key is an HMAC-SHA-256 of the IP with a Worker secret (truncated), in a separate table `rate_limit(key, count, expires_at)` with no email and nothing that links the two; expired rows are deleted on every request. Why D1 and not memory: a Worker isolate's memory is per location and short-lived, so an in-memory counter wouldn't limit anything reliably; why hashed: the IP itself is never stored.
 - **Waitlist count (owner, 2026-12-18; replaces "no live counter"):** under every form, *Ya hay {n} personas en la lista de espera.* (*Ya hay 1 persona…* for one; hidden while 0 or unknown, and without JS). `GET /avisame/cuantos` → `{ count }` only, cached 60 s; refreshed after a successful sign-up. A plain number that appears as is, never counting up (motion rule).
 - No confirmation email, no cookies.
@@ -245,12 +245,15 @@ Mobile first (360–430 px) up to large desktop; Lighthouse ≥ 95 on mobile in 
 | 5 colour schemes + dark mode | `themes.yaml` |
 | Luca is free | owner, 2026-12-17 (decision 0018) |
 | Android first, iPhone later; Play Store not yet | decision A3; no Play listing exists |
+| `/aportar`, `/ideas`: "Quitamos la ubicación y la fecha que traen las fotos" | luca-app `apps/api/src/contrib/images.ts` (server) + the browser re-encode (decision 0020) |
+| `/aportar`: "Solo las ve quien hace Luca" (and, read-only, developers he names) | luca-app `PERMISSIONS` in `apps/api/src/roles.ts` |
+| `/aportar`: "Se borran a más tardar 90 días después de revisarlas" | luca-app `purgeContributions` (daily cron); policy 1.3 §3.6 |
 
 **Never claimed:** Bancolombia or DaviPlata alerts (shown as *Pronto*), iPhone, a Play Store listing, a daily "spend today" number, on-phone AI, cloud AI, email forwarding, Gmail connection for everyone, statistics about Colombians, comparisons with other apps.
 
 ## 9. Aportar muestras
 
-> Decision [0020](../decisions/0020-sample-contributions-roles-and-admin.md) (recorded 2026-12-18, owner review pending). Built in `luca-landing-website` behind `CONTRIBUTIONS_LIVE` (off): the publish build leaves the pages and links out until the owner approves privacy policy 1.3 and the terms `aportes-1.0`.
+> Decision [0020](../decisions/0020-sample-contributions-roles-and-admin.md) (accepted 2026-12-18 (owner, chat)). Built in `luca-landing-website` behind `CONTRIBUTIONS_LIVE`, now **on**: the owner approved privacy policy 1.3 and the terms `aportes-1.0` on 2026-12-18, so the pages and links are built and published with policy 1.3 (with the switch off they are left out again).
 
 **Pages:** `/aportar` (form), `/aportar/gracias`, `/aportar/revisa?error=<code>` (no-JS results), `/aportar/condiciones` (built from [`condiciones-aportes.md`](../launch/condiciones-aportes.md)). Until the form is live (`CONTRIBUTIONS_LIVE`, owner decision 2026-12-18), the publish build writes **none** of these pages (they 404) and nothing links to them; `check-publish` refuses policy 1.3 without the pages or the pages without policy 1.3, so both ship in one deploy. Linked, once live, from the nav (*Aporta muestras*), the footer and the FAQ answer *¿Funciona con mi banco?* (*…Si el tuyo no está, [ayúdanos a leerlo](/aportar).*).
 
@@ -274,11 +277,11 @@ Mobile first (360–430 px) up to large desktop; Lighthouse ≥ 95 on mobile in 
 
 States: idle · filled · sending (*Enviando…*, button disabled) · sent · each error above (focus moves to the message, `role=alert`; a field's message clears as soon as it's fixed, the summary with the last one). Axe 0 violations, light and dark, 390 and 1440 px. No new third-party request: Turnstile stays off (decision 0020, owner decision 4).
 
-**Claims on this page** (add to §8 when published): *"Quitamos la ubicación y la fecha que traen las fotos"* — `apps/api/src/contrib/images.ts` (server) + the browser re-encode; *"Solo las ve quien hace Luca"* — `PERMISSIONS` in `apps/api/src/roles.ts`; *"Se borran a más tardar 90 días después de revisarlas"* — `purgeContributions` (daily cron).
+**Claims on this page** (in §8 since publication, 2026-12-18): *"Quitamos la ubicación y la fecha que traen las fotos"* — `apps/api/src/contrib/images.ts` (server) + the browser re-encode; *"Solo las ve quien hace Luca"* — `PERMISSIONS` in `apps/api/src/roles.ts`; *"Se borran a más tardar 90 días después de revisarlas"* — `purgeContributions` (daily cron).
 
 ## 10. Envíanos una idea
 
-> Decision [0020 §9](../decisions/0020-sample-contributions-roles-and-admin.md) (recorded 2026-12-18, owner review pending). Same switch as §9: built in `luca-landing-website` behind `CONTRIBUTIONS_LIVE`; until then `/ideas*` is not built (404) and not linked. Never called "Sugerencias" (decision 0015 uses that word for Luca's own suggestions).
+> Decision [0020 §9](../decisions/0020-sample-contributions-roles-and-admin.md) (accepted 2026-12-18 (owner, chat)). Same switch as §9: built in `luca-landing-website` behind `CONTRIBUTIONS_LIVE` (on since 2026-12-18); with it off `/ideas*` is not built (404) and not linked. Never called "Sugerencias" (decision 0015 uses that word for Luca's own suggestions).
 
 **Pages:** `/ideas` (form), `/ideas/gracias`, `/ideas/revisa?error=<code>` (no-JS results). Linked, once live, from the footer (*Envíanos una idea*) and the FAQ (*¿Le falta algo a Luca?* → *[Envíanos una idea](/ideas)*). The consent links to `/aportar/condiciones` (the terms cover samples and ideas).
 
