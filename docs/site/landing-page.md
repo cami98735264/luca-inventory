@@ -78,6 +78,7 @@ Real rendered screens from `screens/` (light, or `@dark` in dark mode; Inicio al
 6. **Presupuestos y metas** (`06-perfil/presupuestos-y-metas`, state `presupuestos`): *Llegar a fin de mes con algo guardado.*
 
 Each screen image has `alt` text saying what it shows. Mobile: no pinning, each step is caption + screen.
+On phones the steps are separated by 56 px so a step's number never touches the previous phone (owner bug 2026-12-18; desktop keeps no gap, the sticky phone carries the spacing).
 
 ### 5. Cuéntale a Luca (Pruébalo)
 
