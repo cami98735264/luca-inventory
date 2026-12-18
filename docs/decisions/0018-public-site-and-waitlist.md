@@ -1,6 +1,6 @@
 # 0018: Public site and waitlist
 
-- **Status:** Recorded 2026-12-17; owner decisions 1–6 given, copy review pending. Built in luca-app `apps/site` (not deployed).
+- **Status:** Recorded 2026-12-17; owner decisions 1–8 given (7–8 on 2026-12-17: own public repo, Workers Builds), copy review pending. Built in luca-app `apps/site` (not deployed).
 - **Affects:** [`docs/site/landing-page.md`](../site/landing-page.md) (the page design, copy, motion, states and claims), [`docs/launch/politica-de-privacidad.md`](../launch/politica-de-privacidad.md) (waitlist section; the site uses no cookies or analytics), [`docs/launch/README.md`](../launch/README.md), luca-app `apps/site` (static page + a Worker for `POST /avisame`, D1 `luca-site`).
 - **Principles checked:** P9 (WCAG AA light and dark, keyboard, reduced motion), P7 (honest data: only verified claims, no invented figures), P11 (privacy: no cookies, no analytics, no third-party requests, an email stored only with consent).
 
@@ -16,6 +16,8 @@
 4. **Founder note signed with the first name only:** *"Cristián, quien hace Luca"*. The 4-line note in [`landing-page.md`](../site/landing-page.md#8-hoy-con-honestidad) is a draft for owner review.
 5. **The privacy policy is published with the site at `/privacidad`.** The page is built from the draft with the responsable's details as placeholders; they are filled only at publication, and the deploy script refuses to publish while placeholders remain.
 6. **A separate D1 database `luca-site` stores the waitlist**, apart from the account directory (`luca-directory`).
+7. **After approval the site moves to its own public repo** `cami98735264/luca-landing-website`, and luca-app `apps/site` is removed: the new repo becomes the only copy. Until then `apps/site` is built to be lifted out as-is: its own package.json, scripts, tests and wrangler.toml; no imports from luca-app packages; Luca's reader comes in as a generated bundle (`vendor/luca-tell.js`, regenerated from luca-app with `node scripts/vendor-site-tell.mjs`, header records the source commit); tokens, logos, screens and the policy draft come from `apps/site/design`, a submodule of this public repo; nothing secret or personal in any file.
+8. **Deploys run from GitHub through Cloudflare Workers Builds** on every push to that repo; the owner links the repo once in the Cloudflare dashboard. The publication build (`LUCA_POLICY_PUBLISH=1`) keeps the responsable's details in `/privacidad`, and `check-publish` stops the deploy while any placeholder or the placeholder D1 id remains.
 
 ## Decision
 
@@ -28,7 +30,7 @@
 
 ## Consequences
 
-- Deploying needs, from the parent/owner: `wrangler d1 create luca-site` (put its id in `apps/site/wrangler.toml`), `wrangler d1 migrations apply luca-site --remote`, the `RATE_LIMIT_SECRET` Worker secret, the policy placeholders filled, the owner's copy review (founder note included) and an answer on bank-mark permissions.
+- Deploying needs, from the owner (after the move to `luca-landing-website`): linking the repo to Cloudflare Workers Builds (build command `pnpm install && pnpm build:publish`, deploy `wrangler deploy`), `wrangler d1 create luca-site` (put its id in `apps/site/wrangler.toml`), `wrangler d1 migrations apply luca-site --remote`, the `RATE_LIMIT_SECRET` Worker secret, the policy placeholders filled, the owner's copy review (founder note included) and an answer on bank-mark permissions.
 - The policy's version id (`2026-12-draft`) is stored with each email until publication sets the real version.
 
 ## Implementation status

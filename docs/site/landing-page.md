@@ -2,7 +2,7 @@
 
 > Design of Luca's public landing page at `https://luca.web-projects.app` (built in luca-app `apps/site`): every chapter with its final Spanish copy, each motion moment with its token and its reduced-motion version, every interaction state, the waitlist, the privacy page, and the claims the page may make. Decision record: [0018](../decisions/0018-public-site-and-waitlist.md).
 
-**Status:** designed 2026-12-17/18 from the approved proposal ("El punto") and the owner's decisions of 2026-12-17 ([0018](../decisions/0018-public-site-and-waitlist.md)); built in luca-app `apps/site`, **not deployed**. Copy review by the owner is pending; the founder note is a **draft for owner review**.
+**Status:** designed 2026-12-17/18 from the approved proposal ("El punto") and the owner's decisions of 2026-12-17 ([0018](../decisions/0018-public-site-and-waitlist.md)); built in luca-app `apps/site` (self-contained, to move to the public repo `luca-landing-website` after approval; deploys from there through Cloudflare Workers Builds), **not deployed**. Copy review by the owner is pending; the founder note is a **draft for owner review**.
 
 There are no separate static mockups for the site: the built page is the mockup, and the verification screenshots (390 px and 1440 px, light and dark, reduced motion, no JS) are the review material.
 
@@ -158,12 +158,12 @@ Every moment uses the DESIGN.md motion tokens (`--motion-*` in `tokens/luca.css`
 | # | Moment | Technique | Tokens | Reduced motion (`prefers-reduced-motion: reduce`) |
 | --- | --- | --- | --- | --- |
 | M1 | Hero dot appears, then the H1 and line | CSS keyframes on load (no delay to the text: the H1 is visible from the first frame, only the dot scales in) | `duration-slow`, `ease-enter` | dot static; 150 ms fade (`duration-fast`) |
-| M2 | Section reveals | `animation-timeline: view()` (opacity + 16 px rise); fallback: IntersectionObserver toggles a class | `ease-enter`, distance `distance-toast` | no rise; content static and visible |
+| M2 | Section reveals | `animation-timeline: view()`: a 16 px rise only (transform; **text is never hidden**, so headings read the same in a full-page capture, in print and before any animation runs); fallback: IntersectionObserver toggles a class | `ease-enter`, distance `distance-toast` | no rise; content static |
 | M3 | Chapter 2 depth layers | `view()` parallax, 3 layers at different `translateY` | `ease-linear` | static collage |
 | M4 | Progress dot (desktop) | `animation-timeline: scroll(root)` moves a small coral dot down the right edge | `ease-linear` | hidden |
-| M5 | Chapter 3 steps | sticky phone; IntersectionObserver marks the active step; rows enter, merge (two Davivienda cards → one row), pair (⇄) and strike through | `duration-base`, `ease-standard`; exits `duration-base-exit`, `ease-exit` | phone shows the final list; steps as a plain list |
+| M5 | Chapter 3 steps | sticky phone; IntersectionObserver marks the active step with a `primary-strong` bar on its left (captions are never dimmed, so they keep AA contrast); rows enter, merge (two Davivienda cards → one row), pair (⇄) and strike through | `duration-base`, `ease-standard`; exits `duration-base-exit`, `ease-exit` | phone shows the final list; steps as a plain list |
 | M6 | New-movement pulse | one coral pulse on the newest row (2 cycles, then stops) | `ease-pulse`, `duration-skeleton` | none |
-| M7 | Chapter 4 screen change | View Transitions (`document.startViewTransition`) crossfade between screens; fallback opacity crossfade | `duration-base` | 150 ms fade |
+| M7 | Chapter 4 screen change | opacity crossfade of the sticky phone's screens (a document-wide View Transition would freeze the page mid-scroll, so View Transitions are kept for M13 and page-to-page navigation) | `duration-base` | 150 ms fade |
 | M8 | Pruébalo drafts | cards fade/rise in | `duration-base`, `ease-enter`, `distance-alert` | 150 ms fade |
 | M9 | Sample-month bars | `transform: scaleX()` grows to the new width; amounts swap in place | `duration-chart`, `ease-standard`, stagger `duration-chart-stagger` | width changes in a 150 ms fade |
 | M10 | Press feedback | `:active` scale on buttons and chips | `scale-press`, `duration-instant` | none |
@@ -173,6 +173,8 @@ Every moment uses the DESIGN.md motion tokens (`--motion-*` in `tokens/luca.css`
 | M14 | Closing dot rests | dot of the closing H2 scales in when the section enters | `duration-slow`, `ease-enter` | static |
 
 Pinned scenes (chapters 3 and 4) are desktop-only, short, between normal sections, and carry their information in the list beside them.
+
+Fonts are preloaded (four ~10 KB WOFF2 subsets) with `font-display: block`, so text never reflows when a font arrives (CLS 0); `swap` measured layout shifts of 0.1–0.26 on the hero form.
 
 ## 4. Waitlist
 
