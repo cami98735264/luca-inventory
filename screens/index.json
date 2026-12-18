@@ -1606,7 +1606,7 @@
       "id": "02-inicio/notificaciones",
       "parent": "02-inicio",
       "title": "Notificaciones",
-      "summary": "Inbox of in-app notices, grouped Hoy / Ayer / Antes, the last 30 days. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget notice → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment or cut-off → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notices newer than the last visit are bold with a coral dot; opening the screen marks them read and clears the dot on Inicio's bell. A type switched off in Perfil → Notificaciones is neither sent to the phone nor listed here. Phone notifications are local (scheduled on the phone, never by a server; decision 0013) and use the same copy; with Ocultar montos on they carry no amounts (state sin-montos). WHEN EACH IS SENT: budget — once per budget and period when spent reaches its Avisarme al threshold (\"Vas en el {pct} % de tu presupuesto de {categoría}\" · \"Te quedan {resto} para {n} días.\") and once when it passes the limit (\"Te pasaste por {exceso} en {categoría}\" · \"Tu límite del mes es {límite}.\" / \"Tu límite de la semana es {límite}.\"; if both happen before Luca notices, only this one), checked whenever Luca has new movements; card payment — 9:00 a. m. three days before the due day (\"Paga tu {tarjeta} antes del {fecha}\" · \"Debes {deuda}.\", or \"Agrega lo que debes para saber cuánto pagar.\" when the debt is unknown; not sent when the card owes nothing); card cut-off — 9:00 a. m. on the cut-off day (\"Hoy es el corte de tu {tarjeta}\" · \"Lo que compres desde mañana va en tu próximo extracto.\"); loan — 9:00 a. m. on the Recordarme day of an open loan that still owes something, and on each repetition (Cada semana / Cada mes) (\"¿Ya te pagó {persona}?\" · \"Te debe {resto}. Si ya te pagó, registra el abono.\"; Me prestaron: \"Recuerda pagarle a {persona}\" · \"Le debes {resto}.\"; fiado: \"Recuerda pagar el fiado en {tienda}\" · \"Le debes {resto}.\"). With Ocultar montos the phone copy drops every figure: \"Te pasaste de tu presupuesto de {categoría}\" · \"Toca para verlo en Luca.\"; budget alert body \"Toca para ver cuánto te queda.\"; card payment body \"Toca para ver cuánto debes.\"; loan body \"Si ya te pagó, registra el abono.\" (Presté) / \"Toca para ver lo que debes.\" (Me prestaron, fiado) Example on 15 dic matches 06-perfil/presupuestos-y-metas (Transporte $265.400 of $250.000 → over by $15.400; Compras $98.000 of $120.000 = 82 %, 18 days left yesterday), Inicio (Nómina Acme yesterday, RappiCard $1.230.000 due 5 de enero, cut-off 20 dic) and Préstamos (tu hermano owes $50.000). Loading (decision 0016, state cargando): the screen frame paints at once; the title and settings button stay real; day groups and notices load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
+      "summary": "Inbox of in-app notices, grouped Hoy / Ayer / Antes, the last 30 days. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget notice → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment or cut-off → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notices newer than the last visit are bold with a coral dot; opening the screen marks them read and clears the dot on Inicio's bell. A type switched off in Perfil → Notificaciones is neither sent to the phone nor listed here. Phone notifications are local (scheduled on the phone, never by a server; decision 0013) and use the same copy; with Ocultar montos on they carry no amounts (state sin-montos). WHEN EACH IS SENT: budget — once per budget and period when spent reaches its Avisarme al threshold (\"Vas en el {pct} % de tu presupuesto de {categoría}\" · \"Te quedan {resto} para {n} días.\") and once when it passes the limit (\"Te pasaste por {exceso} en {categoría}\" · \"Tu límite del mes es {límite}.\" / \"Tu límite de la semana es {límite}.\"; if both happen before Luca notices, only this one), checked whenever Luca has new movements; card payment — 9:00 a. m. three days before the due day (\"Paga tu {tarjeta} antes del {fecha}\" · \"Debes {deuda}.\", or \"Agrega lo que debes para saber cuánto pagar.\" when the debt is unknown; not sent when the card owes nothing); card cut-off — 9:00 a. m. on the cut-off day (\"Hoy es el corte de tu {tarjeta}\" · \"Lo que compres desde mañana va en tu próximo extracto.\"); loan — 9:00 a. m. on the Recordarme day of an open loan that still owes something, and on each repetition (Cada semana / Cada mes) (\"¿Ya te pagó {persona}?\" · \"Te debe {resto}. Si ya te pagó, registra el abono.\"; Me prestaron: \"Recuerda pagarle a {persona}\" · \"Le debes {resto}.\"; fiado: \"Recuerda pagar el fiado en {tienda}\" · \"Le debes {resto}.\"). With Ocultar montos the phone copy drops every figure: \"Te pasaste de tu presupuesto de {categoría}\" · \"Toca para verlo en Luca.\"; budget alert body \"Toca para ver cuánto te queda.\"; card payment body \"Toca para ver cuánto debes.\"; loan body \"Si ya te pagó, registra el abono.\" (Presté) / \"Toca para ver lo que debes.\" (Me prestaron, fiado) Example on 15 dic matches 06-perfil/presupuestos-y-metas (Transporte $265.400 of $250.000 → over by $15.400; Compras $98.000 of $120.000 = 82 %, 18 days left yesterday), Inicio (Nómina Acme yesterday, RappiCard $1.230.000 due 5 de enero, cut-off 20 dic) and Préstamos (tu hermano owes $50.000). MOVEMENTS AND REMINDERS (decision 0013 addendum 2026-12-18, owner): every movement Luca records by itself from a bank SMS, bank-app notification or background email read posts a phone notification at once, vibrating with its type's style: expense \"Gastaste {monto} en {comercio}\" · \"{cuenta} · {categoría}\"; income \"Te entraron {monto}\" · \"{quién} · {cuenta}\" (just the account when nobody is named); transfer between own accounts \"Pasaste {monto} de {cuenta} a {cuenta}\" · \"Entre tus cuentas\"; card payment \"Pagaste {monto} de tu {tarjeta}\" · \"Desde {cuenta}\"; anything Luca isn't sure about (draft, Por revisar) \"Luca necesita que revises un movimiento de {monto}\" · \"{cuenta} · Toca para decirle qué fue.\" (no amount → \"…revises un movimiento\"). More than 3 in one pass → one summary \"Luca registró {n} movimientos\" · \"Gastaste {total} y te entraron {total} · {k} por revisar\" (each still listed here). Never for what the user typed (Agregar, Cuéntale), statements, scans (the scan keeps its one \"Terminamos de leer tus alertas\"), nor for alerts re-read or repaired by a newer version. With Ocultar montos the amounts drop (\"Gastaste en Rappi\", \"Te entró plata\", \"Pasaste plata de Nequi a Davivienda\", \"Luca registró 5 movimientos · Toca para verlos.\"). Reminders the user created: title = the reminder, body \"Recordatorio de Luca\" (+ \" · {cuenta}\"). Goal reached: \"¡Llegaste a tu meta {meta}!\" · \"Ahorraste {monto}.\" Mailbox needs reconnecting (Sincronización, always on): \"{Gmail|Outlook} se desconectó\" · \"Vuelve a conectarlo para seguir viendo tus movimientos.\" State pantalla-bloqueada: how they look on the lock screen per Montos en la pantalla bloqueada (per type) and Ocultar montos. Loading (decision 0016, state cargando): the screen frame paints at once; the title and settings button stay real; day groups and notices load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
       "states": [
         {
           "id": "default",
@@ -1624,6 +1624,16 @@
           "png": "02-inicio/notificaciones/states/en-el-celular.png"
         },
         {
+          "id": "movimientos-en-el-celular",
+          "label": "Movimientos en el celular",
+          "png": "02-inicio/notificaciones/states/movimientos-en-el-celular.png"
+        },
+        {
+          "id": "pantalla-bloqueada",
+          "label": "En la pantalla bloqueada",
+          "png": "02-inicio/notificaciones/states/pantalla-bloqueada.png"
+        },
+        {
           "id": "sin-montos",
           "label": "En el celular, montos ocultos",
           "png": "02-inicio/notificaciones/states/sin-montos.png"
@@ -1636,9 +1646,15 @@
       ],
       "ctas": [
         {
-          "label": "¡Te llegó plata!",
+          "label": "Te entraron $3.200.000",
           "to": "03-movimientos/detalle-movimiento",
-          "note": "Income and new-movement notices open that movement.",
+          "note": "Movement notices (Movimientos, Por revisar) open that movement: a confirmed one opens Editar movimiento, a draft opens Por revisar; a summary of several opens Movimientos. Shown in movimientos-en-el-celular.",
+          "type": "link"
+        },
+        {
+          "label": "Pagar el arriendo",
+          "to": "06-perfil/preferencias-notificaciones/recordatorios",
+          "note": "A reminder the user created opens Recordatorios with its edit sheet (state editar).",
           "type": "link"
         },
         {
@@ -5180,7 +5196,7 @@
       "id": "06-perfil/preferencias-notificaciones",
       "parent": "06-perfil",
       "title": "Notificaciones",
-      "summary": "Which notices Luca sends (decision 0013). Each switch applies at once (no Guardar) and turns its type off both on the phone and in the Notificaciones inbox. Sync problems are always on because they affect data completeness. Presupuestos follows each budget's own Avisarme al % (D-B-52) plus a notice when you pass the limit; Tarjetas sends one notice 3 days before the due day and one on the cut-off day (9:00 a. m.), only for cards with those days set; Préstamos sends one on the date given to each open loan. Defaults: Cada movimiento nuevo off, everything else on. The switches follow the user to another phone with the backup; what was already sent stays on this phone. When Android has Luca's notifications turned off (Android 13+ permission denied, or blocked in system settings), state bloqueadas shows a warning banner and *Activar en el celular*: it asks for the permission if Android still allows asking, otherwise opens Luca's notification settings; the switches still work and the inbox keeps filling (D-B-51). Turning a type on while the permission was never asked asks for it right then. Switches are focusable (role switch, aria-checked). En segundo plano (decision 0013, Background checks; owner 2026-12-16): *Revisar mi correo en segundo plano* (default on, only listed with a mailbox connected) lets the periodic background check read each connected mailbox from its last read, every 15–30 min, best effort; *Que Luca funcione en segundo plano* (only on Xiaomi/Redmi/POCO) opens the guide. Footer: notices are prepared on the phone even with Luca closed; bank SMS and notifications are checked as they arrive, email every 15–30 min (with the switch off the footer says *tu correo, cuando buscas movimientos* and *ni internet*). No promise of instant email notices.",
+      "summary": "Which notices Luca sends, when, and how each one vibrates and sounds (decision 0013 + addendum 2026-12-18). Each switch applies at once (no Guardar) and turns its type off both on the phone and in the Notificaciones inbox. Types (all on by default, owner 2026-12-18): Movimientos (every movement Luca records by itself from a bank SMS, bank-app notification or background email read; never what the user types), Por revisar (a movement Luca isn't sure about), Presupuestos (each budget's own Avisarme al % (D-B-52) plus passing the limit), Tarjetas (N days before the due day and on the cut-off day, at the chosen hour; only cards with those days set), Préstamos y deudas (on each open loan's Recordarme day, or one day before), Recordatorios (the ones the user creates, see recordatorios), Metas (once when a goal is reached), Suscripciones and Resumen semanal (designed, not built: the app hides them until they exist), Problemas de sincronización (always on because they affect data completeness; only its style can change). An install that had a type switched off keeps it off; a type the user never touched follows the new default (on). The switches, styles, timings, quiet hours and reminders follow the user to another phone with the backup; what was already sent stays on this phone. Tapping a type's row (not its switch) opens its sheet (state estilo; Tarjetas and Préstamos y deudas also show timing, state estilo-tarjetas): Vibrar (on) + Cómo vibra Suave / Normal / Fuerte (Normal for every type), Sonido (on, the phone's default notification tone), Montos en la pantalla bloqueada (on; off = Android hides that type's text on the lock screen until unlocked), Luz verde de Luca (on; phones without an LED ignore it), Cómo aparece Emergente (heads-up, default) / Silenciosa (only in the notification bar, no vibration or sound; Vibrar and Sonido are disabled while it is chosen), Probar (posts a sample notification of that type with the chosen style, title prefixed \"Prueba:\", state probar), Más opciones en Android (opens Android's settings for that type's channel) and Listo. The row's sub-line ends with the style (\"Vibra y suena\", \"Solo vibra\", \"Solo suena\", \"Silenciosa\"). Timing: Tarjetas Antes del día de pago 1 / 3 / 5 / 7 días (3), Hora 7:00 a. m. / 9:00 a. m. / 12:00 m. / 6:00 p. m. (9:00 a. m.), El día del corte (on); Préstamos y deudas Cuándo El mismo día / Un día antes (El mismo día) and Hora (same chips, 9:00 a. m.). The sub-lines follow the timing (\"3 días antes del pago y el día del corte, 9:00 a. m.\"). No molestar → Horas de silencio (off by default; state silencio): Desde 9:00 p. m. / 10:00 p. m. / 11:00 p. m. / 12:00 a. m., Hasta 6:00 a. m. / 7:00 a. m. / 8:00 a. m. / 9:00 a. m. (10:00 p. m. → 7:00 a. m.; chips apply at once, Listo closes); in those hours nothing vibrates or sounds: movements and budget notices arrive silently, date reminders move to the end of the quiet hours. Tus recordatorios opens recordatorios. When Android has Luca's notifications turned off (Android 13+ permission denied, or blocked in system settings), state bloqueadas shows a warning banner and *Activar en el celular*: it asks for the permission if Android still allows asking, otherwise opens Luca's notification settings; the switches still work and the inbox keeps filling (D-B-51). Turning a type on while the permission was never asked asks for it right then. Switches are focusable (role switch, aria-checked). En segundo plano (decision 0013, Background checks; owner 2026-12-16): *Revisar mi correo en segundo plano* (default on, only listed with a mailbox connected) lets the periodic background check read each connected mailbox from its last read, every 15–30 min, best effort; *Que Luca funcione en segundo plano* (only on Xiaomi/Redmi/POCO) opens the guide. Footer: notices are prepared on the phone even with Luca closed; bank SMS and notifications are checked as they arrive, email every 15–30 min (with the switch off the footer says *tu correo, cuando buscas movimientos* and *ni internet*). No promise of instant email notices.",
       "states": [
         {
           "id": "default",
@@ -5191,6 +5207,26 @@
           "id": "bloqueadas",
           "label": "Apagadas en el celular",
           "png": "06-perfil/preferencias-notificaciones/states/bloqueadas.png"
+        },
+        {
+          "id": "estilo",
+          "label": "Cómo te avisa: Movimientos",
+          "png": "06-perfil/preferencias-notificaciones/states/estilo.png"
+        },
+        {
+          "id": "estilo-tarjetas",
+          "label": "Cuándo y cómo: Tarjetas",
+          "png": "06-perfil/preferencias-notificaciones/states/estilo-tarjetas.png"
+        },
+        {
+          "id": "silencio",
+          "label": "Horas de silencio",
+          "png": "06-perfil/preferencias-notificaciones/states/silencio.png"
+        },
+        {
+          "id": "probar",
+          "label": "Notificación de prueba",
+          "png": "06-perfil/preferencias-notificaciones/states/probar.png"
         }
       ],
       "ctas": [
@@ -5228,11 +5264,118 @@
           "to": "06-perfil/preferencias-notificaciones/segundo-plano",
           "note": "Only on Xiaomi/Redmi/POCO phones (Build.MANUFACTURER/BRAND).",
           "type": "child"
+        },
+        {
+          "label": "Fila de un tipo",
+          "to": "self",
+          "note": "Opens that type's sheet (state estilo; Tarjetas: estilo-tarjetas). Changes apply at once.",
+          "type": "self"
+        },
+        {
+          "label": "Probar",
+          "to": "self",
+          "note": "Posts a sample of that type with the chosen style (state probar). On web: toast \"Las notificaciones solo llegan en el celular\".",
+          "type": "self"
+        },
+        {
+          "label": "Más opciones en Android",
+          "to": "system:android-settings",
+          "note": "Android's settings for that type's notification channel (CHANNEL_NOTIFICATION_SETTINGS).",
+          "type": "system"
+        },
+        {
+          "label": "Horas de silencio",
+          "to": "self",
+          "note": "Switch on opens the hours sheet (state silencio); tapping the row while on reopens it.",
+          "type": "self"
+        },
+        {
+          "label": "Tus recordatorios",
+          "to": "06-perfil/preferencias-notificaciones/recordatorios",
+          "type": "child"
         }
       ],
       "children": [
+        "06-perfil/preferencias-notificaciones/recordatorios",
         "06-perfil/preferencias-notificaciones/segundo-plano"
       ]
+    },
+    {
+      "id": "06-perfil/preferencias-notificaciones/recordatorios",
+      "parent": "06-perfil/preferencias-notificaciones",
+      "title": "Recordatorios",
+      "summary": "Reminders the user creates (decision 0013 addendum 2026-12-18, owner: \"these reminders could be configured from the configuration\"). Reached from Perfil → Notificaciones → Tus recordatorios, and by tapping a reminder notification (opens the list with that reminder's edit sheet). Each reminder has a title (required, up to 60 characters), a date (DatePicker, today or later), an hour (chips 7:00 a. m., 9:00 a. m., 12:00 m., 3:00 p. m., 6:00 p. m., 8:00 p. m.; default 9:00 a. m.), Repetir (Solo una vez / Cada día / Cada semana / Cada mes; monthly clamps to the month's last day like loan reminders) and an optional account (chips of the user's followed accounts, shown in the notification body). The phone notification: title = the reminder's title, body \"Recordatorio de Luca\" (+ \" · {cuenta}\"); type Recordatorios with its own vibration/sound style; quiet hours move it to their end. A one-time reminder whose moment passed shows \"Ya pasó · {fecha}\" and stays until deleted. Saving shows \"Te avisamos el {día} a las {hora}\"; Eliminar recordatorio removes it at once with toast \"Eliminamos “{título}”\" + Deshacer (8 s). Los que Luca ya hace lists the automatic reminders with their timing: Tarjetas (opens Perfil → Notificaciones, Tarjetas sheet) and Préstamos y deudas (opens Préstamos). Reminders follow the user to another phone with the backup (synced settings); each phone schedules its own notifications. With the Recordatorios switch off the list stays editable and a note says they won't arrive.",
+      "states": [
+        {
+          "id": "default",
+          "label": "Tus recordatorios",
+          "png": "06-perfil/preferencias-notificaciones/recordatorios/states/default.png"
+        },
+        {
+          "id": "vacio",
+          "label": "Sin recordatorios",
+          "png": "06-perfil/preferencias-notificaciones/recordatorios/states/vacio.png"
+        },
+        {
+          "id": "nuevo",
+          "label": "Nuevo recordatorio",
+          "png": "06-perfil/preferencias-notificaciones/recordatorios/states/nuevo.png"
+        },
+        {
+          "id": "editar",
+          "label": "Cambiar o eliminar",
+          "png": "06-perfil/preferencias-notificaciones/recordatorios/states/editar.png"
+        },
+        {
+          "id": "eliminado",
+          "label": "Eliminado, con Deshacer",
+          "png": "06-perfil/preferencias-notificaciones/recordatorios/states/eliminado.png"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Nuevo recordatorio",
+          "to": "self",
+          "note": "Opens the form sheet (state nuevo). Guardar is enabled once the title has text.",
+          "type": "self"
+        },
+        {
+          "label": "Un recordatorio",
+          "to": "self",
+          "note": "Opens the same sheet filled in (state editar), with Eliminar recordatorio.",
+          "type": "self"
+        },
+        {
+          "label": "Guardar",
+          "to": "self",
+          "note": "Saves, closes the sheet and reschedules the phone notification; toast \"Te avisamos el {día} a las {hora}\".",
+          "type": "self"
+        },
+        {
+          "label": "Eliminar recordatorio",
+          "to": "self",
+          "note": "Removes it and cancels its phone notification; state eliminado with Deshacer (restores it and reschedules).",
+          "type": "self"
+        },
+        {
+          "label": "Tarjetas",
+          "to": "06-perfil/preferencias-notificaciones",
+          "note": "Opens the Tarjetas sheet (state estilo-tarjetas) to change days before and hour.",
+          "type": "link"
+        },
+        {
+          "label": "Préstamos y deudas",
+          "to": "02-inicio/prestamos",
+          "note": "Each loan's own Recordarme lives in its detail.",
+          "type": "link"
+        },
+        {
+          "label": "Volver",
+          "to": "back",
+          "type": "back"
+        }
+      ],
+      "children": []
     },
     {
       "id": "06-perfil/preferencias-notificaciones/segundo-plano",
