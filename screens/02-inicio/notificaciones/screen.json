@@ -1,6 +1,6 @@
 {
   "title": "Notificaciones",
-  "summary": "Inbox of in-app notices, grouped Hoy / Ayer / Antes, the last 30 days. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget notice → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment or cut-off → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notices newer than the last visit are bold with a coral dot; opening the screen marks them read and clears the dot on Inicio's bell. A type switched off in Perfil → Notificaciones is neither sent to the phone nor listed here. Phone notifications are local (scheduled on the phone, never by a server; decision 0013) and use the same copy; with Ocultar montos on they carry no amounts (state sin-montos). WHEN EACH IS SENT: budget — once per budget and period when spent reaches its Avisarme al threshold (\"Vas en el {pct} % de tu presupuesto de {categoría}\" · \"Te quedan {resto} para {n} días.\") and once when it passes the limit (\"Te pasaste por {exceso} en {categoría}\" · \"Tu límite del mes es {límite}.\" / \"Tu límite de la semana es {límite}.\"; if both happen before Luca notices, only this one), checked whenever Luca has new movements; card payment — 9:00 a. m. three days before the due day (\"Paga tu {tarjeta} antes del {fecha}\" · \"Debes {deuda}.\", or \"Agrega lo que debes para saber cuánto pagar.\" when the debt is unknown; not sent when the card owes nothing); card cut-off — 9:00 a. m. on the cut-off day (\"Hoy es el corte de tu {tarjeta}\" · \"Lo que compres desde mañana va en tu próximo extracto.\"); loan — 9:00 a. m. on the Recordarme day of an open loan that still owes something, and on each repetition (Cada semana / Cada mes) (\"¿Ya te pagó {persona}?\" · \"Te debe {resto}. Si ya te pagó, registra el abono.\"; Me prestaron: \"Recuerda pagarle a {persona}\" · \"Le debes {resto}.\"; fiado: \"Recuerda pagar el fiado en {tienda}\" · \"Le debes {resto}.\"). With Ocultar montos the phone copy drops every figure: \"Te pasaste de tu presupuesto de {categoría}\" · \"Toca para verlo en Luca.\"; budget alert body \"Toca para ver cuánto te queda.\"; card payment body \"Toca para ver cuánto debes.\"; loan body \"Si ya te pagó, registra el abono.\" (Presté) / \"Toca para ver lo que debes.\" (Me prestaron, fiado) Example on 15 dic matches 06-perfil/presupuestos-y-metas (Transporte $265.400 of $250.000 → over by $15.400; Compras $98.000 of $120.000 = 82 %, 18 days left yesterday), Inicio (Nómina Acme yesterday, RappiCard $1.230.000 due 5 de enero, cut-off 20 dic) and Préstamos (tu hermano owes $50.000). Loading (decision 0016, state cargando): the screen frame paints at once; the title and settings button stay real; day groups and notices load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
+  "summary": "Inbox of in-app notices, grouped Hoy / Ayer / Antes, the last 30 days. Every notice opens its screen (decision 0010 §8, D-A-09): income or a new movement → its movement, budget notice → Presupuestos y metas, subscription renewal → Suscripciones, weekly summary → Estadísticas (Semana), card payment or cut-off → Tarjeta, loan reminder → its loan, sync problem → Cuentas y fuentes. Notices newer than the last visit are bold with a coral dot; opening the screen marks them read and clears the dot on Inicio's bell. A type switched off in Perfil → Notificaciones is neither sent to the phone nor listed here. Phone notifications are local (scheduled on the phone, never by a server; decision 0013) and use the same copy; with Ocultar montos on they carry no amounts (state sin-montos). WHEN EACH IS SENT: budget — once per budget and period when spent reaches its Avisarme al threshold (\"Vas en el {pct} % de tu presupuesto de {categoría}\" · \"Te quedan {resto} para {n} días.\") and once when it passes the limit (\"Te pasaste por {exceso} en {categoría}\" · \"Tu límite del mes es {límite}.\" / \"Tu límite de la semana es {límite}.\"; if both happen before Luca notices, only this one), checked whenever Luca has new movements; card payment — 9:00 a. m. three days before the due day (\"Paga tu {tarjeta} antes del {fecha}\" · \"Debes {deuda}.\", or \"Agrega lo que debes para saber cuánto pagar.\" when the debt is unknown; not sent when the card owes nothing); card cut-off — 9:00 a. m. on the cut-off day (\"Hoy es el corte de tu {tarjeta}\" · \"Lo que compres desde mañana va en tu próximo extracto.\"); loan — 9:00 a. m. on the Recordarme day of an open loan that still owes something, and on each repetition (Cada semana / Cada mes) (\"¿Ya te pagó {persona}?\" · \"Te debe {resto}. Si ya te pagó, registra el abono.\"; Me prestaron: \"Recuerda pagarle a {persona}\" · \"Le debes {resto}.\"; fiado: \"Recuerda pagar el fiado en {tienda}\" · \"Le debes {resto}.\"). With Ocultar montos the phone copy drops every figure: \"Te pasaste de tu presupuesto de {categoría}\" · \"Toca para verlo en Luca.\"; budget alert body \"Toca para ver cuánto te queda.\"; card payment body \"Toca para ver cuánto debes.\"; loan body \"Si ya te pagó, registra el abono.\" (Presté) / \"Toca para ver lo que debes.\" (Me prestaron, fiado) Example on 15 dic matches 06-perfil/presupuestos-y-metas (Transporte $265.400 of $250.000 → over by $15.400; Compras $98.000 of $120.000 = 82 %, 18 days left yesterday), Inicio (Nómina Acme yesterday, RappiCard $1.230.000 due 5 de enero, cut-off 20 dic) and Préstamos (tu hermano owes $50.000). MOVEMENTS AND REMINDERS (decision 0013 addendum 2026-12-18, owner): every movement Luca records by itself from a bank SMS, bank-app notification or background email read posts a phone notification at once, vibrating with its type's style: expense \"Gastaste {monto} en {comercio}\" · \"{cuenta} · {categoría}\"; income \"Te entraron {monto}\" · \"{quién} · {cuenta}\" (just the account when nobody is named); transfer between own accounts \"Pasaste {monto} de {cuenta} a {cuenta}\" · \"Entre tus cuentas\"; card payment \"Pagaste {monto} de tu {tarjeta}\" · \"Desde {cuenta}\"; anything Luca isn't sure about (draft, Por revisar) \"Luca necesita que revises un movimiento de {monto}\" · \"{cuenta} · Toca para decirle qué fue.\" (no amount → \"…revises un movimiento\"). More than 3 in one pass → one summary \"Luca registró {n} movimientos\" · \"Gastaste {total} y te entraron {total} · {k} por revisar\" (each still listed here). Never for what the user typed (Agregar, Cuéntale), statements, scans (the scan keeps its one \"Terminamos de leer tus alertas\"), nor for alerts re-read or repaired by a newer version. With Ocultar montos the amounts drop (\"Gastaste en Rappi\", \"Te entró plata\", \"Pasaste plata de Nequi a Davivienda\", \"Luca registró 5 movimientos · Toca para verlos.\"). Reminders the user created: title = the reminder, body \"Recordatorio de Luca\" (+ \" · {cuenta}\"). Goal reached: \"¡Llegaste a tu meta {meta}!\" · \"Ahorraste {monto}.\" Mailbox needs reconnecting (Sincronización, always on): \"{Gmail|Outlook} se desconectó\" · \"Vuelve a conectarlo para seguir viendo tus movimientos.\" State pantalla-bloqueada: how they look on the lock screen per Montos en la pantalla bloqueada (per type) and Ocultar montos. Loading (decision 0016, state cargando): the screen frame paints at once; the title and settings button stay real; day groups and notices load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
   "states": [
     {
       "id": "default",
@@ -15,6 +15,14 @@
       "label": "En el celular"
     },
     {
+      "id": "movimientos-en-el-celular",
+      "label": "Movimientos en el celular"
+    },
+    {
+      "id": "pantalla-bloqueada",
+      "label": "En la pantalla bloqueada"
+    },
+    {
       "id": "sin-montos",
       "label": "En el celular, montos ocultos"
     },
@@ -25,9 +33,14 @@
   ],
   "ctas": [
     {
-      "label": "¡Te llegó plata!",
+      "label": "Te entraron $3.200.000",
       "to": "03-movimientos/detalle-movimiento",
-      "note": "Income and new-movement notices open that movement."
+      "note": "Movement notices (Movimientos, Por revisar) open that movement: a confirmed one opens Editar movimiento, a draft opens Por revisar; a summary of several opens Movimientos. Shown in movimientos-en-el-celular."
+    },
+    {
+      "label": "Pagar el arriendo",
+      "to": "06-perfil/preferencias-notificaciones/recordatorios",
+      "note": "A reminder the user created opens Recordatorios with its edit sheet (state editar)."
     },
     {
       "label": "Terminamos de leer tus alertas",
@@ -132,6 +145,16 @@
       "state": "cargando",
       "after": 1500,
       "go": "state:default"
+    },
+    {
+      "state": "movimientos-en-el-celular",
+      "match": "Luca necesita que revises",
+      "go": "02-inicio/por-revisar#default"
+    },
+    {
+      "state": "movimientos-en-el-celular",
+      "match": "Pagar el arriendo",
+      "go": "06-perfil/preferencias-notificaciones/recordatorios#editar"
     }
   ]
 }
