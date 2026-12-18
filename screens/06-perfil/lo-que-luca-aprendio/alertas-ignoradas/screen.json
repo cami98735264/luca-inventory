@@ -1,0 +1,50 @@
+{
+  "title": "Alertas que Luca ignoró",
+  "summary": "Decision 0021 L4 (owner, chat 2026-12-18; details owner review pending): every alert Luca set aside because of what the user taught it, newest first, for the 30 days Luca keeps alert text (decision 0004): alerts a learned \"No es un movimiento\" format ignored by itself (\"un formato que aprendió\") and alerts the user answered \"No es un movimiento\" in Por revisar (\"dijiste No es un movimiento\"). Row: bank icon (bell for app notifications, message for SMS), \"{Banco} · {monto}\" (the amount the alert states; \"Sin monto\" when none), \"{día} · {por qué}\", the masked wording in « » (amounts and names masked, like Formatos de alertas), and Recuperar. Declined, duplicate, promotion and code alerts are not listed (Luca's own guards, not something the user taught). Opened from Lo que Luca aprendió › Más.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Alertas ignoradas"
+    },
+    {
+      "id": "recuperada",
+      "label": "Recuperada (Deshacer)"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin alertas ignoradas"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Recuperar",
+      "to": "self",
+      "note": "Sends the alert back to Por revisar with its question (¿Entró o salió plata?) and shows recuperada with the toast \"Volvió a Por revisar · Deshacer\" (8 s). For an alert a learned format ignored, it also counts a reversal for that format (decision 0021 L5): the second one makes the format Siempre te pregunta. Deshacer puts the alert and the format's counters back exactly."
+    },
+    {
+      "label": "Deshacer",
+      "to": "self",
+      "note": "Back to default."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Recuperar",
+      "go": "state:recuperada"
+    },
+    {
+      "state": "recuperada",
+      "selector": ".toast .undo",
+      "go": "state:default"
+    }
+  ]
+}

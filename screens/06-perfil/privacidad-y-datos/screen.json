@@ -1,6 +1,6 @@
 {
   "title": "Privacidad y datos",
-  "summary": "The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion. Where the data lives also covers a session closed on this phone (account mode revoked; audit AU5-1): the row reads \"En este celular y en tu copia cifrada\" / \"Se cerró tu sesión aquí: este celular ya no se respalda, pero tu copia sigue en tu cuenta de Luca.\" and opens Tu cuenta (sesion-cerrada); Borrar todos mis datos then says \"De este celular y de tu cuenta\". Switches use the ink-subtle off track (audit AU5-15).",
+  "summary": "The privacy promise in three lines, where the data lives (depends on account mode), permissions and AI consents, export and full deletion. Where the data lives also covers a session closed on this phone (account mode revoked; audit AU5-1): the row reads \"En este celular y en tu copia cifrada\" / \"Se cerró tu sesión aquí: este celular ya no se respalda, pero tu copia sigue en tu cuenta de Luca.\" and opens Tu cuenta (sesion-cerrada); Borrar todos mis datos then says \"De este celular y de tu cuenta\". Switches use the ink-subtle off track (audit AU5-15). Tus datos also has Importar lo que Luca aprendió (decision 0021 L11) → privacidad-y-datos/importar-aprendido.",
   "states": [
     {
       "id": "con-cuenta",
@@ -29,6 +29,10 @@
     {
       "label": "Descargar mis datos",
       "to": "06-perfil/privacidad-y-datos/exportar-datos"
+    },
+    {
+      "label": "Importar lo que Luca aprendió",
+      "to": "06-perfil/privacidad-y-datos/importar-aprendido"
     },
     {
       "label": "Borrar todos mis datos",
