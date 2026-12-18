@@ -1,6 +1,6 @@
 {
   "title": "Conectar correo",
-  "summary": "Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise. Outlook has its own pre-consent sheet (antes-de-microsoft) and refusal state (error-outlook). Error copy quotes Google's consent exactly as antes-de-google does (“Ver tus mensajes de correo electrónico”). conectado shows the connected address with Cambiar. Third point (decision 0013, Background checks): email has no push to the phone; Luca reads it in the periodic background check (every 15–30 min, best effort, switch in Perfil → Notificaciones) and when the user scans, so the screen doesn't promise instant email-based notices. Instant email alerts would need forwarding (Email Workers, later). Connected without a scan (audit AU1-8: Hacerlo después in onboarding, or connecting later from Perfil): Luca starts reading that mailbox from the moment it was connected, so the background check reads it from then on; older mail comes with Buscar movimientos nuevos. The connected Gmail address is pinned (audit AU1-14): if Google's session on the phone changes to another account (e.g. signing in to the Luca account with a different Google account), Luca doesn't read that other mailbox; Detalle de fuente shows desconectada with Reconectar Gmail.",
+  "summary": "Pick the mailbox that receives bank alerts (Gmail, Outlook, or forwarding for other providers) with a read-only promise. Outlook has its own pre-consent sheet (antes-de-microsoft) and refusal state (error-outlook). Error copy quotes Google's consent exactly as antes-de-google does (“Ver tus mensajes de correo electrónico”). conectado shows the connected address with Cambiar. Third point (decision 0013, Background checks): email has no push to the phone; Luca reads it in the periodic background check (every 15–30 min, best effort, switch in Perfil → Notificaciones) and when the user scans, so the screen doesn't promise instant email-based notices. Instant email alerts would need forwarding (Email Workers, later). Connected without a scan (audit AU1-8: Hacerlo después in onboarding, or connecting later from Perfil): Luca starts reading that mailbox from the moment it was connected, so the background check reads it from then on; older mail comes with Buscar movimientos nuevos. The connected Gmail address is pinned (audit AU1-14): if Google's session on the phone changes to another account (e.g. signing in to the Luca account with a different Google account), Luca doesn't read that other mailbox; Detalle de fuente shows desconectada with Reconectar Gmail. Several mailboxes (owner bug 2026-12-18, decision 0006 addendum *Several mailboxes*; state varios-correos): with a mailbox connected the screen lists *Tus correos* (each with its address; Gmail keeps Cambiar) and *Conectar otro*: Gmail while none is connected, *Otra cuenta de Outlook o Hotmail* (Microsoft's account picker, prompt=select_account) always, and Otro correo. Gmail is one Google account at a time (Google's sign-in on Android keeps one signed-in account per app); connecting Outlook after Gmail (or the reverse) adds a mailbox and never replaces one. Signing in again with an Outlook account that is already connected reconnects it (same mailbox, same last read), it is not added twice.",
   "states": [
     {
       "id": "default",
@@ -25,6 +25,10 @@
     {
       "id": "error-outlook",
       "label": "Permiso de Outlook negado"
+    },
+    {
+      "id": "varios-correos",
+      "label": "Varios correos"
     }
   ],
   "ctas": [
@@ -61,6 +65,11 @@
       "label": "Cambiar",
       "to": "system:oauth-google",
       "note": "State conectado: the row shows the address that was connected (Outlook shows only \"Conectado\" when Microsoft doesn't return it). Cambiar removes Luca's access to that Google account and opens antes-de-google to pick another one."
+    },
+    {
+      "label": "Otra cuenta de Outlook o Hotmail",
+      "to": "system:oauth-microsoft",
+      "note": "State varios-correos: antes-de-microsoft, then Microsoft's account picker; the new account becomes another Outlook source with its own last read (decision 0006 addendum)."
     }
   ],
   "render": {
@@ -91,6 +100,11 @@
     {
       "match": "Listo",
       "go": "01-bienvenida/elegir-cuenta/conectar-fuentes#correo-conectado"
+    },
+    {
+      "state": "varios-correos",
+      "match": "Otra cuenta de Outlook",
+      "go": "state:antes-de-microsoft"
     }
   ]
 }
