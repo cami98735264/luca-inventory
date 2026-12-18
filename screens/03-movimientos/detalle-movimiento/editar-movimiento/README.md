@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Movimientos](../../) › [Detalle de movimiento](../) › **Editar movimiento**
 
-> Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here. Audit 2026-12-17: the Categoría chips are the user's visible categories of the type, with their current names and custom ones (as Agregar and Cuéntale), plus the movement's own category when it is hidden (AU3-1). An amount with centavos (e.g. $25.000,50) is kept as it is unless the user edits the amount, so opening and leaving never counts as a change (AU3-9). Changing a card purchase to Ingreso clears the account (income never lands on a card): Guardar stays disabled with "Elige una cuenta" (AU3-10).
+> Edit form for a movement: type (Gasto · Ingreso · Transferencia), amount, description, category, account, date and note, with a destructive delete behind a confirmation sheet (audit D-B-07). Loans, abonos and a fiado's purchase are edited in their loan (detalle-prestamo), not here. Audit 2026-12-17: the Categoría chips are the user's visible categories of the type, with their current names and custom ones (as Agregar and Cuéntale), plus the movement's own category when it is hidden (AU3-1). An amount with centavos (e.g. $25.000,50) is kept as it is unless the user edits the amount, so opening and leaving never counts as a change (AU3-9). Changing a card purchase to Ingreso clears the account (income never lands on a card): Guardar stays disabled with "Elige una cuenta" (AU3-10). Decision 0019 addendum 2026-12-18 (learned alert formats), state guardado-por-formato: a movement Luca saved on its own because it learned that alert's wording shows under the type "Luca lo guardó solo porque aprendió este formato de {banco}. Puedes olvidarlo en Lo que Luca aprendió." (sparkles icon; the link opens Lo que Luca aprendió). Editing or deleting it works as for any movement.
 
 - **Screen id:** `03-movimientos/detalle-movimiento/editar-movimiento`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -20,6 +20,7 @@
 | `cambiar-tipo` | Cambiar el tipo | <img src="states/cambiar-tipo.png" width="160" alt="Editar movimiento: Cambiar el tipo"> |
 | `elegir-fecha` | Fecha (calendario) | <img src="states/elegir-fecha.png" width="160" alt="Editar movimiento: Fecha (calendario)"> |
 | `salir-sin-guardar` | Salir sin guardar | <img src="states/salir-sin-guardar.png" width="160" alt="Editar movimiento: Salir sin guardar"> |
+| `guardado-por-formato` | Guardado por un formato aprendido | <img src="states/guardado-por-formato.png" width="160" alt="Editar movimiento: Guardado por un formato aprendido"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Editar movimiento, modo oscuro">
 
@@ -35,3 +36,4 @@
 | Cuenta (a una cuenta que no es tarjeta) | Changes state on this same screen | ↻ state | cuotas-otra-cuenta: the Cuotas field disappears and a helper says the plan is removed on save. Deleting the movement deletes its plan; the list's Deshacer restores both. |
 | Tipo (Gasto · Ingreso · Transferencia) | Changes state on this same screen | ↻ state | Shows cambiar-tipo: changing the type clears a category of the other type (Categoría asks again, Guardar disabled until chosen), Transferencia swaps Categoría for Hacia (one of your accounts; a credit card makes it a Pago de tarjeta, decision 0003). An income can't be on a credit card. Préstamo isn't offered: a movement that was a loan is fixed from its detail (No fue entre mis cuentas → Se la presté) or Por revisar. |
 | Fecha | Changes state on this same screen | ↻ state | Shows elegir-fecha: the DatePicker sheet (Hoy / Ayer, month calendar, nothing after today). The movement keeps its time of day on the new date. |
+| Lo que Luca aprendió (enlace) | [Lo que Luca aprendió](../../../06-perfil/lo-que-luca-aprendio/) | ↪ link | From guardado-por-formato: opens the list where the format can be forgotten (state formatos). |
