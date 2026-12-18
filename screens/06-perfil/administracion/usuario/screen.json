@@ -1,0 +1,107 @@
+{
+  "title": "Cuenta (Administración)",
+  "summary": "Decision 0020 §7. Account metadata only (GET /v1/admin/users/:id): status, role, provider, created, last sign-in, devices (name, last seen), active sessions, samples sent; never movements, balances or backup contents; no 'ver como', no passwords. Actions (each writes an admin_audit row): Cambiar rol (sheet with what each role may do; granting Responsable asks hacer-responsable; toast with Deshacer), Suspender cuenta (confirm; sign-in, refresh, sync and uploads refused with account_suspended; toast with Deshacer = Reactivar), Reactivar, Cerrar sesión en todos sus dispositivos (confirm; devices + refresh tokens revoked, backup kept; no Deshacer), Eliminar cuenta (confirm sheet where the email must be typed; account + E2E backup + linked samples; says it can't be undone). Your own account (tu-cuenta): actions limited, the last owner can't remove his role; suspending/deleting yourself is done from Tu cuenta, never here. Ver su registro de cambios opens Registro filtered to this account.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Cuenta"
+    },
+    {
+      "id": "cambiar-rol",
+      "label": "Cambiar rol"
+    },
+    {
+      "id": "hacer-responsable",
+      "label": "Dar rol de responsable (confirmar)"
+    },
+    {
+      "id": "rol-cambiado",
+      "label": "Rol cambiado + Deshacer"
+    },
+    {
+      "id": "suspender",
+      "label": "Suspender (confirmar)"
+    },
+    {
+      "id": "suspendida",
+      "label": "Suspendida + Deshacer"
+    },
+    {
+      "id": "cerrar-sesiones",
+      "label": "Cerrar sesión en todo (confirmar)"
+    },
+    {
+      "id": "eliminar",
+      "label": "Eliminar cuenta (escribir el correo)"
+    },
+    {
+      "id": "tu-cuenta",
+      "label": "Tu propia cuenta (único responsable)"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Cambiar rol",
+      "to": "self",
+      "note": "Sheet (state cambiar-rol); Responsable → hacer-responsable confirm; saved → rol-cambiado toast with Deshacer."
+    },
+    {
+      "label": "Suspender cuenta",
+      "to": "self",
+      "note": "Confirm sheet (state suspender) → suspendida."
+    },
+    {
+      "label": "Reactivar cuenta",
+      "to": "self"
+    },
+    {
+      "label": "Cerrar sesión en todos sus dispositivos",
+      "to": "self",
+      "note": "Confirm sheet (state cerrar-sesiones)."
+    },
+    {
+      "label": "Eliminar cuenta",
+      "to": "self",
+      "note": "Confirm sheet with the email typed (state eliminar); Eliminar cuenta stays disabled until it matches; after it, back to Usuarios with 'Eliminaste la cuenta' (no Deshacer)."
+    },
+    {
+      "label": "Ver su registro de cambios",
+      "to": "06-perfil/administracion/registro"
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 1180,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Cambiar rol",
+      "go": "state:cambiar-rol"
+    },
+    {
+      "state": "default",
+      "match": "Suspender cuenta",
+      "go": "state:suspender"
+    },
+    {
+      "state": "default",
+      "match": "Eliminar cuenta",
+      "go": "state:eliminar"
+    },
+    {
+      "state": "suspender",
+      "selector": ".sheet .btn-destructive",
+      "go": "state:suspendida"
+    },
+    {
+      "state": "suspendida",
+      "selector": ".toast .undo",
+      "go": "state:default"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "title": "Muestra (detalle)",
+  "summary": "Decision 0020 §6. Images fetched with the session (GET /v1/admin/contributions/:id/images/:imageId, no-store); a quarantined image stays blurred behind 'Puede tener contenido inadecuado · Toca para ver' until tapped (state cuarentena); the filter's reason is spelled out. Pasted text in monospace with Copiar texto; data (movement, country, note, contact or 'Asociada a una cuenta', filter result, terms version). Owner actions: Aprobar, Marcar como usada (a parser was written from it), Rechazar — each saves at once and shows an 8 s toast with Deshacer (back to the previous status); Nota de revisión saves on blur; Eliminar opens a confirm sheet (images deleted for good, text/note/contact cleared, can't be undone). Developers see the same screen without the Revisión block.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Por revisar"
+    },
+    {
+      "id": "cuarentena",
+      "label": "En cuarentena (imagen tapada)"
+    },
+    {
+      "id": "aprobada",
+      "label": "Aprobada + Deshacer"
+    },
+    {
+      "id": "eliminar",
+      "label": "Eliminar (confirmar)"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Aprobar",
+      "to": "self",
+      "note": "PATCH status approved; toast Aprobaste la muestra · Deshacer (state aprobada)."
+    },
+    {
+      "label": "Marcar como usada",
+      "to": "self",
+      "note": "PATCH status used; toast · Deshacer."
+    },
+    {
+      "label": "Rechazar",
+      "to": "self",
+      "note": "PATCH status rejected; toast · Deshacer."
+    },
+    {
+      "label": "Eliminar",
+      "to": "self",
+      "note": "Opens the confirm sheet (state eliminar); Eliminar → DELETE, back to the list with 'Eliminaste la muestra' (no Deshacer)."
+    },
+    {
+      "label": "Copiar texto",
+      "to": "self"
+    },
+    {
+      "label": "Toca para ver",
+      "to": "self",
+      "note": "Unblurs the quarantined image for this visit."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 1900,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Aprobar",
+      "go": "state:aprobada"
+    },
+    {
+      "state": "default",
+      "selector": ".btn-danger-text",
+      "go": "state:eliminar"
+    },
+    {
+      "state": "aprobada",
+      "selector": ".toast .undo",
+      "go": "state:default"
+    },
+    {
+      "state": "eliminar",
+      "match": "Cancelar",
+      "go": "state:default"
+    }
+  ]
+}
