@@ -53,7 +53,8 @@
     },
     {
       "label": "Notificaciones",
-      "to": "06-perfil/preferencias-notificaciones"
+      "to": "06-perfil/preferencias-notificaciones",
+      "note": "Sub-line \"Movimientos, recordatorios y más\" (notify-v3, 2026-12-18: the app's old \"Presupuestos, tarjetas, préstamos y consejos\" was stale after the 0013 addendum). Opens Perfil → Notificaciones."
     },
     {
       "label": "Privacidad y datos",
