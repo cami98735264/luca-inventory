@@ -31,7 +31,7 @@
 ## Consequences
 
 - Deployed 2026-12-18 by the agent (`wrangler deploy`): D1 `luca-site` created and migrated, `RATE_LIMIT_SECRET` set, privacy policy published (responsable details filled, version `2026-12-18`), owner approved the copy and the founder note. Still from the owner: linking `luca-landing-website` to Cloudflare Workers Builds (build `pnpm install && pnpm build:publish`, deploy `npx wrangler deploy`) and an answer on bank-mark permissions.
-- The policy's version id is stored with each email: `2026-12-18` since publication (before it, `2026-12-draft`).
+- The policy's version id is stored with each email: `1.1` since the corrected policy of 2026-12-17 (Colombia); `2026-12-18` marks the first published text 1.0, whose effective date was the UTC one (one sign-up holds it); before publication, `2026-12-draft`.
 
 ## Implementation status
 

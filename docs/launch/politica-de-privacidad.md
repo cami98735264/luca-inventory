@@ -10,7 +10,7 @@ Points for the lawyer to review:
 5. Minimum age. The draft limits use to people 18+ (Ley 1581 art. 7; Decreto 1377 art. 12). Confirm this, or design a guardian-authorization flow instead.
 6. Retention periods. The values in §10 are proposals; the owner needs to confirm them.
 6b. Crash reports (decision 0007, 2026-12-15): scrubbed diagnostics, Sentry (US) as processor, on by default with an in-app switch. Check that on-by-default diagnostics without financial data fit the authorization the user gives at onboarding.
-6c. The responsable is a natural person (the owner, no company yet). Name, NIT, address and phone published 2026-12-18 with the owner's OK (decision 0018 item 5). Published version id: `2026-12-18`; the app still sends `2026-12-draft` until its next release (0014).
+6c. The responsable is a natural person (the owner, no company yet). Published 2026-12-17 (Colombia) with name and city only: NIT, street address and personal phone removed the same night after an outside review (NIT isn't required; Decreto 1377 art. 13 asks for an address and phone, which can be business ones: pending owner, see OWNER-TODO). Version ids: `2026-12-18` = text 1.0 as first published (one waitlist sign-up carries it), `1.1` = the corrected text (same night); the app still sends `2026-12-draft` until its next release (0014).
 7. Cookies/website analytics: the website (luca.web-projects.app) uses none (decision 0018); section 3.5 says so and covers the waitlist.
 8. Consumer-law issues (Ley 1480/2011) and terms of service are out of scope.
 
@@ -24,7 +24,7 @@ RNBD (SIC National Database Registry) — does it apply?
 
 # Política de Tratamiento de Datos Personales y Privacidad de Luca
 
-**Versión:** 1.0 · **Vigente desde:** 18 de diciembre de 2026 · **Última actualización:** 18 de diciembre de 2026
+**Versión:** 1.1 · **Vigente desde:** 17 de diciembre de 2026 · **Última actualización:** 17 de diciembre de 2026
 
 Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca, para qué, dónde quedan y qué derechos tienes. Cumple la Ley Estatutaria 1581 de 2012 y su reglamentación (Decreto 1377 de 2013, compilado en el Decreto Único 1074 de 2015).
 
@@ -47,22 +47,20 @@ Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca,
 | | |
 |---|---|
 | Nombre (persona natural responsable de Luca) | Cristián Camilo Rodríguez Montealegre |
-| NIT | [NIT] |
-| Domicilio y dirección | [DIRECCION], Espinal, Tolima, Colombia |
+| Domicilio | Espinal, Tolima, Colombia |
 | Correo para privacidad y habeas data | privacidad@luca.web-projects.app |
-| Teléfono | [TELEFONO] |
 | Sitio web | https://luca.web-projects.app |
-| Quién atiende tus solicitudes | Cristián Camilo Rodríguez Montealegre, directamente |
+| Cómo te atendemos | Por escrito, en privacidad@luca.web-projects.app. Solo te escribimos desde direcciones @luca.web-projects.app; nunca te llamamos ni te pedimos claves o códigos. Si alguien dice ser de Luca y te pide algo así, no es Luca. |
 
 En esta política, "Luca", "nosotros" o "nos" se refiere a Cristián Camilo Rodríguez Montealegre, persona natural que desarrolla y opera Luca. "Tú" eres la persona que usa la app, es decir, el **titular** de los datos.
 
 ## 2. Cómo funciona Luca (y por qué importa para tu privacidad)
 
-Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan tus bancos y billeteras (Nequi, Bancolombia, DaviPlata, AV Villas, Lulo Bank, RappiCard y otros). Para eso puedes activar, **una por una y solo si quieres**, estas fuentes:
+Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan tus bancos y billeteras (hoy: Nequi, Lulo Bank, Davivienda, AV Villas, Nu, RappiCard y Transfiya; Bancolombia y DaviPlata todavía no). Para eso puedes activar, **una por una y solo si quieres**, estas fuentes:
 
 1. **Tu correo (Gmail u Outlook/Hotmail).** La app, **desde tu celular**, se conecta a tu correo con permiso de solo lectura (Gmail: `gmail.readonly`; Microsoft: `Mail.Read`). Solo procesa los mensajes que vienen de remitentes financieros conocidos, incluidos los **extractos en PDF** que tus bancos te envían: la app los abre en tu celular para leer tu saldo y no guarda ni el PDF ni su texto. Como los bancos les ponen de clave tu **número de documento**, la app te lo pide una vez y lo guarda **cifrado solo en tu celular** (puedes borrarlo en *Privacidad y datos*); nunca sale de ahí. Tus correos **no pasan por los servidores de Luca**. Los tokens de acceso se guardan en el almacén seguro de tu celular (Android Keystore). La app lee tu correo cuando buscas movimientos (el primer escaneo o *Buscar movimientos nuevos*) y, si lo dejas activado, también en segundo plano cada 15–30 minutos, solo los correos nuevos de esos remitentes y sin abrir extractos; puedes apagarlo en *Perfil > Notificaciones > Revisar mi correo en segundo plano*.
 2. **Tus SMS bancarios.** Con tu permiso, la app lee los SMS que llegan de tus bancos para registrar cada movimiento, también cuando no la tienes abierta (así te avisa a tiempo si te pasas de un presupuesto). Esto pasa **solo en tu celular**.
-3. **Notificaciones de tus apps de billetera.** Con tu permiso de "acceso a notificaciones", la app lee las notificaciones de las apps financieras que reconoce (por ejemplo, Nequi o DaviPlata), también cuando no la tienes abierta. Ignora las demás. Todo pasa **solo en tu celular**.
+3. **Notificaciones de tus apps de billetera.** Con tu permiso de "acceso a notificaciones", la app lee las notificaciones de las apps financieras que reconoce (hoy, Nequi y Lulo Bank), también cuando no la tienes abierta. Ignora las demás. Todo pasa **solo en tu celular**.
 4. **Extractos y certificados bancarios** que tú importas (por ahora en PDF, para leer tu saldo). Se leen **en tu celular** y el archivo no se guarda.
 5. **Lo que tú le digas o escribas** ("gasté 20 mil en el almuerzo"). El lector de Luca lo convierte en un movimiento **dentro de tu celular**, sin IA. Si eliges una IA, solo la usa para lo que el lector no entienda, y tú eliges dónde corre (sección 6).
 
@@ -85,12 +83,11 @@ Te registras con Google o Microsoft (más adelante, Apple). Además de lo anteri
 
 | Dato | Para qué | Dónde queda |
 |---|---|---|
-| Identificador interno de usuario y el identificador que te da Google/Microsoft ("subject") | Saber que eres tú cuando entras y en tus otros dispositivos | Directorio de cuentas en Cloudflare (D1) |
-| Un identificador de tu cuenta de Google o Microsoft (no guardamos tu correo ni tu nombre) | Saber que eres tú cuando entras desde otro celular | Directorio de cuentas |
+| Un identificador interno y el identificador que te da Google o Microsoft ("subject"); no guardamos tu correo ni tu nombre | Saber que eres tú cuando entras, también desde otro celular | Directorio de cuentas en Cloudflare (D1) |
 | Lista de tus dispositivos: el nombre y modelo que le pone tu celular (por ejemplo "Galaxy Tab"), el sistema, cuándo entró y cuándo se conectó por última vez, y la **llave pública** de cada uno cuando el buzón de reenvío la necesite | Mostrarte tus dispositivos en *Tu cuenta* para que puedas quitar uno, sincronizar y sellar información para ellos | Directorio de cuentas |
 | **Copia de seguridad cifrada de extremo a extremo** (registro de cambios de tus movimientos, cuentas, categorías, préstamos, compras a cuotas, presupuestos, metas y algunas preferencias; y, por cada alerta ya procesada, una marca sin texto, remitente ni asunto: un código que la identifica y qué pasó con ella, para que otro celular no la vuelva a leer) | Que no pierdas tus datos si cambias o pierdes el celular | Cloudflare (Durable Objects). **Luca no la puede leer** |
 | Registro de tu autorización (versión de esta política, fecha y hora) | Probar que nos diste autorización, como exige la ley | Directorio de cuentas |
-| Datos técnicos mínimos de seguridad (por ejemplo, la dirección IP de la conexión, en registros de corta duración) | Proteger el servicio contra abuso y ataques | Cloudflare |
+| La dirección IP de cada conexión, solo mientras se atiende (Luca no guarda registros de conexiones; en la lista de espera queda un código derivado de la IP que se borra a los 10 minutos) | Proteger el servicio contra abuso y ataques | Cloudflare |
 
 **Llaves:** la llave que abre tu copia de seguridad se guarda en tu celular, en su almacén seguro. Además te damos un **código de recuperación**, que se muestra una sola vez: con él abres tu copia en otro celular. Guárdalo bien: **Luca no tiene tus llaves ni tu código**. Si pierdes el código y tus dispositivos, no podemos recuperar tu copia. Hoy, todo celular nuevo te pide el código.
 
@@ -121,7 +118,7 @@ Si dejas tu correo en https://luca.web-projects.app para que te avisemos cuando 
 
 | Dato | Para qué | Base | Cuánto tiempo | Dónde queda |
 |---|---|---|---|---|
-| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `2026-12-18`) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
+| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `1.1`) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
 
 - Para frenar abusos, el sitio cuenta los envíos de cada conexión durante 10 minutos con un código derivado de la dirección IP (no la IP), guardado aparte de tu correo y sin nada que los una. Ese código se borra a los 10 minutos.
 - Para borrar tu correo, escribe a privacidad@luca.web-projects.app.
@@ -191,20 +188,20 @@ Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso 
 
 | Tercero | País | Papel | Qué recibe |
 |---|---|---|---|
-| **Cloudflare, Inc.** | Estados Unidos (red global) | **Encargado** (procesa por cuenta de Luca) | Directorio de cuentas, copia de seguridad cifrada que no puede leer, alertas reenviadas mientras se procesan, solicitudes de IA en tránsito (sin guardarlas) los correos que nos escribes a soporte@, privacidad@ o desarrollo@luca.web-projects.app, que reenvía a nuestro buzón sin guardarlos, y el correo que dejas en la lista de espera del sitio web |
+| **Cloudflare, Inc.** | Estados Unidos (red global) | **Encargado** (procesa por cuenta de Luca) | Directorio de cuentas, copia de seguridad cifrada que no puede leer, alertas reenviadas mientras se procesan, solicitudes de IA en tránsito (sin guardarlas), los correos que nos escribes a soporte@, privacidad@ o desarrollo@luca.web-projects.app, que reenvía a nuestro buzón sin guardarlos, y el correo que dejas en la lista de espera del sitio web |
 | **Groq, Inc.** | Estados Unidos | **Encargado**, solo si eliges "Gratis en la nube" (todavía no disponible) | El texto o audio que dictas |
 | **El proveedor de IA de tu propia llave** (OpenAI, Anthropic, Google, Groq, OpenRouter o el servidor que indiques) | Según el proveedor | Proveedor independiente que **tú** eliges y contratas, solo si pones tu llave | El texto que el lector de Luca no entendió, enviado directamente desde tu celular con tu llave |
 | **Hugging Face, Inc.** | Estados Unidos | Sitio de descarga, solo si descargas la IA para tu celular | Nada tuyo: tu celular descarga un archivo público (Hugging Face ve la dirección IP de la descarga) |
 | **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo) y el dictado de voz de Android | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular; tu voz, solo si le hablas a Luca y tu celular no tiene el español sin internet (servicio del sistema Android, bajo los términos de Google). |
 | **Microsoft Corporation** | Estados Unidos | Proveedor independiente: inicio de sesión con Microsoft y Outlook (tu propio correo) | Igual que Google, directamente desde tu celular |
-| **Sinch Mailgun (Mailgun Technologies, Inc.)** | Estados Unidos | **Encargado**, solo si nos escribes | Envía nuestras respuestas desde soporte@ o privacidad@luca.web-projects.app (tu dirección de correo y lo que nos escribiste) y el aviso de lanzamiento a la lista de espera (tu correo) |
+| **Sinch Mailgun (Mailgun Technologies, Inc.)** | Estados Unidos | **Encargado**, solo para responderte si nos escribes y para enviarte el aviso de lanzamiento si estás en la lista de espera | Envía nuestras respuestas desde soporte@ o privacidad@luca.web-projects.app (tu dirección de correo y lo que nos escribiste) y el aviso de lanzamiento a la lista de espera (tu correo) |
 | **Functional Software, Inc. (Sentry)** | Estados Unidos | **Encargado** | Reportes técnicos de fallos, sin datos financieros (ver *Reportes de fallos*) |
 | Autoridades competentes | Colombia | Solo por obligación legal u orden judicial | Solo lo que podamos entregar; la copia cifrada no la podemos descifrar |
 
 **Cómo aplica la ley colombiana a estos envíos a Estados Unidos:**
 
 - La Ley 1581 (art. 26) prohíbe transferir datos a países sin un nivel adecuado de protección. La Superintendencia de Industria y Comercio (SIC) incluyó a **Estados Unidos de América** en la lista de países con nivel adecuado (Circular Externa 005 de 2017, num. 3.2).
-- Cuando un proveedor procesa datos **por cuenta de Luca** (Cloudflare, Groq, Mailgun), se trata de una **transmisión** a un encargado. Por eso firmamos o aceptamos contratos de tratamiento de datos que los obligan a tratar tus datos solo según nuestras instrucciones y esta política, a protegerlos y a guardar confidencialidad (Decreto 1377 de 2013, arts. 24 y 25).
+- Cuando un proveedor procesa datos **por cuenta de Luca** (Cloudflare, Groq, Mailgun, Sentry), se trata de una **transmisión** a un encargado. Por eso firmamos o aceptamos contratos de tratamiento de datos que los obligan a tratar tus datos solo según nuestras instrucciones y esta política, a protegerlos y a guardar confidencialidad (Decreto 1377 de 2013, arts. 24 y 25).
 - Además, al aceptar esta política **nos das tu autorización expresa** para estos envíos internacionales, con las finalidades descritas aquí (Ley 1581, art. 26, literal a).
 - Google y Microsoft actúan bajo sus propias políticas de privacidad, en la relación que tú ya tienes con ellos.
 
@@ -250,7 +247,7 @@ Ten en cuenta que no podemos ver ni corregir datos que solo existen en tu celula
 **Canales:**
 - Correo: privacidad@luca.web-projects.app
 - En la app: *Perfil > Privacidad y datos > Política de privacidad*
-- Dirección física: [DIRECCION], Espinal, Tolima, Colombia
+- Domicilio: Espinal, Tolima, Colombia
 
 Pueden presentarlos tú, tus causahabientes o tu representante o apoderado debidamente acreditado.
 
@@ -287,7 +284,7 @@ Si hacemos cambios sustanciales (por ejemplo, nuevas finalidades, nuevos proveed
 
 ## 15. Vigencia
 
-Esta política rige desde el 18 de diciembre de 2026. Las bases de datos estarán vigentes mientras Luca preste el servicio o mientras sea necesario para las finalidades descritas, sin perjuicio de tu derecho a pedir su supresión.
+Esta política rige desde el 17 de diciembre de 2026. Las bases de datos estarán vigentes mientras Luca preste el servicio o mientras sea necesario para las finalidades descritas, sin perjuicio de tu derecho a pedir su supresión.
 
 ---
 

@@ -59,7 +59,7 @@ There are no separate static mockups for the site: the built page is the mockup,
 
 - H2: **Luca lo junta.** Intro: *Luca lee esas alertas en tu celular y las vuelve una sola lista.*
 - The content is an ordered list (always readable, also without JS); the phone beside it is a drawn Movimientos list (HTML, not an image) that follows the active step:
-  1. **Llegan las alertas.** *Cada alerta se vuelve un movimiento, con su banco, su monto y su hora.*
+  1. **Llegan las alertas.** *La compra de $180.000 en Davivienda llega dos veces: por SMS y por correo.* (the phone shows both rows only in this step; the duplicate and the intermediate labels are `aria-hidden`, so text readers get the list, not the animation frames)
   2. **El mismo gasto por SMS y por correo cuenta una vez.** *La compra de $180.000 en Davivienda llegó dos veces; en tu lista aparece una.*
   3. **Pagar tu tarjeta desde Lulo no es un gasto.** *El pago a tu RappiCard queda como* Entre tus cuentas *(⇄). La primera vez Luca te pregunta; después lo une solo.*
   4. **Una alerta de compra rechazada no cuenta.** *Si el banco dice rechazada, Luca no la suma.*
@@ -113,7 +113,7 @@ Results are announced through a polite live region.
 
 ### 7. Confianza (Forest)
 
-- H2: **Tu plata no se mueve. Tus datos no se van.**
+- H2: **Tu plata no se mueve. Tus movimientos solo los ves tú.** (was *Tus datos no se van*, changed 2026-12-17: crash reports and the encrypted backup do leave the phone)
 - Data flow (ordered list with Lucide icons): *La alerta llega a tu celular* → *Luca la lee ahí mismo* → *Se guarda cifrada en tu celular* → *Tu respaldo sale cifrado: nuestro servidor no lo puede leer.*
 - **Luca nunca…** *te pide las claves de tu banco* · *mueve tu plata: no tiene botón para transferir* · *te llama* · *te pide códigos por mensaje.* (The last two are company promises, approved by the owner on 2026-12-17.)
 - *¿Cambias de celular? Entras con tu cuenta y tu código de recuperación, y vuelve todo.*
@@ -127,6 +127,7 @@ Results are announced through a polite live region.
 - *Saldos desde tus extractos: Davivienda, Nequi, Nu, RappiCard, RappiCuenta, AV Villas y Global66.*
 - **Pronto:** Bancolombia, DaviPlata.
 - **Lo que viene:** *Play Store, más bancos y, después, iPhone. Sin fechas todavía.*
+- **Antes de abrir a todos:** *Leer Gmail para cualquier persona necesita la verificación de Google; por ahora funciona solo para quienes invitamos. Leer SMS desde la Play Store necesita la aprobación de Google Play.*
 - **Founder note (approved by the owner 2026-12-18):**
   > Hice Luca porque quería saber en qué se me iba la plata sin anotar cada gasto. Las alertas del banco ya me lo decían, pero regadas entre el SMS, el correo y el celular. Y no quería darle la clave de mi banco a ninguna app para verlo todo junto. Luca lee esas alertas en tu celular y te lo muestra en un solo lugar.
   >
@@ -194,7 +195,7 @@ Form fields: **Tu correo** (`type=email`, `autocomplete=email`, required), conse
 | Network error (JS) | — | — | *No pudimos conectarnos. Revisa tu internet e intenta otra vez.* |
 | Wrong method | 405, `Allow: POST` | 405 | — |
 
-- Stored: `waitlist(email PRIMARY KEY, created_at, consent_version)` only. Email trimmed and lower-cased, ≤ 254 characters. `consent_version` = the policy version accepted (`2026-12-18`, the published policy; the app keeps `2026-12-draft` until its next release, [0014](../decisions/0014-account-sign-in-and-sync.md)).
+- Stored: `waitlist(email PRIMARY KEY, created_at, consent_version)` only. Email trimmed and lower-cased, ≤ 254 characters. `consent_version` = the policy version accepted (`1.1` today, the published policy; the app keeps `2026-12-draft` until its next release, [0014](../decisions/0014-account-sign-in-and-sync.md)).
 - Rate limit: 5 posts per connection per 10 minutes. The key is an HMAC-SHA-256 of the IP with a Worker secret (truncated), in a separate table `rate_limit(key, count, expires_at)` with no email and nothing that links the two; expired rows are deleted on every request. Why D1 and not memory: a Worker isolate's memory is per location and short-lived, so an in-memory counter wouldn't limit anything reliably; why hashed: the IP itself is never stored.
 - No live counter, no confirmation email (sending isn't set up), no cookies.
 - Deletion on request: privacidad@luca.web-projects.app. The [privacy policy](../launch/politica-de-privacidad.md) lists the waitlist (what, purpose, retention, legal base, version).
