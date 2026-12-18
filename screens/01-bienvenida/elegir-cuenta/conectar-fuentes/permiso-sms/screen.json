@@ -1,6 +1,6 @@
 {
   "title": "Permiso de SMS",
-  "summary": "Android pre-permission explainer shown before the system SMS dialog, with an example alert. Android only. The example is a real Davivienda SMS format Luca reads (anonymized); its text is kept verbatim in the Davivienda SMS fixture format, comma thousands included (audit AU1-12: \"$42.900\" with dots wasn't readable), and luca-app tests that the parser reads it; Bancolombia SMS have no parser yet. Granting asks READ_SMS + RECEIVE_SMS; only short-code senders are read (people's numbers never), one-time codes and sign-in messages are dropped before anything is stored, and telco promotions that mention wallets are skipped.",
+  "summary": "Prominent disclosure for Google Play (docs/launch/google-play-permissions.md §3; owner 2026-12-18): shown in the app's own style, immediately before the system request, it carries every point of the §3.1 draft (what is read, what is taken from each alert, 30 days of encrypted text on the phone, nothing leaves the phone except movements in the account's end-to-end encrypted copy, what Luca never does, where to turn it off, a link to the Política de privacidad) and asks for an affirmative choice with two options, *Aceptar* (Google's preferred word, never *Permitir acceso* or *Entendido*) and *Ahora no*; no auto-dismiss, back = Ahora no. The text scrolls above a fixed bottom bar. Android only. The example is a real Davivienda SMS format Luca reads (anonymized); its text is kept verbatim in the Davivienda SMS fixture format, comma thousands included (audit AU1-12: \"$42.900\" with dots wasn't readable), and luca-app tests that the parser reads it; the banks named (Davivienda, AV Villas, Nequi) all have SMS parsers; Bancolombia SMS have no parser yet. Granting asks READ_SMS + RECEIVE_SMS; only short-code senders are read (people's numbers never), one-time codes and sign-in messages are dropped before anything is stored, and telco promotions that mention wallets are skipped. Past bank SMS are read only by a scan, over the dates the user picks (decision 0006).",
   "states": [
     {
       "id": "default",
@@ -13,29 +13,34 @@
   ],
   "ctas": [
     {
-      "label": "Permitir",
+      "label": "Aceptar",
       "to": "system:permission-dialog",
-      "note": "Opens the Android permission dialog; on success returns to Conectar fuentes, on refusal shows denegado."
+      "note": "Opens the Android permission dialog (READ_SMS + RECEIVE_SMS); on success returns to Conectar fuentes with SMS on, on refusal shows denegado."
     },
     {
       "label": "Ahora no",
       "to": "back",
-      "note": "Same label in both states (default and denegado)."
+      "note": "Same label in both states (default and denegado). The source stays off; the screen can be opened again from Conectar fuentes or Perfil > Cuentas y fuentes."
     },
     {
       "label": "Abrir ajustes",
       "to": "system:android-settings",
       "note": "From the denegado state."
+    },
+    {
+      "label": "Política de privacidad",
+      "to": "system:web",
+      "note": "Opens https://luca.web-projects.app/privacidad (the published policy)."
     }
   ],
   "render": {
-    "height": 844,
+    "height": 1180,
     "schemes": false
   },
   "prototype": [
     {
       "state": "default",
-      "match": "Permitir",
+      "match": "Aceptar",
       "go": "01-bienvenida/elegir-cuenta/conectar-fuentes#correo-conectado"
     }
   ]

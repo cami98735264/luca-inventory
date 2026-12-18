@@ -91,33 +91,42 @@ Requirements: *User Data* policy → "Prominent Disclosure & Consent Requirement
 
 ### 3.1 SMS screen (shown just before the Android READ_SMS/RECEIVE_SMS dialog)
 
+Designed and built as [`permiso-sms`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms/) (owner, 2026-12-18): every point below, the example SMS a parser really reads, *Aceptar* / *Ahora no*, back = *Ahora no*. The text below is the screen's copy.
+
 > **Registra tus gastos con los SMS de tu banco**
 >
-> Luca lee los **SMS que te mandan tus bancos y billeteras** (por ejemplo Davivienda, AV Villas o Nequi) para **anotar automáticamente tus compras, pagos y transferencias** en tu presupuesto, incluso cuando no tienes la app abierta. Cuando lo activas, también revisa una sola vez los SMS bancarios que ya tienes, para que empieces con tu historial reciente.
+> Luca lee los **SMS que te mandan tus bancos y billeteras** (por ejemplo Davivienda, AV Villas o Nequi) para **anotar automáticamente tus compras, pagos y transferencias**, también cuando no tienes Luca abierta. Cuando buscas movimientos, también revisa los SMS de tus bancos que ya tienes, en las fechas que elijas.
 >
-> - Solo procesamos mensajes de **remitentes bancarios conocidos**. Tus SMS personales, códigos de verificación y publicidad **se ignoran y no se guardan**.
-> - De cada alerta tomamos el **monto, comercio, fecha, cuenta y tipo de movimiento**. El texto del SMS bancario se guarda cifrado en tu celular **30 días**, para mostrarte de dónde salió cada movimiento, y luego se borra.
-> - Todo pasa **dentro de tu celular**. Tus SMS **no se envían** a Luca ni a nadie más.
+> *(Ejemplo: «DAVIVIENDA . Descuento $42,900, Cta de Ahorros \*4821,Hora 13:24,Lugar RAPPI.» — Así se ve una alerta que Luca entiende)*
+>
+> - Solo leemos mensajes de **remitentes bancarios conocidos**. Tus SMS personales, los códigos de verificación y la publicidad **se ignoran y no se guardan**.
+> - De cada alerta tomamos el **monto, el comercio, la fecha, la cuenta y el tipo de movimiento**. El texto del SMS se guarda cifrado en tu celular **30 días**, para mostrarte de dónde salió cada movimiento, y luego se borra.
+> - Todo pasa **dentro de tu celular**. Tus SMS **no se envían** a Luca ni a nadie más. Si creas una cuenta, solo tus movimientos van a tu copia cifrada, que nadie más puede leer.
 > - Luca **nunca** envía SMS, **nunca** te pide claves del banco y **nunca** mueve tu plata.
+> - Puedes apagarlo cuando quieras en *Perfil > Cuentas y fuentes*.
 >
-> Puedes apagarlo cuando quieras en *Perfil > Cuentas y fuentes*.
+> Más detalles en nuestra Política de privacidad.
 >
 > [ **Aceptar** ]  [ Ahora no ]
->
-> <small>Más detalles en nuestra Política de privacidad.</small>
 
 ### 3.2 Notification-access screen (shown before sending the user to the system "Acceso a notificaciones" settings)
 
+Designed and built as [`permiso-notificaciones`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones/) (owner, 2026-12-18). Changes from the first draft, so the screen only claims what is true: the examples are the apps with notification parsers today (Nequi, Lulo Bank; DaviPlata has none yet), a line says what happens to notifications Luca can't read yet (it asks), and the account's encrypted copy is named.
+
 > **Registra tus pagos con las notificaciones de tus billeteras**
 >
-> Luca lee las **notificaciones de las apps financieras** que tienes instaladas (por ejemplo Nequi, DaviPlata o la app de tu banco) para **anotar automáticamente tus movimientos** en tu presupuesto, incluso cuando no tienes Luca abierta.
+> Luca lee las **notificaciones de las apps financieras** que tienes instaladas (por ejemplo Nequi o Lulo Bank) para **anotar automáticamente tus movimientos**, también cuando no tienes Luca abierta. Los pagos que ya sabe leer los guarda al instante; por los demás te pregunta.
+>
+> *(Ejemplo: Nequi · «Te enviaron plata por Bre-B» — «Te enviaron $45.000. Entra a tu app y revisa tu saldo.» — Así se ve una notificación que Luca entiende)*
 >
 > - Android le dará a Luca acceso a tus notificaciones. Luca **solo procesa las de apps financieras** que reconoce. Las demás (chats, redes sociales, correos, códigos) **se ignoran de inmediato y no se guardan**.
-> - De cada notificación tomamos el **monto, comercio, fecha y tipo de movimiento**. El texto de la notificación financiera se guarda cifrado en tu celular **30 días** y luego se borra.
-> - Todo pasa **dentro de tu celular**. Nada se envía a Luca ni a nadie más.
-> - Luca no responde, no borra y no modifica tus notificaciones.
+> - De cada notificación tomamos el **monto, el comercio, la fecha y el tipo de movimiento**. Su texto se guarda cifrado en tu celular **30 días** y luego se borra.
+> - Todo pasa **dentro de tu celular**. Tus notificaciones **no se envían** a Luca ni a nadie más. Si creas una cuenta, solo tus movimientos van a tu copia cifrada, que nadie más puede leer.
+> - Luca **no responde, no borra y no cambia** tus notificaciones.
 >
-> En la siguiente pantalla busca **Luca** y activa el permiso. Puedes quitarlo cuando quieras.
+> En la siguiente pantalla busca **Luca** y activa el permiso. Puedes quitarlo cuando quieras en *Perfil > Cuentas y fuentes*.
+>
+> Más detalles en nuestra Política de privacidad.
 >
 > [ **Aceptar e ir a Ajustes** ]  [ Ahora no ]
 
