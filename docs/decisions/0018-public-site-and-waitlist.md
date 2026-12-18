@@ -37,7 +37,7 @@
 
 ## Addendum 2026-12-18: shorter page and a demo video
 
-- **Status:** Recorded 2026-12-18; owner review pending.
+- **Status:** Accepted 2026-12-18 (owner, chat: landing decisions 1–7 yes, "Yes. Push.").
 - **Why:** a client (four voice notes) liked the idea, but felt saturated: the page is long, keeps explaining what he already understood and repeats things; the copy should name what Luca does, not general benefits; and he asked twice for *un video de la aplicación* explaining step by step what you can do with it. Measured on the live page: 1,152 words in `<main>`, 20.1 screens at 390 px (13.8 at 1440 px), the first app screen 1.3 screens down on a phone, 13 ideas said two to five times ([landing-page.md §2](../site/landing-page.md), table *What v1 said more than once*). Reference app sites that show their product with a video put it in or right under the hero, click-to-play with a poster (Things, Notion Calendar) or as a short muted loop (Superhuman, Monarch); the shorter ones run 6–12 screens on a phone.
 - **Decision:**
   1. **A 50-second video of the real app** in the hero: five steps (an alert arrives and is saved; Inicio; Cuéntale a Luca; Por revisar; Estadísticas), Spanish captions burned in a band above the app (readable without sound, fullscreen and without JS) plus the same text as a WebVTT track (not shown by default, so never twice; its cues also mark the step playing). Self-hosted H.264 MP4 + VP9 WebM ≤ 3 MB each, poster, `preload="none"`, never autoplays, no sound. CSP gains `media-src 'self'` only.

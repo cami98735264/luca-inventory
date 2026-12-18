@@ -4,7 +4,7 @@
 
 **Status:** designed 2026-12-17/18 from the approved proposal ("El punto") and the owner's decisions of 2026-12-17 ([0018](../decisions/0018-public-site-and-waitlist.md)); built in luca-app `apps/site`, **live since 2026-12-18** and moved the same day to the public repo `cami98735264/luca-landing-website` (deploys from there through Cloudflare Workers Builds once linked). The owner approved the copy, including the founder note (2026-12-18).
 
-**v2 (2026-12-18): shorter page with a demo video**, from a client's feedback (section 2). Recorded 2026-12-18; owner review pending ([0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-18-shorter-page-and-a-demo-video)). Built on the site branch `landing-v2` (not deployed); v1 stays live until the owner approves.
+**v2 (2026-12-18): shorter page with a demo video**, from a client's feedback (section 2). Accepted 2026-12-18 by the owner and published ([0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-18-shorter-page-and-a-demo-video)). Built on the site branch `landing-v2` (not deployed); v1 stays live until the owner approves.
 
 There are no separate static mockups for the site: the built page is the mockup, and the verification screenshots (390 px and 1440 px, light and dark, reduced motion, no JS) are the review material.
 
@@ -20,7 +20,7 @@ There are no separate static mockups for the site: the built page is the mockup,
 
 ## 2. Structure and copy (es-CO), v2
 
-**v2 (2026-12-18, from a client's feedback; [0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-18-shorter-page-and-a-demo-video), owner review pending).** The client liked the idea but felt saturated: the page kept explaining what he had already understood, some things repeated, the copy was general, and he asked twice for *un video de la aplicación* explaining step by step what you can do. v2 shows the real app in a 50-second captioned video right in the hero, names concrete actions instead of benefits, and says each idea once.
+**v2 (2026-12-18, from a client's feedback; [0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-18-shorter-page-and-a-demo-video), accepted 2026-12-18).** The client liked the idea but felt saturated: the page kept explaining what he had already understood, some things repeated, the copy was general, and he asked twice for *un video de la aplicación* explaining step by step what you can do. v2 shows the real app in a 50-second captioned video right in the hero, names concrete actions instead of benefits, and says each idea once.
 
 Measured on the live v1 page (headless Chrome, viewport by viewport, 2026-12-18): 11 blocks, 1,152 words in `<main>`, 16,965 px = **20.1 screens at 390 px** and 12,414 px = 13.8 screens at 1440 px; the first app screen appears 1.3 screens down on a phone. v2 targets: ≤ 8 sections, ≤ 550 words in `<main>`, ≤ 10 screens at 390 px, the video's play button visible within the first scroll on a phone. Built (local, 2026-12-18): 6 sections, 515 words, 7.2 screens at 390 px (5.2 at 1440 px), the video 0.85 screens down on a phone.
 
