@@ -1,0 +1,118 @@
+{
+  "title": "Recordatorios",
+  "summary": "Reminders the user creates (decision 0013 addendum 2026-12-18, owner: \"these reminders could be configured from the configuration\"). Reached from Perfil → Notificaciones → Tus recordatorios, and by tapping a reminder notification (opens the list with that reminder's edit sheet). Each reminder has a title (required, up to 60 characters), a date (DatePicker, today or later), an hour (chips 7:00 a. m., 9:00 a. m., 12:00 m., 3:00 p. m., 6:00 p. m., 8:00 p. m.; default 9:00 a. m.), Repetir (Solo una vez / Cada día / Cada semana / Cada mes; monthly clamps to the month's last day like loan reminders) and an optional account (chips of the user's followed accounts, shown in the notification body). The phone notification: title = the reminder's title, body \"Recordatorio de Luca\" (+ \" · {cuenta}\"); type Recordatorios with its own vibration/sound style; quiet hours move it to their end. A one-time reminder whose moment passed shows \"Ya pasó · {fecha}\" and stays until deleted. Saving shows \"Te avisamos el {día} a las {hora}\"; Eliminar recordatorio removes it at once with toast \"Eliminamos “{título}”\" + Deshacer (8 s). Los que Luca ya hace lists the automatic reminders with their timing: Tarjetas (opens Perfil → Notificaciones, Tarjetas sheet) and Préstamos y deudas (opens Préstamos). Reminders follow the user to another phone with the backup (synced settings); each phone schedules its own notifications. With the Recordatorios switch off the list stays editable and a note says they won't arrive.",
+  "states": [
+    {
+      "id": "default",
+      "label": "Tus recordatorios"
+    },
+    {
+      "id": "vacio",
+      "label": "Sin recordatorios"
+    },
+    {
+      "id": "nuevo",
+      "label": "Nuevo recordatorio"
+    },
+    {
+      "id": "editar",
+      "label": "Cambiar o eliminar"
+    },
+    {
+      "id": "eliminado",
+      "label": "Eliminado, con Deshacer"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Nuevo recordatorio",
+      "to": "self",
+      "note": "Opens the form sheet (state nuevo). Guardar is enabled once the title has text."
+    },
+    {
+      "label": "Un recordatorio",
+      "to": "self",
+      "note": "Opens the same sheet filled in (state editar), with Eliminar recordatorio."
+    },
+    {
+      "label": "Guardar",
+      "to": "self",
+      "note": "Saves, closes the sheet and reschedules the phone notification; toast \"Te avisamos el {día} a las {hora}\"."
+    },
+    {
+      "label": "Eliminar recordatorio",
+      "to": "self",
+      "note": "Removes it and cancels its phone notification; state eliminado with Deshacer (restores it and reschedules)."
+    },
+    {
+      "label": "Tarjetas",
+      "to": "06-perfil/preferencias-notificaciones",
+      "note": "Opens the Tarjetas sheet (state estilo-tarjetas) to change days before and hour."
+    },
+    {
+      "label": "Préstamos y deudas",
+      "to": "02-inicio/prestamos",
+      "note": "Each loan's own Recordarme lives in its detail."
+    },
+    {
+      "label": "Volver",
+      "to": "back"
+    }
+  ],
+  "render": {
+    "height": 900,
+    "schemes": false
+  },
+  "prototype": [
+    {
+      "state": "default",
+      "match": "Nuevo recordatorio",
+      "go": "state:nuevo"
+    },
+    {
+      "state": "vacio",
+      "match": "Nuevo recordatorio",
+      "go": "state:nuevo"
+    },
+    {
+      "state": "default",
+      "match": "Cuota del gimnasio",
+      "go": "state:editar"
+    },
+    {
+      "state": "editar",
+      "match": "Eliminar recordatorio",
+      "go": "state:eliminado"
+    },
+    {
+      "state": "nuevo",
+      "match": "Cancelar",
+      "go": "state:default"
+    },
+    {
+      "state": "nuevo",
+      "match": "Guardar",
+      "go": "state:default"
+    },
+    {
+      "state": "editar",
+      "match": "Guardar",
+      "go": "state:default"
+    },
+    {
+      "state": "eliminado",
+      "selector": ".toast .undo",
+      "go": "state:default"
+    },
+    {
+      "state": "default",
+      "match": "Tarjetas",
+      "go": "06-perfil/preferencias-notificaciones#estilo-tarjetas"
+    },
+    {
+      "state": "default",
+      "match": "Préstamos y deudas",
+      "go": "02-inicio/prestamos"
+    }
+  ]
+}
