@@ -1,0 +1,36 @@
+# 0018: Public site and waitlist
+
+- **Status:** Recorded 2026-12-17; owner decisions 1–6 given, copy review pending. Built in luca-app `apps/site` (not deployed).
+- **Affects:** [`docs/site/landing-page.md`](../site/landing-page.md) (the page design, copy, motion, states and claims), [`docs/launch/politica-de-privacidad.md`](../launch/politica-de-privacidad.md) (waitlist section; the site uses no cookies or analytics), [`docs/launch/README.md`](../launch/README.md), luca-app `apps/site` (static page + a Worker for `POST /avisame`, D1 `luca-site`).
+- **Principles checked:** P9 (WCAG AA light and dark, keyboard, reduced motion), P7 (honest data: only verified claims, no invented figures), P11 (privacy: no cookies, no analytics, no third-party requests, an email stored only with consent).
+
+## Context
+
+`luca.web-projects.app` has shown a one-line "Muy pronto en Android" page since 2026-12-15. The owner asked for a real public site that explains Luca, lets visitors try it, and collects emails for the launch, with the brand, motion and quality rules in his brief. A proposal (concept "El punto": the coral dot as the thread of the page; chapters 0–9 + FAQ) was approved, and the owner answered its six open questions on 2026-12-17.
+
+## Owner decisions (2026-12-17)
+
+1. **No audience statistics on the page.** The tone uses the visitors' own words instead.
+2. **"Luca nunca te llama" and "nunca te pide códigos" are stated publicly** as company promises (they are not app features).
+3. **¿Cuánto cuesta?** The FAQ answer is just: *"Luca es gratis."* The owner chose this short answer on 2026-12-17; monetisation (possibly ads) is undecided and not public, so nothing on the site, in the design copy or in the privacy policy mentions it.
+4. **Founder note signed with the first name only:** *"Cristián, quien hace Luca"*. The 4-line note in [`landing-page.md`](../site/landing-page.md#8-hoy-con-honestidad) is a draft for owner review.
+5. **The privacy policy is published with the site at `/privacidad`.** The page is built from the draft with the responsable's details as placeholders; they are filled only at publication, and the deploy script refuses to publish while placeholders remain.
+6. **A separate D1 database `luca-site` stores the waitlist**, apart from the account directory (`luca-directory`).
+
+## Decision
+
+- The site is a static page plus one Worker route (`POST /avisame`), designed in [`docs/site/landing-page.md`](../site/landing-page.md).
+- **No cookies, no analytics, no third-party requests, nothing stored in the browser.** Fonts, icons, images and scripts are self-hosted; a strict Content-Security-Policy and security headers go on every response.
+- **"Pruébalo" runs Luca's real reader** (`readTell` + `validateDrafts`, [0011](0011-luca-reader-without-ai.md)) in the visitor's browser; nothing is sent.
+- **Waitlist:** email + explicit consent (Ley 1581) + honeypot. D1 table `waitlist(email, created_at, consent_version)` only. A per-connection rate limit (5 per 10 minutes) uses an HMAC of the IP with a Worker secret in a separate table that expires after 10 minutes and holds no email. Duplicates get the same thank-you. Works without JS (form post → 303). No live counter. Deletion on request via privacidad@luca.web-projects.app. Retention: until the launch notice is sent or deletion is requested.
+- **Claims:** only those listed in [`landing-page.md` §8](../site/landing-page.md#8-claims-the-page-makes-and-where-each-is-verified), each tied to code or a decision. Bancolombia and DaviPlata are shown as *Pronto*, never as working.
+- **Bank marks** on a public page: the official files in [`assets/third-party/banks/`](../../assets/third-party/README.md), unmodified. Their README asks for each institution's permission before public use; that check is an open item before deploy.
+
+## Consequences
+
+- Deploying needs, from the parent/owner: `wrangler d1 create luca-site` (put its id in `apps/site/wrangler.toml`), `wrangler d1 migrations apply luca-site --remote`, the `RATE_LIMIT_SECRET` Worker secret, the policy placeholders filled, the owner's copy review (founder note included) and an answer on bank-mark permissions.
+- The policy's version id (`2026-12-draft`) is stored with each email until publication sets the real version.
+
+## Implementation status
+
+Built in luca-app `apps/site` (build script, Worker, migration, Vitest tests for the endpoint and the build), verified locally with headless Chrome, Lighthouse and axe; not deployed.

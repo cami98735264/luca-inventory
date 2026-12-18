@@ -11,7 +11,7 @@ Points for the lawyer to review:
 6. Retention periods. The values in §10 are proposals; the owner needs to confirm them.
 6b. Crash reports (decision 0007, 2026-12-15): scrubbed diagnostics, Sentry (US) as processor, on by default with an in-app switch. Check that on-by-default diagnostics without financial data fit the authorization the user gives at onboarding.
 6c. The responsable is a natural person (the owner, no company yet). Address and phone are still missing (Ley 1581 / Decreto 1377 art. 13 asks for them in the policy).
-7. Cookies/website analytics are out of scope. Add a section if the website uses any.
+7. Cookies/website analytics: the website (luca.web-projects.app) uses none (decision 0018); section 3.5 says so and covers the waitlist.
 8. Consumer-law issues (Ley 1480/2011) and terms of service are out of scope.
 
 RNBD (SIC National Database Registry) — does it apply?
@@ -113,6 +113,18 @@ Mientras se procesa, el servicio ve el contenido del correo reenviado durante el
 - Analítica o métricas de uso construidas con tu información financiera.
 - Datos sensibles en el sentido del artículo 5 de la Ley 1581 (salud, orientación política, biométricos, etc.). Luca no los pide. Si tú escribes algo así en una nota, queda en tu celular (o cifrado en tu copia de seguridad) y no lo usamos para nada distinto de mostrártelo.
 
+### 3.5 Lista de espera del sitio web (opcional)
+
+Si dejas tu correo en https://luca.web-projects.app para que te avisemos cuando Luca salga:
+
+| Dato | Para qué | Base | Cuánto tiempo | Dónde queda |
+|---|---|---|---|---|
+| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `2026-12-draft` hasta su publicación) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
+
+- Para frenar abusos, el sitio cuenta los envíos de cada conexión durante 10 minutos con un código derivado de la dirección IP (no la IP), guardado aparte de tu correo y sin nada que los una. Ese código se borra a los 10 minutos.
+- Para borrar tu correo, escribe a privacidad@luca.web-projects.app.
+- El sitio web **no usa cookies, analítica ni servicios de terceros**: fuentes, imágenes y código se sirven desde el propio sitio. Lo que pruebas en la página (el lector de Luca, el mes de ejemplo, los bancos que eliges) pasa en tu navegador y no se envía ni se guarda.
+
 ## 4. Para qué usamos tus datos (finalidades)
 
 1. Registrar y clasificar tus movimientos de dinero y mostrarte resúmenes, presupuestos y alertas **dentro de la app**.
@@ -123,6 +135,7 @@ Mientras se procesa, el servicio ve el contenido del correo reenviado durante el
 6. Atender tus consultas, reclamos y solicitudes de soporte.
 7. Mantener la seguridad del servicio, prevenir fraude y abuso, y cumplir obligaciones legales u órdenes de autoridad competente.
 8. Enviarte avisos importantes sobre tu cuenta o sobre cambios en esta política. **No enviamos publicidad.**
+9. Avisarte cuando Luca salga, si dejaste tu correo en la lista de espera del sitio web (sección 3.5).
 
 No usamos tus datos para ninguna otra finalidad sin pedirte antes una nueva autorización.
 
@@ -176,13 +189,13 @@ Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso 
 
 | Tercero | País | Papel | Qué recibe |
 |---|---|---|---|
-| **Cloudflare, Inc.** | Estados Unidos (red global) | **Encargado** (procesa por cuenta de Luca) | Directorio de cuentas, copia de seguridad cifrada que no puede leer, alertas reenviadas mientras se procesan, solicitudes de IA en tránsito (sin guardarlas) y los correos que nos escribes a soporte@, privacidad@ o desarrollo@luca.web-projects.app, que reenvía a nuestro buzón sin guardarlos |
+| **Cloudflare, Inc.** | Estados Unidos (red global) | **Encargado** (procesa por cuenta de Luca) | Directorio de cuentas, copia de seguridad cifrada que no puede leer, alertas reenviadas mientras se procesan, solicitudes de IA en tránsito (sin guardarlas) los correos que nos escribes a soporte@, privacidad@ o desarrollo@luca.web-projects.app, que reenvía a nuestro buzón sin guardarlos, y el correo que dejas en la lista de espera del sitio web |
 | **Groq, Inc.** | Estados Unidos | **Encargado**, solo si eliges "Gratis en la nube" (todavía no disponible) | El texto o audio que dictas |
 | **El proveedor de IA de tu propia llave** (OpenAI, Anthropic, Google, Groq, OpenRouter o el servidor que indiques) | Según el proveedor | Proveedor independiente que **tú** eliges y contratas, solo si pones tu llave | El texto que el lector de Luca no entendió, enviado directamente desde tu celular con tu llave |
 | **Hugging Face, Inc.** | Estados Unidos | Sitio de descarga, solo si descargas la IA para tu celular | Nada tuyo: tu celular descarga un archivo público (Hugging Face ve la dirección IP de la descarga) |
 | **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo), el dictado de voz de Android y Android Block Store | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular; tu voz, solo si le hablas a Luca y tu celular no tiene el español sin internet (servicio del sistema Android, bajo los términos de Google). La llave de respaldo va cifrada de extremo a extremo cuando el celular lo permite |
 | **Microsoft Corporation** | Estados Unidos | Proveedor independiente: inicio de sesión con Microsoft y Outlook (tu propio correo) | Igual que Google, directamente desde tu celular |
-| **Sinch Mailgun (Mailgun Technologies, Inc.)** | Estados Unidos | **Encargado**, solo si nos escribes | Envía nuestras respuestas desde soporte@ o privacidad@luca.web-projects.app: tu dirección de correo y lo que nos escribiste |
+| **Sinch Mailgun (Mailgun Technologies, Inc.)** | Estados Unidos | **Encargado**, solo si nos escribes | Envía nuestras respuestas desde soporte@ o privacidad@luca.web-projects.app (tu dirección de correo y lo que nos escribiste) y el aviso de lanzamiento a la lista de espera (tu correo) |
 | **Functional Software, Inc. (Sentry)** | Estados Unidos | **Encargado** | Reportes técnicos de fallos, sin datos financieros (ver *Reportes de fallos*) |
 | Autoridades competentes | Colombia | Solo por obligación legal u orden judicial | Solo lo que podamos entregar; la copia cifrada no la podemos descifrar |
 
@@ -209,6 +222,7 @@ Ningún sistema es 100 % seguro. Protege tu celular con bloqueo de pantalla y gu
 
 - **En tu celular:** hasta que los borres o desinstales la app.
 - **Texto original de las alertas de tu banco** (SMS, notificaciones, correos): se guarda cifrado **solo en tu celular durante 30 días**, para mostrarte de dónde salió cada movimiento, y luego se borra. Nunca se envía a Luca, no entra en la copia de seguridad y no se comparte con proveedores de IA. Los mensajes que no son de bancos o billeteras no se guardan.
+- **Lista de espera del sitio web:** tu correo, hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo (sección 3.5). El código derivado de la IP para frenar abusos se borra a los 10 minutos.
 - **Directorio de cuentas y copia cifrada:** mientras tengas la cuenta. Al eliminarla, los borramos de inmediato, salvo que una ley nos obligue a conservar algo.
 - **Alertas reenviadas:** el correo original se borra de inmediato. El movimiento cifrado se guarda hasta que tu dispositivo lo descargue, y luego [CONFIRMAR: se borra / se mantiene como parte de la copia].
 - **Registros técnicos de seguridad:** máximo [X] días [CONFIRMAR].
