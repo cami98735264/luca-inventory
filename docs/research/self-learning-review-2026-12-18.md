@@ -105,3 +105,7 @@ Shape check (owner's engineering ask): L1, L2 and L4 share *key → evidence →
 11. **Import learned rules** from *Descargar mis datos* JSON. **Recommend: yes, low priority** (account sync covers most users).
 12. **Contribution link** from a learned format to *Ayúdanos a leer tu banco* (opt-in, shows the exact masked text sent). **Recommend: yes, once that screen is accepted.**
 13. **Learned-formats details recorded today** (0019 addendum, *details* marked there: money out with no destination still asks; pairs and scan-review answers don't teach; Editar note; last-writer-wins sync). **Recommend: accept as recorded.**
+
+## 6. Owner answers (2026-12-18, chat)
+
+The owner answered every proposal the same day (numbering = §5): **1–9, 11, 12: yes, all now, same priority** (8 and 9 included, not deferred: *"scalable, reliable, solid and robust principles across the codebase"*; 9 built first so the others build on it), **10: no** (no confidence decay), **13: accepted as built**. Recorded as [decision 0021](../decisions/0021-self-learning-v2.md) (L1–L13 there = 1–13 here), where the design details are listed (owner review pending for those). This document stays the research record; 0021 is the decision.

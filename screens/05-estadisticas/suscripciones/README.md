@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Estadísticas](../) › **Suscripciones**
 
-> Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24. Loading (decision 0016, state cargando): the screen frame paints at once; the card label and explanation stay real; the total and subscriptions load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.
+> Subscriptions Luca detected (a charge that repeats every month for a similar amount): name, monthly amount, next charge date and account, sorted by next charge; the total matches the Estadísticas tile. Each has No es una suscripción, which stops detecting it; its charges stay as ordinary movements. Decision 0010 §9, D-B-24. Loading (decision 0016, state cargando): the screen frame paints at once; the card label and explanation stay real; the total and subscriptions load. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0021 L6–L7 (owner, chat 2026-12-18; details owner review pending): two tabs, Suscripciones · Ingresos fijos (state ingresos-fijos). Charges are grouped by the same merchant key as category rules ("NETFLIX.COM 1234" and "NETFLIX.COM 5678" are one). Cadences: cada semana (5–9 days), cada quincena (12–18), cada mes (24–38), cada año (330–400); weekly/biweekly/monthly need 3 charges, yearly 2; the row says "Cada {semana|quincena|mes|año} · próximo {día} · {cuenta}" and shows the amount per charge, while "Te cuestan al mes" converts each to a month (weekly × 52 / 12, biweekly × 26 / 12, yearly / 12). One price increase above 15 % (at most double) keeps the chain and adds "Subió de precio: antes {monto}" (trending-up icon); a decrease or a second change breaks it. Descartadas · {n} lists what the user dismissed, each with Restaurar (toast "{nombre} vuelve a contar como suscripción · Deshacer"). Ingresos fijos: the same rules on income Luca read from bank alerts (never typed by hand or loans), grouped by who sends it; card "Te llegan al mes"; each row has "Ya no es un ingreso fijo" (toast with Deshacer) and its own Descartadas list. Estadísticas' tile is unchanged (subscriptions only).
 
 - **Screen id:** `05-estadisticas/suscripciones`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Con suscripciones | <img src="states/default.png" width="160" alt="Suscripciones: Con suscripciones"> |
+| `ingresos-fijos` | Ingresos fijos | <img src="states/ingresos-fijos.png" width="160" alt="Suscripciones: Ingresos fijos"> |
 | `quitada` | No era una suscripción | <img src="states/quitada.png" width="160" alt="Suscripciones: No era una suscripción"> |
 | `vacio` | Sin suscripciones | <img src="states/vacio.png" width="160" alt="Suscripciones: Sin suscripciones"> |
 | `cargando` | Cargando | <img src="states/cargando.png" width="160" alt="Suscripciones: Cargando"> |
@@ -28,3 +29,6 @@
 | No es una suscripción | Changes state on this same screen | ↻ state | Acts at once: the row leaves the list, the total and the Estadísticas tile drop by its amount, and the toast says "{nombre} ya no cuenta como suscripción · Deshacer" (state quitada). Stored as subscription_dismissal so the same charge is not detected again; past charges stay as movements in their category. |
 | Deshacer (toast) | Changes state on this same screen | ↻ state | Brings the subscription back for 6 s (principle P2). |
 | Volver | Back to the previous screen | ← back |  |
+| Ingresos fijos (pestaña) | Changes state on this same screen | ↻ state | Shows ingresos-fijos; Suscripciones goes back to default. |
+| Restaurar | Changes state on this same screen | ↻ state | On a Descartadas row: the subscription (or income) is detected again; toast with Deshacer. |
+| Ya no es un ingreso fijo | Changes state on this same screen | ↻ state | Same as No es una suscripción, for income. |
