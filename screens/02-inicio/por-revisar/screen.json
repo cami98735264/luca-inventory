@@ -1,6 +1,6 @@
 {
   "title": "Por revisar",
-  "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert, a transfer between the user's own accounts, a movement read from a notification whose format Luca doesn't know yet), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17). Loading (decision 0016, state cargando): the screen frame paints at once; the explanation stays real; draft cards load (skeleton fills the screen, not the whole queue). The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0019 (recorded 2026-12-18, owner review pending): two alerts of the same amount from two of the user's institutions within 15 minutes on a transfer rail (never a card purchase) become ONE transfer that asks ¿Pasaste {monto} de {origen} a {destino}? with the evidence line naming both alerts and \"Salieron de {origen} y llegaron a {destino} con {n} minutos de diferencia.\" (state entre-mis-cuentas); two possible other halves are never guessed (the money out asks ¿A quién le enviaste esta plata? instead). A movement Luca inferred from an alert no reader knows yet carries the evidence line \"Luca entendió esto de una notificación que aún no conoce: «{texto}»\" (sparkles icon; amounts in the quote masked with Ocultar montos) and is always a draft, even on a learned route; when Luca can't tell which way the money went it asks ¿Entró o salió plata? (state formato-nuevo).",
+  "summary": "Review queue (decision 0005): movements Luca isn't sure about (first card payment of a route, money sent by transfer, card payment with unknown source, low-confidence reading, unreadable money alert, a transfer between the user's own accounts, a movement read from a notification whose format Luca doesn't know yet), each with one question and quick answers. Drafts count in no total until answered. Every item, of any type, has ⋮ → No es un movimiento · Quitar (decision 0010 §5). Every draft asks its own question whatever channel brought it (first scan, the SMS/notification readers, the background mail read): money sent by transfer always asks ¿A quién le enviaste esta plata? and a pair always asks its pair question, never the generic ¿Está bien este movimiento? (audit AU2-4, decision 0005 addendum 2026-12-17). Loading (decision 0016, state cargando): the screen frame paints at once; the explanation stays real; draft cards load (skeleton fills the screen, not the whole queue). The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0019 (accepted 2026-12-18): two alerts of the same amount from two of the user's institutions within 15 minutes on a transfer rail (never a card purchase) become ONE transfer that asks ¿Pasaste {monto} de {origen} a {destino}? with the evidence line naming both alerts and \"Salieron de {origen} y llegaron a {destino} con {n} minutos de diferencia.\" (state entre-mis-cuentas); two possible other halves are never guessed (the money out asks ¿A quién le enviaste esta plata? instead). A movement Luca inferred from an alert no reader knows yet carries the evidence line \"Luca entendió esto de una notificación que aún no conoce: «{texto}»\" (sparkles icon; amounts in the quote masked with Ocultar montos) and is always a draft, even on a learned route; when Luca can't tell which way the money went it asks ¿Entró o salió plata? (state formato-nuevo). Decision 0019 addendum 2026-12-18 (learned alert formats; accepted by the owner in chat 2026-12-18; its extra details are decision 13 of docs/research/self-learning-review-2026-12-18.md): the same answer twice for one alert format (app/sender + channel + its words with amounts, numbers, dates, times and names masked) teaches it; from then on that wording is saved on its own (or ignored) and never asked again until the user forgets it in Lo que Luca aprendió. After one answer, the next item with that wording says so under its question (state formato-repetido); two different answers make it ambiguous and always asked (state formato-ambiguo). Exact readers always win; declined/pending/promotion/code guards always run first; an alert with no amount is still asked. Times print with non-breaking spaces (\"5:54 a. m.\" never wraps between \"a.\" and \"m.\").",
   "states": [
     {
       "id": "default",
@@ -45,6 +45,18 @@
     {
       "id": "transferencia-guardada",
       "label": "Transferencia guardada"
+    },
+    {
+      "id": "formato-repetido",
+      "label": "Mismo texto, otra vez"
+    },
+    {
+      "id": "formato-aprendido",
+      "label": "Formato aprendido"
+    },
+    {
+      "id": "formato-ambiguo",
+      "label": "Formato con respuestas distintas"
     },
     {
       "id": "cargando",
@@ -145,6 +157,26 @@
       "label": "Deshacer (transferencia guardada)",
       "to": "self",
       "note": "Decision 0019: after Sí, es entre mis cuentas. The pair goes back to Por revisar with its question; a route learned by that answer is forgotten. State transferencia-guardada."
+    },
+    {
+      "label": "Entró / Salió / No es un movimiento (mismo formato)",
+      "to": "self",
+      "note": "Decision 0019 addendum (learned formats). The first answer for a format counts once; the next item with the same wording shows under the question \"Ya respondiste «{respuesta}» a una alerta con este mismo texto. Si respondes igual, Luca guardará solas las próximas.\" (for No es un movimiento: \"… Si respondes igual, Luca no te volverá a preguntar por ellas.\"), state formato-repetido. The second identical answer teaches the format: toast \"Luca aprendió este formato de {banco} · Deshacer\" (8 s, sparkles icon; \"… y respondió {n} alerta(s) igual\" when items with that wording were still waiting, which get the same answer), state formato-aprendido. Answers to a draft Luca inferred count too: keeping it (Sí, guardarlo, A otra persona) = its direction; No, quitarlo / No es un movimiento · Quitar = not a movement; on those drafts the hint reads \"Ya guardaste una alerta con este mismo texto. Si guardas esta también, Luca guardará solas las próximas.\" / \"Ya quitaste una alerta con este mismo texto. Si quitas esta también, Luca no te volverá a preguntar por ellas.\". A otra cuenta mía, Se la presté and a transfer pair's answers teach no format. A Deshacer after quitting (Quitamos … · Deshacer) also puts the format's count back."
+    },
+    {
+      "label": "Deshacer (formato aprendido)",
+      "to": "self",
+      "note": "Puts back every question that answer settled (the item and the ones answered with it) and the format's counters exactly as before. State formato-aprendido → formato-repetido."
+    },
+    {
+      "label": "Formato ambiguo",
+      "to": "self",
+      "note": "Two different answers for one format (Entró once, Salió another time) mark it ambiguous: its items always ask, with \"Respondiste distinto a alertas con este mismo texto, así que Luca siempre te preguntará.\" (state formato-ambiguo). Nothing already saved changes. Forgetting it in Lo que Luca aprendió starts over."
+    },
+    {
+      "label": "Lo que Luca aprendió",
+      "to": "06-perfil/lo-que-luca-aprendio",
+      "note": "Where learned and ambiguous formats are listed (group Formatos de alertas, state formatos) with Olvidar."
     }
   ],
   "render": {
@@ -266,6 +298,41 @@
       "state": "cargando",
       "after": 1500,
       "go": "state:default"
+    },
+    {
+      "state": "formato-repetido",
+      "match": "Entró",
+      "go": "state:formato-aprendido"
+    },
+    {
+      "state": "formato-repetido",
+      "selector": ".draft .icon-btn",
+      "go": "state:opciones"
+    },
+    {
+      "state": "formato-repetido",
+      "selector": ".question .chip",
+      "go": "state:vacio"
+    },
+    {
+      "state": "formato-aprendido",
+      "selector": ".toast .undo",
+      "go": "state:formato-repetido"
+    },
+    {
+      "state": "formato-aprendido",
+      "selector": ".question .chip",
+      "go": "state:vacio"
+    },
+    {
+      "state": "formato-ambiguo",
+      "selector": ".draft .icon-btn",
+      "go": "state:opciones"
+    },
+    {
+      "state": "formato-ambiguo",
+      "selector": ".question .chip",
+      "go": "state:vacio"
     }
   ]
 }

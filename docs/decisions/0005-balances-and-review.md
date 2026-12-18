@@ -74,6 +74,6 @@ The owner reported that balances looked frozen and detached from the movements. 
 - **Inicio counts every question (AU2-8).** *{n} movimientos por revisar* includes the cuotas question of [0012](0012-installment-purchases.md) §6, so it is never stranded in Por revisar.
 
 ## Addendum (2026-12-18): transfers between your own accounts and alerts Luca doesn't know yet ([0019](0019-unknown-alert-formats-and-own-transfers.md))
-- **Status:** Recorded 2026-12-18; owner review pending.
+- **Status:** Accepted 2026-12-18 (owner, chat, with 0019).
 - Por revisar gains two kinds of items: a transfer Luca linked from two alerts asks *¿Pasaste {monto} de {origen} a {destino}?* (*Sí, es entre mis cuentas* · *No, son movimientos distintos*; Deshacer after Sí), and a movement inferred from an alert no reader knows says *Luca entendió esto de una notificación que aún no conoce* (always a draft) or asks *¿Entró o salió plata?*. Rules in 0019.
 

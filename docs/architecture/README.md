@@ -121,7 +121,7 @@ budget(id, category_id, period: week|month, limit_cents, alert_pct?)   -- one pe
 goal(id, name, icon, target_cents, target_month, account_id?, start_cents?)   -- saved = account balance, else Σ goal_contribution
 goal_contribution(id, goal_id, amount_cents, occurred_at)                   -- "Lo anoto yo en Luca"
 setting(key, value)                    -- appearance (ui.scheme, ui.mode), AI choice, source.<mailbox>.* cursors: phone only. Synced (allowlist in
-                                       -- @luca/app sync/policy.ts): pair.route.*, category.rule.*, subscription.dismissed.*, loan.suggest.no.*, ui.hide_amounts,
+                                       -- @luca/app sync/policy.ts): pair.route.*, category.rule.*, alert.format.* (learned alert formats, 0019 addendum: masked wording + answer counts), subscription.dismissed.*, loan.suggest.no.*, ui.hide_amounts,
                                        -- source.<mailbox>.sender.*, notify.pref.*, tip.*, account.manual.<id>; notice.seen_at stays on the phone (0013)
 notice(id, kind: budget_alert|budget_over|card_due|card_cutoff|loan, at, data)   -- decision 0013: Notificaciones inbox, device-local
                                        -- (never synced; each phone derives its own), id = idempotency key (e.g. budget_over:<budget>:<period>)
