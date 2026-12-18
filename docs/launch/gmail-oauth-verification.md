@@ -40,12 +40,12 @@
 - [ ] A separate **production** Google Cloud project (with test/dev projects kept apart). Remove unused OAuth clients from the project, as Google suggests.
 - [ ] An **Android OAuth client** with the release package name + SHA-1. Include the Play App Signing key's SHA-1, not only the upload key.
 - [ ] Request **only** `gmail.readonly` plus basic sign-in scopes (`openid`, `email`, `profile`). Do not request `mail.google.com`, `gmail.modify` or `gmail.metadata`.
-- [ ] **Domain verification:** verify every authorized domain (e.g. `web-projects.app`) in **Google Search Console** using an account that is Owner/Editor on the Cloud project (restricted-scope-verification page, "Steps to prepare for verification").
-- [ ] **Public home page** on `web-projects.app`:
+- [x] **Domain verification:** verify every authorized domain (e.g. `web-projects.app`) in **Google Search Console** using an account that is Owner/Editor on the Cloud project (restricted-scope-verification page, "Steps to prepare for verification"). **Done 2026-12-18:** `web-projects.app` verified in Search Console (Domain property, DNS TXT on Cloudflare) by the owner's account, which owns the Cloud project.
+- [x] **Public home page** on `web-projects.app`: **Done 2026-12-17:** https://luca.web-projects.app (decision 0018).
   - It must describe the app's functionality and link to the privacy policy (and optional ToS).
   - It must not be login-gated.
   - A Play Store link is NOT a valid home page.
-- [ ] **Privacy policy** on the **same domain** as the home page, linked on the consent screen. It must disclose how Google user data is accessed, used, stored and shared, and comply with Limited Use (see §6).
+- [x] **Privacy policy** on the **same domain** as the home page, linked on the consent screen. It must disclose how Google user data is accessed, used, stored and shared, and comply with Limited Use (see §6). **Published 2026-12-17:** https://luca.web-projects.app/privacidad (version 1.1), linked on the consent screen.
 - [ ] An in-app prominent disclosure before the Google consent screen (see `google-play-permissions.md` §3.3).
 - [ ] Keep the owner/editor accounts and the support/developer contact emails current. Google sends verification and re-verification mail there.
 

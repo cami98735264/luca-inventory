@@ -1,6 +1,6 @@
 # Luca's public email on web-projects.app
 
-Status: **receiving is live (2026-12-17); sending (Mailgun) and the Google consent screen wait on owner steps.** Every public-facing Luca address is `<role>@luca.web-projects.app`, so the name Luca is in the address (owner, 2026-12-17) and it matches the site `luca.web-projects.app`. `web-projects.app` can host other projects without mixing their mail. The owner's personal Gmail no longer appears in any public document. It is only the private inbox the addresses forward to.
+Status: **receiving live (2026-12-17); sending live (2026-12-18: Mailgun domain `mg.web-projects.app` active, SPF/DKIM/DMARC added by the agent, test delivered); Google consent screen done (2026-12-18: support email soporte@, home page, privacy policy, authorized domain `web-projects.app` verified in Search Console, developer contact desarrollo@).** Still optional: replying as soporte@ from Gmail (step 3). Every public-facing Luca address is `<role>@luca.web-projects.app`, so the name Luca is in the address (owner, 2026-12-17) and it matches the site `luca.web-projects.app`. `web-projects.app` can host other projects without mixing their mail. The owner's personal Gmail no longer appears in any public document. It is only the private inbox the addresses forward to.
 
 ## Addresses
 
