@@ -22,7 +22,7 @@ There are no separate static mockups for the site: the built page is the mockup,
 
 **v2 (2026-12-18, from a client's feedback; [0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-18-shorter-page-and-a-demo-video), owner review pending).** The client liked the idea but felt saturated: the page kept explaining what he had already understood, some things repeated, the copy was general, and he asked twice for *un video de la aplicación* explaining step by step what you can do. v2 shows the real app in a 50-second captioned video right in the hero, names concrete actions instead of benefits, and says each idea once.
 
-Measured on the live v1 page (headless Chrome, viewport by viewport, 2026-12-18): 11 blocks, 1,152 words in `<main>`, 16,965 px = **20.1 screens at 390 px** and 12,414 px = 13.8 screens at 1440 px; the first app screen appears 1.3 screens down on a phone. v2 targets: ≤ 8 sections, ≤ 550 words in `<main>`, ≤ 10 screens at 390 px, the video's play button visible within the first scroll on a phone.
+Measured on the live v1 page (headless Chrome, viewport by viewport, 2026-12-18): 11 blocks, 1,152 words in `<main>`, 16,965 px = **20.1 screens at 390 px** and 12,414 px = 13.8 screens at 1440 px; the first app screen appears 1.3 screens down on a phone. v2 targets: ≤ 8 sections, ≤ 550 words in `<main>`, ≤ 10 screens at 390 px, the video's play button visible within the first scroll on a phone. Built (local, 2026-12-18): 6 sections, 515 words, 7.2 screens at 390 px (5.2 at 1440 px), the video 0.85 screens down on a phone.
 
 **What v1 said more than once (and where v2 says it once):**
 
@@ -30,7 +30,7 @@ Measured on the live v1 page (headless Chrome, viewport by viewport, 2026-12-18)
 | --- | --- | --- |
 | Luca reads the alerts your banks already send, scattered over SMS/correo/notification | hero line, §2 *Tu plata está regada* text + 9 alert cards, §3 intro, data-flow list (§7), founder note | hero line + video step 1 |
 | Which banks Luca reads | hero bank chips (9), §2 alert cards, §8 table, FAQ *¿Funciona con mi banco?* | §3 *Bancos* only (the hero names three as examples) |
-| No bank passwords | hero line, §7 *Luca nunca…*, founder note, FAQ *¿Me van a robar los datos?* | hero facts + §4 *Luca nunca…* |
+| No bank passwords | hero line, §7 *Luca nunca…*, founder note, FAQ *¿Me van a robar los datos?* | hero facts only |
 | Encrypted on the phone, backup the server can't read | §7 data flow, FAQ *¿Me van a robar los datos?* | §4 one line |
 | Changing phones / recovery code | §7 *¿Cambias de celular?*, FAQ | FAQ only |
 | Cash: tell Luca | §2 *Efectivo* card, §5 *¿Pagaste en efectivo? Cuéntaselo.*, FAQ *¿Y el efectivo?* | video step 3 (+ the optional `/pruebalo` page) |
@@ -39,8 +39,10 @@ Measured on the live v1 page (headless Chrome, viewport by viewport, 2026-12-18)
 | Cuotas / préstamos y fiado | §4 Tarjeta + Préstamos, §6 toggles, Pruébalo chip | §2 *Y también* list |
 | SMS + correo counted once | §3 steps 1 **and** 2 (same $180.000 told twice) | §2 *Y también* list |
 | Free | FAQ only (collapsed) | hero facts only |
-| Android first / iPhone later | §8 status, *Lo que viene*, FAQ | closing status line + FAQ *¿Hay app para iPhone?* |
+| Android first / iPhone later | §8 status, *Lo que viene*, FAQ | hero line (*tu celular Android*) + FAQ *¿Hay app para iPhone?* (what comes next) |
 | Waitlist form | three CTAs (hero, sample month, closing) | two (hero, closing) |
+
+**Order:** hero (with the video) · 2 *Lo que haces con Luca* · 3 *Bancos* · 4 *Privacidad* (Forest) · FAQ · 5 *Cierre* (Forest) · footer — FAQ sits between the two Forest sections so they never run together, and the page ends on the call to action.
 
 **Cut or merged:** §2 *Tu plata está regada* (alert collage, Excel/notes scraps) — cut, the video shows a real alert arriving; hero bank chips and *Míralo con tus colores* (5 schemes) — cut, light/dark stays in the bar; §3 *Luca lo junta* (drawn scene) and §4 *Míralo por dentro* (6 screens) — replaced by the video and its 5 steps; §5 *Pruébalo* — moved to its own page `/pruebalo` (same reader, linked once); §6 sample month — cut (hypothetical, repeated cuotas and fiado); §7 *Confianza* and §8 *Hoy, con honestidad* — merged into §4 *Privacidad* + the closing status line; the four-sentence founder note — its first sentence only, in the closing (owner decision L-V3); FAQ *¿Me van a robar los datos?*, *¿Funciona con mi banco?*, *¿Y el efectivo?*, *¿Cuánto cuesta?* — answered on the page already.
 
@@ -60,7 +62,7 @@ Measured on the live v1 page (headless Chrome, viewport by viewport, 2026-12-18)
 
 ### Video: *Así funciona Luca* (50 s)
 
-Real footage of the app (web export of luca-app with `?demo=video`, scripted in headless Chrome, never a mock-up; the only overlay is a tap marker like Android's *Mostrar toques*), captions burned in a Forest band above the app (with *PASO n DE 5*; a thin light rule separates it from the app) so it reads without sound and in any player, also fullscreen and without JS; the same captions as a WebVTT track (`kind="captions"`, `srclang="es"`, not `default` so they never show twice; with JS its cues also mark the active step in section 2). No sound track. `preload="none"`, poster image, native controls, `playsinline`; never autoplays (reduced motion needs nothing extra: poster + play button is the default). Files self-hosted: H.264 MP4 + VP9 WebM, each ≤ 3 MB.
+Real footage of the app (web export of luca-app with `?demo=video`, scripted in headless Chrome, never a mock-up; the only overlay is a tap marker like Android's *Mostrar toques*), captions burned in a Forest band above the app (with *PASO n DE 5*; a thin light rule separates it from the app) so it reads without sound and in any player, also fullscreen and without JS; the same captions as a WebVTT track (`kind="captions"`, `srclang="es"`, not `default` so they never show twice; with JS its cues also mark the active step in section 2). No sound track. `preload="none"`, poster image, native controls, `playsinline`; never autoplays (reduced motion needs nothing extra: poster + play button is the default). Files self-hosted: H.264 MP4 + VP9 WebM, each ≤ 3 MB (built: 1.08 MB and 0.98 MB, 600 × 1368, 30 fps). `/video/*` goes through the site Worker (`run_worker_first`) so it answers byte ranges with 206: Workers static assets answer `Range` with 200 + the whole file, and Safari (every iPhone browser) plays video only from 206 responses. Those requests count against the Workers free quota (100,000 a day; past it they get 429, the page itself keeps working). The play button sits in the middle of the poster; with JS it replaces the native controls until the first play.
 
 Demo data (`seedDemo` variant `video`, luca-app `packages/db/src/demo.ts`): Nequi, Davivienda *1234, RappiCard (debt $1.230.000) and Efectivo; Saldo total $2.122.300; no names, no owner identifiers. The two alerts that arrive are `VIDEO_DEMO_ALERTS`, real fixture wordings with the demo's amounts, fed through the real pipeline (`ingestAlerts` → inbox → `processInbox`) by the web-only hook `lucaDemo.alert(key)`; `packages/db/test/demo-video.test.ts` proves each wording matches a fixture template and what it produces.
 
@@ -98,22 +100,22 @@ Poster: the Inicio frame with the band *Así funciona Luca · 50 s*. Without JS:
 
 ### 4. Privacidad (Forest, id `privacidad`)
 
-- H2: **Tu plata no se mueve. Tus movimientos solo los ves tú.**
-- **Luca nunca…** *te pide las claves de tu banco* · *mueve tu plata: no tiene botón para transferir* · *te llama* · *te pide códigos por mensaje.*
+- H2: **Lo que Luca nunca hace** (v1's *Tu plata no se mueve. Tus movimientos solo los ves tú.* would repeat the hero facts)
+- **Luca nunca…** *mueve tu plata: no tiene botón para transferir* · *te llama* · *te pide códigos por mensaje.* (*te pide las claves de tu banco* is in the hero facts)
 - *Tus movimientos se guardan cifrados en tu celular. Tu respaldo sale cifrado: nuestro servidor no lo puede leer.*
 - *Nuestra [política de privacidad](/privacidad) sigue la Ley 1581 de 2012.*
 
-### 5. Cierre (Forest; the dot comes to rest; id `avisame-final`)
+### 5. Cierre (Forest, last section before the footer; the dot comes to rest; id `avisame-final`)
 
 - H2: **Avísame cuando salga** + the coral dot.
-- Status: *Luca está en prueba, primero en Android. Leer Gmail para cualquier persona necesita la verificación de Google, y leer SMS desde la Play Store, la aprobación de Google Play; por ahora funciona solo para quienes invitamos.*
+- Status: *Luca está en prueba. Leer Gmail para cualquier persona necesita la verificación de Google, y leer SMS desde la Play Store, la aprobación de Google Play; por ahora funciona solo para quienes invitamos.*
 - Waitlist form (CTA #2) + privacy line.
 - Founder line (first sentence of the approved note): *«Hice Luca porque quería saber en qué se me iba la plata sin anotar cada gasto.» — Cristián, quien hace Luca*
 
 ### Preguntas (FAQ, plain `<details>`)
 
 - **¿Qué pasa si cambio de celular o borro la app?** *Con tu cuenta y tu código de recuperación, vuelve todo. Sin cuenta, tus datos viven solo en ese celular y se pierden si borras la app.*
-- **¿Hay app para iPhone?** *Todavía no. Luca sale primero en Android; después vienen la Play Store, más bancos e iPhone. Sin fechas todavía.*
+- **¿Hay app para iPhone?** *Todavía no. Después vienen la Play Store, más bancos e iPhone. Sin fechas todavía.*
 - **¿Y si mi banco no está?** *Mándanos capturas de sus alertas y aprendemos a leerlo: [ayúdanos a leer tu banco](/aportar). Mientras tanto, esos movimientos se los cuentas a Luca.*
 - **¿Le falta algo a Luca?** *Cuéntanos: [envíanos una idea](/ideas). La leemos nosotros, las personas que hacemos Luca.*
 - *¿Preguntas? Escríbenos a soporte@luca.web-projects.app*
