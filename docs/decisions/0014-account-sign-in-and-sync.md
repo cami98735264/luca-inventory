@@ -30,7 +30,7 @@
 ## Owner answers (2026-12-16)
 - **Recovery code mandatory** while Block Store is missing: yes (§3; design `respaldar#listo`, `codigo-recuperacion#mostrar`/`#sin-guardar`, `cuenta#codigo-pendiente`; audit M6-1).
 - **`error-espacio`:** the explanation only.
-- **Policy version:** keep `2026-12-draft` until the privacy policy is published with a date.
+- **Policy version:** keep `2026-12-draft` until the privacy policy is published with a date. *Update (owner, 2026-12-18):* the policy is published; new acceptances store `1.2` (the version that asks before sending crash reports, decision 0007 addendum 2026-12-18), and the app's *Política de privacidad* links open https://luca.web-projects.app/privacidad. Accounts created earlier keep the version they accepted (`2026-12-draft`). Built in luca-app branch `setup-consent` (`PRIVACY_POLICY_VERSION`, `LEGAL_URL`).
 
 ## Addendum (2026-12-17, full audit): first backup retry and the Gmail mailbox (AU1-13, AU1-14)
 - **Status:** Recorded 2026-12-17; owner review pending.

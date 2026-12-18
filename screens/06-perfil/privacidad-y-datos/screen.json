@@ -36,7 +36,8 @@
     },
     {
       "label": "Política de privacidad",
-      "to": "system:web"
+      "to": "system:web",
+      "note": "Opens https://luca.web-projects.app/privacidad (the published policy; owner 2026-12-18)."
     },
     {
       "label": "Volver",
@@ -45,7 +46,7 @@
     {
       "label": "Reportes de fallos",
       "to": "self",
-      "note": "Switch, on by default (decision 0007): crash reports to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data). Turning it off stops the crash reporter at once (JS and native), not at the next start; native Android crash/ANR handlers are off because they would bypass the on-phone scrubber (audit AU5-7, decision 0007 addendum 2026-12-17)."
+      "note": "Switch, OFF until the person says yes (owner 2026-12-18, decision 0007 addendum; before: on by default): Inicio asks once (02-inicio reportes-de-fallos, *Sí, enviar reportes* / *Ahora no*), and this switch changes the answer any time (con-cuenta shows someone who said yes, sin-cuenta someone who didn't). Crash reports go to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data). Turning it off stops the crash reporter at once (JS and native), not at the next start; native Android crash/ANR handlers are off because they would bypass the on-phone scrubber (audit AU5-7, decision 0007 addendum 2026-12-17)."
     },
     {
       "label": "Olvidar (clave de tus extractos)",

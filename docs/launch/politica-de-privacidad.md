@@ -9,8 +9,8 @@ Points for the lawyer to review:
 4. International transfer/transmission basis. The US is on the SIC's adequacy list (Circular Externa 005/2017, num. 3.2). The draft also asks for express authorization (Ley 1581 art. 26(a)) and relies on processor contracts (Decreto 1377/2013 arts. 24-25; Decreto 1074/2015 art. 2.2.2.25.5.1 and following). Check (a) whether Circular 005/2017 is still the current list, (b) whether to adopt the RIPD model clauses under SIC Circular Externa 003 de 2025 (reported by Olarte Moure, https://olartemoure.com/transferencias-internacionales-datos/ — the circular itself was NOT verified from the SIC site), and (c) which compiled article of Decreto 1074 now carries art. 25 of Decreto 1377. The DIAN normograma marks art. 25 as "no compilado".
 5. Minimum age. The draft limits use to people 18+ (Ley 1581 art. 7; Decreto 1377 art. 12). Confirm this, or design a guardian-authorization flow instead.
 6. Retention periods. The values in §10 are proposals; the owner needs to confirm them.
-6b. Crash reports (decision 0007, 2026-12-15): scrubbed diagnostics, Sentry (US) as processor, on by default with an in-app switch. Check that on-by-default diagnostics without financial data fit the authorization the user gives at onboarding.
-6c. The responsable is a natural person (the owner, no company yet). Published 2026-12-17 (Colombia) with name and city only: NIT, street address and personal phone removed the same night after an outside review (NIT isn't required; Decreto 1377 art. 13 asks for an address and phone, which can be business ones: pending owner, see OWNER-TODO). Version ids: `2026-12-18` = text 1.0 as first published (one waitlist sign-up carries it), `1.1` = the corrected text (same night); the app still sends `2026-12-draft` until its next release (0014).
+6b. Crash reports (decision 0007, 2026-12-15): scrubbed diagnostics, Sentry (US) as processor. Since 2026-12-18 (0007 addendum, owner) they are OFF until the person says yes in a one-time question in the app (prior, express consent), with a switch to change it later.
+6c. The responsable is a natural person (the owner, no company yet). Published 2026-12-17 (Colombia) with name and city only: NIT, street address and personal phone removed the same night after an outside review (NIT isn't required; Decreto 1377 art. 13 asks for an address and phone, which can be business ones: pending owner, see OWNER-TODO). Version ids: `2026-12-18` = text 1.0 as first published (one waitlist sign-up carries it), `1.1` = the corrected text (same night); `1.2` = crash reports off until the person says yes (2026-12-18; not yet on the site: publish it there and set the site's CONSENT_VERSION to `1.2`); the app sends `1.2` from its next release (0014; older accounts keep `2026-12-draft`).
 7. Cookies/website analytics: the website (luca.web-projects.app) uses none (decision 0018); section 3.5 says so and covers the waitlist.
 8. Consumer-law issues (Ley 1480/2011) and terms of service are out of scope.
 
@@ -24,14 +24,14 @@ RNBD (SIC National Database Registry) — does it apply?
 
 # Política de Tratamiento de Datos Personales y Privacidad de Luca
 
-**Versión:** 1.1 · **Vigente desde:** 17 de diciembre de 2026 · **Última actualización:** 17 de diciembre de 2026
+**Versión:** 1.2 · **Vigente desde:** 18 de diciembre de 2026 · **Última actualización:** 18 de diciembre de 2026
 
 Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca, para qué, dónde quedan y qué derechos tienes. Cumple la Ley Estatutaria 1581 de 2012 y su reglamentación (Decreto 1377 de 2013, compilado en el Decreto Único 1074 de 2015).
 
 **Lo más importante, en corto:**
 
 - Tus movimientos de plata viven **en tu celular**, en una base de datos cifrada. Si usas Luca sin cuenta, **tus movimientos, saldos, alertas y correos no salen de tu celular**. Solo sale esto, y siempre lo puedes evitar:
-  - **Reportes de fallos** a Sentry cuando la app falla, limpios en tu celular antes de salir (sin montos, nombres, comercios ni el texto de tus alertas). Vienen encendidos y los apagas en *Perfil > Privacidad y datos* (sección 6).
+  - **Reportes de fallos** a Sentry cuando la app falla, limpios en tu celular antes de salir (sin montos, nombres, comercios ni el texto de tus alertas). Empiezan apagados: la app te pregunta una vez y solo se envían si dices que sí. Lo cambias cuando quieras en *Perfil > Privacidad y datos* (sección 6).
   - **Tu voz, al dictado de Google**, solo si le hablas a Luca y tu celular no tiene el español sin internet; antes te avisamos (sección 6).
   - **Lo que escribes, al proveedor de IA de tu propia llave**, solo si pones tu llave y aceptas, y solo lo que el lector de Luca no entendió (sección 6).
   - **La descarga de la IA para tu celular** desde Hugging Face, si la eliges: tu celular baja un archivo y no envía nada tuyo (sección 6).
@@ -72,7 +72,7 @@ Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan 
 - Todo queda en tu celular, en una base de datos SQLite cifrada (SQLCipher): tus movimientos, categorías, presupuestos, cuentas y la configuración.
 - **Luca no recibe ninguno de esos datos.** Para nosotros esa información es tuya y está en tu ámbito personal. No la tenemos, no la vemos y no la podemos entregar a nadie.
 - **Lo único que puede salir del celular sin cuenta** (todo opcional, sección 6):
-  - **Reportes de fallos** a Sentry, limpios antes de salir (sin montos, saldos, comercios, nombres, el texto de tus alertas ni tu correo). Vienen encendidos; los apagas en *Perfil > Privacidad y datos > Reportes de fallos* y desde ese momento no sale ninguno.
+  - **Reportes de fallos** a Sentry, limpios antes de salir (sin montos, saldos, comercios, nombres, el texto de tus alertas ni tu correo). Empiezan apagados: solo se envían si dices que sí cuando la app te pregunta (una vez) o si los enciendes en *Perfil > Privacidad y datos > Reportes de fallos*; si los apagas, desde ese momento no sale ninguno.
   - **Tu voz**, al dictado de Google, si le hablas a Luca y tu celular no tiene el español sin internet. Antes del primer uso te lo avisamos.
   - **Lo que escribes**, al proveedor de IA que elegiste con **tu propia llave**, solo lo que el lector de Luca no entendió y después de que lo aceptes. Más adelante, lo mismo con la IA "Gratis en la nube" si la eliges.
   - **La descarga de la IA para tu celular** desde Hugging Face, si la eliges: es bajar un archivo; no se envía nada tuyo (Hugging Face ve, como cualquier sitio, la dirección IP de la descarga).
@@ -118,7 +118,7 @@ Si dejas tu correo en https://luca.web-projects.app para que te avisemos cuando 
 
 | Dato | Para qué | Base | Cuánto tiempo | Dónde queda |
 |---|---|---|---|---|
-| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `1.1`) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
+| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `1.2`) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
 
 - Para frenar abusos, el sitio cuenta los envíos de cada conexión durante 10 minutos con un código derivado de la dirección IP (no la IP), guardado aparte de tu correo y sin nada que los una. Ese código se borra a los 10 minutos.
 - Para borrar tu correo, escribe a privacidad@luca.web-projects.app.
@@ -144,9 +144,10 @@ Antes de tratar tus datos te pedimos tu **autorización previa, expresa e inform
 
 - **Al crear tu cuenta:** marcas una casilla aceptando esta política. Guardamos la versión aceptada, la fecha y la hora como prueba.
 - **Al activar cada fuente** (correo, SMS, notificaciones, buzón de reenvío, IA en la nube): te mostramos una pantalla que explica qué datos se leen, para qué y dónde quedan. Tú tocas "Aceptar" o "Ahora no". Además, Android o tu proveedor de correo te piden su propio permiso.
-- **Tu silencio nunca cuenta como autorización.** Si sales de la pantalla sin aceptar, la fuente queda apagada.
+- **Para los reportes de fallos:** la app te pregunta una vez si quieres enviarlos (*Sí, enviar reportes* o *Ahora no*). Guardamos tu respuesta y su fecha en tu celular.
+- **Tu silencio nunca cuenta como autorización.** Si sales de la pantalla sin aceptar, la fuente queda apagada; si cierras la pregunta de los reportes de fallos sin responder, quedan apagados.
 
-Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Perfil > Cuentas y fuentes*, quita el permiso en Android o en tu cuenta de Google/Microsoft, o elimina tu cuenta.
+Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Perfil > Cuentas y fuentes* (o los reportes de fallos en *Perfil > Privacidad y datos*), quita el permiso en Android o en tu cuenta de Google/Microsoft, o elimina tu cuenta.
 
 ## 6. Inteligencia artificial: tú eliges
 
@@ -162,7 +163,7 @@ Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Perfil >
 
 ### Reportes de fallos
 
-Cuando la app falla, envía un **reporte técnico** a Sentry para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: del mensaje del error solo quedan palabras técnicas, y todo lo demás se reemplaza, así que nunca lleva montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Solo se envían reportes que pasaron por esa limpieza. Vienen **encendidos**; puedes apagarlos cuando quieras en *Perfil > Privacidad y datos > Reportes de fallos*, y desde ese momento no se envía ninguno. Los que ya se enviaron se quedan en Sentry hasta que su plazo de retención los borre.
+Cuando la app falla, envía un **reporte técnico** a Sentry para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: del mensaje del error solo quedan palabras técnicas, y todo lo demás se reemplaza, así que nunca lleva montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Solo se envían reportes que pasaron por esa limpieza. Empiezan **apagados**: la app te pregunta una vez (*Sí, enviar reportes* o *Ahora no*) y solo se envían si dijiste que sí. Puedes cambiar tu respuesta cuando quieras en *Perfil > Privacidad y datos > Reportes de fallos*; si los apagas, desde ese momento no se envía ninguno. Los que ya se enviaron se quedan en Sentry hasta que su plazo de retención los borre.
 
 ## 7. Datos de Google (Gmail) — uso limitado
 

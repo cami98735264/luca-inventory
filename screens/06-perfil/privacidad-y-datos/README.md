@@ -27,9 +27,9 @@
 | Consentimientos de IA | [Inteligencia artificial](../inteligencia-artificial/) | ↪ link | Opens Inteligencia artificial (state ajustes). Shows "Ninguno: lo que escribes no sale de tu celular" while only Luca's reader is used (decision 0011); with a provider accepted, "{proveedor}: aceptado" and the way to withdraw it. |
 | Descargar mis datos | [Descargar mis datos](exportar-datos/) | ⤵ child |  |
 | Borrar todos mis datos | [Borrar todos mis datos](borrar-datos/) | ⤵ child |  |
-| Política de privacidad | `system:web` | ⚙ system |  |
+| Política de privacidad | `system:web` | ⚙ system | Opens https://luca.web-projects.app/privacidad (the published policy; owner 2026-12-18). |
 | Volver | Back to the previous screen | ← back |  |
-| Reportes de fallos | Changes state on this same screen | ↻ state | Switch, on by default (decision 0007): crash reports to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data). Turning it off stops the crash reporter at once (JS and native), not at the next start; native Android crash/ANR handlers are off because they would bypass the on-phone scrubber (audit AU5-7, decision 0007 addendum 2026-12-17). |
+| Reportes de fallos | Changes state on this same screen | ↻ state | Switch, OFF until the person says yes (owner 2026-12-18, decision 0007 addendum; before: on by default): Inicio asks once (02-inicio reportes-de-fallos, *Sí, enviar reportes* / *Ahora no*), and this switch changes the answer any time (con-cuenta shows someone who said yes, sin-cuenta someone who didn't). Crash reports go to Sentry, scrubbed on the phone (no amounts, names, alert text or Gmail data). Turning it off stops the crash reporter at once (JS and native), not at the next start; native Android crash/ANR handlers are off because they would bypass the on-phone scrubber (audit AU5-7, decision 0007 addendum 2026-12-17). |
 | Olvidar (clave de tus extractos) | Changes state on this same screen | ↻ state | Decision 0008: deletes the document number saved in the secure store; the next locked statement asks again. Opens olvidar-clave first (principle P2). |
 
 ## Child screens
