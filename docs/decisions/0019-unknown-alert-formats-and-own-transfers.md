@@ -102,3 +102,23 @@ Built in luca-app 2026-12-18 (local commit after 90e0303; web export `?demo=form
 
 ### Implementation status
 Built in luca-app 2026-12-19 (local commit; parsers/app/db tests; not yet on a device).
+
+## Addendum (2026-12-19): duplicates from re-read and inferred alerts
+
+- **Status:** Recorded 2026-12-19; owner review pending (fix for the owner's bug report; the rules below are the agent's).
+- **Affects:** luca-app `@luca/app` pipeline (de-duplication, re-read alerts of §4), `@luca/parsers` `inferMovement` (the sender's name, `INFER_VERSION` 3), `@luca/db` repair on app open (`dismissInferredDuplicates`); *Movimientos que quitaste* (existing reason *Repetido: ya está guardado desde otra alerta*, no new screen).
+
+**What happened (owner, 0.7.3 installed over 0.7.2):** a person sent $100.000 to his Lulo account the day before. 0.7.2 had saved it from Lulo's email (income, from the person). Lulo's push for the same money was unreadable then and kept. 0.7.3 re-read it (§4; the inference now accepts *te envió 100.000* without `$`) and made a second +$100.000 draft titled *Lulo Bank*; he accepted it and the money counted twice. The real push text is still unknown.
+
+**Why de-duplication missed it** (reproduced over SQLite, luca-app `packages/db/test/reread-duplicates.test.ts`): the pipeline only treats a reading as the same money when it comes from **another channel** within **10 minutes** of the saved movement's bank time, at the **same institution with the same kind**. It misses when (a) the saved copy came from the same channel (two pushes for one transfer), (b) the push is stamped more than 10 minutes from the email's bank time (a late or re-posted push, a phone that delivered it later), or (c) the saved arrival was already linked into a transfer from another of the user's accounts (its institution is the sending bank). Same-channel duplicates of the identical text were already merged on arrival; a confirmed or draft twin, and an email read hours later, were already handled.
+
+1. **Exact live readings keep today's rule** (another channel, 10 minutes, same institution and kind): two real equal payments through the same channel must still both count.
+2. **A low-confidence reading** (inferred, or a learned wording) **is the same money as a saved movement** with the same amount at the same institution and kind (or a transfer/card payment INTO that institution, for money in) within **10 minutes**, from **any channel** — except a twin that was itself only inferred from the same channel (two vague alerts from one app could be two real payments: both stay drafts, both are asked).
+3. **A re-read alert** (one an older version couldn't read, §4) uses the same rule with a **24-hour** window around the alert's time, whatever reader reads it now: its money has usually been saved from another alert since, and the alert can be stamped far from the bank's time.
+4. **Different people are different money:** under rules 2–3, when both readings name a person and the names differ, they are never the same money (two people each sending $100.000 the same day both count). A twin that already absorbed a copy from the same channel absorbs no second one (two re-read pushes, one email: one push is the copy, the other is asked as usual).
+5. **What the duplicate becomes:** its alert is settled *ignored · duplicate* pointing at the saved movement, like every duplicate; nothing new appears in Por revisar.
+6. **Inferred money in carries the person.** When the text says *{NOMBRE} te envió …* or *… de {NOMBRE}* (a name in capitals or title case at the start, or after the amount), the inferred income's person and title are that name in Spanish title case (*LAURA TORRES* → *Laura Torres*), not the bank. Bank names and words like *tu cuenta* are never a person. Measured on every real fixture: still 0 movements from alerts that moved no money.
+7. **Phones already affected (repair on app open, idempotent):** a movement only inferred from an alert (any status, even confirmed by the user) whose money a movement read by an exact reader already holds (rules 2–4, 24-hour window, different alert) moves to *Movimientos que quitaste* with the reason *Repetido: ya está guardado desde otra alerta* (*Recuperar* brings it back); its alert points at the saved movement. A movement read by an exact reader is never removed, and an inferred movement that is half of a linked pair is left alone. Movements an exact reader saved from a re-read alert can't be told apart afterwards; they are not touched.
+
+### Implementation status
+Built in luca-app 2026-12-19 (local commit; parsers/app/db tests; not yet on a device).
