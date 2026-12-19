@@ -105,7 +105,7 @@ Built in luca-app 2026-12-19 (local commit; parsers/app/db tests; not yet on a d
 
 ## Addendum (2026-12-19): duplicates from re-read and inferred alerts
 
-- **Status:** Recorded 2026-12-19; owner review pending (fix for the owner's bug report; the rules below are the agent's).
+- **Status:** Accepted 2026-12-19 (owner: "Yes"; recorded the same day as the fix for the owner's bug report).
 - **Affects:** luca-app `@luca/app` pipeline (de-duplication, re-read alerts of §4), `@luca/parsers` `inferMovement` (the sender's name, `INFER_VERSION` 3), `@luca/db` repair on app open (`dismissInferredDuplicates`); *Movimientos que quitaste* (existing reason *Repetido: ya está guardado desde otra alerta*, no new screen).
 
 **What happened (owner, 0.7.3 installed over 0.7.2):** a person sent $100.000 to his Lulo account the day before. 0.7.2 had saved it from Lulo's email (income, from the person). Lulo's push for the same money was unreadable then and kept. 0.7.3 re-read it (§4; the inference now accepts *te envió 100.000* without `$`) and made a second +$100.000 draft titled *Lulo Bank*; he accepted it and the money counted twice. The real push text is still unknown.
