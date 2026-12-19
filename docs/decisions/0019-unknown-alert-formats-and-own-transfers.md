@@ -85,3 +85,20 @@ Built in luca-app 2026-12-18 (local commit after 90e0303; web export `?demo=form
 
 - **Status:** Accepted 2026-12-18 (owner, chat); details accepted 2026-12-18 (see [0021](0021-self-learning-v2.md)).
 - [Decision 0021](0021-self-learning-v2.md) (self-learning v2): learned formats and routes move to the learning engine (`learned_rule`, kinds `format` and `route`; the old settings are migrated on app open); a format's movements explain themselves in *Por qué Luca hizo esto* with *Dejar de hacerlo* and *Envíanos esta muestra*; recovering an alert a format ignored counts a reversal.
+
+## Addendum (2026-12-19): Nequi's money in from another person
+
+- **Status:** Recorded 2026-12-19; owner review pending (an exact reader from a real sample under §1; the small rules below are the agent's).
+- **Affects:** luca-app `@luca/parsers` (`nequi.notification` v3, fixture `03.json`; `inferMovement` bare amounts, `INFER_VERSION` 2), `@luca/app` re-read on app open (§4, unchanged code).
+
+**Real sample** (owner's phone screenshot, 2026-12-18; app *Nequi Colombia*, package `com.nequi.MobileApp`): title *\"Envío\"*, text *\"NOMBRE APELLIDO te envió 1, ¡lo mejor!\"* — $1 into his Nequi from another Nequi user. The name is the sender's, in capitals; the amount has **no `$`**. Version 2 of the Nequi reader didn't know it and the inference found no amount (it needs a currency sign or a thousands-grouped number after a known verb), so the alert was settled *no money moved* and nothing was saved.
+
+1. **Exact reading.** *\"{NOMBRE} te envió {monto}…\"* (anchored on a name at the start of the text followed by *te envió*) = **money in** to Nequi, saved on its own like the other exact money-in readers (Transfiya, Lulo/AV Villas Bre-B arrivals). The sender is the movement's person and title, written in Spanish title case (*\"LAURA TORRES\"* → *Laura Torres*; *de, del, la, las, los, y* stay lower case inside a name). Whatever follows the amount (*\"¡lo mejor!\"* may be the sender's note or a Nequi tagline) is not used.
+2. **Amounts without `$`.** Colombian writing: dots group thousands, a comma with two digits is centavos — *1* = $1, *25.000* = $25.000, *1.250.000* = $1.250.000, *25.000,50* = $25.000,50. The comma right after the amount (*\"1, ¡lo mejor!\"*) is punctuation.
+3. **Never this reading:** the user's own money out (*Enviaste…*, *Envío de plata exitoso*, *… a {nombre}*), requests and charges (*te pidió*, *te está cobrando*, *solicitud*), and anything pending (*acéptalos*, *pendiente*). Declined/failed wording is still caught before every reader.
+4. **Not a transfer between your accounts.** A Nequi-to-Nequi arrival from a named person states no rail, so it never pairs with a money out at another bank (same rule as Nequi's *Te enviaron* without Bre-B). Luca doesn't keep the user's own name, so it can't tell when the name is theirs; if the user did move it from another of their accounts, that bank's money out asks *¿A quién le enviaste esta plata?* and *A otra cuenta mía → Nequi* folds this arrival into the transfer (§3).
+5. **Alerts already lost.** The owner's alert was kept as unreadable; the new reader revision re-reads it once on app open (§4) and saves it as income.
+6. **Inference (§2) for other banks.** A bare amount right after *te envió* (no `$`) is now accepted by the inference too, only when it is written with thousands dots or centavos (*25.000*, *1,00*) and is the only number in the alert; a bare *1* is not, because *\"te envió 1 mensaje\"* would read as money. Measured on every real fixture: still 0 movements from alerts that moved no money.
+
+### Implementation status
+Built in luca-app 2026-12-19 (local commit; parsers/app/db tests; not yet on a device).
