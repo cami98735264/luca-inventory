@@ -115,7 +115,7 @@ The speed audit proposed running the start-up repairs (balance and data consiste
 
 ## Addendum (2026-12-20): a refresh that fails never keeps old data on screen
 
-- **Status:** Recorded 2026-12-20; owner review pending. It applies §1's accepted rule ("the load fails → the data region becomes the error state") to the quiet refresh of §6, which the app had left out.
+- **Status:** Accepted 2026-12-20 (owner: "Yes"). It applies §1's accepted rule ("the load fails → the data region becomes the error state") to the quiet refresh of §6, which the app had left out.
 
 Owner report 2026-12-20 (0.7.4): a cash expense typed by hand was saved (Efectivo went to −$55.000) but the Movimientos tab kept showing its old list; a freshly opened list (Detalle de Efectivo → Ver movimientos) showed it. The data layer lists every saved movement of every account, Efectivo and movements added by hand included, and the save marks the list as changed (luca-app `packages/db/test/manual-movimientos.test.ts`). Two screen-side gaps could leave the old list in place with no sign, and both are closed:
 
