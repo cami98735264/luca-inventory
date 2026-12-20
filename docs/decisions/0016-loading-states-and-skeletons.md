@@ -112,3 +112,14 @@ Built in luca-app b5d6d26 (2026-12-17, together with performance audit phase 2; 
 
 The speed audit proposed running the start-up repairs (balance and data consistency fixes) after Inicio's first paint. The owner declined (2026-12-17): a balance must never change on screen right after it appears (P3, honest numbers). Repairs stay before the first frame; start-up gets faster by making them cheaper, not by moving them.
 
+
+## Addendum (2026-12-20): a refresh that fails never keeps old data on screen
+
+- **Status:** Recorded 2026-12-20; owner review pending. It applies §1's accepted rule ("the load fails → the data region becomes the error state") to the quiet refresh of §6, which the app had left out.
+
+Owner report 2026-12-20 (0.7.4): a cash expense typed by hand was saved (Efectivo went to −$55.000) but the Movimientos tab kept showing its old list; a freshly opened list (Detalle de Efectivo → Ver movimientos) showed it. The data layer lists every saved movement of every account, Efectivo and movements added by hand included, and the save marks the list as changed (luca-app `packages/db/test/manual-movimientos.test.ts`). Two screen-side gaps could leave the old list in place with no sign, and both are closed:
+
+1. **A failed quiet refresh** (returning to a tab, after a save) used to keep the last-known data on screen as if it were current. Now it shows `error-carga` (*No pudimos cargar {qué}* + **Intentar otra vez**) like a failed first load; last-known data is only shown while a refresh is still running (§6). Every screen that loads through `useScreenData` follows it (luca-app `shownData` in `apps/mobile/src/lib/screen-load.ts`).
+2. **Movimientos on Android** no longer uses React Native's `removeClippedSubviews` on its virtualised list (documented upstream as "may have bugs (missing content)"); a row added while the tab was in the background could stay missing. Virtualisation (only a window of rows mounted) is unchanged.
+
+Not checked on a phone or the emulator yet (the PC was off): the owner should add a cash movement from Cuéntale and from + and see it at the top of Movimientos.
