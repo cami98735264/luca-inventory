@@ -188,9 +188,10 @@ Luca is a **smart, calm friend who's good with money**.
 | Appearance mode options | Claro · Oscuro · Automático |
 | Appearance preview | Vista previa: así se ve Luca · Así se ven los botones (a picture, never a control) |
 | Text size | Tamaño del texto · Igual que en tu celular · Luca usa el tamaño de letra que elegiste en los ajustes del celular. · Cambiar |
-| Sign out | ¿Cerrar sesión? · Primero respaldamos lo que falte. Luego borramos tus datos de este celular; tu copia queda en tu cuenta. Al volver a entrar, la abres con tu código de recuperación. También desconectamos tu correo; al volver te pediremos conectarlo otra vez. · Última copia: Hoy, 9:12 a. m. |
+| Sign out | ¿Cerrar sesión? · Primero respaldamos lo que falte. Luego borramos tus datos de este celular; tu copia queda en tu cuenta. Al volver a entrar, la abres con tu código de recuperación. También desconectamos tu correo y pausamos la lectura de tus SMS y notificaciones; al volver, Luca la retoma y te pide lo que haga falta. · Última copia: Hoy, 9:12 a. m. |
 | Backup this phone can't open | No pudimos abrir cambios de tu copia. Cierra sesión y vuelve a entrar con tu código de recuperación. |
 | Source status (every source) | Activo · Última lectura: hoy, 9:12 a. m. · Reconectar |
+| After a restore, Inicio (0006 addenda 2026-12-20/21; one card) | Vuelve a conectar tu correo para seguir leyendo tus alertas. · Vuelve a activar la lectura de tus alertas. · Reconecta lo que Luca leía. + Luca dejó de leer Gmail, las notificaciones de tus bancos y tus SMS en este celular. · Reconectar Gmail · Activar notificaciones · Activar SMS · Ahora no |
 | Mailbox disconnected | Luca ya no lee este correo. Google pide que vuelvas a dar permiso cada cierto tiempo. Los movimientos que ya guardamos se quedan. · Reconectar Gmail |
 | Phone sources (SMS / notificaciones) | Solo SMS de bancos y billeteras: los reconocemos por el nombre del banco en el mensaje. Ignoramos los SMS de personas, las promociones y los códigos de verificación, y nunca enviamos nada. · Solo las notificaciones de estas apps. Las de tus demás apps nunca se leen. · Dejar de leer SMS |
 | Read new alerts (was Sincronizar ahora) | Buscar movimientos nuevos |
