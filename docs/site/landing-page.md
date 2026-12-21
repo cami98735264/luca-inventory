@@ -94,7 +94,7 @@ Poster: the Inicio frame with the band *Así funciona Luca · 50 s*. Without JS:
 ### 3. Bancos (id `bancos`)
 
 - H2: **Bancos que Luca lee hoy**
-- Table (banco · por dónde), best-known first: Nequi (SMS, correo, notificación) · Davivienda (SMS, correo) · Nu (correo) · RappiCard (correo) · AV Villas (SMS) · Lulo Bank (SMS, correo, notificación) · Transfiya (SMS).
+- Table (banco · por dónde), best-known first: Nequi (SMS, correo, notificación) · Davivienda (SMS, correo) · Nu (correo) · RappiCard (correo, notificación) · AV Villas (SMS) · Lulo Bank (SMS, correo, notificación) · Transfiya (SMS).
 - *Transferencias Bre-B: desde Nequi, Davivienda y Lulo Bank.* · *Saldos desde tus extractos: Davivienda, Nequi, Nu, RappiCard, RappiCuenta, AV Villas y Global66.* · *Pronto: Bancolombia y DaviPlata.*
 - *¿Tu banco no está? [Ayúdanos a leerlo](/aportar).*
 
@@ -212,7 +212,7 @@ Mobile first (360–430 px) up to large desktop; Lighthouse ≥ 95 on mobile in 
 
 | Claim on the page | Verified in |
 | --- | --- |
-| Reads alerts: Nequi (SMS, correo, notificación), Lulo Bank (SMS, correo, notificación), Davivienda (SMS, correo), AV Villas (SMS), Nu (correo), RappiCard (correo), Transfiya (SMS) | luca-app `packages/parsers/fixtures/<bank>.<channel>/` (real anonymised samples, one parser per folder) |
+| Reads alerts: Nequi (SMS, correo, notificación), Lulo Bank (SMS, correo, notificación), Davivienda (SMS, correo), AV Villas (SMS), Nu (correo), RappiCard (correo, notificación), Transfiya (SMS) | luca-app `packages/parsers/fixtures/<bank>.<channel>/` (real anonymised samples, one parser per folder) |
 | Bre-B transfers from Lulo Bank, Davivienda and Nequi | luca-app `packages/parsers/src/banks/lulo.ts`, `davivienda.ts`, `others.ts`; fixtures `lulo.notification`, `davivienda.sms/02`, `nequi.email` |
 | Balances from statements: Davivienda, Nequi, Nu, RappiCard, RappiCuenta, AV Villas, Global66 | luca-app `packages/parsers/statement-fixtures/` |
 | The same purchase by SMS and email counts once | luca-app `packages/db/test/late-email-dedupe.test.ts` |
