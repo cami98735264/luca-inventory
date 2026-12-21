@@ -126,7 +126,7 @@ goal(id, name, icon, target_cents, target_month, account_id?, start_cents?)   --
 goal_contribution(id, goal_id, amount_cents, occurred_at)                   -- "Lo anoto yo en Luca"
 setting(key, value)                    -- appearance (ui.scheme, ui.mode), AI choice, source.<mailbox>.* cursors: phone only. Synced (allowlist in
                                        -- @luca/app sync/policy.ts): pair.route.*, category.rule.*, alert.format.*, subscription.dismissed.* (legacy learned rules, migrated into learned_rule by 0021), loan.suggest.no.*, ui.hide_amounts,
-                                       -- source.<mailbox>.sender.*, source.sms, source.notifications (0006 addendum 2026-12-21; source.<sms|notifications>.reactivate and source.notifications.unbound (0019 addendum 2026-12-21) stay on the phone), notify.pref.*, notify.style.*, notify.timing.*, notify.quiet, reminder.item.<id> (0013 addendum
+                                       -- source.<mailbox>.sender.*, source.sms, source.notifications (0006 addendum 2026-12-21; source.<sms|notifications>.reactivate and source.notifications.unbound and diag.sms.* (0019 addendum 2026-12-21) stay on the phone), notify.pref.*, notify.style.*, notify.timing.*, notify.quiet, reminder.item.<id> (0013 addendum
                                        -- 2026-12-18), tip.*, account.manual.<id>; notice.* (seen_at, movements_after, channel.<type>) stays on the phone
 notice(id, kind: budget_alert|budget_over|card_due|card_cutoff|loan|movement|movement_review|reminder|goal_reached|sync_reconnect, at, data)   -- decision 0013: Notificaciones inbox, device-local
                                        -- (never synced; each phone derives its own), id = idempotency key (e.g. budget_over:<budget>:<period>)

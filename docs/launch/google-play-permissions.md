@@ -37,7 +37,7 @@ How to declare: *Declare permissions for your app* — https://support.google.co
 
 ### Which permissions to request
 
-- Request only **RECEIVE_SMS** (real-time alerts) and **READ_SMS** (one-time back-fill of past bank SMS when the user turns the source on).
+- Request only **RECEIVE_SMS** (real-time alerts) and **READ_SMS** (back-fill of past bank SMS when the user turns the source on or scans, and, on each app open, recovery of bank SMS from the last 7 days that the phone received but did not deliver to Luca while it was closed — 0019 addendum 2026-12-21).
 - Do **not** request SEND_SMS, WRITE_SMS, RECEIVE_MMS or RECEIVE_WAP_PUSH. Bank alerts are plain SMS. Leave out anything Luca does not use.
 - Make sure no SDK merges extra SMS permissions into the final manifest (`tools:node="remove"`).
 
@@ -56,7 +56,7 @@ How to declare: *Declare permissions for your app* — https://support.google.co
 **Why do you need READ_SMS / RECEIVE_SMS?**
 
 > - RECEIVE_SMS: to detect a new bank transaction SMS the moment it arrives and add it to the user's budget in real time.
-> - READ_SMS: to import past bank transaction SMS once, when the user enables the "Bank SMS" source, so their budget starts with their recent history.
+> - READ_SMS: to import past bank transaction SMS when the user enables the "Bank SMS" source, so their budget starts with their recent history, and, when the app is opened, to pick up bank transaction SMS from the last 7 days that the phone received while the app was closed but did not deliver to it (some phones stop background apps).
 > - Messages are filtered on the device against a list of known bank/wallet sender IDs and short codes. All other SMS (personal, OTP, promotional) are ignored and never stored.
 > - Parsing happens entirely on the device. SMS content is never sent to Luca's servers or to any third party. The text of bank alerts is kept encrypted on the device for 30 days (to show the user where a movement came from), then deleted; it is excluded from backups. The extracted movement is stored in an encrypted local database (SQLCipher). If the user creates an account, movements are included only in an end-to-end encrypted backup that Luca cannot read.
 > - Luca never sends SMS, never reads or stores OTP codes, never moves money, and has no ads or analytics on financial data.
