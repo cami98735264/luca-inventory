@@ -274,6 +274,7 @@
   .badge-ok svg.lucide{width:16px;height:16px}
   .badge-err{display:inline-flex;align-items:center;gap:4px;color:var(--color-error);font:700 calc(.8125rem*var(--ts,1)) var(--ff)}
   .badge-err svg.lucide{width:16px;height:16px}
+.badge-warn{display:inline-flex;align-items:center;gap:4px;color:var(--color-warning);font:700 calc(.8125rem*var(--ts,1)) var(--ff)}
   .src{background:var(--color-surface);border-radius:var(--rounded-lg);padding:14px 16px;display:flex;gap:12px;align-items:center}
   .src+.src{margin-top:10px}
   .spinner{width:44px;height:44px;border-radius:50%;border:4px solid var(--color-surface-sunken);border-top-color:var(--color-primary-strong)}

@@ -85,3 +85,8 @@ Budgets have *Avisarme al 80 %*, cards have cut-off and due days, loans have *Re
 4. **Perfil → Notificaciones sub-line:** *Movimientos, recordatorios y más* (the old app line *Presupuestos, tarjetas, préstamos y consejos* predates the addendum above).
 
 **Implementation status (luca-app branch `notify-v3`, merged into main 2026-12-18):** built and unit-tested (db: weekly summary moments/weeks/figures/skip/budgets/inbox and schedule window, answered notices in the inbox and the unread count; app: lock-screen data per type and burst, weekly-summary copy incl. Ocultar montos and month-crossing weeks, schedule horizon); the Kotlin module compiled (`gradlew :luca-alerts:compileReleaseKotlin` against expo-notifications 58.1.11; the full APK build was stopped when the VPS disk fell under 6 GB, so no notify-v3 APK exists yet); web screens checked. Not checked on a device: the custom lock-screen text on a real locked phone (and that `LucaNotificationsService` is the receiver Android picks), the weekly summary arriving at 7:00 p. m.
+
+## Addendum (2026-12-21, quality audit round 1): slow mail never holds up alerts
+Status: Recorded 2026-12-21; owner review pending. Finding REL-14 in the [quality audit](../audits/2026-12-21-quality-audit.md).
+
+- The background check saves the waiting SMS and notifications and posts their notices **before** it reads mail. Mail runs outside the lock that keeps the passes in order, with at most 20 seconds per request and 45 seconds in total; what it stored is then processed in a second pass. A mail request that never answers no longer blocks later alerts or notices.
