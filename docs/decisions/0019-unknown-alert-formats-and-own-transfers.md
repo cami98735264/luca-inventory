@@ -239,3 +239,8 @@ Status: Recorded 2026-12-22; owner review pending. Findings R3-04 and R3-06 in t
 2. **A receipt with a confirmation or approval number is a payment (R3-06)**, on every channel: a text that says the money already moved, with its amount, and asks for nothing. If the number could be taken for a code, Luca stores the text with the number hidden (*aprobación ••••*). An email from a bank no reader knows still waits in Por revisar.
 
 **Not changed:** an SMS or notification no exact reader understands is still dropped when it warns about the *clave* (*nunca te pediremos tu clave*), even if it tells a payment.
+
+## Addendum (2026-12-22, emulator walk): the same SMS twice says Repetido
+Status: Recorded 2026-12-22; owner review pending. Finding EMU-02 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines point 5 of the first 2026-12-20 addendum.
+
+An SMS or notification delivered twice was saved once, as it should, but its second copy stayed as *Por leer* in *Lo último que Luca vio* for good, as if Luca still had to read it. The second copy now reads *Repetido: ya estaba guardado*. Only its sender and time are noted, on this phone.

@@ -17,16 +17,20 @@ Every text style scales: no fixed pixel font sizes. Use `sp` on Android, Dynamic
 **Containers**
 - **No fixed heights around text.** Rows, buttons, chips, inputs and cards use `min-height` and grow. The 64 px `list-row`, 54 px buttons and 48 px search field are minimums.
 - **Buttons wrap to two lines** instead of truncating. Their height grows, but never the width beyond the screen margin.
+- **Words are never split**: two or three segments of a control take the width their word needs and go to a second line together when they don't fit (*Presupuestos* / *Metas*); a label and its value stack; a round button's caption is as wide as its word.
+- **Lines leave room for the letters.** Android 14+ enlarges small text more than big text, line height included, so a fixed line height ends up smaller than its letters and cuts *g*, *j* and *p*. From 130 % the font's own line height is used.
 - **Nothing is truncated with "…" if it carries meaning** (amounts, merchant names on detail screens, error messages). Ellipsis is only allowed for very long merchant names in dense lists, and the full name must be on the detail screen.
 
 **Numbers**
-- **Amounts never wrap** and the sign stays attached (`−$1.954.700` on one line). All `amount-*` styles are `nowrap`.
+- **Amounts never wrap** and the sign stays attached (`−$1.954.700` on one line), also inside a sentence. All `amount-*` styles are `nowrap`.
 - **`amount-display` (the balance) scales to at most 140 %**, then shrinks to fit (minimum 70 % of its scaled size) instead of wrapping. It's the only style with a cap; body text is never capped.
 
 **Reflow from 130 %**
 - **A row with an amount field** (Tus saldos): the field goes on its own full-width line under the name, so the figure is never cut (mockup: saldos `texto-grande`).
 - **A row with a status badge** (Cuentas y fuentes): the badge goes under the text instead of squeezing it.
 - **More than three segments** (Agregar's Gasto, Ingreso, Transferencia, Préstamo) wrap two by two.
+- **A budget card** puts "$25.000 de $28.000" under the category's name.
+- **A section title with a link** (*Movimientos recientes · Ver todo*): the link goes under the title when both don't fit.
 - Side-by-side blocks stack: the balance card's "Entró / Salió" columns, `stat-tile` pairs, and the two-column fields on movement details.
 - Transaction rows put the amount on its own line under the merchant, right-aligned. The category icon stays at the top.
 

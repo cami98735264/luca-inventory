@@ -137,7 +137,7 @@
     {
       "label": "Listo",
       "to": "self",
-      "note": "Closes Lo que has guardado (as do Android back and tapping outside). Shows metas."
+      "note": "Closes Lo que has guardado (as do Android back and tapping outside). Shows metas. With an amount typed and not noted it asks first: \"¿Descartar este monto?\" · Descartar / Seguir editando (quality audit EMU-06)."
     },
     {
       "label": "Deshacer",

@@ -39,5 +39,5 @@
 | Crear categoría | Changes state on this same screen | ↻ state | Adds it under Tuyas. Shows gastos. |
 | Agregar (sugerida) | Changes state on this same screen | ↻ state | Suggested extras from decision 0002 (Mascotas, Cuidado personal, Familia, Regalos, Hijos): one tap adds it under Tuyas with its icon, with a Deshacer toast. |
 | Borrar categoría | Changes state on this same screen | ↻ state | Only for a custom category with no movements (a Devolución linked to it counts); its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya): the sheet says what else goes with it — its budget ("También se borra su presupuesto de $500.000 al mes") and the rules Luca learned into it — then removes them together. Toast "Borraste {nombre} · Deshacer" (8 s) restores all of it. Shows gastos. |
-| Cancelar | Changes state on this same screen | ↻ state | Closes the sheet without changes; Android back does the same. Shows gastos. |
+| Cancelar | Changes state on this same screen | ↻ state | Closes the sheet without changes; Android back does the same. Shows gastos. With something changed it asks first (also Android back or a tap outside): "¿Descartar los cambios?", in nueva "¿Descartar esta categoría?" · Descartar / Seguir editando (quality audit EMU-06). |
 | Volver | Back to the previous screen | ← back |  |

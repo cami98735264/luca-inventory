@@ -94,7 +94,7 @@
     {
       "label": "Cancelar",
       "to": "self",
-      "note": "Closes the sheet without changes; Android back does the same. Shows gastos."
+      "note": "Closes the sheet without changes; Android back does the same. Shows gastos. With something changed it asks first (also Android back or a tap outside): \"¿Descartar los cambios?\", in nueva \"¿Descartar esta categoría?\" · Descartar / Seguir editando (quality audit EMU-06)."
     },
     {
       "label": "Volver",

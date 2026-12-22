@@ -26,7 +26,7 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Ícono | Changes state on this same screen | ↻ state | Radio group; the chosen icon gets the primary-soft fill and a 2 px primary-strong ring (not colour alone: aria-checked). |
-| ¿Dónde la guardas? | Changes state on this same screen | ↻ state | Shows donde-la-guardas. |
+| ¿Dónde la guardas? | Changes state on this same screen | ↻ state | Shows donde-la-guardas. An account below $0 keeps its minus ("Tienes −$8.335"), never read as savings (quality audit EMU-01). |
 | Lo anoto yo en Luca | Changes state on this same screen | ↻ state | Shows lo-anoto-yo. |
 | Crear meta | [Presupuestos y metas](../) | ↪ link | Saves and opens Metas with the toast "Creaste tu meta {nombre}". Disabled until every field is filled, with the reason of the first missing one ("Escribe para qué ahorras", "Escribe cuánto necesitas", "Elige para cuándo", "Elige dónde la guardas"). |
 | Guardar cambios | [Presupuestos y metas](../) | ↪ link | From editar: saves and goes back with the toast "Guardaste los cambios". |

@@ -77,7 +77,7 @@
     {
       "label": "Fecha",
       "to": "self",
-      "note": "Shows elegir-fecha: the DatePicker sheet (chips Hoy / Ayer, month calendar, nothing after today; earlier months with the arrows). Tapping a day picks it and closes the sheet; the field then reads Hoy, Ayer or \"8 dic\"."
+      "note": "Shows elegir-fecha: the DatePicker sheet (chips Hoy / Ayer, month calendar, nothing after today; earlier months with the arrows). Tapping a day picks it and closes the sheet; the field then reads Hoy, Ayer or \"8 dic\". Opening any field that isn't typed (Categoría, Cuenta, Fecha…) hides the keyboard, so its options are never under it (quality audit EMU-03)."
     },
     {
       "label": "Cuotas",

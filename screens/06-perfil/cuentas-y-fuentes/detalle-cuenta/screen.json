@@ -85,7 +85,7 @@
     {
       "label": "Cambiar nombre",
       "to": "self",
-      "note": "Opens cambiar-nombre. Name only; institution and digits stay."
+      "note": "Opens cambiar-nombre. Name only; institution and digits stay. Closing cambiar-nombre or editar-cuenta with something changed asks first: \"¿Descartar los cambios?\" · Descartar / Seguir editando (quality audit EMU-06)."
     },
     {
       "label": "Unir con otra cuenta",
