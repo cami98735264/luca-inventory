@@ -106,7 +106,7 @@ Status: Accepted 2026-12-21 (owner reported 2026-12-21, approved). Built in luca
 **Other phone-only settings checked (2026-12-21).** Notificaciones switches, styles and timings (`notify.*`) already sync, so the 15-minute background check (unregistered by the wipe) is registered again by the first notification pass after the restore (it is wanted while any notice type or source is on). Not changed, by design or visible to the user: Apariencia (`ui.scheme`, `ui.mode`) returns to Bosque · Automático; the AI engine choice, key and downloaded model (`ai.*`, per phone by 0011) are gone, so Cuéntale uses Luca's reader until an engine is chosen again in Perfil; the crash-report answer and the Google-dictation notice are asked again once; `scan.reading_since` falls back to the oldest alert; the statement password is asked again. Noted for later: the movement-notice cursor starts empty after the wipe, so restored alerts received in the last 24 h could be notified again on this phone.
 
 ## Addendum (2026-12-21, quality audit): the SMS and notification switches belong to each phone
-Status: Recorded 2026-12-21; owner review pending. Replaces only the last part of rule 1 of the previous addendum (*"Dejar de leer on one phone is the account's choice too"*): with two phones in use, turning reading off on one stopped it on the other without saying so, and its alerts were lost.
+Status: Accepted by the owner on 2026-12-22 ("Yes to all", chat); recorded 2026-12-21. Replaces only the last part of rule 1 of the previous addendum (*"Dejar de leer on one phone is the account's choice too"*): with two phones in use, turning reading off on one stopped it on the other without saying so, and its alerts were lost.
 
 1. **Each phone has its own switch.** *Dejar de leer* stops only the phone where it was tapped.
 2. **The backup remembers, only for a restore,** whether some phone of the account was reading each source. A phone that signs in without a switch of its own takes it, so reading still comes back after *Cerrar sesión* exactly as in rules 2 to 6 above. The note says "off" only when the last phone that was reading turned it off.
@@ -126,3 +126,8 @@ Status: Recorded 2026-12-22; owner review pending. Finding R2-11 in the [quality
 2. **The button brings the dates.** From *demasiados* and *dias-sin-leer*, *Buscar movimientos nuevos* opens the range with the missing dates already chosen.
 3. **Without the *demasiados* mark nothing changes:** the background check can read those days itself, so the last-read mark stays where it was.
 4. **A slow connection goes forward (R2-18).** An email already stored is not downloaded again, so each background check continues where the last one ran out of time.
+
+## Addendum (2026-12-22, quality audit round 3): a scan that reaches its limit says what it didn't read
+Status: Recorded 2026-12-22; owner review pending. Finding R3-08 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the previous addendum.
+
+A scan that reaches its limit of emails counts from the oldest one it really read, not from the first day that was asked. After *demasiados correos*, the days it didn't reach stay named in Detalle de fuente until a scan covers them. Without that mark, the last-read mark stays where it was and the background check reads them.

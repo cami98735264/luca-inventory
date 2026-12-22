@@ -137,7 +137,7 @@ The listener checks the app that posted the notification first. Only a fixed lis
 1. *Configuración de la tienda*: category, email and website from play-listing.md.
 2. *Ficha de Play Store principal*: texts, icon, feature graphic, 6 screenshots.
 3. *Prueba cerrada*: country Colombia, list of tester emails, upload the bundle, release notes, send for review.
-4. *Firma de apps de Play*: copy the fingerprints of **all three** keys and register them in the Google Cloud project "Luca" as Android clients for `co.luca.app`. New apps get three, and [Google says to register each one](https://support.google.com/googleplay/android-developer/answer/9842756). Google sign-in and Gmail fail on Play installs until this is done.
+4. *Firma de apps de Play*: copy the fingerprints of **all three** keys and register them in the Google Cloud project "Luca" as Android clients for `co.luca.app`. New apps get three, and [Google says to register each one](https://support.google.com/googleplay/android-developer/answer/9842756). **Done 2026-12-22 (owner):** Android clients *Luca Play 1*, *Luca Play 2* and *Luca Play 3* in that project (client ids starting with `61284234851`). Google sign-in on a Play install not tested yet.
 5. After **12 testers** have stayed in for **14 days in a row**, apply for production ([source](https://support.google.com/googleplay/android-developer/answer/14151465)). Invite 15 to 20, because someone who leaves and returns starts again at day one.
 
 ## Owner decisions
@@ -152,6 +152,6 @@ Mismatches with privacy policy 1.3 are marked **policy**; version 1.4 (published
 6. **policy: amounts on the lock screen.** Already pending for 1.4 (review note 6e). *Recommendation:* include it in the same version. **Done: published in 1.4.**
 7. **policy: messages guessed from unknown formats, and crash warnings.** The policy covers crashes, but the app also sends warnings when alert reading fails (codes and counts, same consent). *Recommendation:* add one sentence in 1.4. **Done: published in 1.4**, both points.
 8. **policy: developer name.** It names you and Luca, not *Cristack - Web Projects*. Naming the app is enough for Google. *Recommendation:* add the name anyway, so people can match the store with the policy. **Done: published in 1.4.**
-9. **Lectura constante.** *Recommendation:* leave it out of this first build (0023 §3).
+9. **Lectura constante.** *Recommendation:* leave it out of this first build (0023 §3). **Accepted by the owner 2026-12-22.**
 10. **Otra información financiera.** *Recommendation:* declare it. It looks heavier on the store page, but leaving it out would be hard to defend, since samples are bank alerts.
 11. **Bank icons in two screenshots.** Screenshot 2 shows small Nequi and Davivienda icons and screenshot 5 the Nequi icon, as the app does. Google warns against third-party logos without permission in store graphics ([source](https://support.google.com/googleplay/android-developer/answer/9866151)). *Recommendation:* leave out 2 and 5 for the first submission; the other four are enough. Add them later if you accept the risk.

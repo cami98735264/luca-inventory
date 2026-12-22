@@ -1,6 +1,6 @@
 # 0023: The first Google Play build
 
-- **Status:** *No SMS in the first Play build* is **Accepted (owner)**. Everything else here is **recorded 2026-12-22, owner review pending**. Built in luca-app branch `play-first-release`; no bundle has been built or uploaded yet.
+- **Status:** *No SMS in the first Play build* and *Lectura constante left out of it* (§3; owner, 2026-12-22, "Yes to all") are **Accepted (owner)**. Everything else here is **recorded 2026-12-22, owner review pending**. Built in luca-app branch `play-first-release`; no bundle has been built or uploaded yet.
 - **Affects:** screens [`conectar-fuentes`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/) and [`cuentas-y-fuentes`](../../screens/06-perfil/cuentas-y-fuentes/) (state `sin-sms`), [`docs/launch/`](../launch/) (play-listing, play-console-answers, google-play-permissions). luca-app: `apps/mobile/{app.config.js,plugins/play-rules.js,plugins/with-play-release.js,scripts/build-apk.sh,scripts/check-play-manifest.mjs,src/lib/build-variant.ts}`
 - **Principles checked:** P4/P7 (calm, honest: Luca never offers a source it can't read), P9 (local-first, unchanged), P12 (honest data: movements that came from SMS keep saying so).
 
@@ -23,7 +23,7 @@ Google Play allows `READ_SMS`/`RECEIVE_SMS` for a budgeting app only as a review
 | The note about Android's *ajustes restringidos* | Android shows that block to apps installed from a file |
 | AI on the phone | No 32-bit libraries, and still a trial |
 
-### 3. Lectura constante: not in the first Play build (recommendation, owner to confirm)
+### 3. Lectura constante: not in the first Play build (accepted by the owner on 2026-12-22)
 - A `specialUse` service needs its own declaration, with a video, and Google reviews it case by case. It would add a second possible reason for refusal to a build made to have few.
 - It is off by default, so no one loses something they had on by default. Notifications are still read by Android's listener, with the background check and the repair from 0019.
 - The cost: on phones that close apps aggressively (Xiaomi, Oppo, some Samsung) a notification can be missed. The closed test will show how often. If testers report it, add the service in a later version with its declaration.

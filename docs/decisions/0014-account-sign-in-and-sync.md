@@ -45,7 +45,7 @@
 - Code: `@luca/app` `AccountService.deleteAfterSignIn`, `DifferentAccount`, `ACCOUNT_SECRET_KEYS` (test `packages/db/test/account.test.ts`); app `borrar-datos.tsx`, `privacidad.tsx`, `lib/wipe.ts`.
 
 ## Addendum (2026-12-21, quality audit): two phones on one account
-- **Status:** Recorded 2026-12-21; owner review pending. Built in luca-app (branch `audit-r1-sync`), not on a device yet. Protocol detail: luca-app `docs/architecture/sync-protocol.md` §5.
+- **Status:** Recorded 2026-12-21; owner review pending, except *Reading switches belong to each phone*, accepted by the owner on 2026-12-22 ("Yes to all", chat). Built in luca-app (branch `audit-r1-sync`), not on a device yet. Protocol detail: luca-app `docs/architecture/sync-protocol.md` §5.
 - **The later edit wins, by when it was made.** A change is stamped with the time of the edit, not of the upload, so a phone that was offline doesn't overwrite newer edits when it reconnects. An edit dated in the future (the phone's date was wrong) counts as made now, so correcting the date is enough for the backup to continue.
 - **Luca's own repairs never beat a person.** Corrections Luca makes when it opens are queued as old as the version they corrected: an edit made on any phone since then wins.
 - **After each sync Luca settles what the two phones did separately**, with the same result on both:
@@ -71,3 +71,14 @@
 - **The checks after a sync survive an interruption**, and one that fails never stops the backup: it is tried again on the next sync.
 - **What was deleted stays deleted** when the server's copy is emptied and the phones upload their data again. An edit made on another phone after the delete still wins.
 - **Both phones need this version.** One still on 0.7.9 sends what it reads late as a new edit.
+
+## Addendum (2026-12-22, quality audit round 3): coming back to an account, and who decides on two phones
+- **Status:** Recorded 2026-12-22; owner review pending. Built in luca-app, not on a device yet. Findings R3-01 to R3-03, R3-05 and R3-09 to R3-13 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the two 2026-12-22 addenda above.
+- **What was done without an account counts with its real date (R3-01).** When the backup is turned on, corrections, notes and removals made on this phone are compared with the backup's by date, and the later one stays. What a new install brings by itself still takes the backup's version. What nobody touched never wins over a person's edit (R3-02).
+- **Seguir sin cuenta remembers what was in the backup**, on this phone only, so coming back to the same account sends what changed and what was deleted meanwhile. Another account gets a full copy and none of those deletions. *Eliminar mi cuenta*, *Borrar todos mis datos* and *Cerrar sesión* keep nothing.
+- **Whether two equal payments are one is decided by the phone that read them (R3-03)**, not by who wrote last. A phone that had both in front of it and kept them as two notes it, and the note travels encrypted in the backup (two one-way ids, nothing else). *Recuperar* on a *Repetido* does the same (R3-11).
+- **Accounts Luca joins by itself don't count as an edit** of their movements (R3-05).
+- **A transfer and a note are both kept (R3-12)** when one phone pairs and the other, without knowing, edits one of the halves. If the edited half was the one folded away, the two halves stay separate, with the note. A *No* to the pair still wins.
+- **Between two readings nobody touched, the one that says more stays (R3-13)**, also when both were already sent or the server's copy was emptied.
+- **Transfers already split between two phones** are looked for once, in the last 30 days, like the repeated payments (R3-09). They ask in Por revisar.
+- **Limits:** something deleted without an account on 0.7.9, before updating, comes back with the backup, because 0.7.9 forgot it had been there. And a phone still on 0.7.9 can still undo a pairing by editing one of its halves. Both phones need this version.

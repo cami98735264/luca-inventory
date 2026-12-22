@@ -209,7 +209,7 @@ Status: Accepted 2026-12-21 (owner reports and approvals in chat, five messages)
 luca-app: `@luca/app` `windows.ts` (`timeSourceOf`, `sameMoneyWindowMs`, `pairWindowMs`, the table), pipeline `findTwin` + `holdsMoneyOf` + `seenThrough` + `savedTimeSources` (event times, legs, guards; `duplicatesOf` returns channel + reader), pairing on event time with a per-half `windowMs` (`@luca/parsers` `pair.ts`), `nequi.email` v3 (`bogotaDateTime` reads *el … a las …*); migration 0021 `alert_inbox.time_source`; `@luca/db` `dismissTransferLegDuplicates` (DbProvider + background maintenance; bench budget); `sources/listener-health.ts` `backgroundListenerCheck`, `noteRepairStep`, `backgroundRepairs`, `lastRepair`, queued reports; `sources/sms-catchup.ts` `smsGapCovered` + `inbox.smsHistory`; `sources/keep-alive.ts`; native `LucaKeepAliveService` + `LucaBootReceiver` (manifest: `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `RECEIVE_BOOT_COMPLETED`, `PROPERTY_SPECIAL_USE_FGS_SUBTYPE`), module `setKeepAlive` / `ensureKeepAlive` / `keepAliveState`; app `adapters/android-alerts.ts` (`checkListenerInBackground`, `applyKeepAlive`, `stopKeepAlive`), `background/tasks.ts`, Detalle de fuente switch + suggestion + rows. Tests: db `transfer-leg-duplicates`, `event-time-windows`, `sms-catchup`; app `listener-health`, `keep-alive`; mobile `keep-alive`. Phone checks in luca-app OWNER-TODO.
 
 ## Addendum (2026-12-21, quality audit round 1): no payment lost or merged by mistake
-Status: Recorded 2026-12-21; owner review pending. Findings in the [quality audit](../audits/2026-12-21-quality-audit.md).
+Status: Recorded 2026-12-21; owner review pending, except point 9, accepted by the owner on 2026-12-22 ("Yes to all", chat). Findings in the [quality audit](../audits/2026-12-21-quality-audit.md).
 
 1. **A removed movement never hides a new payment (REL-03).** Matching looks at live movements first. A copy that Luca itself moved to *Movimientos que quitaste* (*Repetido*, half of a transfer, rejected transaction) never matches anything: its money already lives in the movement that was kept. A movement **you** removed still absorbs its own second alert, so it doesn't come back, but only when the shop or person doesn't differ and both times are at most 2 minutes apart (up to 30 minutes for an email that states no time, if it names the same shop or person).
 2. **The shop counts (REL-20).** Among possible matches, the one with the same shop wins, then the closest in time. When both alerts name clearly different shops they are the same money only within 2 minutes (banks write one shop in several ways), and never in the 24-hour window of a re-read alert. "Clearly different" means no word in common once cities, company endings and payment gateways are left out; a name that is only a gateway says nothing. The ±10 and ±30 minute windows don't change.
@@ -221,7 +221,7 @@ Status: Recorded 2026-12-21; owner review pending. Findings in the [quality audi
 8. **Lost permission (UX-01, UX-02).** Inicio's card also asks when a permission was removed later, and Cuentas y fuentes shows *Sin permiso* / *Sin llegar* instead of *Activo*.
 9. **Lectura constante says when it didn't start (UX-13, added 2026-12-22).** The first 2026-12-21 addendum let Luca fall back silently when Android refuses the service. The switch stays on and the fallback is the same, but a line under it now says *Android no la dejó iniciar. Luca sigue revisando en segundo plano.*
 
-**Not changed:** a notification that arrives late because the phone had no data (REL-07) can still count twice; it needs a phone check and an owner decision (options in the audit).
+**Not changed:** a notification that arrives late because the phone had no data (REL-07) can still count twice; the owner chose on 2026-12-22 that Luca asks in Por revisar, after a phone check in airplane mode (option 3 in the audit). Not built yet.
 
 ## Addendum (2026-12-22, quality audit round 2): promotions that say "te envió", and shops of the same trade
 Status: Recorded 2026-12-22; owner review pending. Findings R2-09, R2-12 and R2-19 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines points 2, 3 and 4 of the addendum *quality audit round 1*.
@@ -231,3 +231,11 @@ Status: Recorded 2026-12-22; owner review pending. Findings R2-09, R2-12 and R2-
 3. **Two notifications in the same millisecond (R2-19)** are two payments when their Android keys differ, like those within 2 minutes.
 
 **Not changed:** one purchase whose shop has two unrelated names (R2-13); options and recommendation in the audit.
+
+## Addendum (2026-12-22, quality audit round 3): a shop and a person are two payments, and receipts keep their place
+Status: Recorded 2026-12-22; owner review pending. Findings R3-04 and R3-06 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines point 2 of the addendum *quality audit round 1*.
+
+1. **A purchase in a shop and a transfer to a person are never one payment (R3-04)**, on one phone or between two, unless they are within the 2 minutes of point 2. The same goes for a purchase paid by card and a transfer between the user's own accounts, also when that transfer names nobody. When a bank writes the person's name where the shop goes, both names are compared as people. A text that names no shop (*App Transaccional*, *PSE*, the bank itself) says nothing, so the time windows decide as before.
+2. **A receipt with a confirmation or approval number is a payment (R3-06)**, on every channel: a text that says the money already moved, with its amount, and asks for nothing. If the number could be taken for a code, Luca stores the text with the number hidden (*aprobación ••••*). An email from a bank no reader knows still waits in Por revisar.
+
+**Not changed:** an SMS or notification no exact reader understands is still dropped when it warns about the *clave* (*nunca te pediremos tu clave*), even if it tells a payment.
