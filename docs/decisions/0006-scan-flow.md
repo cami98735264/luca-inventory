@@ -118,3 +118,11 @@ Status: Recorded 2026-12-21; owner review pending. Findings in the [quality audi
 1. **A scan never jumps over unread mail (REL-19).** The mailbox's last-read mark moves only when the scan's range starts at or before it. If the range starts later, the mark stays, the background check reads the days in between, and the *demasiados correos* notice stays until they are read.
 2. **Signing out says what would be lost (REL-18).** The text of an alert never leaves the phone, so alerts still waiting for an answer in Por revisar are lost with *Cerrar sesión*. The sheet says how many and offers *Responder ahora* first (`06-perfil/cuenta#cerrar-con-pendientes`).
 3. **An alert left unanswered on another phone can be asked again here.** The marker of an alert *Por revisar en tu otro celular* blocked reading it forever. If this phone reads the real alert again (mail, SMS, scan) and it has no movement yet, it takes the marker's place and is asked here. Answering on either phone settles it on both. Refines [0014](0014-account-sign-in-and-sync.md)'s "read once" rule for this case only.
+
+## Addendum (2026-12-22, quality audit round 2): a short scan starts the automatic reading again
+Status: Recorded 2026-12-22; owner review pending. Finding R2-11 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines point 1 of the previous addendum.
+
+1. **After *demasiados correos*, any scan up to today starts the automatic reading again**, also one that begins after the last read (*Este mes*). The days in between are remembered as not read, so nothing is skipped in silence: Detalle de fuente names them (`detalle-fuente#dias-sin-leer`: *Quedaron correos sin leer del {día} al {día}*) until a scan covers them. A scan that covers part of them shortens them.
+2. **The button brings the dates.** From *demasiados* and *dias-sin-leer*, *Buscar movimientos nuevos* opens the range with the missing dates already chosen.
+3. **Without the *demasiados* mark nothing changes:** the background check can read those days itself, so the last-read mark stays where it was.
+4. **A slow connection goes forward (R2-18).** An email already stored is not downloaded again, so each background check continues where the last one ran out of time.

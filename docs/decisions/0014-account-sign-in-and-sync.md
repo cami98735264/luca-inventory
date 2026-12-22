@@ -57,3 +57,7 @@
 - **The server's copy disappearing is noticed.** If the copy is emptied while a phone still has its session, the phone uploads its data again; if the backup key's server copy is gone too, *Tu cuenta* asks to save a new code (`cuenta#codigo-pendiente`).
 - **Phones on different versions:** what a phone doesn't understand yet is kept and sent back untouched, and read again after updating.
 - **No answer is an answer:** a request to the server ends after 20 s (60 s for a page of the backup, 120 s for a file) as *sin conexión*, and the next sync starts clean.
+
+## Addendum (2026-12-22, quality audit round 2): one question answered on two phones
+- **Status:** Recorded 2026-12-22; owner review pending. Finding R2-02 in the [quality audit](../audits/2026-12-21-quality-audit.md).
+- **An answered alert is one payment, whoever answers.** The movement saved by *¿Desde qué cuenta pagaste?* or *¿Entró o salió plata?* gets its id from the alert, like every movement an alert creates. Answering the same question on two phones, or again after it came back, leaves one payment, and the latest answer is the one that counts. Money already placed elsewhere (a loan, a transfer between own accounts) is not changed by answering *Entró* or *Salió* again. Two alerts are still two payments.

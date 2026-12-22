@@ -3,7 +3,7 @@
 
 [Pantallas](../) › **Bienvenida**
 
-> First screen after install. Says what Luca does and why it is safe, in three points. State error-datos replaces a blank screen when the encrypted database can't be opened or migrated at start (audit A-48); while the database opens, the splash (Luca mark on Luca Green) stays on screen.
+> First screen after install. Says what Luca does and why it is safe, in three points. State error-datos replaces a blank screen when the encrypted database can't be opened or migrated at start (audit A-48); while the database opens, the splash (Luca mark on Luca Green) stays on screen. State sin-llave (quality audit R2-15, 0004 addendum 2026-12-22): the data file is there but no stored key opens it (Android lost the key). Luca never makes a new key over an existing file; it offers the backup, starting over (sin-llave-confirmar) or trying again. The old file is set aside, not deleted, and Borrar todos mis datos deletes it.
 
 - **Screen id:** `01-bienvenida`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | `default` | Primera apertura | <img src="states/default.png" width="160" alt="Bienvenida: Primera apertura"> |
 | `error-datos` | No pudimos abrir tus datos | <img src="states/error-datos.png" width="160" alt="Bienvenida: No pudimos abrir tus datos"> |
+| `sin-llave` | Se perdió la llave de los datos | <img src="states/sin-llave.png" width="160" alt="Bienvenida: Se perdió la llave de los datos"> |
+| `sin-llave-confirmar` | Confirmar empezar de cero | <img src="states/sin-llave-confirmar.png" width="160" alt="Bienvenida: Confirmar empezar de cero"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Bienvenida, modo oscuro">
 
@@ -24,8 +26,11 @@
 | --- | --- | --- | --- |
 | Empezar | [Elegir cuenta](elegir-cuenta/) | ⤵ child |  |
 | Ya tengo cuenta | [Elegir cuenta](elegir-cuenta/) | ⤵ child | Opens Elegir cuenta in its entrar state (sign-in only, restores the backup). |
-| Intentar de nuevo | Changes state on this same screen | ↻ state | State error-datos (any app start, not only the first one): opens and migrates the encrypted database again. Success → wherever the app was going (Bienvenida or Inicio). |
+| Intentar de nuevo | Changes state on this same screen | ↻ state | States error-datos and sin-llave (any app start, not only the first one): opens and migrates the encrypted database again. Success → wherever the app was going (Bienvenida or Inicio). |
 | Ver detalles del error | Changes state on this same screen | ↻ state | State error-datos: shows or hides the technical message (selectable, so the user can send it to support); drawn open with "Ocultar detalles". Crash reports can't be sent here: their on/off setting lives in the database that failed to open. |
+| Restaurar mi copia | [Elegir cuenta](elegir-cuenta/) | ⤵ child | State sin-llave: tries the key once more; still lost → sets the old file aside, opens an empty Luca and goes to Elegir cuenta in its entrar state (sign-in only, then the recovery code). |
+| Empezar de cero | Changes state on this same screen | ↻ state | State sin-llave: opens the confirmation (state sin-llave-confirmar). Confirmed: tries the key once more, sets the old file aside, opens an empty Luca on Bienvenida. |
+| Volver | Changes state on this same screen | ↻ state | State sin-llave-confirmar: closes the sheet → sin-llave. |
 
 ## Child screens
 

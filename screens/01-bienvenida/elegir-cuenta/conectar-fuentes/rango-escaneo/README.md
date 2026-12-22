@@ -3,7 +3,7 @@
 
 [Pantallas](../../../../) › [Bienvenida](../../../) › [Elegir cuenta](../../) › [Conectar fuentes](../) › **¿Qué fechas leemos?**
 
-> Scan range before the first scan (decision 0006): default from the 1st of the current month to today; quick options Este mes, Desde el mes pasado, Últimos 3 meses, Personalizado (calendar sheet, Desde/Hasta, max 12 months back, no future dates) and Desde hoy, sin traer nada de antes (decision 0010 item 10: no scan; Luca only reads alerts that arrive from now on). Each option shows an honest time estimate. Time estimates read "aprox. n min" (about 1 minute per month of bank mail, Gmail's per-minute limit included); the real progress is in Primer escaneo.
+> Scan range before the first scan (decision 0006): default from the 1st of the current month to today; quick options Este mes, Desde el mes pasado, Últimos 3 meses, Personalizado (calendar sheet, Desde/Hasta, max 12 months back, no future dates) and Desde hoy, sin traer nada de antes (decision 0010 item 10: no scan; Luca only reads alerts that arrive from now on). Each option shows an honest time estimate. Time estimates read "aprox. n min" (about 1 minute per month of bank mail, Gmail's per-minute limit included); the real progress is in Primer escaneo. Opened from Detalle de fuente when mail was left unread (demasiados, dias-sin-leer), Personalizado comes chosen with the missing dates (0006 addendum 2026-12-22).
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
