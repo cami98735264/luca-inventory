@@ -244,3 +244,14 @@ Status: Recorded 2026-12-22; owner review pending. Findings R3-04 and R3-06 in t
 Status: Recorded 2026-12-22; owner review pending. Finding EMU-02 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines point 5 of the first 2026-12-20 addendum.
 
 An SMS or notification delivered twice was saved once, as it should, but its second copy stayed as *Por leer* in *Lo último que Luca vio* for good, as if Luca still had to read it. The second copy now reads *Repetido: ya estaba guardado*. Only its sender and time are noted, on this phone.
+
+## Addendum (2026-12-22, quality audit round 4): the time the bank states, Eliminar, and receipts
+Status: Recorded 2026-12-22; owner review pending. Findings R4-01, R4-03 to R4-05, R4-10 and R4-13 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the addenda of rounds 1 and 3.
+
+1. **Davivienda's SMS and email are read at the time they state (R4-01)**, so one payment counts once however late its email arrives. The time windows don't change. The SMS gives an hour and no date: it is the last time it was that hour, at most half a day back. A time that can't be right (over 5 minutes after the alert, or over 3 days before) is ignored. Lulo's PSE emails (*26 nov. 2026*) are read too. The hour in RappiCard's receipt is not used: it isn't Colombia's.
+2. **Eliminar movimiento keeps its promise (R4-03).** A movement read from an alert goes to *Movimientos que quitaste*, under *Los que eliminaste*, instead of disappearing, so the bank's second alert for it doesn't bring it back. *Recuperar* saves it again. One added by hand is deleted for good.
+3. **A start-up repair never removes the copy with the user's note (R4-13).** The other copy goes; with a note on both, both stay.
+4. **The bank's phone line is not a code (R4-04)**, and a receipt keeps its place in more wordings (R4-05): *fue aprobada*, *se realizó*, *fue exitoso*, *abono por*, with an authorisation, agreement, payment or CUS number. That number is still stored hidden.
+5. **Two receipts that differ only in the hidden number are two payments (R4-10).** Luca keeps on the phone a mark of one byte, too short to get the number back.
+
+**Not changed:** payments with promotion words from a format no exact reader knows are still dropped (R4-15); options in the audit.

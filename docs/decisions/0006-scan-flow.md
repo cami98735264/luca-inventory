@@ -131,3 +131,8 @@ Status: Recorded 2026-12-22; owner review pending. Finding R2-11 in the [quality
 Status: Recorded 2026-12-22; owner review pending. Finding R3-08 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the previous addendum.
 
 A scan that reaches its limit of emails counts from the oldest one it really read, not from the first day that was asked. After *demasiados correos*, the days it didn't reach stay named in Detalle de fuente until a scan covers them. Without that mark, the last-read mark stays where it was and the background check reads them.
+
+## Addendum (2026-12-22, quality audit round 4): every scan that reaches its limit names the rest
+Status: Recorded 2026-12-22; owner review pending. Finding R4-11 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the previous addendum.
+
+The days a scan was asked for and didn't reach are named in Detalle de fuente (`detalle-fuente#dias-sin-leer`) until a scan covers them, also on the first scan of all and without *demasiados correos*. Only days the background check still reads by itself are left out. If the user had already read those days in an earlier scan, they are named again: Luca can't tell. Days more than 12 months old are not named, because the range can't be chosen.
