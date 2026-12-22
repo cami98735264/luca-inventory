@@ -1,6 +1,6 @@
 {
   "title": "Movimientos",
-  "summary": "Movements tab: full history of every account (Efectivo and movements added by hand included) grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a \"Por revisar\" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself. Search (audit AU3-20) ignores accents and capitals (\"olimpica\" finds Olímpica, \"exito\" finds ÉXITO), also matches the category name, the person and the note, and an amount typed as digits (\"25000\", \"$25.000\") finds that amount. Opened for one account (Ver movimientos, Ver las compras) with nothing to list, sin-resultados reads \"{Cuenta} aún no tiene movimientos\" and Ver todos opens the whole list (the account and Estadísticas filters are cleared too, AU3-19). Loading (decision 0016, state cargando): the screen frame paints at once; the title, Filtros, +, search and type chips stay real and usable; the review line, day headers and rows are skeleton rows that fill the screen, then the real list (virtualised) replaces them. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. After 10 s cargando-lento adds \"Esto está tardando más de lo normal…\"; a load that fails (or passes 30 s) shows error-carga with Intentar otra vez, also when a quiet refresh fails (never the old list as if it were current; decision 0016 addendum 2026-12-20, owner review pending).",
+  "summary": "Movements tab: full history of every account (Efectivo and movements added by hand included) grouped by day with day totals, search, type chips and filters. Drafts waiting in Por revisar are listed with a \"Por revisar\" tag and count in no total; a line above the list says how many (decision 0005, audit D-B-12). Filters from the Filtros sheet show as chips under the search (con-filtros), each clears itself. Search (audit AU3-20) ignores accents and capitals (\"olimpica\" finds Olímpica, \"exito\" finds ÉXITO), also matches the category name, the person and the note, and an amount typed as digits (\"25000\", \"$25.000\") finds that amount. Opened for one account (Ver movimientos, Ver las compras) with nothing to list, sin-resultados reads \"{Cuenta} aún no tiene movimientos\" and Ver todos opens the whole list (the account and Estadísticas filters are cleared too, AU3-19). Loading (decision 0016, state cargando): the screen frame paints at once; the title, Filtros, +, search and type chips stay real and usable; the review line, day headers and rows are skeleton rows that fill the screen, then the real list (virtualised) replaces them. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. After 10 s cargando-lento adds \"Esto está tardando más de lo normal…\"; a load that fails (or passes 30 s) shows error-carga with Intentar otra vez, also when a quiet refresh fails (never the old list as if it were current; decision 0016 addendum 2026-12-20, owner review pending). The `recorrido-*` states are one connected story for the public site's interactive demo (docs/site/landing-page.md §1; decision 0018 addendum 2026-12-22): only banks Luca reads, and every amount follows from the step before. `data-cifra` marks the figures the demo recalculates when the visitor types another expense.",
   "states": [
     {
       "id": "default",
@@ -33,6 +33,18 @@
     {
       "id": "error-carga",
       "label": "No se pudo cargar"
+    },
+    {
+      "id": "recorrido-correo",
+      "label": "Recorrido: llega el correo de la misma compra"
+    },
+    {
+      "id": "recorrido-lista",
+      "label": "Recorrido: la compra sigue una sola vez"
+    },
+    {
+      "id": "recorrido-efectivo",
+      "label": "Recorrido: con el gasto en efectivo"
     }
   ],
   "ctas": [
@@ -98,6 +110,21 @@
     "schemes": false
   },
   "prototype": [
+    {
+      "state": "recorrido-correo",
+      "selector": ".notif",
+      "go": "state:recorrido-lista"
+    },
+    {
+      "state": "recorrido-efectivo",
+      "match": "Inicio",
+      "go": "02-inicio#recorrido-por-revisar"
+    },
+    {
+      "state": "recorrido-lista",
+      "selector": ".voice-btn",
+      "go": "04-cuentale#escribiendo-vacio"
+    },
     {
       "state": "default",
       "match": "Pago de tu RappiCard",
