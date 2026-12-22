@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Muestras recibidas](../) › **Muestra (detalle)**
 
-> Decision 0020 §6. Images fetched with the session (GET /v1/admin/contributions/:id/images/:imageId, no-store); a quarantined image stays blurred behind 'Puede tener contenido inadecuado · Toca para ver' until tapped (state cuarentena); the filter's reason is spelled out. Pasted text in monospace with Copiar texto; data (movement, country, note, contact or 'Asociada a una cuenta', filter result, terms version). Owner actions: Aprobar, Marcar como usada (a parser was written from it), Rechazar — each saves at once and shows an 8 s toast with Deshacer (back to the previous status); Nota de revisión saves on blur; Eliminar opens a confirm sheet (images deleted for good, text/note/contact cleared, can't be undone). Developers see the same screen without the Revisión block.
+> Decision 0020 §6. Images fetched with the session (GET /v1/admin/contributions/:id/images/:imageId, no-store); a quarantined image stays blurred behind 'Puede tener contenido inadecuado · Toca para ver' until tapped (state cuarentena); the filter's reason is spelled out. Pasted text in monospace with Copiar texto; data (movement, country, note, contact or 'Asociada a una cuenta', filter result, terms version). Owner actions: Aprobar, Marcar como usada (a parser was written from it), Rechazar — each saves at once and shows an 8 s toast with Deshacer (back to the previous status); Nota de revisión saves on blur; Eliminar opens a confirm sheet (images deleted for good, text/note/contact cleared, can't be undone). Developers see the same screen without the Revisión block. A saved change shows at once from the server's answer; if refreshing the rest fails, the screen keeps the data, says "No pudimos actualizar estos datos. Puede que lo que ves no esté al día." under the status and offers Intentar otra vez (as in Idea, state error-recarga). Quality audit UX-06 (P5, P7).
 
 - **Screen id:** `06-perfil/muestras-recibidas/detalle`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -31,3 +31,4 @@
 | Copiar texto | Changes state on this same screen | ↻ state |  |
 | Toca para ver | Changes state on this same screen | ↻ state | Unblurs the quarantined image for this visit. |
 | Volver | Back to the previous screen | ← back |  |
+| Intentar otra vez | Changes state on this same screen | ↻ state | Loads the details again; the notice goes away when it works. |

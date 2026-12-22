@@ -1,10 +1,14 @@
 {
   "title": "Usuarios (Administración)",
-  "summary": "Decision 0020 §7. Owner only (GET /v1/admin/users checks the role; developers and users never see the row). Search by email (contains, case-insensitive), role chips (Todos · Personas · Desarrollo · Responsable) and status (Activas · Suspendidas), 25 per page with Cargar más. Each row: email (or 'Sin correo todavía' for accounts created before 0020, until their next sign-in), role, created, last sign-in, devices, samples sent, Suspendida tag. The footer line says the panel shows account data only: movements are end-to-end encrypted on each phone. No passwords anywhere (Google/Microsoft sign-in only).",
+  "summary": "Decision 0020 §7. Owner only (GET /v1/admin/users checks the role; developers and users never see the row). Search by email (contains, case-insensitive), role chips (Todos · Personas · Desarrollo · Responsable) and status (Activas · Suspendidas), 25 per page with Cargar más. Each row: email (or 'Sin correo todavía' for accounts created before 0020, until their next sign-in), role, created, last sign-in, devices, samples sent, Suspendida tag. The footer line says the panel shows account data only: movements are end-to-end encrypted on each phone. No passwords anywhere (Google/Microsoft sign-in only). After Eliminar in the detail, the list says \"Eliminaste la cuenta\" in a toast (state eliminada, 5 s, no Deshacer: it can't be undone); the message belongs to this list and never shows on another screen (quality audit UX-07). An answer for a filter that is no longer selected is ignored (UX-05), and coming back from a detail keeps the rows and the scroll position (UX-14).",
   "states": [
     {
       "id": "default",
       "label": "Usuarios"
+    },
+    {
+      "id": "eliminada",
+      "label": "Después de eliminar"
     },
     {
       "id": "buscar",

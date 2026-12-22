@@ -49,10 +49,10 @@
 
 ## Addendum 2026-12-22: page to delete the account
 
-- **Status:** Recorded 2026-12-22; owner review pending. Not published.
+- **Status:** Accepted 2026-12-22 (owner, chat: "Yes to all"); published 2026-12-22.
 - **Why:** Google Play asks for a web page where people can request deletion of their account and data without the app ([source](https://support.google.com/googleplay/android-developer/answer/13327111)).
 - **Decision:** a text page `/eliminar-cuenta` ([landing-page.md §11](../site/landing-page.md#11-eliminar-tu-cuenta)), written in [`docs/launch/eliminar-cuenta.md`](../launch/eliminar-cuenta.md), linked from every footer and from policy 1.4. The request is an email to privacidad@ from the account's address, confirmed by reply, done within 15 working days. No form: it would be one more place that stores data, and a web form can't prove who owns the account.
-- It is published in the same deploy as policy 1.4 (`CONSENT_VERSION` `1.4`); `check-publish` refuses the policy without the page.
+- It was published in the same deploy as policy 1.4 (`CONSENT_VERSION` `1.4`); `check-publish` refuses the policy without the page.
 
 ## Implementation status
 

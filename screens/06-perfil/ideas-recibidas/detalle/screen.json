@@ -1,6 +1,6 @@
 {
   "title": "Idea (detalle)",
-  "summary": "Decision 0020 §9. Title, status pill, category · time · source; the text as sent; screenshots via GET /v1/admin/suggestions/:id/images/:imageId (quarantined ones blurred until tapped, as in Muestra); data (contact or 'Asociada a una cuenta', duplicates count, filter, terms). Revisión (developer and owner): Estado sheet (Nueva · En revisión · Planeada · Hecha · Descartada) saves at once with a toast and Deshacer; Nota interna saves on blur (never shown to the sender); 'Marcar como parecida a otra' opens a search over recent ideas and folds this one into it (PATCH duplicateOf; only into an original, not into a copy; Deshacer). Eliminar only for the owner (state desarrollo has no Eliminar; the API answers 403): confirm sheet, text/screenshots/contact deleted for good. Every change goes to the Registro de cambios.",
+  "summary": "Decision 0020 §9. Title, status pill, category · time · source; the text as sent; screenshots via GET /v1/admin/suggestions/:id/images/:imageId (quarantined ones blurred until tapped, as in Muestra); data (contact or 'Asociada a una cuenta', duplicates count, filter, terms). Revisión (developer and owner): Estado sheet (Nueva · En revisión · Planeada · Hecha · Descartada) saves at once with a toast and Deshacer; Nota interna saves on blur (never shown to the sender); 'Marcar como parecida a otra' opens a search over recent ideas and folds this one into it (PATCH duplicateOf; only into an original, not into a copy; Deshacer). Eliminar only for the owner (state desarrollo has no Eliminar; the API answers 403): confirm sheet, text/screenshots/contact deleted for good. Every change goes to the Registro de cambios. A saved change shows at once from the server's answer; if refreshing the rest fails, the screen keeps the data, says \"No pudimos actualizar estos datos. Puede que lo que ves no esté al día.\" under the status and offers Intentar otra vez (state error-recarga). Quality audit UX-06 (P5, P7).",
   "states": [
     {
       "id": "default",
@@ -13,6 +13,10 @@
     {
       "id": "planeada",
       "label": "Planeada + Deshacer"
+    },
+    {
+      "id": "error-recarga",
+      "label": "No se pudo actualizar"
     },
     {
       "id": "parecida",
@@ -46,6 +50,11 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Intentar otra vez",
+      "to": "self",
+      "note": "Loads the details again; the notice goes away when it works."
     }
   ],
   "render": {

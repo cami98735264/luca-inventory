@@ -16,12 +16,11 @@ Points for the lawyer to review:
 6f. Also for the NEXT version (1.4; owner answer to decision 0022 question 5, chat 2026-12-18: yes, bundled with the next policy change, not a blocker): §3.1 adds the sentence on the two checks a phone without an account makes — *"Preguntas sin datos tuyos al servidor de Luca: si hay una versión nueva de la app y si los formularios de aportes están abiertos. No enviamos nada tuyo; como en toda conexión, Cloudflare ve la dirección IP mientras responde."* ([decision 0022](../decisions/0022-app-version-and-release-channel.md#8-privacy) §8; `GET /v1/version` + `GET /v1/config`).
 6h. Also for the NEXT version (1.4; flagged 2026-12-21, not a blocker; don't edit the published 1.3 text): §6 *Reportes de fallos* can add that, when they are on, Luca also sends a short technical warning when reading bank alerts fails (e.g. "Android no está entregando avisos"), at most once a day per kind, with only yes/no flags and counts — never the alert text, the bank, amounts or names (decision 0007 addendum 2026-12-21). Same data class and consent as today's reports. Also (same note): *Lo último que Luca vio* now covers bank SMS too (short code and time, no text, on the phone only).
 6g. Also for the NEXT version (1.4; flagged 2026-12-20, not a blocker; don't edit the published 1.3 text): (a) *Lo último que Luca vio* keeps on the phone, for bank-app notifications only, the app, the time and what Luca did (no text, never sent; erased with *Borrar todos mis datos*) — 1.3 already says notification data stays on the phone, so one clarifying sentence in the notifications row is enough; (b) the sign-in email in the account directory is now also refreshed quietly once a day from the phone's Google account (0020 addendum 2026-12-20) — same data and purpose as 1.3's *tu correo de inicio de sesión*, no new field; mention that it can be refreshed without signing in again.
-6i. **Version 1.4: DRAFT 2026-12-22, owner review pending, not published** (branch `policy-1.4`). It carries notes 6e, 6f, 6g and 6h, the policy mismatches of play-console-answers.md and quality-audit findings SEC-06 and SEC-14, and links the new page [`/eliminar-cuenta`](eliminar-cuenta.md). Every statement was checked against luca-app `617d4aa` and the site. `[FECHA DE VIGENCIA]` (Colombia's date) is the only placeholder; the site's `check-publish` refuses to publish while it is there. The site's CONSENT_VERSION becomes `1.4` in the same deploy; the app's `PRIVACY_POLICY_VERSION` must move to `1.4` together with its `design/` pin (`packages/app/test/policy-version.test.ts` compares the two). **Order: publish this policy first, then deploy the API** (D1 0004 and 0005 + Worker): the 2-day codes for every attempt start with that deploy.
-   Text that depends on code still open (change one or the other before publishing):
-   - SEC-05: Android's own backup includes the app's shared preferences (scheduled reminders, the reading diary). The text says so. If the app turns it off, remove the three mentions (summary, §3.1, §8 Google).
-   - §3.6/§10 promise that pasted text, note and contact of a sample go with its images after 90 days; `purgeContributions` deletes only the images. Fix the API before the first deadline (90 days after the first review: not before 18 March 2027). Same promise in 1.3.
+6i. **Version 1.4: approved by the owner in chat ("Yes to all", 2026-12-22) and published 2026-12-22** (*Vigente desde* 22 de diciembre de 2026, Colombia's date), with the page [`/eliminar-cuenta`](eliminar-cuenta.md) and the site's CONSENT_VERSION `1.4`. A lawyer has not reviewed it. It carries notes 6e, 6f, 6g and 6h, the policy mismatches of play-console-answers.md and quality-audit findings SEC-06 and SEC-14. The app's `PRIVACY_POLICY_VERSION` moves to `1.4` together with its `design/` pin (`packages/app/test/policy-version.test.ts` compares the two).
+   For the next version:
+   - Android's own backup: the text says it can include scheduled reminders and the reading diary, which is true for the released app (0.7.9). The next release turns it off (0007 addendum); remove the three mentions (summary, §3.1, §8 Google) once nobody uses an older version.
    - The API stores the sign-in email only when the ID token says `email_verified`; Microsoft's doesn't carry that claim, so those accounts have none and the panel can't find them by email. The text and the deletion page say what to send instead.
-   - SEC-07 (data after the end of a JPEG) and SEC-08 (names that look like code) weaken the image and crash-report cleaning; fix them, the text describes the intended result.
+   - Suspended accounts: the owner approved letting them delete themselves in the app (2026-12-22, to build). Until then the deletion page sends them to email; change that sentence when it ships, and say what is kept to block a new sign-up.
    For the lawyer: the legal base for the connection codes is written as *interés en la seguridad del servicio*, and the attempt code is stored before the form is read, so before the consent box is known.
 7. Cookies/website analytics: the website (luca.web-projects.app) uses none (decision 0018); section 3.5 says so and covers the waitlist.
 8. Consumer-law issues (Ley 1480/2011) and terms of service are out of scope.
@@ -36,7 +35,7 @@ RNBD (SIC National Database Registry) — does it apply?
 
 # Política de Tratamiento de Datos Personales y Privacidad de Luca
 
-**Versión:** 1.4 · **Vigente desde:** [FECHA DE VIGENCIA] · **Última actualización:** [FECHA DE VIGENCIA]
+**Versión:** 1.4 · **Vigente desde:** 22 de diciembre de 2026 · **Última actualización:** 22 de diciembre de 2026
 
 Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca, para qué, dónde quedan y qué derechos tienes. Cumple la Ley Estatutaria 1581 de 2012 y su reglamentación (Decreto 1377 de 2013, compilado en el Decreto Único 1074 de 2015).
 
@@ -172,7 +171,7 @@ En *Perfil > Ayúdanos a leer tu banco* en la app, o en https://luca.web-project
 | Un código derivado de la dirección IP (no la IP), junto a la muestra | Frenar envíos masivos | Interés en la seguridad del servicio | 30 días | Cloudflare (D1) |
 | Por **cada intento de envío, también los que fallan o no aceptamos**: un código de tu conexión, otro de la red a la que pertenece si usas IPv6 y, si asocias la muestra a tu cuenta, uno de tu cuenta; con la hora, el formulario usado y el tamaño de lo enviado | Contar intentos y frenar envíos masivos | Interés en la seguridad del servicio | 2 días | Cloudflare (D1) |
 
-- **Los códigos de conexión** se calculan con una clave secreta de Luca; no guardamos la dirección IP. Los de cada intento se guardan desde el [FECHA DE VIGENCIA]. Una tarea diaria borra lo vencido, así que puede tardar hasta un día más.
+- **Los códigos de conexión** se calculan con una clave secreta de Luca; no guardamos la dirección IP. Los de cada intento se guardan desde el 22 de diciembre de 2026. Una tarea diaria borra lo vencido, así que puede tardar hasta un día más.
 - **Quién las ve:** solo quien hace Luca (el responsable) y, en modo de solo lectura, las personas de desarrollo que él autorice. Nadie más.
 - **Filtro automático:** al llegar, cada imagen y el texto pasan por un modelo de **Cloudflare Workers AI** (Cloudflare, Estados Unidos, como encargado; sin retención de datos según Cloudflare) que revisa si tienen contenido sexual, violento u ofensivo y si parecen un mensaje de banco. Si el contenido es claramente inadecuado, **no guardamos la muestra**: solo una huella del archivo (un código que no permite reconstruirlo), el banco y tipo de mensaje que elegiste y el motivo, durante 180 días, para no recibir el mismo archivo otra vez.
 - **Para borrar tu muestra** antes de tiempo, escribe a privacidad@luca.web-projects.app con la fecha y el banco (o desde la cuenta asociada). Si eliminas tu cuenta, se borran las muestras asociadas a ella.
@@ -368,7 +367,7 @@ Si hacemos cambios sustanciales (por ejemplo, nuevas finalidades, nuevos proveed
 
 ## 15. Vigencia
 
-Esta política rige desde el [FECHA DE VIGENCIA] (la versión 1.3 rigió desde el 18 de diciembre de 2026). Las bases de datos estarán vigentes mientras Luca preste el servicio o mientras sea necesario para las finalidades descritas, sin perjuicio de tu derecho a pedir su supresión.
+Esta política rige desde el 22 de diciembre de 2026 (la versión 1.3 rigió desde el 18 de diciembre de 2026). Las bases de datos estarán vigentes mientras Luca preste el servicio o mientras sea necesario para las finalidades descritas, sin perjuicio de tu derecho a pedir su supresión.
 
 ---
 

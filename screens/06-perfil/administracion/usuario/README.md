@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Usuarios (Administración)](../) › **Cuenta (Administración)**
 
-> Decision 0020 §7. Account metadata only (GET /v1/admin/users/:id): status, role, provider, created, last sign-in, devices (name, last seen), active sessions, samples sent; never movements, balances or backup contents; no 'ver como', no passwords. Actions (each writes an admin_audit row): Cambiar rol (sheet with what each role may do; granting Responsable asks hacer-responsable; toast with Deshacer), Suspender cuenta (confirm; sign-in, refresh, sync and uploads refused with account_suspended; toast with Deshacer = Reactivar), Reactivar, Cerrar sesión en todos sus dispositivos (confirm; devices + refresh tokens revoked, backup kept; no Deshacer), Eliminar cuenta (confirm sheet where the email must be typed; account + E2E backup + linked samples; says it can't be undone). Your own account (tu-cuenta): actions limited, the last owner can't remove his role; suspending/deleting yourself is done from Tu cuenta, never here. Ver su registro de cambios opens Registro filtered to this account.
+> Decision 0020 §7. Account metadata only (GET /v1/admin/users/:id): status, role, provider, created, last sign-in, devices (name, last seen), active sessions, samples sent; never movements, balances or backup contents; no 'ver como', no passwords. Actions (each writes an admin_audit row): Cambiar rol (sheet with what each role may do; granting Responsable asks hacer-responsable; toast with Deshacer), Suspender cuenta (confirm; sign-in, refresh, sync and uploads refused with account_suspended; toast with Deshacer = Reactivar), Reactivar, Cerrar sesión en todos sus dispositivos (confirm; devices + refresh tokens revoked, backup kept; no Deshacer), Eliminar cuenta (confirm sheet where the email must be typed; account + E2E backup + linked samples; says it can't be undone). Your own account (tu-cuenta): actions limited, the last owner can't remove his role; suspending/deleting yourself is done from Tu cuenta, never here. Ver su registro de cambios opens Registro filtered to this account. A saved change shows at once from the server's answer; if refreshing the rest fails, the screen keeps the data, says "No pudimos actualizar estos datos. Puede que lo que ves no esté al día." under the status and offers Intentar otra vez (state error-recarga). Quality audit UX-06 (P5, P7).
 
 - **Screen id:** `06-perfil/administracion/usuario`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -19,6 +19,7 @@
 | `rol-cambiado` | Rol cambiado + Deshacer | <img src="states/rol-cambiado.png" width="160" alt="Cuenta (Administración): Rol cambiado + Deshacer"> |
 | `suspender` | Suspender (confirmar) | <img src="states/suspender.png" width="160" alt="Cuenta (Administración): Suspender (confirmar)"> |
 | `suspendida` | Suspendida + Deshacer | <img src="states/suspendida.png" width="160" alt="Cuenta (Administración): Suspendida + Deshacer"> |
+| `error-recarga` | No se pudo actualizar | <img src="states/error-recarga.png" width="160" alt="Cuenta (Administración): No se pudo actualizar"> |
 | `cerrar-sesiones` | Cerrar sesión en todo (confirmar) | <img src="states/cerrar-sesiones.png" width="160" alt="Cuenta (Administración): Cerrar sesión en todo (confirmar)"> |
 | `eliminar` | Eliminar cuenta (escribir el correo) | <img src="states/eliminar.png" width="160" alt="Cuenta (Administración): Eliminar cuenta (escribir el correo)"> |
 | `tu-cuenta` | Tu propia cuenta (único responsable) | <img src="states/tu-cuenta.png" width="160" alt="Cuenta (Administración): Tu propia cuenta (único responsable)"> |
@@ -36,3 +37,4 @@
 | Eliminar cuenta | Changes state on this same screen | ↻ state | Confirm sheet with the email typed (state eliminar); Eliminar cuenta stays disabled until it matches; after it, back to Usuarios with 'Eliminaste la cuenta' (no Deshacer). |
 | Ver su registro de cambios | [Registro de cambios (Administración)](../registro/) | ↪ link |  |
 | Volver | Back to the previous screen | ← back |  |
+| Intentar otra vez | Changes state on this same screen | ↻ state | Loads the details again; the notice goes away when it works. |

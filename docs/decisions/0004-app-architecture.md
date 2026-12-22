@@ -64,3 +64,11 @@ Processing happens on each phone. The Worker is stateless, D1 holds only the acc
 Status: Recorded 2026-12-21; owner review pending. Finding CODE-05 in the [quality audit](../audits/2026-12-21-quality-audit.md).
 
 - Only opening the database, its migrations and its default data can stop the app from opening. Every start-up repair and clean-up is in one shared list (`@luca/db` `runOpenRepairs`), used by the app and by the background check, and each one runs on its own: if one fails, its partial changes are undone, the others still run and it is tried again on the next open.
+
+## Addendum (2026-12-22, quality audit round 2): a lost database key, and one alert that can't be stored
+Status: Recorded 2026-12-22; owner review pending. Findings R2-15 and R2-16 in the [quality audit](../audits/2026-12-21-quality-audit.md).
+
+1. **Luca never makes a new key over an existing data file (R2-15).** A new key is created only when there is no data file. If the file is there and no stored key opens it, nothing is written: the start screen says *No podemos abrir los datos de este celular* (`01-bienvenida#sin-llave`) and offers *Restaurar mi copia*, *Empezar de cero* (with a confirmation) and *Intentar de nuevo*. It also covers phones where an older version already replaced the key. Other opening errors (a full disk, a damaged table) keep the *No pudimos abrir tus datos* screen, which never offers to start over.
+2. **Starting over sets the old file aside, it doesn't delete it.** Before that, the key is tried once more, in case Android had only failed to answer. One set-aside file is kept (the newest); it can't be read without its key, and *Borrar todos mis datos* deletes it.
+3. **In the background nothing changes the data.** With the key missing, the background check and the alert task stop, and the alerts stay in the phone's queue until Luca opens its data again.
+4. **One bad alert never holds back the others (R2-16).** Alerts waiting on the phone are stored together; if that fails, one by one. One that keeps failing is tried again at least 5 times over at least an hour, then it is left out and *Lo último que Luca vio* lists it as *No se pudo leer* (bank and time, never its text). If the whole database is failing, nothing is given up. Refines point 5 of the [0019](0019-unknown-alert-formats-and-own-transfers.md) addendum *quality audit round 1*.

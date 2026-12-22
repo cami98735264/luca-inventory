@@ -15,6 +15,10 @@
       "label": "Nuevo recordatorio"
     },
     {
+      "id": "descartar",
+      "label": "Descartar lo escrito"
+    },
+    {
       "id": "editar",
       "label": "Cambiar o eliminar"
     },
@@ -57,6 +61,11 @@
     {
       "label": "Volver",
       "to": "back"
+    },
+    {
+      "label": "Cancelar",
+      "to": "self",
+      "note": "In nuevo and editar, with something changed (also Android back or a tap outside the sheet) asks first: state descartar, \"¿Descartar este recordatorio?\" or, editing, \"¿Descartar los cambios?\" (Descartar / Seguir editando). Quality audit UX-10 (P6)."
     }
   ],
   "render": {
@@ -113,6 +122,16 @@
       "state": "default",
       "match": "Préstamos y deudas",
       "go": "02-inicio/prestamos"
+    },
+    {
+      "state": "descartar",
+      "match": "Seguir editando",
+      "go": "state:nuevo"
+    },
+    {
+      "state": "descartar",
+      "match": "Descartar",
+      "go": "state:default"
     }
   ]
 }

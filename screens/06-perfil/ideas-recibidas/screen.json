@@ -1,10 +1,14 @@
 {
   "title": "Ideas recibidas",
-  "summary": "Decision 0020 §9. Roles developer and owner (GET /v1/admin/suggestions checks again; users get 403). Status chips (Nuevas with count · En revisión · Planeadas · Hechas · Descartadas · Todas), Tipo (category) and Origen (Sitio/App) sheets. Rows newest first: category icon, title, category · captures · source · time; tags 'N parecidas' (duplicates folded into this one) and En cuarentena. 20 per page, Cargar más.",
+  "summary": "Decision 0020 §9. Roles developer and owner (GET /v1/admin/suggestions checks again; users get 403). Status chips (Nuevas with count · En revisión · Planeadas · Hechas · Descartadas · Todas), Tipo (category) and Origen (Sitio/App) sheets. Rows newest first: category icon, title, category · captures · source · time; tags 'N parecidas' (duplicates folded into this one) and En cuarentena. 20 per page, Cargar más. After Eliminar in the detail, the list says \"Eliminaste la idea\" in a toast (state eliminada, 5 s, no Deshacer: it can't be undone); the message belongs to this list and never shows on another screen (quality audit UX-07). An answer for a filter that is no longer selected is ignored (UX-05), and coming back from a detail keeps the rows and the scroll position (UX-14).",
   "states": [
     {
       "id": "default",
       "label": "Nuevas"
+    },
+    {
+      "id": "eliminada",
+      "label": "Después de eliminar"
     },
     {
       "id": "vacio",

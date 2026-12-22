@@ -16,6 +16,7 @@
 | `default` | Vacío | <img src="states/default.png" width="160" alt="Envíanos una idea: Vacío"> |
 | `lleno` | Lleno | <img src="states/lleno.png" width="160" alt="Envíanos una idea: Lleno"> |
 | `enviando` | Enviando | <img src="states/enviando.png" width="160" alt="Envíanos una idea: Enviando"> |
+| `salir-enviando` | Salir mientras se envía | <img src="states/salir-enviando.png" width="160" alt="Envíanos una idea: Salir mientras se envía"> |
 | `error` | Faltan datos | <img src="states/error.png" width="160" alt="Envíanos una idea: Faltan datos"> |
 | `enviado` | Enviada | <img src="states/enviado.png" width="160" alt="Envíanos una idea: Enviada"> |
 | `rechazado` | Rechazada por el filtro | <img src="states/rechazado.png" width="160" alt="Envíanos una idea: Rechazada por el filtro"> |
@@ -32,4 +33,4 @@
 | Enviar idea | Changes state on this same screen | ↻ state | Validates, then POST /v1/suggestions (multipart). enviando → enviado, or error / rechazado. |
 | Enviar otra | Changes state on this same screen | ↻ state |  |
 | Volver a Perfil | [Perfil](../) | ↪ link |  |
-| Cerrar | Back to the previous screen | ← back | With anything filled asks Salir sin enviar first. |
+| Cerrar | Back to the previous screen | ← back | With anything filled asks Salir sin enviar first. While it is being sent (Cerrar or Android back) asks too: state salir-enviando, "Tu idea se está enviando" (Salir de todos modos / Seguir esperando). The sending goes on behind the sheet: when it ends, the sheet closes by itself and the screen shows enviado, or the error with everything still filled in. Quality audit UX-04 (P5, P6). |

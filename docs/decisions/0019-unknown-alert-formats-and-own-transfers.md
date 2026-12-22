@@ -219,5 +219,15 @@ Status: Recorded 2026-12-21; owner review pending. Findings in the [quality audi
 6. **SMS catch-up starts where the last one ended (REL-09)**, not at the last SMS captured: an SMS that arrived live no longer hides an earlier one Android never delivered. Refines point 6 of the first 2026-12-21 addendum; the 7-day limit and the rules about reading being off stay.
 7. **Dejar de leer SMS stops the diary too (SEC-04).** With SMS reading off, or after *Borrar todos mis datos*, the receiver notes nothing, and switching it off clears its list of senders and times.
 8. **Lost permission (UX-01, UX-02).** Inicio's card also asks when a permission was removed later, and Cuentas y fuentes shows *Sin permiso* / *Sin llegar* instead of *Activo*.
+9. **Lectura constante says when it didn't start (UX-13, added 2026-12-22).** The first 2026-12-21 addendum let Luca fall back silently when Android refuses the service. The switch stays on and the fallback is the same, but a line under it now says *Android no la dejó iniciar. Luca sigue revisando en segundo plano.*
 
 **Not changed:** a notification that arrives late because the phone had no data (REL-07) can still count twice; it needs a phone check and an owner decision (options in the audit).
+
+## Addendum (2026-12-22, quality audit round 2): promotions that say "te envió", and shops of the same trade
+Status: Recorded 2026-12-22; owner review pending. Findings R2-09, R2-12 and R2-19 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines points 2, 3 and 4 of the addendum *quality audit round 1*.
+
+1. **"X te envió N" is money only when it is pesos from a person (R2-09).** A brand as the sender (Nequi itself, Claro, Rappi…) or a number of other things (*5 GB*, *1 cupón*, *2.000 puntos*, *$20.000 en ofertas*) is not income. When a person's name is there but promotion words appear around the amount, Luca asks in Por revisar instead of confirming: they can be the sender's own note (*para el plan de datos*), so the payment is never dropped.
+2. **A shared trade word or place doesn't make two shops the same (R2-12).** *DROGUERIA ALEMANA* and *DROGUERIA CRUZ VERDE*, *PARQUEADERO CENTRO* and *PARQUEADERO SALITRE*, or two shops of one mall, are different shops, with the 2-minute limit of point 2. A name that is only the trade (*DROGUERIA*) still says nothing. *PANADERIA LA 14* is recognised by its number. The same shop written with or without its trade word is still one.
+3. **Two notifications in the same millisecond (R2-19)** are two payments when their Android keys differ, like those within 2 minutes.
+
+**Not changed:** one purchase whose shop has two unrelated names (R2-13); options and recommendation in the audit.

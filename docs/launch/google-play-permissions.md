@@ -242,7 +242,7 @@ Rules come from *Provide information for Google Play's Data safety section* — 
 |---|---|---|
 | Does your app collect or share any of the required user data types? | **Yes** | Crash reports (off until the user says yes in a one-time question, also without an account; decision 0007 addendum 2026-12-18) leave the device. Account mode collects email/user IDs. *Tu propia clave*, the forwarding inbox and cloud AI send data off device. |
 | Is all user data collected by your app encrypted in transit? | **Yes** | HTTPS/TLS everywhere. |
-| Do you provide a way for users to request that their data is deleted? | **Yes** — in-app "Borrar todo" + web URL https://luca.web-projects.app/eliminar-cuenta (drafted 2026-12-22, not live yet) | Required because the app allows account creation (https://support.google.com/googleplay/android-developer/answer/13327111). |
+| Do you provide a way for users to request that their data is deleted? | **Yes** — in-app "Borrar todo" + web URL https://luca.web-projects.app/eliminar-cuenta (live since 2026-12-22) | Required because the app allows account creation (https://support.google.com/googleplay/android-developer/answer/13327111). |
 | Independent security review (MASA) badge | Optional — **No** for now | |
 
 ### 6.2 Data types — what to declare

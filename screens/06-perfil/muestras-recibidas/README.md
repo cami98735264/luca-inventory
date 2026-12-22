@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Muestras recibidas**
 
-> Decision 0020 §6. Owner (review) and developer (read-only, state solo-lectura) only; GET /v1/admin/contributions checks the role again. Filters: status chips (Por revisar with its count · Aprobadas · Usadas · Rechazadas · Todas) and Origen (Sitio/App), Tipo (Notificación/SMS/Correo), Banco sheets. Rows newest first: bank logo (official file when it exists), bank · kind, movement · captures · source · time; tags En cuarentena (filter unsure or unavailable) and No parece de banco. 20 per page, Cargar más (cursor). Rejected-by-filter submissions show under Rechazadas with no images.
+> Decision 0020 §6. Owner (review) and developer (read-only, state solo-lectura) only; GET /v1/admin/contributions checks the role again. Filters: status chips (Por revisar with its count · Aprobadas · Usadas · Rechazadas · Todas) and Origen (Sitio/App), Tipo (Notificación/SMS/Correo), Banco sheets. Rows newest first: bank logo (official file when it exists), bank · kind, movement · captures · source · time; tags En cuarentena (filter unsure or unavailable) and No parece de banco. 20 per page, Cargar más (cursor). Rejected-by-filter submissions show under Rechazadas with no images. After Eliminar in the detail, the list says "Eliminaste la muestra" in a toast (state eliminada, 5 s, no Deshacer: it can't be undone); the message belongs to this list and never shows on another screen (quality audit UX-07). An answer for a filter that is no longer selected is ignored (UX-05), and coming back from a detail keeps the rows and the scroll position (UX-14).
 
 - **Screen id:** `06-perfil/muestras-recibidas`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Por revisar | <img src="states/default.png" width="160" alt="Muestras recibidas: Por revisar"> |
+| `eliminada` | Después de eliminar | <img src="states/eliminada.png" width="160" alt="Muestras recibidas: Después de eliminar"> |
 | `vacio` | Sin muestras | <img src="states/vacio.png" width="160" alt="Muestras recibidas: Sin muestras"> |
 | `solo-lectura` | Solo lectura (desarrollo) | <img src="states/solo-lectura.png" width="160" alt="Muestras recibidas: Solo lectura (desarrollo)"> |
 
@@ -30,4 +31,4 @@
 
 ## Child screens
 
-- [Muestra (detalle)](detalle/): Decision 0020 §6. Images fetched with the session (GET /v1/admin/contributions/:id/images/:imageId, no-store); a quarantined image stays blurred behind 'Puede tener contenido inadecuado · Toca para ver' until tapped (state cuarentena); the filter's reason is spelled out. Pasted text in monospace with Copiar texto; data (movement, country, note, contact or 'Asociada a una cuenta', filter result, terms version). Owner actions: Aprobar, Marcar como usada (a parser was written from it), Rechazar — each saves at once and shows an 8 s toast with Deshacer (back to the previous status); Nota de revisión saves on blur; Eliminar opens a confirm sheet (images deleted for good, text/note/contact cleared, can't be undone). Developers see the same screen without the Revisión block.
+- [Muestra (detalle)](detalle/): Decision 0020 §6. Images fetched with the session (GET /v1/admin/contributions/:id/images/:imageId, no-store); a quarantined image stays blurred behind 'Puede tener contenido inadecuado · Toca para ver' until tapped (state cuarentena); the filter's reason is spelled out. Pasted text in monospace with Copiar texto; data (movement, country, note, contact or 'Asociada a una cuenta', filter result, terms version). Owner actions: Aprobar, Marcar como usada (a parser was written from it), Rechazar — each saves at once and shows an 8 s toast with Deshacer (back to the previous status); Nota de revisión saves on blur; Eliminar opens a confirm sheet (images deleted for good, text/note/contact cleared, can't be undone). Developers see the same screen without the Revisión block. A saved change shows at once from the server's answer; if refreshing the rest fails, the screen keeps the data, says "No pudimos actualizar estos datos. Puede que lo que ves no esté al día." under the status and offers Intentar otra vez (as in Idea, state error-recarga). Quality audit UX-06 (P5, P7).

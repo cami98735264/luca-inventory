@@ -21,5 +21,6 @@ The owner's words: "It's a basic principle for ui/ux. Do a full audit of the cur
 
 ## How to use it
 - **Designing a screen:** for each state, ask P1–P12. Missing states (P4) and undefined back behaviour (P6) are the most common gaps.
+- **Leaving:** typed or picked data is never dropped by Volver, Android back, *Ahora no* or a tap outside a sheet without one question (P6). It also asks while something is being sent, and the sending goes on behind the question. A one-time message (*Eliminaste la idea*) shows on the screen the person returns to, or nowhere (P5).
 - **Building in luca-app:** a Pressable without a target must not look tappable (P3); every absolute sheet uses the shared `Sheet` component (back closes it, it lifts above the keyboard; P6, P10); destructive actions use a confirm sheet or a `Toast` with *Deshacer* (P2).
 - **Reviewing:** findings cite the principle ID and go into the current audit with a status.

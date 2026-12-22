@@ -17,6 +17,7 @@
 | `elegir-banco` | Elegir banco (buscar) | <img src="states/elegir-banco.png" width="160" alt="Ayúdanos a leer tu banco: Elegir banco (buscar)"> |
 | `lleno` | Lleno | <img src="states/lleno.png" width="160" alt="Ayúdanos a leer tu banco: Lleno"> |
 | `enviando` | Enviando | <img src="states/enviando.png" width="160" alt="Ayúdanos a leer tu banco: Enviando"> |
+| `salir-enviando` | Salir mientras se envía | <img src="states/salir-enviando.png" width="160" alt="Ayúdanos a leer tu banco: Salir mientras se envía"> |
 | `error` | Error: imagen muy pesada | <img src="states/error.png" width="160" alt="Ayúdanos a leer tu banco: Error: imagen muy pesada"> |
 | `enviado` | Enviado | <img src="states/enviado.png" width="160" alt="Ayúdanos a leer tu banco: Enviado"> |
 | `rechazado` | Rechazado por el filtro | <img src="states/rechazado.png" width="160" alt="Ayúdanos a leer tu banco: Rechazado por el filtro"> |
@@ -36,4 +37,4 @@
 | Enviar muestra | Changes state on this same screen | ↻ state | Validates, then POST /v1/contributions (multipart). States enviando → enviado, or error / rechazado / sin-conexion. |
 | Enviar otra | Changes state on this same screen | ↻ state | Clears the form (keeps the bank and kind) and goes back to default. |
 | Volver a Perfil | [Perfil](../) | ↪ link |  |
-| Cerrar | Back to the previous screen | ← back | With anything filled opens Salir sin enviar first (useLeaveGuard). |
+| Cerrar | Back to the previous screen | ← back | With anything filled opens Salir sin enviar first (useLeaveGuard). While it is being sent (Cerrar or Android back) asks too: state salir-enviando, "Tu muestra se está enviando" (Salir de todos modos / Seguir esperando). The sending goes on behind the sheet: when it ends, the sheet closes by itself and the screen shows enviado, or the error with everything still filled in. Quality audit UX-04 (P5, P6). |

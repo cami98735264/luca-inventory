@@ -1,6 +1,6 @@
 {
   "title": "Bienvenida",
-  "summary": "First screen after install. Says what Luca does and why it is safe, in three points. State error-datos replaces a blank screen when the encrypted database can't be opened or migrated at start (audit A-48); while the database opens, the splash (Luca mark on Luca Green) stays on screen.",
+  "summary": "First screen after install. Says what Luca does and why it is safe, in three points. State error-datos replaces a blank screen when the encrypted database can't be opened or migrated at start (audit A-48); while the database opens, the splash (Luca mark on Luca Green) stays on screen. State sin-llave (quality audit R2-15, 0004 addendum 2026-12-22): the data file is there but no stored key opens it (Android lost the key). Luca never makes a new key over an existing file; it offers the backup, starting over (sin-llave-confirmar) or trying again. The old file is set aside, not deleted, and Borrar todos mis datos deletes it.",
   "states": [
     {
       "id": "default",
@@ -9,6 +9,14 @@
     {
       "id": "error-datos",
       "label": "No pudimos abrir tus datos"
+    },
+    {
+      "id": "sin-llave",
+      "label": "Se perdió la llave de los datos"
+    },
+    {
+      "id": "sin-llave-confirmar",
+      "label": "Confirmar empezar de cero"
     }
   ],
   "ctas": [
@@ -24,12 +32,27 @@
     {
       "label": "Intentar de nuevo",
       "to": "self",
-      "note": "State error-datos (any app start, not only the first one): opens and migrates the encrypted database again. Success → wherever the app was going (Bienvenida or Inicio)."
+      "note": "States error-datos and sin-llave (any app start, not only the first one): opens and migrates the encrypted database again. Success → wherever the app was going (Bienvenida or Inicio)."
     },
     {
       "label": "Ver detalles del error",
       "to": "self",
       "note": "State error-datos: shows or hides the technical message (selectable, so the user can send it to support); drawn open with \"Ocultar detalles\". Crash reports can't be sent here: their on/off setting lives in the database that failed to open."
+    },
+    {
+      "label": "Restaurar mi copia",
+      "to": "01-bienvenida/elegir-cuenta",
+      "note": "State sin-llave: tries the key once more; still lost → sets the old file aside, opens an empty Luca and goes to Elegir cuenta in its entrar state (sign-in only, then the recovery code)."
+    },
+    {
+      "label": "Empezar de cero",
+      "to": "self",
+      "note": "State sin-llave: opens the confirmation (state sin-llave-confirmar). Confirmed: tries the key once more, sets the old file aside, opens an empty Luca on Bienvenida."
+    },
+    {
+      "label": "Volver",
+      "to": "self",
+      "note": "State sin-llave-confirmar: closes the sheet → sin-llave."
     }
   ],
   "render": {
@@ -40,6 +63,26 @@
     {
       "match": "Ya tengo cuenta",
       "go": "01-bienvenida/elegir-cuenta#entrar"
+    },
+    {
+      "state": "sin-llave",
+      "match": "Restaurar mi copia",
+      "go": "01-bienvenida/elegir-cuenta#entrar"
+    },
+    {
+      "state": "sin-llave",
+      "match": "Empezar de cero",
+      "go": "state:sin-llave-confirmar"
+    },
+    {
+      "state": "sin-llave-confirmar",
+      "selector": ".sheet .btn-destructive",
+      "go": "state:default"
+    },
+    {
+      "state": "sin-llave-confirmar",
+      "match": "Volver",
+      "go": "state:sin-llave"
     }
   ]
 }

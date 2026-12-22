@@ -1,4 +1,4 @@
-> Public page `/eliminar-cuenta` (Spanish, es-CO), DRAFT 2026-12-22, owner review pending; published with privacy policy 1.4. Google Play asks for a web page where people can request deletion of their account and its data without the app: [Understanding Google Play's app account deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111). How each point is met and where each statement is verified: [landing-page.md §11](../site/landing-page.md#11-eliminar-tu-cuenta). This line is dropped when the site is built.
+> Public page `/eliminar-cuenta` (Spanish, es-CO), approved by the owner and published 2026-12-22 with privacy policy 1.4. Google Play asks for a web page where people can request deletion of their account and its data without the app: [Understanding Google Play's app account deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111). How each point is met and where each statement is verified: [landing-page.md §11](../site/landing-page.md#11-eliminar-tu-cuenta). This line is dropped when the site is built.
 
 # Eliminar tu cuenta de Luca
 
