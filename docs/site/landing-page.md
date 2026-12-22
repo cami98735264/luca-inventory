@@ -2,6 +2,8 @@
 
 > Design of Luca's public landing page at `https://luca.web-projects.app` (code in the public repo `cami98735264/luca-landing-website`): every chapter with its final Spanish copy, each motion moment with its token and its reduced-motion version, every interaction state, the waitlist, the privacy page, and the claims the page may make. Decision record: [0018](../decisions/0018-public-site-and-waitlist.md).
 
+**Interactive demo (2026-12-22): recorded, owner review pending**, in place of the video ([section 2](#demo-interactiva-the-heros-visual-in-place-of-the-video)).
+
 **Status:** designed 2026-12-17/18 from the approved proposal ("El punto") and the owner's decisions of 2026-12-17 ([0018](../decisions/0018-public-site-and-waitlist.md)); built in luca-app `apps/site`, **live since 2026-12-18** and moved the same day to the public repo `cami98735264/luca-landing-website` (deploys from there through Cloudflare Workers Builds once linked). The owner approved the copy, including the founder note (2026-12-18).
 
 **v2 (2026-12-18): shorter page with a demo video**, from a client's feedback (section 2). Accepted 2026-12-18 by the owner and published ([0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-18-shorter-page-and-a-demo-video)). Live at https://luca.web-projects.app.
@@ -58,9 +60,50 @@ Measured on the live v1 page (headless Chrome, viewport by viewport, 2026-12-18)
 - Line: *Luca lee en tu celular Android las alertas que te mandan Nequi, Davivienda, Nu y otros bancos, y anota cada movimiento por ti.*
 - Facts (one row of three, icons): *Luca es gratis* · *Sin claves de tu banco* · *Tus movimientos solo los ves tú*.
 - Waitlist form (section 5 of this doc): **Avísame cuando salga**, consent, privacy line, waitlist count.
-- Visual: **the demo video** (below) in a rounded card; on phones it follows the form, so its play button is inside the first scroll.
+- Visual: **the interactive demo** (below; recorded 2026-12-22, owner review pending; the live page still shows the video) in a rounded card; on phones it follows the form, so its play button is inside the first scroll.
 
-### Video: *Así funciona Luca* (50 s)
+### Demo interactiva (the hero's visual, in place of the video)
+
+> Recorded 2026-12-22; owner review pending ([0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-22-interactive-demo-in-place-of-the-video)). Built on the site's branch `interactive-demo`; not published.
+
+The visitor uses Luca's own clickable prototype inside a phone frame, guided one short instruction at a time. Every screen is **generated from `screens/`** by the site's build (`scripts/demo.ts`): the states' HTML, the hotspots that `_kit/kit.js` binds, the tokens, icons and logos. No screen is copied or edited by hand.
+
+- **Closed:** the video's poster with Luca's notice dropping in (its words come from the tour's first state) and the button **Prueba Luca aquí**. Caption: *Demo interactiva: tocas y Luca responde. Con datos de ejemplo.* Nothing of the demo is requested until a tap. The five steps of section 2 open the tour at their place with **Pruébalo**.
+- **Opening:** the hero's phone grows into a full Forest stage (`duration-slow`, `ease-standard`). Then the choice: **¿Te lo cuento con voz?** *El texto siempre está a la vista. Puedes cambiarlo cuando quieras.* → **Empezar con voz** · **Sin voz**. Nothing sounds, and no recording is requested, before that choice.
+- **Controls:** progress in five parts, **Voz**, **Sonido**, *Empezar de nuevo*, *Cerrar la demo*, **Atrás**, **Saltar paso**, **Oír otra vez** and **Explorar libremente** (the whole prototype, with *Mostrar dónde tocar*). A tap elsewhere repeats the touch cue: *Toca lo que está resaltado, o explora libremente.* Never a shake, never a countdown.
+- **End:** **Avísame cuando salga** closes the stage at the waitlist form · *Empezar de nuevo* · *Explorar libremente*.
+
+| # | Part | State | On screen | Voice (`voz`) |
+| --- | --- | --- | --- | --- |
+| 1 | Llega una alerta | `02-inicio/notificaciones#recorrido-compra` | *Pagaste en Rappi con Nequi. Toca el aviso de Luca.* | *¡Hola! Soy Luca. Acabas de pagar cuarenta y dos mil novecientos pesos en Rappi, y yo ya me enteré por la alerta de Nequi. Toca mi aviso y te muestro.* |
+| 2 | Llega una alerta | `03-movimientos/detalle-movimiento/editar-movimiento#default` | *El gasto ya está guardado y no escribiste nada. Ciérralo.* | *¿Viste? El monto, el comercio, la categoría… todo listo, y tú no escribiste ni una letra. Cierra tranquilo, que ya quedó guardado.* |
+| 3 | El correo repetido | `03-movimientos#recorrido-correo` | *Davivienda ya te avisó por SMS de la compra en D1. Ahora llega el correo. Quítalo con un toque.* | *Uy, este banco es juicioso: ya te había avisado por mensaje y ahora también te manda correo. Es la misma compra, así que yo la cuento una sola vez.* |
+| 4 | Un gasto en efectivo | `03-movimientos#recorrido-lista` | *D1 sigue una sola vez. ¿Y lo que pagas en efectivo? Toca el botón coral.* | *Ahí está D1, una sola vez, como debe ser. Pero del efectivo no me avisa ningún banco. Ese me lo cuentas tú, con el botón coral.* |
+| 5 | Un gasto en efectivo | `04-cuentale#escribiendo-vacio` | *Escribe un gasto como se lo dirías a un amigo.* | *Háblame normal, como a un amigo: qué pagaste, cuánto, y con qué. Si no se te ocurre nada, toca el ejemplo y lo escribo por ti.* |
+| 6 | Un gasto en efectivo | `04-cuentale/revision#recorrido-efectivo` | *Esto entendió Luca. Nada se guarda sin tu OK: toca Guardar.* | *Esto fue lo que te entendí. Dale una miradita antes de seguir, porque sin tu permiso yo no guardo nada.* |
+| 7 | Un gasto en efectivo | `04-cuentale/revision#recorrido-guardado` | *Guardado. Búscalo en tus movimientos.* | *¡Listo, anotado! Así de corto. Ven, vamos a buscarlo en tus movimientos.* |
+| 8 | Lo que Luca no sabe | `03-movimientos#recorrido-efectivo` | *Ahí está, de primero. Toca Inicio para ver cuánto tienes.* | *Mira: lo que me contaste quedó en la misma lista que lo del banco. Ahora pasemos a Inicio, que ahí se ve cuánto tienes.* |
+| 9 | Lo que Luca no sabe | `02-inicio#recorrido-por-revisar` | *Enviaste plata por Nequi y el aviso no dice a quién. Luca te pregunta: toca «1 movimiento por revisar».* | *Aquí hay algo que no sé. Salieron cincuenta mil pesos de tu Nequi, y la alerta no dice para quién. Y yo, antes que inventar, prefiero preguntarte.* |
+| 10 | Lo que Luca no sabe | `02-inicio/por-revisar#recorrido-envio` | *Respóndele con un toque: «A otra persona».* | *¿Fue para otra persona, para otra cuenta tuya, o la prestaste? Digamos que esta vez fue para otra persona.* |
+| 11 | Lo que Luca no sabe | `02-inicio/por-revisar#recorrido-categoria` | *Quedó como gasto. Elige en qué fue, por ejemplo Regalos.* | *Ah, bueno, entonces sí cuenta como gasto. ¿Y en qué fue? Si era un regalo, qué buen detalle: toca Regalos.* |
+| 12 | Lo que Luca no sabe | `02-inicio/por-revisar#vacio` | *Todo al día. Vuelve a Inicio y mira tu saldo.* | *Eso era todo, no tengo más preguntas. Volvamos a Inicio, a ver cómo quedó tu saldo.* |
+| 13 | En qué se va la plata | `02-inicio#recorrido-al-dia` | *Tu saldo pasó de {saldoAntes} a {saldo}. Toca Estadísticas.* | *¿Lo notaste? Tu saldo ya tiene descontados los cincuenta mil que enviaste. Y ahora sí, la pregunta del millón: ¿en qué se va la plata? Toca Estadísticas.* |
+| 14 | En qué se va la plata | `05-estadisticas#recorrido` | *En esto se te fue la plata este mes. Toca Domicilios.* | *Aquí está todo tu mes, por categorías, de la más grande a la más chiquita. Entra a Domicilios, que ahí está lo de Rappi.* |
+| 15 | En qué se va la plata | `05-estadisticas/detalle-categoria#recorrido-domicilios` | *Te pusiste un límite para domicilios y la compra en Rappi ya está contada.* | *Te habías puesto un límite de doscientos mil pesos para domicilios, y esta compra ya está sumada. Y eso es todo: tú vives tu vida y yo anoto. Si te gustó, déjame tu correo y te aviso cuando salga.* |
+
+**The figures follow from each other.** They start from the `recorrido-*` states: Saldo total $2.079.400 → $2.067.400 (taxi, $12.000 in cash) → $2.017.400 (the $50.000 sent by Nequi, once it is known to be an expense); Salió en diciembre $1.558.400 → $1.608.400, which is what the categories add up to; Domicilios $130.000 of a $200.000 budget. Another expense typed by the visitor is read by the real reader (`vendor/luca-tell.js`) and moves every later figure; `data-cifra`, `data-fila`, `data-lista` and `data-categoria` mark them in the mockups, so keep those attributes when a `recorrido-*` state changes.
+
+**The repeated email uses Davivienda** (an SMS and, one minute later, the email of the same purchase at D1), because that pair is proven by luca-app's tests; there is no real sample of a Nequi purchase email.
+
+**Left out of the demo** (`web/demo/publicar.json`, each with its reason): iPhone, alert forwarding, AI, the team's internal screens, and any state where a bank Luca doesn't read yet appears. A tap that led there says *Esta parte no está en la demo.* The build also fails if a published state shows a word from the file's `never` list (Bancolombia, DaviPlata, iPhone, store names…).
+
+**Motion** is the app's ([0017](../decisions/0017-motion-system.md)), with every duration, curve and distance read from `--motion-*`: press scale and row highlight, sheets with drag on the handle, toasts, push and back, tab change, tasks from the bottom, list changes, skeleton to content, meters and columns filling once. Amounts never count up. Reduced motion: `duration-fast` fades.
+
+**Voice.** One recording per step, made or swapped with `pnpm voz <folder>` in the site repo (levelled to −16 LUFS). A line plays when its step opens, is cut with a short fade when the visitor moves on, never blocks a tap, and effects drop to 30 % under it. Muted, its text stays. Lines are conversational (tú), amounts as spoken, no claim outside section 8, no pressure. The current voice is a **placeholder, not licensed for publishing**: `check-publish` refuses it.
+
+**Fallback:** without JavaScript, or if the demo can't load, the video below plays as before.
+
+### Video: *Así funciona Luca* (50 s; fallback of the demo)
 
 Real footage of the app (web export of luca-app with `?demo=video`, scripted in headless Chrome, never a mock-up; the only overlay is a tap marker like Android's *Mostrar toques*), captions burned in a Forest band above the app (with *PASO n DE 5*; a thin light rule separates it from the app) so it reads without sound and in any player, also fullscreen and without JS; the same captions as a WebVTT track (`kind="captions"`, `srclang="es"`, not `default` so they never show twice; with JS its cues also mark the active step in section 2). No sound track. `preload="none"`, poster image, native controls, `playsinline`; never autoplays (reduced motion needs nothing extra: poster + play button is the default). Files self-hosted: H.264 MP4 + VP9 WebM, each ≤ 3 MB (built: 1.08 MB and 0.98 MB, 600 × 1368, 30 fps). `/video/*` goes through the site Worker (`run_worker_first`) so it answers byte ranges with 206: Workers static assets answer `Range` with 200 + the whole file, and Safari (every iPhone browser) plays video only from 206 responses. Those requests count against the Workers free quota (100,000 a day; past it they get 429, the page itself keeps working). The play button sits in the middle of the poster; with JS it replaces the native controls until the first play.
 

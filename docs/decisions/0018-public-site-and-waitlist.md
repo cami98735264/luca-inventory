@@ -54,6 +54,19 @@
 - **Decision:** a text page `/eliminar-cuenta` ([landing-page.md §11](../site/landing-page.md#11-eliminar-tu-cuenta)), written in [`docs/launch/eliminar-cuenta.md`](../launch/eliminar-cuenta.md), linked from every footer and from policy 1.4. The request is an email to privacidad@ from the account's address, confirmed by reply, done within 15 working days. No form: it would be one more place that stores data, and a web form can't prove who owns the account.
 - It was published in the same deploy as policy 1.4 (`CONSENT_VERSION` `1.4`); `check-publish` refuses the policy without the page.
 
+## Addendum 2026-12-22: interactive demo in place of the video
+
+- **Status:** Recorded 2026-12-22; owner review pending. Nothing is published.
+- **Why:** the owner finds the video dead: no animation, no sound, nothing that engages. He asked for an interactive HTML version of Luca as a guide, using this repo's clickable prototype and always kept up to date, with the app's real animations and a voice that explains.
+- **Decision:**
+  1. **Generated, never copied.** The site's build reads `design/screens` and emits one self-hosted page state per mockup state; the tour, what is left out and the player are the only hand-made parts ([landing-page.md](../site/landing-page.md#demo-interactiva-the-heros-visual-in-place-of-the-video)).
+  2. **Kept current by the build.** It fails when `design/` isn't the pinned commit, when a tour step names a screen, state or hotspot that no longer exists, when a `publicar.json` entry matches nothing, or when a published state shows something the site may not claim. A test also fails when what a tour state says changes, until someone re-reads its instruction (`pnpm demo:revisado`). **Not caught:** a change made in luca-app without its design; the demo shows the design, not the app.
+  3. **No cost before the tap.** The page requests nothing of the demo until it is opened. The CSP doesn't change.
+  4. **Sound only by choice**; voice optional, with its text always on screen. The voice used for review is a placeholder that `check-publish` refuses.
+  5. **The mockups' demo persona uses only banks Luca reads:** Bancolombia and Daviplata became Davivienda, Nu and AV Villas in the screens the demo shows.
+  6. **The video stays** as the fallback.
+- **Owner decisions (open):** the voice; Davivienda in the repeated-email step; what free exploration leaves out; publishing.
+
 ## Implementation status
 
 Built in luca-app `apps/site` (build script, Worker, migration, Vitest tests for the endpoint and the build), verified locally with headless Chrome, Lighthouse and axe; deployed 2026-12-18 and checked live (pages 200, CSP and HSTS headers, no cookies, waitlist: plain post → /gracias, duplicate → /gracias, no consent → /avisame/revisa, GET → 405, a test row written then deleted). Moved the same day to the public repo `luca-landing-website` (CI: typecheck, publish build, tests) and removed from luca-app; the reader bundle is refreshed from luca-app with `scripts/vendor-site-tell.mjs`. Open: smoothness under 4× CPU throttle and Lighthouse performance re-measure on a quiet machine; demo name/initials in the app mockups.
