@@ -95,7 +95,7 @@ Perfil › *Administración* group (only for owner/developer) › *Muestras reci
 Built on branch `contrib-samples` (2026-12-18; merged into luca-app main the same day, alongside the learned alert formats), local tests only: API (migration 0002, endpoints, filter port with fake/real adapters, roles, admin users, audit, cron purge, ideas box) with vitest; app screens checked on the web export against a local Worker; site page checked locally. Opening (owner, 2026-12-18): luca-app `apps/api/wrangler.toml` sets `CONTRIBUTIONS_OPEN = "app,site"`, the app's `PRIVACY_POLICY_VERSION` is `1.3` for new acceptances, the site's `contrib-samples` branch is merged with `CONTRIBUTIONS_LIVE = true` and policy 1.3; all take effect with the API and site deploys. Not deployed at the time of writing; the Clef-flash adapter was not run against the real model (the VPS's Cloudflare login lacks the `ai` scope); emulator not walked.
 
 ## Addendum 2026-12-20: the owner role for accounts signed in before 0020 (identity refresh, Option B)
-Status: Accepted 2026-12-20 (owner, chat: "Option B"). Built in luca-app (local, not deployed: the Worker change goes out with the next API deploy).
+Status: Accepted 2026-12-20 (owner, chat: "Option B"). Built in luca-app; the API part was deployed 2026-12-22 (luca-app `4789aad`). Not checked on a phone.
 
 **Problem.** The owner role is granted only inside `POST /v1/session` (`grantOwnerIfListed`). Phones signed in before 0020 keep reusing their Luca session (rotating refresh token), so they never sign in again: the owner's account still has role `user`, `owner_binding` is empty, and old accounts have no stored email or last sign-in time.
 

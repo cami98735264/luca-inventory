@@ -4,7 +4,7 @@
 
 **Status:** designed 2026-12-17/18 from the approved proposal ("El punto") and the owner's decisions of 2026-12-17 ([0018](../decisions/0018-public-site-and-waitlist.md)); built in luca-app `apps/site`, **live since 2026-12-18** and moved the same day to the public repo `cami98735264/luca-landing-website` (deploys from there through Cloudflare Workers Builds once linked). The owner approved the copy, including the founder note (2026-12-18).
 
-**v2 (2026-12-18): shorter page with a demo video**, from a client's feedback (section 2). Accepted 2026-12-18 by the owner and published ([0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-18-shorter-page-and-a-demo-video)). Built on the site branch `landing-v2` (not deployed); v1 stays live until the owner approves.
+**v2 (2026-12-18): shorter page with a demo video**, from a client's feedback (section 2). Accepted 2026-12-18 by the owner and published ([0018 addendum](../decisions/0018-public-site-and-waitlist.md#addendum-2026-12-18-shorter-page-and-a-demo-video)). Live at https://luca.web-projects.app.
 
 There are no separate static mockups for the site: the built page is the mockup, and the verification screenshots (390 px and 1440 px, light and dark, reduced motion, no JS) are the review material.
 
