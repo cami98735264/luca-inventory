@@ -136,3 +136,11 @@ A scan that reaches its limit of emails counts from the oldest one it really rea
 Status: Recorded 2026-12-22; owner review pending. Finding R4-11 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the previous addendum.
 
 The days a scan was asked for and didn't reach are named in Detalle de fuente (`detalle-fuente#dias-sin-leer`) until a scan covers them, also on the first scan of all and without *demasiados correos*. Only days the background check still reads by itself are left out. If the user had already read those days in an earlier scan, they are named again: Luca can't tell. Days more than 12 months old are not named, because the range can't be chosen.
+
+## Addendum (2026-12-22, final review): no scan without something to read, and the internet only when it was the internet
+Status: Recorded 2026-12-22; owner review pending. Finding R5-02 in the [quality audit](../audits/2026-12-21-quality-audit.md).
+
+1. **With only notification access there is no scan.** Notifications bring nothing from before, so *Continuar* in Conectar fuentes ends the setup and opens Inicio. A scan needs a mailbox or, in test APKs, SMS. If one is asked for with nothing to read, Conectar fuentes opens.
+2. **Inicio with no movements says what it waits for.** Only notifications: `02-inicio#esperando-notificaciones`, with *Conectar correo* for what came before. A mailbox or SMS: `#esperando-correo`, with *Elegir fechas*. Nothing connected, or every permission denied: `#vacio`, as before.
+3. **No bank app on the phone.** Android doesn't let Luca see which apps are installed, and asking for it is one more permission to explain to Google Play. The card names the case without claiming it.
+4. **Why a scan failed.** No connection: *Revisa tu internet* (`primer-escaneo#sin-internet`), also when Gmail could not be restored because of that, which used to read *Gmail se desconectó*. Lost permission: *Reconectar*. Anything else: *No pudimos leer tus alertas. Espera un momento e inténtalo de nuevo.* (`#fallo`).

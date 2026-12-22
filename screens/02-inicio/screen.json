@@ -23,6 +23,14 @@
       "label": "Sin movimientos"
     },
     {
+      "id": "esperando-notificaciones",
+      "label": "Pendiente de tus notificaciones"
+    },
+    {
+      "id": "esperando-correo",
+      "label": "Pendiente de tu correo"
+    },
+    {
       "id": "error-sincronizacion",
       "label": "Fuente con error"
     },
@@ -181,12 +189,27 @@
     {
       "label": "Reconectar",
       "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
-      "note": "From error-sincronizacion: opens the source (detalle-fuente, state desconectada) whose Reconectar Gmail goes to the Google consent (conectar-correo#antes-de-google), audit D-A-05. The banner appears when a source failed in the last scan (a revoked or expired permission, no connection); the app opens Conecta tu correo directly."
+      "note": "From error-sincronizacion: opens the source (detalle-fuente, state desconectada) whose Reconectar Gmail goes to the Google consent (conectar-correo#antes-de-google), audit D-A-05. The banner appears when a source failed in the last scan (a revoked or expired permission, no connection); the app opens Conecta tu correo directly. When the source failed because there was no internet, the banner says so instead (\"No había internet para leer Gmail. Inténtalo de nuevo cuando tengas conexión.\") and its action is Intentar de nuevo, which repeats the scan."
     },
     {
       "label": "Conectar una fuente",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
-      "note": "From the empty state."
+      "note": "From the empty state (vacio): no source is connected on this phone, also when every permission was denied or taken away later. With a source connected and no movements yet, Inicio says what it is waiting for instead (esperando-notificaciones, esperando-correo; final review R5-02)."
+    },
+    {
+      "label": "Conectar correo",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+      "note": "State esperando-notificaciones: only notification access was given, so there is nothing to scan. Notifications bring nothing from before, and Android doesn't let Luca see which bank apps are installed: the card says both without claiming either (principle P7)."
+    },
+    {
+      "label": "Elegir fechas",
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
+      "note": "State esperando-correo: a mailbox (or, in test APKs, SMS) is connected and nothing was saved yet (Hacerlo después, Desde hoy, or a scan that found nothing)."
+    },
+    {
+      "label": "Agregar uno a mano",
+      "to": "03-movimientos/agregar-movimiento",
+      "note": "In the two waiting states, as in the empty one."
     },
     {
       "label": "Botón de voz",

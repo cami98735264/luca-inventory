@@ -19,6 +19,10 @@
       "label": "Google Play, sin SMS"
     },
     {
+      "id": "solo-notificaciones",
+      "label": "Solo notificaciones"
+    },
+    {
       "id": "ios",
       "label": "iPhone"
     }
@@ -51,7 +55,8 @@
     },
     {
       "label": "Continuar",
-      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo"
+      "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
+      "note": "Disabled until a source is connected (everything denied: \"Conecta al menos una fuente para continuar\"; Hacerlo después stays). With a mailbox or SMS connected it opens Rango de escaneo. With notifications only (state solo-notificaciones) there is nothing to scan: it finishes the setup and opens Inicio in esperando-notificaciones (final review R5-02)."
     },
     {
       "label": "Hacerlo después",
@@ -77,6 +82,11 @@
       "state": "default",
       "selector": ".src:first-child",
       "go": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo"
+    },
+    {
+      "state": "solo-notificaciones",
+      "match": "Continuar",
+      "go": "02-inicio#esperando-notificaciones"
     }
   ]
 }

@@ -253,6 +253,11 @@
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/states/sin-sms.png"
         },
         {
+          "id": "solo-notificaciones",
+          "label": "Solo notificaciones",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/states/solo-notificaciones.png"
+        },
+        {
           "id": "ios",
           "label": "iPhone",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/states/ios.png"
@@ -292,6 +297,7 @@
         {
           "label": "Continuar",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
+          "note": "Disabled until a source is connected (everything denied: \"Conecta al menos una fuente para continuar\"; Hacerlo después stays). With a mailbox or SMS connected it opens Rango de escaneo. With notifications only (state solo-notificaciones) there is nothing to scan: it finishes the setup and opens Inicio in esperando-notificaciones (final review R5-02).",
           "type": "child"
         },
         {
@@ -855,7 +861,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Primer escaneo",
-      "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13). With SMS connected (Android), an SMS card reads the bank messages already on the phone in the range (\"Buscando mensajes de bancos…\", \"{n} mensajes de bancos encontrados\"), after the mailboxes. When one source fails mid-scan (state error-fuente) its card says why (\"Gmail se desconectó\" or \"Se cortó el internet\") and that what was read stays for the review; the other sources go on and the review follows. When every source fails (state error) the screen names the cause: disconnected/permission removed → Reconectar Gmail + Intentar de nuevo; no internet → Intentar de nuevo. A wrong document number for the statements asks again with the error under the field (state clave-incorrecta). Statements are looked for after every source's alerts are read (audit AU1-9), so a locked statement never holds up Outlook or SMS; while the password sheet waits, Inicio's scan banner reads \"Tus extractos tienen clave · Abrir\". Limits (audit AU1-3, state limite): a scan reads every bank email in the range (Gmail: up to 3.000 bank emails; Outlook: the sender and date of up to 30.000 messages, then only the bank ones are opened); when a limit is reached the card says how far back it got (\"Llegamos hasta el 12 mar … búscalo luego con fechas hasta ese día\") instead of showing a silent 100 %. One scan at a time (audit AU1-15, state ya-leyendo): starting another while one runs opens the running one with an info alert naming its dates. SMS without permission (audit AU1-11): the SMS card shows error-fuente with \"Luca ya no tiene permiso para leer tus SMS\" and a pointer to Perfil › Cuentas y fuentes › SMS, never silently skipped.",
+      "summary": "Live progress of the first scan (decision 0006): one card per source with its steps (Conectado, correos encontrados, Leyendo n de total, Listo; waiting sources say En espera), an overall bar, a running count and the latest movements understood. Rate-limit waits are shown (state pausa), never a failure. Goes straight to the review when done. Statements found in the same email (decision 0008) are read on the phone for balances; a locked PDF asks once for the document number (state clave-extractos; the same sheet as Importar extracto, with Recordarlo en este celular ticked by default, decision 0010 item 13). With SMS connected (Android), an SMS card reads the bank messages already on the phone in the range (\"Buscando mensajes de bancos…\", \"{n} mensajes de bancos encontrados\"), after the mailboxes. When one source fails mid-scan (state error-fuente) its card says why (\"Gmail se desconectó\" or \"Se cortó el internet\") and that what was read stays for the review; the other sources go on and the review follows. When every source fails (state error) the screen names the cause: disconnected/permission removed → Reconectar Gmail + Intentar de nuevo; no internet (state sin-internet, only when the phone has no connection or the request never got out) → Intentar de nuevo; anything else (state fallo) says it failed, without blaming the internet. A scan with nothing to read (no mailbox, no SMS) never starts: Conectar fuentes opens instead (final review R5-02). A wrong document number for the statements asks again with the error under the field (state clave-incorrecta). Statements are looked for after every source's alerts are read (audit AU1-9), so a locked statement never holds up Outlook or SMS; while the password sheet waits, Inicio's scan banner reads \"Tus extractos tienen clave · Abrir\". Limits (audit AU1-3, state limite): a scan reads every bank email in the range (Gmail: up to 3.000 bank emails; Outlook: the sender and date of up to 30.000 messages, then only the bank ones are opened); when a limit is reached the card says how far back it got (\"Llegamos hasta el 12 mar … búscalo luego con fechas hasta ese día\") instead of showing a silent 100 %. One scan at a time (audit AU1-15, state ya-leyendo): starting another while one runs opens the running one with an info alert naming its dates. SMS without permission (audit AU1-11): the SMS card shows error-fuente with \"Luca ya no tiene permiso para leer tus SMS\" and a pointer to Perfil › Cuentas y fuentes › SMS, never silently skipped.",
       "states": [
         {
           "id": "escaneando",
@@ -886,6 +892,16 @@
           "id": "error",
           "label": "No se pudo leer",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo/states/error.png"
+        },
+        {
+          "id": "sin-internet",
+          "label": "Sin internet",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo/states/sin-internet.png"
+        },
+        {
+          "id": "fallo",
+          "label": "Falló por otra causa",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/primer-escaneo/states/fallo.png"
         },
         {
           "id": "limite",
@@ -1385,6 +1401,16 @@
           "png": "02-inicio/states/vacio.png"
         },
         {
+          "id": "esperando-notificaciones",
+          "label": "Pendiente de tus notificaciones",
+          "png": "02-inicio/states/esperando-notificaciones.png"
+        },
+        {
+          "id": "esperando-correo",
+          "label": "Pendiente de tu correo",
+          "png": "02-inicio/states/esperando-correo.png"
+        },
+        {
           "id": "error-sincronizacion",
           "label": "Fuente con error",
           "png": "02-inicio/states/error-sincronizacion.png"
@@ -1578,13 +1604,31 @@
         {
           "label": "Reconectar",
           "to": "06-perfil/cuentas-y-fuentes/detalle-fuente",
-          "note": "From error-sincronizacion: opens the source (detalle-fuente, state desconectada) whose Reconectar Gmail goes to the Google consent (conectar-correo#antes-de-google), audit D-A-05. The banner appears when a source failed in the last scan (a revoked or expired permission, no connection); the app opens Conecta tu correo directly.",
+          "note": "From error-sincronizacion: opens the source (detalle-fuente, state desconectada) whose Reconectar Gmail goes to the Google consent (conectar-correo#antes-de-google), audit D-A-05. The banner appears when a source failed in the last scan (a revoked or expired permission, no connection); the app opens Conecta tu correo directly. When the source failed because there was no internet, the banner says so instead (\"No había internet para leer Gmail. Inténtalo de nuevo cuando tengas conexión.\") and its action is Intentar de nuevo, which repeats the scan.",
           "type": "link"
         },
         {
           "label": "Conectar una fuente",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes",
-          "note": "From the empty state.",
+          "note": "From the empty state (vacio): no source is connected on this phone, also when every permission was denied or taken away later. With a source connected and no movements yet, Inicio says what it is waiting for instead (esperando-notificaciones, esperando-correo; final review R5-02).",
+          "type": "link"
+        },
+        {
+          "label": "Conectar correo",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo",
+          "note": "State esperando-notificaciones: only notification access was given, so there is nothing to scan. Notifications bring nothing from before, and Android doesn't let Luca see which bank apps are installed: the card says both without claiming either (principle P7).",
+          "type": "link"
+        },
+        {
+          "label": "Elegir fechas",
+          "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/rango-escaneo",
+          "note": "State esperando-correo: a mailbox (or, in test APKs, SMS) is connected and nothing was saved yet (Hacerlo después, Desde hoy, or a scan that found nothing).",
+          "type": "link"
+        },
+        {
+          "label": "Agregar uno a mano",
+          "to": "03-movimientos/agregar-movimiento",
+          "note": "In the two waiting states, as in the empty one.",
           "type": "link"
         },
         {
