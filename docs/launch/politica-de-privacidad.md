@@ -16,6 +16,12 @@ Points for the lawyer to review:
 6f. Also for the NEXT version (1.4; owner answer to decision 0022 question 5, chat 2026-12-18: yes, bundled with the next policy change, not a blocker): §3.1 adds the sentence on the two checks a phone without an account makes — *"Preguntas sin datos tuyos al servidor de Luca: si hay una versión nueva de la app y si los formularios de aportes están abiertos. No enviamos nada tuyo; como en toda conexión, Cloudflare ve la dirección IP mientras responde."* ([decision 0022](../decisions/0022-app-version-and-release-channel.md#8-privacy) §8; `GET /v1/version` + `GET /v1/config`).
 6h. Also for the NEXT version (1.4; flagged 2026-12-21, not a blocker; don't edit the published 1.3 text): §6 *Reportes de fallos* can add that, when they are on, Luca also sends a short technical warning when reading bank alerts fails (e.g. "Android no está entregando avisos"), at most once a day per kind, with only yes/no flags and counts — never the alert text, the bank, amounts or names (decision 0007 addendum 2026-12-21). Same data class and consent as today's reports. Also (same note): *Lo último que Luca vio* now covers bank SMS too (short code and time, no text, on the phone only).
 6g. Also for the NEXT version (1.4; flagged 2026-12-20, not a blocker; don't edit the published 1.3 text): (a) *Lo último que Luca vio* keeps on the phone, for bank-app notifications only, the app, the time and what Luca did (no text, never sent; erased with *Borrar todos mis datos*) — 1.3 already says notification data stays on the phone, so one clarifying sentence in the notifications row is enough; (b) the sign-in email in the account directory is now also refreshed quietly once a day from the phone's Google account (0020 addendum 2026-12-20) — same data and purpose as 1.3's *tu correo de inicio de sesión*, no new field; mention that it can be refreshed without signing in again.
+6i. **Version 1.4: approved by the owner in chat ("Yes to all", 2026-12-22) and published 2026-12-22** (*Vigente desde* 22 de diciembre de 2026, Colombia's date), with the page [`/eliminar-cuenta`](eliminar-cuenta.md) and the site's CONSENT_VERSION `1.4`. A lawyer has not reviewed it. It carries notes 6e, 6f, 6g and 6h, the policy mismatches of play-console-answers.md and quality-audit findings SEC-06 and SEC-14. The app's `PRIVACY_POLICY_VERSION` moves to `1.4` together with its `design/` pin (`packages/app/test/policy-version.test.ts` compares the two).
+   For the next version:
+   - Android's own backup: the text says it can include scheduled reminders and the reading diary, which is true for the released app (0.7.9). The next release turns it off (0007 addendum); remove the three mentions (summary, §3.1, §8 Google) once nobody uses an older version.
+   - The API stores the sign-in email only when the ID token says `email_verified`; Microsoft's doesn't carry that claim, so those accounts have none and the panel can't find them by email. The text and the deletion page say what to send instead.
+   - Suspended accounts: the owner approved letting them delete themselves in the app (2026-12-22, to build). Until then the deletion page sends them to email; change that sentence when it ships, and say what is kept to block a new sign-up.
+   For the lawyer: the legal base for the connection codes is written as *interés en la seguridad del servicio*, and the attempt code is stored before the form is read, so before the consent box is known.
 7. Cookies/website analytics: the website (luca.web-projects.app) uses none (decision 0018); section 3.5 says so and covers the waitlist.
 8. Consumer-law issues (Ley 1480/2011) and terms of service are out of scope.
 
@@ -29,22 +35,26 @@ RNBD (SIC National Database Registry) — does it apply?
 
 # Política de Tratamiento de Datos Personales y Privacidad de Luca
 
-**Versión:** 1.3 · **Vigente desde:** 18 de diciembre de 2026 · **Última actualización:** 18 de diciembre de 2026
+**Versión:** 1.4 · **Vigente desde:** 22 de diciembre de 2026 · **Última actualización:** 22 de diciembre de 2026
 
 Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca, para qué, dónde quedan y qué derechos tienes. Cumple la Ley Estatutaria 1581 de 2012 y su reglamentación (Decreto 1377 de 2013, compilado en el Decreto Único 1074 de 2015).
 
 **Lo más importante, en corto:**
 
-- Tus movimientos de plata viven **en tu celular**, en una base de datos cifrada. Si usas Luca sin cuenta, **tus movimientos, saldos, alertas y correos no salen de tu celular**. Solo sale esto, y siempre lo puedes evitar:
-  - **Reportes de fallos** a Sentry cuando la app falla, limpios en tu celular antes de salir (sin montos, nombres, comercios ni el texto de tus alertas). Empiezan apagados: la app te pregunta una vez y solo se envían si dices que sí. Lo cambias cuando quieras en *Perfil > Privacidad y datos* (sección 6).
+- Tus movimientos de plata viven **en tu celular**, en una base de datos cifrada. Si usas Luca sin cuenta, **tus movimientos, saldos, alertas y correos no salen de tu celular**. Solo puede salir esto:
+  - **Reportes de fallos** a Sentry cuando la app falla o no logra leer tus alertas, limpios en tu celular antes de salir (sin montos, nombres, comercios ni el texto de tus alertas). Empiezan apagados: la app te pregunta una vez y solo se envían si dices que sí. Lo cambias cuando quieras en *Perfil > Privacidad y datos* (sección 6).
   - **Tu voz, al dictado de Google**, solo si le hablas a Luca y tu celular no tiene el español sin internet; antes te avisamos (sección 6).
   - **Lo que escribes, al proveedor de IA de tu propia llave**, solo si pones tu llave y aceptas, y solo lo que el lector de Luca no entendió (sección 6).
   - **La descarga de la IA para tu celular** desde Hugging Face, si la eliges: tu celular baja un archivo y no envía nada tuyo (sección 6).
+  - **Las muestras o ideas que nos mandes**, solo si decides enviarlas (secciones 3.6 y 3.7).
+  - **La copia de seguridad de Android**, si la tienes activada en tu celular: puede llevar a tu cuenta de Google los recordatorios que Luca dejó programados, que a veces nombran a una persona o un monto (sección 3.1).
+  - **Dos preguntas sin datos tuyos** al servidor de Luca: si hay una versión nueva y si los formularios de aportes están abiertos (sección 3.1).
   - Con **cuenta**, tu copia de seguridad cifrada de extremo a extremo, que nadie más puede leer (sección 3.2).
 - Luca **nunca** te pide la clave de tu banco, **nunca** mueve tu plata, **no** tiene publicidad, **no** vende datos y **no** hace analítica sobre tu información financiera.
 - Si creas una cuenta, tu copia de seguridad va **cifrada de extremo a extremo**: nosotros no la podemos leer y no tenemos tus llaves.
 - Si nos mandas **capturas de las alertas de tu banco** para que Luca aprenda a leerlo, solo las ve quien hace Luca, las revisa un filtro automático y se borran a más tardar 90 días después de revisarlas (sección 3.6).
-- Puedes exportar tus datos y borrarlo todo cuando quieras.
+- Los avisos de Luca muestran el monto y el comercio, **también con el celular bloqueado**, hasta que lo cambies (sección 2).
+- Puedes exportar tus datos y borrarlo todo cuando quieras. Cómo eliminar tu cuenta, con la app o sin ella: https://luca.web-projects.app/eliminar-cuenta.
 
 ---
 
@@ -53,6 +63,7 @@ Hola. Esta política explica, en palabras sencillas, qué datos tuyos toca Luca,
 | | |
 |---|---|
 | Nombre (persona natural responsable de Luca) | Cristián Camilo Rodríguez Montealegre |
+| Nombre de desarrollador en Google Play | Cristack - Web Projects |
 | Domicilio | Espinal, Tolima, Colombia |
 | Correo para privacidad y habeas data | privacidad@luca.web-projects.app |
 | Sitio web | https://luca.web-projects.app |
@@ -62,13 +73,24 @@ En esta política, "Luca", "nosotros" o "nos" se refiere a Cristián Camilo Rodr
 
 ## 2. Cómo funciona Luca (y por qué importa para tu privacidad)
 
-Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan tus bancos y billeteras (hoy: Nequi, Lulo Bank, Davivienda, AV Villas, Nu, RappiCard y Transfiya; Bancolombia y DaviPlata todavía no). Para eso puedes activar, **una por una y solo si quieres**, estas fuentes:
+Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan tus bancos y billeteras (hoy conoce los mensajes de Nequi, Lulo Bank, Davivienda, AV Villas, Nu, RappiCard y Transfiya; si le llega uno que no conoce, por ejemplo de Bancolombia o DaviPlata, intenta entenderlo y te pregunta). Para eso puedes activar, **una por una y solo si quieres**, estas fuentes:
 
-1. **Tu correo (Gmail u Outlook/Hotmail).** La app, **desde tu celular**, se conecta a tu correo con permiso de solo lectura (Gmail: `gmail.readonly`; Microsoft: `Mail.Read`). Solo procesa los mensajes que vienen de remitentes financieros conocidos, incluidos los **extractos en PDF** que tus bancos te envían: la app los abre en tu celular para leer tu saldo y no guarda ni el PDF ni su texto. Como los bancos les ponen de clave tu **número de documento**, la app te lo pide una vez y lo guarda **cifrado solo en tu celular** (puedes borrarlo en *Privacidad y datos*); nunca sale de ahí. Tus correos **no pasan por los servidores de Luca**. Los tokens de acceso se guardan en el almacén seguro de tu celular (Android Keystore). La app lee tu correo cuando buscas movimientos (el primer escaneo o *Buscar movimientos nuevos*) y, si lo dejas activado, también en segundo plano cada 15–30 minutos, solo los correos nuevos de esos remitentes y sin abrir extractos; puedes apagarlo en *Perfil > Notificaciones > Revisar mi correo en segundo plano*.
-2. **Tus SMS bancarios.** Con tu permiso, la app lee los SMS que llegan de tus bancos para registrar cada movimiento, también cuando no la tienes abierta (así te avisa a tiempo si te pasas de un presupuesto). Esto pasa **solo en tu celular**.
-3. **Notificaciones de tus apps de billetera.** Con tu permiso de "acceso a notificaciones", la app lee las notificaciones de las apps financieras que reconoce (hoy, Nequi y Lulo Bank), también cuando no la tienes abierta. Ignora las demás. Todo pasa **solo en tu celular**.
+1. **Tu correo (Gmail u Outlook/Hotmail).** La app, **desde tu celular**, se conecta a tu correo con permiso de solo lectura (Gmail: `gmail.readonly`; Microsoft: `Mail.Read`). Puedes conectar varios: un Gmail y una o más cuentas de Outlook/Hotmail, y todos se leen igual. Solo procesa los mensajes que vienen de remitentes financieros conocidos, incluidos los **extractos en PDF** que tus bancos te envían: la app los abre en tu celular para leer tu saldo y no guarda ni el PDF ni su texto. Como los bancos les ponen de clave tu **número de documento**, la app te lo pide una vez y lo guarda **cifrado solo en tu celular** (puedes borrarlo en *Privacidad y datos*); nunca sale de ahí. Tus correos **no pasan por los servidores de Luca**. El acceso a Gmail lo guardan los servicios de Google de tu celular; el de Outlook/Hotmail, el almacén seguro de tu celular (Android Keystore). La app lee tu correo cuando buscas movimientos (el primer escaneo o *Buscar movimientos nuevos*) y, si lo dejas activado, también en segundo plano cada 15–30 minutos, solo los correos nuevos de esos remitentes y sin abrir extractos; puedes apagarlo en *Perfil > Notificaciones > Revisar mi correo en segundo plano*.
+2. **Tus SMS bancarios.** Con tu permiso, la app lee los SMS que llegan de tus bancos para registrar cada movimiento, también cuando no la tienes abierta (así te avisa a tiempo si te pasas de un presupuesto). También revisa los que ya tienes: los de las fechas que elijas cuando buscas movimientos y, al abrir la app, los de los últimos 7 días que Android no le entregó. Esto pasa **solo en tu celular**. **La versión de Google Play no lee SMS** ni pide ese permiso; esto aplica solo a la versión de prueba que entregamos directamente.
+3. **Notificaciones de tus apps de billetera.** Con tu permiso de "acceso a notificaciones", la app procesa las notificaciones de estas apps, también cuando no la tienes abierta: **Nequi, DaviPlata, Davivienda, Bancolombia (sus dos apps), Lulo Bank, Nu, Rappi (por RappiCard y RappiPay), AV Villas y Global66**. De ellas descarta la publicidad y los códigos. Android le entrega a Luca los avisos de todas tus apps: Luca mira primero de qué app viene cada uno, y los demás los ignora sin guardarlos (solo anota la hora del último, para saber si Android le sigue entregando avisos). Todo pasa **solo en tu celular**.
 4. **Extractos y certificados bancarios** que tú importas (por ahora en PDF, para leer tu saldo). Se leen **en tu celular** y el archivo no se guarda.
 5. **Lo que tú le digas o escribas** ("gasté 20 mil en el almuerzo"). El lector de Luca lo convierte en un movimiento **dentro de tu celular**, sin IA. Si eliges una IA, solo la usa para lo que el lector no entienda, y tú eliges dónde corre (sección 6).
+
+Para que veas si la lectura funciona (*Lo último que Luca vio*), la app guarda **solo en tu celular** la app o el remitente, la hora y qué hizo con los últimos mensajes, sin el texto.
+
+### Los avisos de Luca en tu pantalla
+
+Cuando Luca registra un movimiento te avisa con una notificación que muestra el monto y el comercio, por ejemplo *Gastaste $42.900 en Rappi*. Otros avisos pueden mostrar el nombre de una persona, lo que debes o tu resumen de la semana. Al principio, **todo eso también se ve con el celular bloqueado**, así que lo puede leer quien lo tenga cerca. Para evitarlo:
+
+- En *Perfil > Notificaciones*, toca cada tipo de aviso y apaga *Montos en la pantalla bloqueada*: con el celular bloqueado sale solo una línea como *Luca registró un movimiento*.
+- Toca el ojo junto a tu saldo en Inicio (*Ocultar montos*): los avisos nuevos salen sin cifras, aunque siguen mostrando el comercio.
+
+Estos avisos se arman en tu celular y no pasan por ningún servidor.
 
 ## 3. Los dos modos de uso y qué datos se tratan en cada uno
 
@@ -77,11 +99,14 @@ Luca arma tu registro de gastos e ingresos leyendo las alertas que ya te mandan 
 - No necesitas registrarte.
 - Todo queda en tu celular, en una base de datos SQLite cifrada (SQLCipher): tus movimientos, categorías, presupuestos, cuentas y la configuración.
 - **Luca no recibe ninguno de esos datos.** Para nosotros esa información es tuya y está en tu ámbito personal. No la tenemos, no la vemos y no la podemos entregar a nadie.
-- **Lo único que puede salir del celular sin cuenta** (todo opcional, sección 6):
-  - **Reportes de fallos** a Sentry, limpios antes de salir (sin montos, saldos, comercios, nombres, el texto de tus alertas ni tu correo). Empiezan apagados: solo se envían si dices que sí cuando la app te pregunta (una vez) o si los enciendes en *Perfil > Privacidad y datos > Reportes de fallos*; si los apagas, desde ese momento no sale ninguno.
+- **Lo único que puede salir del celular sin cuenta:**
+  - **Reportes de fallos** a Sentry cuando la app falla o no logra leer tus alertas, limpios antes de salir (sin montos, saldos, comercios, nombres, el texto de tus alertas ni tu correo). Empiezan apagados: solo se envían si dices que sí cuando la app te pregunta (una vez) o si los enciendes en *Perfil > Privacidad y datos > Reportes de fallos*; si los apagas, desde ese momento no sale ninguno.
   - **Tu voz**, al dictado de Google, si le hablas a Luca y tu celular no tiene el español sin internet. Antes del primer uso te lo avisamos.
   - **Lo que escribes**, al proveedor de IA que elegiste con **tu propia llave**, solo lo que el lector de Luca no entendió y después de que lo aceptes. Más adelante, lo mismo con la IA "Gratis en la nube" si la eliges.
   - **La descarga de la IA para tu celular** desde Hugging Face, si la eliges: es bajar un archivo; no se envía nada tuyo (Hugging Face ve, como cualquier sitio, la dirección IP de la descarga).
+  - **Las muestras o ideas que nos envíes**, solo si llenas esos formularios (secciones 3.6 y 3.7).
+  - **La copia de seguridad de Android**, si la tienes activada en los ajustes de tu celular. Es de Google, va a tu propia cuenta y nosotros no la vemos. Puede incluir los recordatorios que Luca dejó programados (a veces con un nombre o un monto), algunos ajustes, y la hora y el remitente de los últimos mensajes que Luca revisó. **No** incluye tus movimientos ni el texto de tus alertas. La puedes apagar en los ajustes de Android.
+  - **Preguntas sin datos tuyos al servidor de Luca:** si hay una versión nueva de la app (la versión de Google Play no lo pregunta) y si los formularios de aportes están abiertos. No enviamos nada tuyo; como en toda conexión, Cloudflare ve la dirección IP mientras responde.
 
 ### 3.2 Modo con cuenta
 
@@ -90,15 +115,15 @@ Te registras con Google o Microsoft (más adelante, Apple). Además de lo anteri
 | Dato | Para qué | Dónde queda |
 |---|---|---|
 | Un identificador interno y el identificador que te da Google o Microsoft ("subject"); no guardamos tu nombre | Saber que eres tú cuando entras, también desde otro celular | Directorio de cuentas en Cloudflare (D1) |
-| Tu correo de inicio de sesión (el que Google o Microsoft confirman), la fecha en que creaste la cuenta y la de tu último ingreso, tu rol (persona usuaria, desarrollo o responsable) y si la cuenta está activa o suspendida | Administrar el servicio: responder tus solicitudes de soporte y de borrado, saber cuántos dispositivos tienen sesión, y suspender una cuenta que abuse del servicio. Quien opera Luca ve estos datos en un panel interno; **nunca** ve tus movimientos, saldos ni tu copia de seguridad (no la puede leer), y no puede entrar como si fuera tú. Cada acción en ese panel queda registrada | Directorio de cuentas |
+| Tu correo de inicio de sesión, si entras con Google (si entras con Microsoft, hoy no lo guardamos), la fecha en que creaste la cuenta y la de tu último ingreso, tu rol (persona usuaria, desarrollo o responsable) y si la cuenta está activa o suspendida | Administrar el servicio: responder tus solicitudes de soporte y de borrado, saber cuántos dispositivos tienen sesión, y suspender una cuenta que abuse del servicio. Quien opera Luca ve estos datos en un panel interno; **nunca** ve tus movimientos, saldos ni tu copia de seguridad (no la puede leer), y no puede entrar como si fuera tú. Cada acción en ese panel queda registrada | Directorio de cuentas |
 | Lista de tus dispositivos: el nombre y modelo que le pone tu celular (por ejemplo "Galaxy Tab"), el sistema, cuándo entró y cuándo se conectó por última vez, y la **llave pública** de cada uno cuando el buzón de reenvío la necesite | Mostrarte tus dispositivos en *Tu cuenta* para que puedas quitar uno, sincronizar y sellar información para ellos | Directorio de cuentas |
-| **Copia de seguridad cifrada de extremo a extremo** (registro de cambios de tus movimientos, cuentas, categorías, préstamos, compras a cuotas, presupuestos, metas y algunas preferencias; y, por cada alerta ya procesada, una marca sin texto, remitente ni asunto: un código que la identifica y qué pasó con ella, para que otro celular no la vuelva a leer) | Que no pierdas tus datos si cambias o pierdes el celular | Cloudflare (Durable Objects). **Luca no la puede leer** |
+| **Copia de seguridad cifrada de extremo a extremo** (registro de cambios de tus movimientos, cuentas, saldos, categorías, préstamos, compras a cuotas, presupuestos, metas, recordatorios, lo que Luca aprendió de tus respuestas (por ejemplo, la forma de un mensaje con sus montos y nombres tapados) y algunas preferencias; y, por cada alerta ya procesada, una marca sin texto, remitente ni asunto: un código que la identifica, cuándo y por dónde llegó y qué pasó con ella, para que otro celular no la vuelva a leer) | Que no pierdas tus datos si cambias o pierdes el celular | Cloudflare (Durable Objects). **Luca no la puede leer** |
 | Registro de tu autorización (versión de esta política, fecha y hora) | Probar que nos diste autorización, como exige la ley | Directorio de cuentas |
-| La dirección IP de cada conexión, solo mientras se atiende (Luca no guarda registros de conexiones; en la lista de espera queda un código derivado de la IP que se borra a los 10 minutos) | Proteger el servicio contra abuso y ataques | Cloudflare |
+| La dirección IP de cada conexión, solo mientras se atiende (Luca no guarda registros de conexiones; en la lista de espera y en los formularios de muestras e ideas quedan códigos derivados de la IP: secciones 3.5, 3.6 y 3.7) | Proteger el servicio contra abuso y ataques | Cloudflare |
 
 **Llaves:** la llave que abre tu copia de seguridad se guarda en tu celular, en su almacén seguro. Además te damos un **código de recuperación**, que se muestra una sola vez: con él abres tu copia en otro celular. Guárdalo bien: **Luca no tiene tus llaves ni tu código**. Si pierdes el código y tus dispositivos, no podemos recuperar tu copia. Hoy, todo celular nuevo te pide el código.
 
-**Tu correo:** al entrar, guardamos en el directorio de cuentas el correo que Google o Microsoft confirman, para las finalidades de la tabla de arriba. Luca no tiene contraseñas: entras solo con Google o Microsoft.
+**Tu correo:** al entrar con Google, guardamos en el directorio de cuentas el correo que Google confirma, para las finalidades de la tabla de arriba. Lo podemos actualizar cuando abres la app, con la cuenta de Google de tu celular y sin que vuelvas a entrar. Luca no tiene contraseñas: entras solo con Google o Microsoft.
 
 **Si suspendemos tu cuenta** (solo por abuso del servicio, por ejemplo envíos masivos o contenido ilegal): no podrás entrar ni sincronizar mientras dure, tus datos en el celular siguen ahí y tu copia cifrada no se toca. Te diremos por qué si nos escribes a soporte@luca.web-projects.app.
 
@@ -127,11 +152,12 @@ Si dejas tu correo en https://luca.web-projects.app para que te avisemos cuando 
 
 | Dato | Para qué | Base | Cuánto tiempo | Dónde queda |
 |---|---|---|---|---|
-| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `1.3`) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
+| Tu correo, la fecha y hora en que te inscribiste y la versión de esta política que aceptaste (versión `1.4`) | Avisarte cuando Luca salga. Nada más | Tu autorización: marcas una casilla antes de enviar | Hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo, lo que pase primero | Base de datos del sitio en Cloudflare (D1), separada del directorio de cuentas de la app |
 
-- Para frenar abusos, el sitio cuenta los envíos de cada conexión durante 10 minutos con un código derivado de la dirección IP (no la IP), guardado aparte de tu correo y sin nada que los una. Ese código se borra a los 10 minutos.
+- Para frenar abusos, el sitio cuenta los envíos de cada conexión durante 10 minutos con un código derivado de la dirección IP (no la IP), guardado aparte de tu correo y sin nada que los una. El código deja de servir a los 10 minutos y se borra cuando alguien vuelve a usar ese formulario.
+- La página muestra cuántas personas hay en la lista: solo el número.
 - Para borrar tu correo, escribe a privacidad@luca.web-projects.app.
-- El sitio web **no usa cookies, analítica ni servicios de terceros**: fuentes, imágenes y código se sirven desde el propio sitio. Lo que pruebas en la página (el lector de Luca, el mes de ejemplo, los bancos que eliges) pasa en tu navegador y no se envía ni se guarda.
+- El sitio web **no usa cookies, analítica ni servicios de terceros**: fuentes, imágenes y código se sirven desde el propio sitio. Lo que escribes en *Pruébalo* pasa en tu navegador y no se envía ni se guarda.
 
 ### 3.6 Muestras que nos envías para leer más bancos (opcional)
 
@@ -142,10 +168,12 @@ En *Perfil > Ayúdanos a leer tu banco* en la app, o en https://luca.web-project
 | De 1 a 5 capturas (sin los datos ocultos que traen los archivos, como ubicación o fecha de la foto: los quitamos), el banco o app, cómo te llegó (notificación, SMS o correo), el tipo de movimiento y el país | Escribir y probar el lector de ese banco. Nada más: no las usamos para conocer tu plata | Tu autorización: marcas la casilla de las [condiciones para aportar muestras](https://luca.web-projects.app/aportar/condiciones) antes de enviar | Las imágenes, hasta 90 días después de revisarlas (180 si nadie las revisó). Si las usamos, a partir de ellas escribimos un ejemplo de texto **sin tus datos** que se queda en el código de Luca | Cloudflare (Durable Objects y D1), Estados Unidos |
 | El texto del mensaje que pegues y tu nota (opcionales) | Lo mismo | Tu autorización | Igual que las imágenes | Cloudflare (D1) |
 | Tu correo, si lo dejas en el sitio (opcional), o tu cuenta, si en la app marcas *Asociar a mi cuenta* (opcional) | Avisarte cuando Luca lea ese banco o preguntarte algo de tu muestra | Tu autorización | Igual que las imágenes; con tu cuenta, hasta que elimines la cuenta | Cloudflare (D1) |
-| Un código derivado de la dirección IP (no la IP) | Frenar envíos masivos | Interés en la seguridad del servicio | 30 días | Cloudflare (D1) |
+| Un código derivado de la dirección IP (no la IP), junto a la muestra | Frenar envíos masivos | Interés en la seguridad del servicio | 30 días | Cloudflare (D1) |
+| Por **cada intento de envío, también los que fallan o no aceptamos**: un código de tu conexión, otro de la red a la que pertenece si usas IPv6 y, si asocias la muestra a tu cuenta, uno de tu cuenta; con la hora, el formulario usado y el tamaño de lo enviado | Contar intentos y frenar envíos masivos | Interés en la seguridad del servicio | 2 días | Cloudflare (D1) |
 
+- **Los códigos de conexión** se calculan con una clave secreta de Luca; no guardamos la dirección IP. Los de cada intento se guardan desde el 22 de diciembre de 2026. Una tarea diaria borra lo vencido, así que puede tardar hasta un día más.
 - **Quién las ve:** solo quien hace Luca (el responsable) y, en modo de solo lectura, las personas de desarrollo que él autorice. Nadie más.
-- **Filtro automático:** al llegar, cada imagen y el texto pasan por un modelo de **Cloudflare Workers AI** (Cloudflare, Estados Unidos, como encargado; sin retención de datos según Cloudflare) que revisa si tienen contenido sexual, violento u ofensivo y si parecen un mensaje de banco. Si el contenido es claramente inadecuado, **no guardamos la muestra**: solo una huella del archivo (un código que no permite reconstruirlo) y el motivo, durante 180 días, para no recibir el mismo archivo otra vez.
+- **Filtro automático:** al llegar, cada imagen y el texto pasan por un modelo de **Cloudflare Workers AI** (Cloudflare, Estados Unidos, como encargado; sin retención de datos según Cloudflare) que revisa si tienen contenido sexual, violento u ofensivo y si parecen un mensaje de banco. Si el contenido es claramente inadecuado, **no guardamos la muestra**: solo una huella del archivo (un código que no permite reconstruirlo), el banco y tipo de mensaje que elegiste y el motivo, durante 180 días, para no recibir el mismo archivo otra vez.
 - **Para borrar tu muestra** antes de tiempo, escribe a privacidad@luca.web-projects.app con la fecha y el banco (o desde la cuenta asociada). Si eliminas tu cuenta, se borran las muestras asociadas a ella.
 
 ### 3.7 Ideas que nos envías (opcional)
@@ -154,13 +182,13 @@ En *Perfil > Envíanos una idea* en la app, o en https://luca.web-projects.app/i
 
 | Dato | Para qué | Base | Cuánto tiempo | Dónde queda |
 |---|---|---|---|---|
-| El tipo (idea, algo no funciona, mejora, banco que falta, otro), el título y la descripción | Decidir qué mejorar en Luca | Tu autorización: marcas la casilla de las [condiciones para aportar](https://luca.web-projects.app/aportar/condiciones) antes de enviar | Hasta 24 meses después de que la cerremos (hecha o descartada) | Cloudflare (D1), Estados Unidos |
+| El tipo (idea, algo no funciona, mejora, banco que falta, otro), el título y la descripción | Decidir qué mejorar en Luca | Tu autorización: marcas la casilla de las [condiciones para aportar](https://luca.web-projects.app/aportar/condiciones) antes de enviar | Mientras siga abierta y hasta 24 meses después de que la cerremos (hecha o descartada) | Cloudflare (D1), Estados Unidos |
 | Hasta 3 capturas (opcionales; sin la ubicación ni la fecha que traen las fotos) | Entender mejor la idea o el problema | Tu autorización | Hasta 90 días después de leerla (180 si nadie la leyó) | Cloudflare (Durable Objects) |
 | Tu correo, si lo dejas en el sitio, o tu cuenta, si en la app marcas *Asociar a mi cuenta* (opcionales) | Preguntarte algo de tu idea | Tu autorización | Hasta 90 días después de cerrarla; con tu cuenta, hasta que la elimines | Cloudflare (D1) |
-| Un código derivado de la dirección IP (no la IP) | Frenar envíos masivos | Interés en la seguridad del servicio | 30 días | Cloudflare (D1) |
+| Los mismos códigos de conexión de la sección 3.6 (no la IP) | Frenar envíos masivos | Interés en la seguridad del servicio | 30 días el que va junto a la idea; 2 días los de cada intento, también los que fallan | Cloudflare (D1) |
 
 - **Quién las lee:** quien hace Luca (el responsable) y las personas de desarrollo que él autorice; pueden cambiar su estado y dejar notas internas, pero solo el responsable las borra. No podemos responder a cada persona.
-- **Filtro automático:** el texto y las capturas pasan por el mismo filtro de Cloudflare Workers AI que las muestras (§3.6). Si el contenido es claramente inadecuado, no la guardamos: solo una huella de las capturas y el motivo, durante 180 días.
+- **Filtro automático:** el texto y las capturas pasan por el mismo filtro de Cloudflare Workers AI que las muestras (§3.6). Si el contenido es claramente inadecuado, no la guardamos: solo una huella de las capturas, el tipo de idea y el motivo, durante 180 días.
 - **No reemplaza los reportes de fallos** (sección 6): esos solo se envían si los activaste.
 - **Para borrarla** antes de tiempo, escribe a privacidad@luca.web-projects.app con la fecha y el título. Si eliminas tu cuenta, se borran las ideas asociadas a ella.
 
@@ -177,6 +205,8 @@ En *Perfil > Envíanos una idea* en la app, o en https://luca.web-projects.app/i
 9. Avisarte cuando Luca salga, si dejaste tu correo en la lista de espera del sitio web (sección 3.5).
 10. Agregar bancos y billeteras a Luca a partir de las muestras que nos envíes, si decides enviarlas (sección 3.6).
 11. Administrar las cuentas: soporte, solicitudes de borrado y suspensión por abuso, sin acceso a tus movimientos (sección 3.2).
+12. Decidir qué mejorar en Luca a partir de las ideas que nos envíes, si decides enviarlas (sección 3.7).
+13. Encontrar y arreglar fallos de la app, si aceptas enviar los reportes (sección 6).
 
 No usamos tus datos para ninguna otra finalidad sin pedirte antes una nueva autorización.
 
@@ -205,7 +235,9 @@ Puedes **revocar** tu autorización cuando quieras: apaga la fuente en *Perfil >
 
 ### Reportes de fallos
 
-Cuando la app falla, envía un **reporte técnico** a Sentry para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: del mensaje del error solo quedan palabras técnicas, y todo lo demás se reemplaza, así que nunca lleva montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Solo se envían reportes que pasaron por esa limpieza. Empiezan **apagados**: la app te pregunta una vez (*Sí, enviar reportes* o *Ahora no*) y solo se envían si dijiste que sí. Puedes cambiar tu respuesta cuando quieras en *Perfil > Privacidad y datos > Reportes de fallos*; si los apagas, desde ese momento no se envía ninguno. Los que ya se enviaron se quedan en Sentry hasta que su plazo de retención los borre.
+Cuando la app falla, envía un **reporte técnico** a Sentry para que podamos arreglarlo: qué parte del código falló, la versión de Luca y de Android, el modelo del celular y un identificador aleatorio de la instalación. **Antes de salir de tu celular**, el reporte se limpia: del mensaje del error solo quedan palabras técnicas y nombres del código, y todo lo demás se reemplaza, para que no lleve montos, saldos, comercios, números de cuenta o tarjeta, nombres, el texto de tus alertas o correos, tu correo electrónico ni tus tokens de acceso. Solo se envían reportes que pasaron por esa limpieza. Empiezan **apagados**: la app te pregunta una vez (*Sí, enviar reportes* o *Ahora no*) y solo se envían si dijiste que sí. Puedes cambiar tu respuesta cuando quieras en *Perfil > Privacidad y datos > Reportes de fallos*; si los apagas, desde ese momento no se envía ninguno. Los que ya se enviaron los borra Sentry, a más tardar a los 90 días.
+
+Con ese mismo permiso, la app envía un **aviso técnico** cuando algo falla al leer las alertas de tu banco (por ejemplo, si Android dejó de entregarle notificaciones) o al borrar tus datos. Lleva un código fijo del problema, respuestas de sí o no y cantidades (por ejemplo, cuántos mensajes recuperó), más la versión y el modelo del celular. Nunca lleva el texto de la alerta, el banco, montos ni nombres. Es máximo uno al día por cada tipo de problema.
 
 ## 7. Datos de Google (Gmail) — uso limitado
 
@@ -231,11 +263,11 @@ Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso 
 
 | Tercero | País | Papel | Qué recibe |
 |---|---|---|---|
-| **Cloudflare, Inc.** | Estados Unidos (red global) | **Encargado** (procesa por cuenta de Luca) | Directorio de cuentas, copia de seguridad cifrada que no puede leer, alertas reenviadas mientras se procesan, solicitudes de IA en tránsito (sin guardarlas), los correos que nos escribes a soporte@, privacidad@ o desarrollo@luca.web-projects.app, que reenvía a nuestro buzón sin guardarlos, el correo que dejas en la lista de espera del sitio web, y las muestras que nos envías (sección 3.6), que su servicio **Workers AI** revisa al llegar |
+| **Cloudflare, Inc.** | Estados Unidos (red global) | **Encargado** (procesa por cuenta de Luca) | Directorio de cuentas, copia de seguridad cifrada que no puede leer, alertas reenviadas mientras se procesan, solicitudes de IA en tránsito (sin guardarlas), los correos que nos escribes a soporte@, privacidad@ o desarrollo@luca.web-projects.app, que reenvía a nuestro buzón sin guardarlos, el correo que dejas en la lista de espera del sitio web, y las muestras e ideas que nos envías (secciones 3.6 y 3.7), que su servicio **Workers AI** revisa al llegar, con sus códigos de conexión |
 | **Groq, Inc.** | Estados Unidos | **Encargado**, solo si eliges "Gratis en la nube" (todavía no disponible) | El texto o audio que dictas |
 | **El proveedor de IA de tu propia llave** (OpenAI, Anthropic, Google, Groq, OpenRouter o el servidor que indiques) | Según el proveedor | Proveedor independiente que **tú** eliges y contratas, solo si pones tu llave | El texto que el lector de Luca no entendió, enviado directamente desde tu celular con tu llave |
 | **Hugging Face, Inc.** | Estados Unidos | Sitio de descarga, solo si descargas la IA para tu celular | Nada tuyo: tu celular descarga un archivo público (Hugging Face ve la dirección IP de la descarga) |
-| **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo) y el dictado de voz de Android | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular; tu voz, solo si le hablas a Luca y tu celular no tiene el español sin internet (servicio del sistema Android, bajo los términos de Google). |
+| **Google LLC** | Estados Unidos | Proveedor independiente: inicio de sesión con Google, Gmail (tu propio correo) y el dictado de voz de Android | Inicio de sesión y acceso a tu correo, que la app hace directamente desde tu celular; tu voz, solo si le hablas a Luca y tu celular no tiene el español sin internet (servicio del sistema Android, bajo los términos de Google); la copia de seguridad de Android, si la tienes activada (sección 3.1). Además, nuestro buzón está en Gmail: ahí llegan los correos que nos escribes. |
 | **Microsoft Corporation** | Estados Unidos | Proveedor independiente: inicio de sesión con Microsoft y Outlook (tu propio correo) | Igual que Google, directamente desde tu celular |
 | **Sinch Mailgun (Mailgun Technologies, Inc.)** | Estados Unidos | **Encargado**, solo para responderte si nos escribes y para enviarte el aviso de lanzamiento si estás en la lista de espera | Envía nuestras respuestas desde soporte@ o privacidad@luca.web-projects.app (tu dirección de correo y lo que nos escribiste) y el aviso de lanzamiento a la lista de espera (tu correo) |
 | **Functional Software, Inc. (Sentry)** | Estados Unidos | **Encargado** | Reportes técnicos de fallos, sin datos financieros (ver *Reportes de fallos*) |
@@ -250,7 +282,7 @@ Para **Microsoft (Outlook/Hotmail)** aplicamos las mismas reglas con el permiso 
 
 ## 9. Seguridad
 
-- Base de datos local cifrada (SQLCipher). Tokens y llaves en Android Keystore.
+- Base de datos local cifrada (SQLCipher). Las llaves, tu documento y el acceso a Outlook, en Android Keystore; el acceso a Gmail, en los servicios de Google de tu celular.
 - Copia de seguridad **cifrada de extremo a extremo**: Luca no tiene las llaves.
 - Conexiones cifradas (HTTPS/TLS).
 - Buzón de reenvío: el correo original se borra apenas se procesa. Solo se guarda el movimiento, sellado para tu dispositivo.
@@ -263,13 +295,18 @@ Ningún sistema es 100 % seguro. Protege tu celular con bloqueo de pantalla y gu
 ## 10. Cuánto tiempo guardamos los datos
 
 - **En tu celular:** hasta que los borres o desinstales la app.
-- **Texto original de las alertas de tu banco** (SMS, notificaciones, correos): se guarda cifrado **solo en tu celular durante 30 días**, para mostrarte de dónde salió cada movimiento, y luego se borra. Nunca se envía a Luca, no entra en la copia de seguridad y no se comparte con proveedores de IA. Los mensajes que no son de bancos o billeteras no se guardan.
-- **Muestras que nos envías** (sección 3.6): las imágenes, hasta 90 días después de revisarlas (180 si nadie las revisó); el código derivado de la IP, 30 días; de las muestras rechazadas por el filtro, solo la huella del archivo y el motivo, 180 días.
-- **Lista de espera del sitio web:** tu correo, hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo (sección 3.5). El código derivado de la IP para frenar abusos se borra a los 10 minutos.
-- **Directorio de cuentas y copia cifrada:** mientras tengas la cuenta. Al eliminarla, los borramos de inmediato, salvo que una ley nos obligue a conservar algo.
+- **Texto original de las alertas de tu banco** (SMS, notificaciones, correos): se guarda cifrado **solo en tu celular durante 30 días**, para mostrarte de dónde salió cada movimiento, y luego se borra cuando abres la app. Si Luca todavía no ha podido leer una alerta, su texto espera hasta que la lea. Nunca se envía a Luca, no entra en la copia de seguridad y no se comparte con proveedores de IA. Los mensajes que no son de bancos o billeteras no se guardan.
+- **Muestras que nos envías** (sección 3.6): las imágenes, el texto, la nota y tu correo, hasta 90 días después de revisarlas (180 si nadie las revisó); de las muestras rechazadas por el filtro, solo la huella del archivo, el banco, el tipo de mensaje y el motivo, 180 días.
+- **Ideas que nos envías** (sección 3.7): el texto, mientras siga abierta y hasta 24 meses después de cerrarla; las capturas, hasta 90 días después de leerla (180 si nadie la leyó); tu correo, hasta 90 días después de cerrarla.
+- **Muestras e ideas que borramos** porque nos lo pides: queda una ficha sin tu contenido (fecha, banco o tipo, y la huella de las imágenes) hasta 180 días después de que la enviaste.
+- **Códigos de conexión de esos formularios:** 30 días el que va junto a la muestra o idea; 2 días los de cada intento, también los que fallan. Una tarea diaria los borra.
+- **Lista de espera del sitio web:** tu correo, hasta que te enviemos el aviso de lanzamiento o hasta que pidas borrarlo (sección 3.5). El código derivado de la IP deja de servir a los 10 minutos y se borra cuando alguien vuelve a usar el formulario.
+- **Directorio de cuentas y copia cifrada:** mientras tengas la cuenta. Al eliminarla, los borramos de inmediato, salvo que una ley nos obligue a conservar algo. Cloudflare conserva copias técnicas para recuperarse de fallas, que se borran solas a más tardar a los 30 días. Si la eliminamos nosotros porque nos lo pediste, el registro del panel conserva que se borró una cuenta: su identificador interno, el correo casi todo tapado (por ejemplo `t•••@example.com`), su rol y estado, y cuántas muestras e ideas tenía. Ese registro no se borra.
 - **Alertas reenviadas** (cuando exista el buzón de reenvío): el correo original se borra de inmediato; el movimiento cifrado se guarda hasta que tu dispositivo lo descargue y luego se borra del servidor.
-- **Registros técnicos de seguridad:** Luca no guarda registros de conexiones. El código derivado de la IP de la lista de espera se borra a los 10 minutos. Cloudflare, como proveedor de red, puede tratar datos técnicos de la conexión según su propia política.
-- **Prueba de tu autorización y de tus solicitudes de habeas data:** mientras tratemos tus datos y, después, el tiempo que la ley exija para demostrar que nos diste la autorización y que atendimos tus solicitudes.
+- **Reportes de fallos y avisos técnicos** (sección 6): los borra Sentry, a más tardar a los 90 días.
+- **Registros técnicos de seguridad:** Luca no guarda registros de conexiones, solo los códigos de arriba. Cloudflare, como proveedor de red, puede tratar datos técnicos de la conexión según su propia política.
+- **Prueba de tu autorización:** mientras tengas la cuenta; se borra con ella.
+- **Tus solicitudes de habeas data y de borrado** (los correos que nos escribes y nuestra respuesta): el tiempo que la ley exija para demostrar que las atendimos.
 
 ## 11. Tus derechos como titular
 
@@ -282,7 +319,9 @@ Según el artículo 8 de la Ley 1581 de 2012, tienes derecho a:
 5. **Revocar la autorización y/o pedir que borremos** tus datos cuando no se respeten los principios, derechos y garantías legales. También puedes hacerlo en cualquier momento siempre que no tengas un deber legal o contractual de permanecer en la base de datos (Decreto 1377, art. 9).
 6. **Acceder gratis** a tus datos.
 
-**En la app puedes hacerlo tú mismo:** *Perfil > Privacidad y datos > Descargar mis datos* (tus movimientos en una hoja de cálculo CSV, o una copia completa en JSON con tus cuentas, categorías, lo que Luca aprendió, los movimientos que quitaste, préstamos, presupuestos y metas; la copia temporal que la app hace para compartirlo se borra apenas cierras la ventana de compartir; el archivo se guarda donde tú elijas, o lo compartes con la app que tú elijas) y *Perfil > Privacidad y datos > Borrar todos mis datos* (borra los datos de tu celular; si tienes cuenta, también tu copia de seguridad y tu cuenta, aunque se haya cerrado tu sesión en ese celular: te pedimos entrar otra vez para borrarla, o puedes borrar solo el celular. Después, hasta que vuelvas a configurar Luca, la app no guarda ninguna alerta nueva). También puedes pedir que borremos tu cuenta escribiendo a privacidad@luca.web-projects.app desde el correo de tu cuenta.
+**En la app puedes hacerlo tú mismo:** *Perfil > Privacidad y datos > Descargar mis datos* (tus movimientos en una hoja de cálculo CSV, o una copia completa en JSON con tus cuentas, categorías, lo que Luca aprendió, los movimientos que quitaste, préstamos, presupuestos y metas; la copia temporal que la app hace para compartirlo se borra apenas cierras la ventana de compartir; el archivo se guarda donde tú elijas, o lo compartes con la app que tú elijas) y *Perfil > Privacidad y datos > Borrar todos mis datos* (borra los datos de tu celular; si tienes cuenta, también tu copia de seguridad y tu cuenta, aunque se haya cerrado tu sesión en ese celular: te pedimos entrar otra vez para borrarla, o puedes borrar solo el celular. Después, hasta que vuelvas a configurar Luca, la app no guarda ninguna alerta nueva). Para eliminar solo tu cuenta y su copia, y seguir usando Luca en tu celular: *Perfil > Tu cuenta > Eliminar mi cuenta*.
+
+**Sin la app** (o si tu cuenta está suspendida), escribe a privacidad@luca.web-projects.app desde el correo de tu cuenta. En https://luca.web-projects.app/eliminar-cuenta están los pasos, qué se borra y qué queda.
 
 Ten en cuenta que no podemos ver ni corregir datos que solo existen en tu celular o que están cifrados en tu copia de seguridad. Esos los controlas tú directamente desde la app.
 
@@ -328,7 +367,7 @@ Si hacemos cambios sustanciales (por ejemplo, nuevas finalidades, nuevos proveed
 
 ## 15. Vigencia
 
-Esta política rige desde el 18 de diciembre de 2026 (la versión 1.2 rigió desde el 17 de diciembre de 2026). Las bases de datos estarán vigentes mientras Luca preste el servicio o mientras sea necesario para las finalidades descritas, sin perjuicio de tu derecho a pedir su supresión.
+Esta política rige desde el 22 de diciembre de 2026 (la versión 1.3 rigió desde el 18 de diciembre de 2026). Las bases de datos estarán vigentes mientras Luca preste el servicio o mientras sea necesario para las finalidades descritas, sin perjuicio de tu derecho a pedir su supresión.
 
 ---
 
@@ -344,3 +383,6 @@ Esta política rige desde el 18 de diciembre de 2026 (la versión 1.2 rigió des
 - Microsoft Graph, permiso Mail.Read: https://learn.microsoft.com/en-us/graph/permissions-reference
 - Android Block Store (cifrado de extremo a extremo): https://developer.android.com/identity/block-store
 - Groq, "Your Data in GroqCloud": https://console.groq.com/docs/your-data
+- Google Play, requisitos para eliminar cuentas (consultado el 22 de diciembre de 2026): https://support.google.com/googleplay/android-developer/answer/13327111
+- Cloudflare, copias de recuperación de D1 y Durable Objects (consultado el 22 de diciembre de 2026): https://developers.cloudflare.com/d1/reference/time-travel/ y https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/
+- Sentry, plazos de retención (consultado el 22 de diciembre de 2026): https://docs.sentry.io/security-legal-pii/security/data-retention-periods/
