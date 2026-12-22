@@ -79,6 +79,7 @@ Esta versión no lee mensajes de texto.
 | Website | https://luca.web-projects.app |
 | Phone | Leave empty |
 | Privacy policy | https://luca.web-projects.app/privacidad |
+| Account deletion page | https://luca.web-projects.app/eliminar-cuenta (drafted, not live yet; goes in the Data safety form) |
 | Countries | Colombia |
 
 ## Images

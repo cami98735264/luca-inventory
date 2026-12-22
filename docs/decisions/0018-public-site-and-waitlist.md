@@ -47,6 +47,13 @@
 - **Owner decisions (open, L-V1…L-V7):** publish v2 in place of v1; video length and steps; founder note reduced to its first sentence; `/pruebalo` as its own page; cutting the scheme picker and the sample month; light-mode video only; the new H1. Each with a recommendation in the site branch report.
 - **Implementation status:** built on branch `landing-v2` in luca-app (demo seed + hook + capture scripts) and luca-landing-website (page v2, video with a byte-range Worker route for `/video/*`, `/pruebalo`); verified locally with `wrangler dev` (not deployed): 515 visible words in `<main>` (v1 1,152), 6,104 px = 7.2 screens at 390 px (v1 20.1) and 5.2 at 1440 px (v1 13.8), 6 sections (v1 10), the video 0.85 screens down on a phone and in the first view on desktop; video 49.6 s, MP4 1.08 MB, WebM 0.98 MB, nothing loaded before play; landing JS 2.1 KB gzip (v1 4.0 KB + the 16.8 KB reader, which now loads only on `/pruebalo`); axe 0 at 390/1440 light/dark; no console errors, no third-party requests, complete without JS.
 
+## Addendum 2026-12-22: page to delete the account
+
+- **Status:** Recorded 2026-12-22; owner review pending. Not published.
+- **Why:** Google Play asks for a web page where people can request deletion of their account and data without the app ([source](https://support.google.com/googleplay/android-developer/answer/13327111)).
+- **Decision:** a text page `/eliminar-cuenta` ([landing-page.md §11](../site/landing-page.md#11-eliminar-tu-cuenta)), written in [`docs/launch/eliminar-cuenta.md`](../launch/eliminar-cuenta.md), linked from every footer and from policy 1.4. The request is an email to privacidad@ from the account's address, confirmed by reply, done within 15 working days. No form: it would be one more place that stores data, and a web form can't prove who owns the account.
+- It is published in the same deploy as policy 1.4 (`CONSENT_VERSION` `1.4`); `check-publish` refuses the policy without the page.
+
 ## Implementation status
 
 Built in luca-app `apps/site` (build script, Worker, migration, Vitest tests for the endpoint and the build), verified locally with headless Chrome, Lighthouse and axe; deployed 2026-12-18 and checked live (pages 200, CSP and HSTS headers, no cookies, waitlist: plain post → /gracias, duplicate → /gracias, no consent → /avisame/revisa, GET → 405, a test row written then deleted). Moved the same day to the public repo `luca-landing-website` (CI: typecheck, publish build, tests) and removed from luca-app; the reader bundle is refreshed from luca-app with `scripts/vendor-site-tell.mjs`. Open: smoothness under 4× CPU throttle and Lighthouse performance re-measure on a quiet machine; demo name/initials in the app mockups.

@@ -10,7 +10,7 @@ Do the screens in this order. Privacy policy, ads and app access come before tar
 https://luca.web-projects.app/privacidad
 ```
 
-The page is live (version 1.3) and names the app, which [the User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311) accepts in place of the developer name.
+The page is live (version 1.3; 1.4 is drafted, owner review pending) and names the app, which [the User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311) accepts in place of the developer name.
 
 ## 2. Anuncios
 
@@ -64,8 +64,8 @@ Rules used ([source](https://support.google.com/googleplay/android-developer/ans
 | ¿La app recopila o comparte datos del usuario? | Sí |
 | ¿Se encriptan en tránsito? | Sí |
 | How can people create an account? | OAuth (Google, Microsoft). No password of Luca's own |
-| Account deletion link | See owner decision 1 |
-| Can people ask to delete some data without deleting the account? | Sí: samples and ideas, by writing to privacidad@ |
+| Account deletion link | `https://luca.web-projects.app/eliminar-cuenta` (drafted, not live: owner decision 1) |
+| Can people ask to delete some data without deleting the account? | Sí: samples and ideas, by writing to privacidad@. Same link, section *Borrar solo una muestra o una idea* |
 
 Declare these. For every row: **Recopilado: sí · Compartido: no · Procesado de forma efímera: no · Opcional: sí**.
 
@@ -73,7 +73,7 @@ Declare these. For every row: **Recopilado: sí · Compartido: no · Procesado d
 | --- | --- | --- |
 | Dirección de correo electrónico | Administración de la cuenta | `user.email`, the verified sign-in email. Only with an account |
 | ID de usuario | Administración de la cuenta | Luca's internal id and the id Google or Microsoft gives (`identity.subject`) |
-| Dispositivo u otros ID | Administración de la cuenta; Análisis; Seguridad, cumplimiento y prevención de fraudes | Row per signed-in phone (`device`: brand, model, last use); random installation id in crash reports; coded IP on samples and ideas, 30 days |
+| Dispositivo u otros ID | Administración de la cuenta; Análisis; Seguridad, cumplimiento y prevención de fraudes | Row per signed-in phone (`device`: brand, model, last use); random installation id in crash reports; coded IP on samples and ideas, 30 days; coded connection, IPv6 network and, if the sample is linked, account of every attempt to send one, also failed ones, 2 days (from the next API deploy) |
 | Fotos | Funcionalidades de la app | Screenshots sent in *Ayúdanos a leer tu banco* and *Envíanos una idea* |
 | Otro contenido generado por usuarios | Funcionalidades de la app | Text and notes in those forms; a phrase sent with the person's own AI key |
 | Otra información financiera | Funcionalidades de la app | The samples are bank alerts, so they can show amounts |
@@ -144,14 +144,14 @@ The listener checks the app that posted the notification first. Only a fixed lis
 
 Mismatches with the published privacy policy 1.3 are marked **policy**. No policy was changed or published.
 
-1. **Page to delete the account (blocks submitting).** Google requires a web link that works without the app ([source](https://support.google.com/googleplay/android-developer/answer/13327111)); `/eliminar-cuenta` gives a 404 today. *Recommendation:* a short page there: write to privacidad@ from the account's email, what is deleted, how long it takes.
-2. **policy: wallets named for notifications.** It says *hoy, Nequi y Lulo Bank*. The code processes ten apps: Nequi, DaviPlata, Davivienda, Bancolombia (two), Lulo Bank, Nu, Rappi, AV Villas and Global66. *Recommendation:* fix in 1.4, before the closed test. This is the most important mismatch.
+1. **Page to delete the account (blocks submitting).** Google requires a web link that works without the app ([source](https://support.google.com/googleplay/android-developer/answer/13327111)); `/eliminar-cuenta` gives a 404 today. *Drafted 2026-12-22:* text in [eliminar-cuenta.md](eliminar-cuenta.md), requirement by requirement in [landing-page.md §11](../site/landing-page.md#11-eliminar-tu-cuenta). Publish it before submitting.
+2. **policy: wallets named for notifications.** It says *hoy, Nequi y Lulo Bank*. The code processes ten apps: Nequi, DaviPlata, Davivienda, Bancolombia (two), Lulo Bank, Nu, Rappi, AV Villas and Global66. *Recommendation:* fix in 1.4, before the closed test. This is the most important mismatch. **In the 1.4 draft.**
 3. **Account for Google's reviewer.** *Recommendation:* create a Google account only for this, with invented data, and type its password and Luca's recovery code into the Console yourself. Without it, a reviewer can't see backup or Gmail.
 4. **Gmail for testers.** Google sign-in in this build uses the project "Luca". While that project isn't published and verified, *recommendation:* add each tester, and the reviewer account, as a test user there (limit 100).
-5. **policy: SMS.** It describes SMS reading, which this build doesn't do. *Recommendation:* add *La versión de Google Play no lee SMS* in 1.4.
-6. **policy: amounts on the lock screen.** Already pending for 1.4 (review note 6e). *Recommendation:* include it in the same version.
-7. **policy: messages guessed from unknown formats, and crash warnings.** The policy covers crashes, but the app also sends warnings when alert reading fails (codes and counts, same consent). *Recommendation:* add one sentence in 1.4.
-8. **policy: developer name.** It names you and Luca, not *Cristack - Web Projects*. Naming the app is enough for Google. *Recommendation:* add the name anyway, so people can match the store with the policy.
+5. **policy: SMS.** It describes SMS reading, which this build doesn't do. *Recommendation:* add *La versión de Google Play no lee SMS* in 1.4. **In the 1.4 draft.**
+6. **policy: amounts on the lock screen.** Already pending for 1.4 (review note 6e). *Recommendation:* include it in the same version. **In the 1.4 draft.**
+7. **policy: messages guessed from unknown formats, and crash warnings.** The policy covers crashes, but the app also sends warnings when alert reading fails (codes and counts, same consent). *Recommendation:* add one sentence in 1.4. **In the 1.4 draft**, both points.
+8. **policy: developer name.** It names you and Luca, not *Cristack - Web Projects*. Naming the app is enough for Google. *Recommendation:* add the name anyway, so people can match the store with the policy. **In the 1.4 draft.**
 9. **Lectura constante.** *Recommendation:* leave it out of this first build (0023 §3).
 10. **Otra información financiera.** *Recommendation:* declare it. It looks heavier on the store page, but leaving it out would be hard to defend, since samples are bank alerts.
 11. **Bank icons in two screenshots.** Screenshot 2 shows small Nequi and Davivienda icons and screenshot 5 the Nequi icon, as the app does. Google warns against third-party logos without permission in store graphics ([source](https://support.google.com/googleplay/android-developer/answer/9866151)). *Recommendation:* leave out 2 and 5 for the first submission; the other four are enough. Add them later if you accept the risk.
