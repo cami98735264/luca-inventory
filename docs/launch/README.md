@@ -8,6 +8,8 @@ Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing ha
 | --- | --- | --- |
 | [`politica-de-privacidad.md`](politica-de-privacidad.md) | Privacy policy in Spanish under Ley 1581 de 2012 and Decreto 1377 de 2013, including Google's "Limited Use" disclosure for Gmail data | Company details, a lawyer's review (points listed at the top), an English version for Google's reviewers; version 1.3 (decision 0020: sample uploads, ideas box, admin panel) approved by the owner 2026-12-18, *Vigente desde* 18 de diciembre de 2026, published with the forms; **next version (1.4) must mention lock-screen amounts** (owner N1 2026-12-18, review note 6e) |
 | [`condiciones-aportes.md`](condiciones-aportes.md) | Terms (`aportes-1.0`) people accept before sending screenshots of their bank's alerts (decision 0020); shown at `/aportar/condiciones` and in the app | Approved 2026-12-18 with privacy policy 1.3; live with it |
+| [`play-listing.md`](play-listing.md) | Store texts (es-419), release notes, category, contact details and images ([`play-assets/`](play-assets/)) for the first Google Play build, without SMS ([decision 0023](../decisions/0023-first-google-play-build.md)) | Owner review |
+| [`play-console-answers.md`](play-console-answers.md) | Every Play Console screen in order, with the option to choose and text to paste; mismatches with policy 1.3 | Owner decisions 1–11 listed there; number 1 (web page to delete the account) blocks submitting |
 | [`google-play-permissions.md`](google-play-permissions.md) | Play Permissions Declaration for `READ_SMS`/`RECEIVE_SMS` under the "SMS-based money management" exception, in-app disclosure text, demo video checklist, notification-listener notes, Data safety answers | Retention and logging decisions; accepting that the SMS exception can be refused |
 | [`gmail-oauth-verification.md`](gmail-oauth-verification.md) | Google OAuth restricted-scope verification for `gmail.readonly`: justification, consent-screen fields, demo video script, CASA analysis, timeline (about 6 weeks plus CASA) | Verified domain, budget for CASA Tier 2 |
 | [`email-setup.md`](email-setup.md) | Public addresses on web-projects.app: Email Routing (live), Mailgun sending, SPF/DKIM/DMARC, Google consent-screen and Play contact fields, owner click paths | Mailgun account, a DNS token (or records by hand), Google consent-screen edits |
@@ -15,6 +17,7 @@ Drafts prepared on 2026-12-15 for the Android launch (decision A3). **Nothing ha
 
 ## Key findings
 - **CASA is not settled.** Google's developer docs tie the annual assessment to third-party servers, but the Cloud Help Center says restricted scopes "must undergo an annual security assessment". Plan for it.
+- **First Play build has no SMS** (owner; decision 0023), so the SMS declaration isn't needed yet.
 - **Play SMS exception:** "SMS-based money management" is a listed temporary exception, subject to review; it is unchanged by the policy update of 27 Jan 2027. The app must keep working without SMS.
 - **RNBD (SIC database registry):** only required above 100,000 UVT in total assets (Decreto 090 de 2018). Not required for now; re-check yearly. Every other Ley 1581 duty applies.
 - **International transfers:** the SIC lists the US as adequate (Circular Externa 005 de 2017); the policy also asks for express consent and relies on processor contracts.

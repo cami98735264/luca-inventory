@@ -1,6 +1,6 @@
 {
   "title": "Conectar fuentes",
-  "summary": "Hub where the user connects the sources Luca reads: email (all platforms), SMS and app notifications (Android only). Reached after signing in or choosing offline mode, and later from Perfil → Cuentas y fuentes. No step counter: the onboarding has a variable number of steps (scan, review and balances follow), so a \"Paso n de m\" count would be wrong. State fuentes-conectadas shows Correo and SMS connected and Notificaciones still without permission. On iPhone the statement row says Importar (a one-off file, not a connection).",
+  "summary": "Hub where the user connects the sources Luca reads: email (all platforms), SMS and app notifications (Android only). Reached after signing in or choosing offline mode, and later from Perfil → Cuentas y fuentes. No step counter: the onboarding has a variable number of steps (scan, review and balances follow), so a \"Paso n de m\" count would be wrong. State fuentes-conectadas shows Correo and SMS connected and Notificaciones still without permission. On iPhone the statement row says Importar (a one-off file, not a connection). Google Play build (decision 0023, state sin-sms): the SMS row isn't there; Correo and Notificaciones are the two sources and everything else is the same.",
   "states": [
     {
       "id": "default",
@@ -13,6 +13,10 @@
     {
       "id": "fuentes-conectadas",
       "label": "Correo y SMS conectados"
+    },
+    {
+      "id": "sin-sms",
+      "label": "Google Play, sin SMS"
     },
     {
       "id": "ios",
@@ -28,7 +32,7 @@
     {
       "label": "SMS · Conectar",
       "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
-      "note": "Android only."
+      "note": "Android only; not in the Google Play build (state sin-sms, decision 0023)."
     },
     {
       "label": "Notificaciones · Conectar",
