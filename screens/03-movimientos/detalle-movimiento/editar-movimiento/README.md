@@ -33,7 +33,7 @@
 | --- | --- | --- | --- |
 | Guardar cambios | Back to the previous screen | ← back | Disabled with the reason under it ("No has cambiado nada", "Escribe el monto", "Elige una categoría"). Saves and goes back. |
 | Eliminar movimiento | Changes state on this same screen | ↻ state | Opens confirmar-eliminar. |
-| Eliminar (confirmación) | [Movimientos](../../) | ↪ link | Back to the list with an undo toast. |
+| Eliminar (confirmación) | [Movimientos](../../) | ↪ link | Back to the list with an undo toast. A movement read from an alert goes to Movimientos que quitaste (Los que eliminaste); one added by hand is deleted for good. |
 | Cerrar | Back to the previous screen | ← back | Leaves at once when nothing changed; with changes (X or Android back) shows salir-sin-guardar: "¿Salir sin guardar?" Salir sin guardar / Seguir editando (audit D-B-08). |
 | Cuotas | [Detalle de movimiento](../) | ↪ link | Only for an expense on a credit card (decision 0012). Opens the same sheet as detalle-movimiento#elegir-cuotas; changing the amount re-computes the cuota. |
 | Cuenta (a una cuenta que no es tarjeta) | Changes state on this same screen | ↻ state | cuotas-otra-cuenta: the Cuotas field disappears and a helper says the plan is removed on save. Deleting the movement deletes its plan; the list's Deshacer restores both. |

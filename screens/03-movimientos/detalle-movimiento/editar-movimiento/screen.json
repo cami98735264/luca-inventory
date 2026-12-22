@@ -61,7 +61,7 @@
     {
       "label": "Eliminar (confirmación)",
       "to": "03-movimientos",
-      "note": "Back to the list with an undo toast."
+      "note": "Back to the list with an undo toast. A movement read from an alert goes to Movimientos que quitaste (Los que eliminaste); one added by hand is deleted for good."
     },
     {
       "label": "Cerrar",
