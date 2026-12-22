@@ -173,6 +173,10 @@
   },
   "prototype": [
     {
+      "selector": "[aria-label=\"Volver\"]",
+      "go": "back"
+    },
+    {
       "state": "confirmar-pago-tarjeta",
       "match": "Sí, es mi tarjeta",
       "go": "state:pago-tarjeta"
