@@ -202,7 +202,7 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "parent": "01-bienvenida/elegir-cuenta",
       "title": "Conectar fuentes",
-      "summary": "Hub where the user connects the sources Luca reads: email (all platforms), SMS and app notifications (Android only). Reached after signing in or choosing offline mode, and later from Perfil → Cuentas y fuentes. No step counter: the onboarding has a variable number of steps (scan, review and balances follow), so a \"Paso n de m\" count would be wrong. State fuentes-conectadas shows Correo and SMS connected and Notificaciones still without permission. On iPhone the statement row says Importar (a one-off file, not a connection).",
+      "summary": "Hub where the user connects the sources Luca reads: email (all platforms), SMS and app notifications (Android only). Reached after signing in or choosing offline mode, and later from Perfil → Cuentas y fuentes. No step counter: the onboarding has a variable number of steps (scan, review and balances follow), so a \"Paso n de m\" count would be wrong. State fuentes-conectadas shows Correo and SMS connected and Notificaciones still without permission. On iPhone the statement row says Importar (a one-off file, not a connection). Google Play build (decision 0023, state sin-sms): the SMS row isn't there; Correo and Notificaciones are the two sources and everything else is the same.",
       "states": [
         {
           "id": "default",
@@ -220,6 +220,11 @@
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/states/fuentes-conectadas.png"
         },
         {
+          "id": "sin-sms",
+          "label": "Google Play, sin SMS",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/states/sin-sms.png"
+        },
+        {
           "id": "ios",
           "label": "iPhone",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/states/ios.png"
@@ -235,7 +240,7 @@
         {
           "label": "SMS · Conectar",
           "to": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms",
-          "note": "Android only.",
+          "note": "Android only; not in the Google Play build (state sin-sms, decision 0023).",
           "type": "child"
         },
         {
@@ -4795,12 +4800,17 @@
       "id": "06-perfil/cuentas-y-fuentes",
       "parent": "06-perfil",
       "title": "Cuentas y fuentes",
-      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4). Every source shows the same status pattern: badge Activo (or Reconectar on error) and the last read in the subline (audit D-B-40). Efectivo y cuentas a mano (audit D-B-38, owner 2026-12-16) lists Efectivo with its balance and every account added by hand (cards included, subline \"{Tipo} · agregada a mano\"), then Agregar cuenta a mano (state agregar-cuenta): Nombre, Tipo (Cuenta de ahorros, Cuenta corriente, Billetera, Tarjeta de crédito, Otra: money outside a bank, like an alcancía), Banco (optional, from the banks Luca knows; Ninguno by default) and ¿Cuánto tienes hoy? (for a card ¿Cuánto debes hoy?), which becomes the balance as you said it today (decision 0005). Efectivo opens Detalle de cuenta with Ver movimientos and Corregir saldo (no rename, merge or stop following); an account added by hand opens Detalle de cuenta with Editar cuenta and Eliminar cuenta (no movements) or Dejar de seguir (with movements). An account whose balance Luca doesn't know shows \"sin saldo\" and an Agregar saldo link instead of an amount (decision 0005; state saldo-desconocido, audit D-B-39). Loading (decision 0016, state cargando): the screen frame paints at once; section titles and the Buscar movimientos nuevos / Agregar fuente / Agregar cuenta a mano actions stay real; sources and accounts load as skeleton rows. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Several mailboxes (owner bug 2026-12-18, decision 0006 addendum *Several mailboxes*; state dos-correos): every connected mailbox is its own source row (Gmail, Outlook) with its address and last read, and \"Conectar otro correo\" (Gmail, Outlook o Hotmail) always follows them and opens Conecta tu correo. One Google account at a time (Google's sign-in on Android keeps one); several Outlook/Hotmail accounts can be connected. Each mailbox is read, checked in the background and disconnected on its own. fuente-sin-permiso (quality audit 2026-12-21, UX-02): the badge of SMS and Notificaciones says what Luca can really read on this phone, not only its own switch: Activo (switch on, Android permission given and, for notifications, the listener connected), Sin permiso (switch on, permission removed in Android), Sin llegar (notifications: permission given but Android isn't delivering), Conectar (switch off). Checked when the screen shows and when Luca comes back to the foreground; the accessibility label says the same word. A mailbox that needs signing in again reads Reconectar.",
+      "summary": "Sources Luca reads (email, SMS, notifications) with health status, and the accounts detected from them with balances. Each account opens Detalle de cuenta (decision 0009); accounts you stopped following are listed apart and can be followed again. Movimientos que quitaste lists dismissed movements with Recuperar (decision 0010 §4). Every source shows the same status pattern: badge Activo (or Reconectar on error) and the last read in the subline (audit D-B-40). Efectivo y cuentas a mano (audit D-B-38, owner 2026-12-16) lists Efectivo with its balance and every account added by hand (cards included, subline \"{Tipo} · agregada a mano\"), then Agregar cuenta a mano (state agregar-cuenta): Nombre, Tipo (Cuenta de ahorros, Cuenta corriente, Billetera, Tarjeta de crédito, Otra: money outside a bank, like an alcancía), Banco (optional, from the banks Luca knows; Ninguno by default) and ¿Cuánto tienes hoy? (for a card ¿Cuánto debes hoy?), which becomes the balance as you said it today (decision 0005). Efectivo opens Detalle de cuenta with Ver movimientos and Corregir saldo (no rename, merge or stop following); an account added by hand opens Detalle de cuenta with Editar cuenta and Eliminar cuenta (no movements) or Dejar de seguir (with movements). An account whose balance Luca doesn't know shows \"sin saldo\" and an Agregar saldo link instead of an amount (decision 0005; state saldo-desconocido, audit D-B-39). Loading (decision 0016, state cargando): the screen frame paints at once; section titles and the Buscar movimientos nuevos / Agregar fuente / Agregar cuenta a mano actions stay real; sources and accounts load as skeleton rows. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Several mailboxes (owner bug 2026-12-18, decision 0006 addendum *Several mailboxes*; state dos-correos): every connected mailbox is its own source row (Gmail, Outlook) with its address and last read, and \"Conectar otro correo\" (Gmail, Outlook o Hotmail) always follows them and opens Conecta tu correo. One Google account at a time (Google's sign-in on Android keeps one); several Outlook/Hotmail accounts can be connected. Each mailbox is read, checked in the background and disconnected on its own. fuente-sin-permiso (quality audit 2026-12-21, UX-02): the badge of SMS and Notificaciones says what Luca can really read on this phone, not only its own switch: Activo (switch on, Android permission given and, for notifications, the listener connected), Sin permiso (switch on, permission removed in Android), Sin llegar (notifications: permission given but Android isn't delivering), Conectar (switch off). Checked when the screen shows and when Luca comes back to the foreground; the accessibility label says the same word. A mailbox that needs signing in again reads Reconectar. Google Play build (decision 0023, state sin-sms): no SMS row, also after restoring a backup from a phone that read SMS; its movements stay and nothing asks to reconnect SMS.",
       "states": [
         {
           "id": "default",
           "label": "Todo bien",
           "png": "06-perfil/cuentas-y-fuentes/states/default.png"
+        },
+        {
+          "id": "sin-sms",
+          "label": "Google Play, sin SMS",
+          "png": "06-perfil/cuentas-y-fuentes/states/sin-sms.png"
         },
         {
           "id": "dos-correos",
@@ -4916,7 +4926,7 @@
         {
           "label": "SMS / Notificaciones (fila de fuente)",
           "to": "self",
-          "note": "Android only. Not connected: opens permiso-sms / permiso-notificaciones. Switch on (Activo, Sin permiso or Sin llegar): opens detalle-fuente (states sms / notificaciones) with what Luca reads and Dejar de leer (audit D-B-41). Buscar movimientos nuevos also re-reads bank SMS in the chosen range.",
+          "note": "Android only. Not connected: opens permiso-sms / permiso-notificaciones. Switch on (Activo, Sin permiso or Sin llegar): opens detalle-fuente (states sms / notificaciones) with what Luca reads and Dejar de leer (audit D-B-41). Buscar movimientos nuevos also re-reads bank SMS in the chosen range. The Google Play build has no SMS row (state sin-sms, decision 0023).",
           "type": "self"
         },
         {

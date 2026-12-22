@@ -39,6 +39,7 @@
   - Money management must be the app's **core function**. It is.
   - Show a **prominent in-app disclosure before the system dialog**. That is [`permiso-sms`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-sms/), with an example alert a parser really reads and every point of the Play disclosure draft (`docs/launch/google-play-permissions.md` §3.1; *Aceptar* / *Ahora no*; owner 2026-12-18).
   - The app must keep working when SMS is refused. The `denegado` state already continues without it.
+- **First Play build (owner, [decision 0023](../decisions/0023-first-google-play-build.md)):** no SMS at all, state `sin-sms` on both source screens. The declaration below waits for a later version.
 - **If Play refuses:** ship without the SMS permission. Remove the SMS row from Conectar fuentes and rely on notifications, email and import. The screens need no other change.
 
 ## 4. Android notifications

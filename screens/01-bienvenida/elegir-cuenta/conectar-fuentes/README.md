@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Bienvenida](../../) › [Elegir cuenta](../) › **Conectar fuentes**
 
-> Hub where the user connects the sources Luca reads: email (all platforms), SMS and app notifications (Android only). Reached after signing in or choosing offline mode, and later from Perfil → Cuentas y fuentes. No step counter: the onboarding has a variable number of steps (scan, review and balances follow), so a "Paso n de m" count would be wrong. State fuentes-conectadas shows Correo and SMS connected and Notificaciones still without permission. On iPhone the statement row says Importar (a one-off file, not a connection).
+> Hub where the user connects the sources Luca reads: email (all platforms), SMS and app notifications (Android only). Reached after signing in or choosing offline mode, and later from Perfil → Cuentas y fuentes. No step counter: the onboarding has a variable number of steps (scan, review and balances follow), so a "Paso n de m" count would be wrong. State fuentes-conectadas shows Correo and SMS connected and Notificaciones still without permission. On iPhone the statement row says Importar (a one-off file, not a connection). Google Play build (decision 0023, state sin-sms): the SMS row isn't there; Correo and Notificaciones are the two sources and everything else is the same.
 
 - **Screen id:** `01-bienvenida/elegir-cuenta/conectar-fuentes`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,7 @@
 | `default` | Android, nada conectado | <img src="states/default.png" width="160" alt="Conectar fuentes: Android, nada conectado"> |
 | `correo-conectado` | Correo conectado | <img src="states/correo-conectado.png" width="160" alt="Conectar fuentes: Correo conectado"> |
 | `fuentes-conectadas` | Correo y SMS conectados | <img src="states/fuentes-conectadas.png" width="160" alt="Conectar fuentes: Correo y SMS conectados"> |
+| `sin-sms` | Google Play, sin SMS | <img src="states/sin-sms.png" width="160" alt="Conectar fuentes: Google Play, sin SMS"> |
 | `ios` | iPhone | <img src="states/ios.png" width="160" alt="Conectar fuentes: iPhone"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Conectar fuentes, modo oscuro">
@@ -25,7 +26,7 @@
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
 | Correo · Conectar | [Conectar correo](conectar-correo/) | ⤵ child | Conecta tu correo. With a mailbox connected the row shows Conectado and still opens it (state varios-correos there): another mailbox is added from that screen (decision 0006 addendum *Several mailboxes*). |
-| SMS · Conectar | [Permiso de SMS](permiso-sms/) | ⤵ child | Android only. |
+| SMS · Conectar | [Permiso de SMS](permiso-sms/) | ⤵ child | Android only; not in the Google Play build (state sin-sms, decision 0023). |
 | Notificaciones · Conectar | [Permiso de notificaciones](permiso-notificaciones/) | ⤵ child | Android only. |
 | Importar extracto | [Importar extracto](importar-extracto/) | ⤵ child | iOS row; Android text link. |
 | SMS del banco con Atajos | [SMS en iPhone (Atajos)](atajo-iphone/) | ⤵ child | iPhone only. |

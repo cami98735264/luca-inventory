@@ -2,6 +2,8 @@
 
 **Status:** DRAFT for the owner to review. Nothing has been submitted. Sources were checked on 2026-12-15.
 
+> **Not for the first Google Play build.** That build ships without SMS and without *Lectura constante* ([decision 0023](../decisions/0023-first-google-play-build.md)), so §1, §2, §3.1, §4 and §5.3 wait for a later version. For the first build use [play-console-answers.md](play-console-answers.md); its Data safety answers replace §6. The texts in §3 are still the ones the app shows.
+
 ---
 
 ## 1. Current policy text (quoted)
