@@ -3,7 +3,7 @@
 
 [Pantallas](../../../) › [Perfil](../../) › [Ideas recibidas](../) › **Idea (detalle)**
 
-> Decision 0020 §9. Title, status pill, category · time · source; the text as sent; screenshots via GET /v1/admin/suggestions/:id/images/:imageId (quarantined ones blurred until tapped, as in Muestra); data (contact or 'Asociada a una cuenta', duplicates count, filter, terms). Revisión (developer and owner): Estado sheet (Nueva · En revisión · Planeada · Hecha · Descartada) saves at once with a toast and Deshacer; Nota interna saves on blur (never shown to the sender); 'Marcar como parecida a otra' opens a search over recent ideas and folds this one into it (PATCH duplicateOf; only into an original, not into a copy; Deshacer). Eliminar only for the owner (state desarrollo has no Eliminar; the API answers 403): confirm sheet, text/screenshots/contact deleted for good. Every change goes to the Registro de cambios.
+> Decision 0020 §9. Title, status pill, category · time · source; the text as sent; screenshots via GET /v1/admin/suggestions/:id/images/:imageId (quarantined ones blurred until tapped, as in Muestra); data (contact or 'Asociada a una cuenta', duplicates count, filter, terms). Revisión (developer and owner): Estado sheet (Nueva · En revisión · Planeada · Hecha · Descartada) saves at once with a toast and Deshacer; Nota interna saves on blur (never shown to the sender); 'Marcar como parecida a otra' opens a search over recent ideas and folds this one into it (PATCH duplicateOf; only into an original, not into a copy; Deshacer). Eliminar only for the owner (state desarrollo has no Eliminar; the API answers 403): confirm sheet, text/screenshots/contact deleted for good. Every change goes to the Registro de cambios. A saved change shows at once from the server's answer; if refreshing the rest fails, the screen keeps the data, says "No pudimos actualizar estos datos. Puede que lo que ves no esté al día." under the status and offers Intentar otra vez (state error-recarga). Quality audit UX-06 (P5, P7).
 
 - **Screen id:** `06-perfil/ideas-recibidas/detalle`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -16,6 +16,7 @@
 | `default` | Nueva (responsable) | <img src="states/default.png" width="160" alt="Idea (detalle): Nueva (responsable)"> |
 | `estado` | Cambiar estado | <img src="states/estado.png" width="160" alt="Idea (detalle): Cambiar estado"> |
 | `planeada` | Planeada + Deshacer | <img src="states/planeada.png" width="160" alt="Idea (detalle): Planeada + Deshacer"> |
+| `error-recarga` | No se pudo actualizar | <img src="states/error-recarga.png" width="160" alt="Idea (detalle): No se pudo actualizar"> |
 | `parecida` | Parecida a otra | <img src="states/parecida.png" width="160" alt="Idea (detalle): Parecida a otra"> |
 | `desarrollo` | Desarrollo (sin Eliminar) | <img src="states/desarrollo.png" width="160" alt="Idea (detalle): Desarrollo (sin Eliminar)"> |
 | `eliminar` | Eliminar (responsable) | <img src="states/eliminar.png" width="160" alt="Idea (detalle): Eliminar (responsable)"> |
@@ -30,3 +31,4 @@
 | Marcar como parecida a otra | Changes state on this same screen | ↻ state | Search sheet over recent ideas; choosing one → PATCH duplicateOf (state parecida). |
 | Eliminar | Changes state on this same screen | ↻ state | Owner only; confirm sheet (state eliminar) → DELETE, back to the list with 'Eliminaste la idea'. |
 | Volver | Back to the previous screen | ← back |  |
+| Intentar otra vez | Changes state on this same screen | ↻ state | Loads the details again; the notice goes away when it works. |

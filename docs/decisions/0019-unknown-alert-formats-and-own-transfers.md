@@ -219,5 +219,6 @@ Status: Recorded 2026-12-21; owner review pending. Findings in the [quality audi
 6. **SMS catch-up starts where the last one ended (REL-09)**, not at the last SMS captured: an SMS that arrived live no longer hides an earlier one Android never delivered. Refines point 6 of the first 2026-12-21 addendum; the 7-day limit and the rules about reading being off stay.
 7. **Dejar de leer SMS stops the diary too (SEC-04).** With SMS reading off, or after *Borrar todos mis datos*, the receiver notes nothing, and switching it off clears its list of senders and times.
 8. **Lost permission (UX-01, UX-02).** Inicio's card also asks when a permission was removed later, and Cuentas y fuentes shows *Sin permiso* / *Sin llegar* instead of *Activo*.
+9. **Lectura constante says when it didn't start (UX-13, added 2026-12-22).** The first 2026-12-21 addendum let Luca fall back silently when Android refuses the service. The switch stays on and the fallback is the same, but a line under it now says *Android no la dejó iniciar. Luca sigue revisando en segundo plano.*
 
 **Not changed:** a notification that arrives late because the phone had no data (REL-07) can still count twice; it needs a phone check and an owner decision (options in the audit).

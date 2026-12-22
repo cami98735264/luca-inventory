@@ -1,6 +1,6 @@
 # Large text (font scaling)
 
-> How Luca behaves when the user sets a bigger text size on their phone. Many people in Luca's audience (parents, older adults, anyone on a small or cheap screen) use it. **Rule zero: text grows, containers grow with it, nothing is cut, and numbers never break.** Mockups: the `texto-grande` state (200 %) of [`02-inicio`](../../screens/02-inicio/) and [`01-bienvenida/elegir-cuenta`](../../screens/01-bienvenida/elegir-cuenta/).
+> How Luca behaves when the user sets a bigger text size on their phone. Many people in Luca's audience (parents, older adults, anyone on a small or cheap screen) use it. **Rule zero: text grows, containers grow with it, nothing is cut, and numbers never break.** Mockups: the `texto-grande` state (200 %) of [`02-inicio`](../../screens/02-inicio/), [`01-bienvenida/elegir-cuenta`](../../screens/01-bienvenida/elegir-cuenta/) and [`saldos`](../../screens/01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/).
 
 ## Support targets
 
@@ -24,11 +24,13 @@ Every text style scales: no fixed pixel font sizes. Use `sp` on Android, Dynamic
 - **`amount-display` (the balance) scales to at most 140 %**, then shrinks to fit (minimum 70 % of its scaled size) instead of wrapping. It's the only style with a cap; body text is never capped.
 
 **Reflow from 130 %**
+- **A row with an amount field** (Tus saldos): the field goes on its own full-width line under the name, so the figure is never cut (mockup: saldos `texto-grande`).
+- **A row with a status badge** (Cuentas y fuentes): the badge goes under the text instead of squeezing it.
 - Side-by-side blocks stack: the balance card's "Entró / Salió" columns, `stat-tile` pairs, and the two-column fields on movement details.
 - Transaction rows put the amount on its own line under the merchant, right-aligned. The category icon stays at the top.
 
 **Reflow from 160 %**
-- **Tab bar:** icons only (28 px), labels hidden. The voice button stays. Long-pressing a tab shows its label (iOS Large Content Viewer; a tooltip on Android). Tabs keep their accessible names.
+- **Tab bar:** labels stay, in every size, never icon-only (audit D-A-08): they grow up to **125 %** and wrap to two lines with soft hyphens (*Movi-mientos*, *Estadís-ticas*). The voice button stays.
 - **Sticky bottom action bar becomes part of the scroll** if it would cover more than a third of the screen. The primary action is then the last thing on the page and is never hidden behind the keyboard.
 - **Charts:** axis labels scale up to 150 %, then thin out (every other label). The "Ver como tabla" view is offered as the large-text alternative and scales fully.
 

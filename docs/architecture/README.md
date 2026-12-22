@@ -143,7 +143,7 @@ alert_inbox(id = sha256(channel|sender|text|received_at), channel, sender, subje
 ## 4. Security and privacy
 
 - **On the phone:** SQLCipher database, keys in the iOS Keychain or Android Keystore, optional app lock with fingerprint or face ("Bloquear con huella", designed, not built yet), and no analytics on money data. Crash reports ship but are scrubbed on the phone first: no amounts, names, alert text or Gmail data ([0007](../decisions/0007-crash-reports-and-backup-scope.md); Sentry, off until the person says yes in a one-time question on Inicio (0007 addendum 2026-12-18), switch in Privacidad y datos).
-- **Backup scope ([0007](../decisions/0007-crash-reports-and-backup-scope.md)):** every movement goes into the end-to-end encrypted backup, Gmail-derived ones included; alert text and OAuth tokens never leave the phone.
+- **Backup scope ([0007](../decisions/0007-crash-reports-and-backup-scope.md)):** every movement goes into the end-to-end encrypted backup, Gmail-derived ones included; alert text and OAuth tokens never leave the phone. Android's own app backup and phone-to-phone copy are off for all of Luca's files (0007 addendum 2026-12-22, owner review pending).
 - **In the cloud:** only ciphertext, plus the minimum metadata needed to route it (user id, device ids, sizes, timestamps).
 - **Key management for backups (decision A2, accepted):** the approach, which keeps "Luca can't read your backup" true:
   1. A random **data key** is created when the first backup is made. It encrypts everything (XChaCha20-Poly1305 via `@noble/ciphers` on the phone, which also reads AES-256-GCM records from the web build; [0014](../decisions/0014-account-sign-in-and-sync.md)).

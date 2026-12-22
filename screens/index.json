@@ -1166,12 +1166,17 @@
       "id": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos",
       "parent": "01-bienvenida/elegir-cuenta/conectar-fuentes",
       "title": "Tus saldos de hoy",
-      "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), una-cuenta-efectivo (Corregir saldo for Efectivo, owner 2026-12-16, audit D-B-38: the typed cash becomes its balance as said today; no statement import, no sobregiro, and it can't be left empty: Guardar saldo stays disabled with \"Escribe cuánto tienes\"), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\" Card statements with installment rows (decision 0012): the debt stays the statement's Pago total; the banner and the card row add \"Además, {monto} en cuotas que tu banco aún no te cobra\" (shown apart, never summed), name the purchases a cuotas found, and say when stated interest was recorded as a Gasto · Bancos y créditos. Decision 0015: every saved figure is kept as a checkpoint (a new one never erases an older one); state extracto-viejo: a statement dated more than 7 days before the first day Luca read isn't prefilled or counted (*Extracto del {fecha}: muy viejo* + warning), the user types today's. After a scan, this screen opens whenever the scan found an account, even if no movement was saved (Guardar solo mis cuentas). Loading (decision 0016, state cargando): the screen frame paints at once; the title and explanation stay real; one skeleton row per account until the accounts are read; Guardar saldos stays disabled until then. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0015 addendum (2026-12-18, accepted by the owner 2026-12-18): when a money account's typed (or statement) figure is its first real balance after the first day Luca read and Luca read movements for it, a line under the amount says how the figures relate, live as it's typed (state lo-de-antes): \"$200.000 de esto lo vio Luca en tus movimientos; $2.150.000 ya estaban antes del 1 dic.\" (when the movements read add up to less than $0: \"Luca vio −$300.000 en tus movimientos desde el 1 dic; antes de esa fecha tenías $2.650.000.\"). When the real balance is lower than what the movements need (state lo-de-antes-ajustado): \"Luca vio +$500.000 en tus movimientos desde el 1 dic; contamos desde $0 ese día para que ningún día quede en negativo.\" No warning or question about missed movements. Cards, Efectivo and accounts with a balance on or before the first day get no line.",
+      "summary": "Balance anchors (decision 0005), shown after the first scan's review and from Inicio (\"Sin contar {n} cuentas · Agregar\", \"Agrega lo que debes\"); later also Perfil > Cuentas: one amount per account (¿cuánto tienes hoy?) and per card (¿cuánto debes hoy?), each skippable, or read from a bank statement PDF (certificates rarely state a balance). Unknown balances are never invented. Empty fields read \"Sin dato\" (never $0). States: una-cuenta (Detalle de cuenta › Corregir saldo, one account, Guardar saldo / Cancelar back to the opener), una-cuenta-efectivo (Corregir saldo for Efectivo, owner 2026-12-16, audit D-B-38: the typed cash becomes its balance as said today; no statement import, no sobregiro, and it can't be left empty: Guardar saldo stays disabled with \"Escribe cuánto tienes\"), olvidar-saldo (clearing a known balance asks before forgetting it), saldo-negativo (sobregiro; on a card it reads Saldo a favor). The certificado banner says how the statement figure became today's: \"Saldo al 30 nov: $245.000. Con tus movimientos desde el 1 dic (−$13.500) hoy tienes $231.500.\" Card statements with installment rows (decision 0012): the debt stays the statement's Pago total; the banner and the card row add \"Además, {monto} en cuotas que tu banco aún no te cobra\" (shown apart, never summed), name the purchases a cuotas found, and say when stated interest was recorded as a Gasto · Bancos y créditos. Decision 0015: every saved figure is kept as a checkpoint (a new one never erases an older one); state extracto-viejo: a statement dated more than 7 days before the first day Luca read isn't prefilled or counted (*Extracto del {fecha}: muy viejo* + warning), the user types today's. After a scan, this screen opens whenever the scan found an account, even if no movement was saved (Guardar solo mis cuentas). Loading (decision 0016, state cargando): the screen frame paints at once; the title and explanation stay real; one skeleton row per account until the accounts are read; Guardar saldos stays disabled until then. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Decision 0015 addendum (2026-12-18, accepted by the owner 2026-12-18): when a money account's typed (or statement) figure is its first real balance after the first day Luca read and Luca read movements for it, a line under the amount says how the figures relate, live as it's typed (state lo-de-antes): \"$200.000 de esto lo vio Luca en tus movimientos; $2.150.000 ya estaban antes del 1 dic.\" (when the movements read add up to less than $0: \"Luca vio −$300.000 en tus movimientos desde el 1 dic; antes de esa fecha tenías $2.650.000.\"). When the real balance is lower than what the movements need (state lo-de-antes-ajustado): \"Luca vio +$500.000 en tus movimientos desde el 1 dic; contamos desde $0 ese día para que ningún día quede en negativo.\" No warning or question about missed movements. Cards, Efectivo and accounts with a balance on or before the first day get no line. Large text (state texto-grande, docs/design/text-scaling.md): from 130 % the amount field goes on its own full-width line under the name, so the figure is never cut. Leaving with typed amounts asks first (state salir-sin-guardar, quality audit UX-03).",
       "states": [
         {
           "id": "default",
           "label": "Escribir saldos",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/default.png"
+        },
+        {
+          "id": "salir-sin-guardar",
+          "label": "Salir sin guardar",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/salir-sin-guardar.png"
         },
         {
           "id": "certificado",
@@ -1214,6 +1219,11 @@
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/lo-de-antes-ajustado.png"
         },
         {
+          "id": "texto-grande",
+          "label": "Texto grande (200 %)",
+          "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/texto-grande.png"
+        },
+        {
           "id": "cargando",
           "label": "Cargando",
           "png": "01-bienvenida/elegir-cuenta/conectar-fuentes/saldos/states/cargando.png"
@@ -1241,12 +1251,13 @@
         {
           "label": "Ahora no",
           "to": "02-inicio",
-          "note": "Inicio shows Saldo total as — with Agrega tus saldos. Outside onboarding: back to the opener. Saves no balance and no opening balance; no movement is lost.",
+          "note": "Inicio shows Saldo total as — with Agrega tus saldos. Outside onboarding: back to the opener. Saves no balance and no opening balance; no movement is lost. With a typed or changed amount it asks first (state salir-sin-guardar), like Volver and Android back.",
           "type": "link"
         },
         {
           "label": "Volver",
           "to": "back",
+          "note": "With a typed or changed amount it asks first (state salir-sin-guardar: \"Los saldos que escribiste no se guardan.\"; in una-cuenta \"El saldo que escribiste no se guarda.\"); Android back does the same. Quality audit UX-03 (P6).",
           "type": "back"
         },
         {
@@ -2107,7 +2118,7 @@
       "id": "02-inicio/prestamos/detalle-prestamo",
       "parent": "02-inicio/prestamos",
       "title": "Detalle de préstamo",
-      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; instead \"Ya no tengo que pagarlo\" (audit L-6, owner 2026-12-16; also for a fiado) confirms in perdonar-deuda and turns what is left into an Ingreso · Otros ingresos dated today (no account balance moves: the money arrived with the loan, or never moved for a fiado), closing the loan as deuda-perdonada (Pasaste a ingreso row, Volver a abrir el préstamo, Deshacer toast). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010): state fiado reads \"Le debes a Tienda Don José\", Te fiaron, Qué fue (the category the purchase counts in; no account, because no money moved) and \"Ya cuenta como gasto en Mercado\"; its abonos leave an account and aren't counted again. Recordarme (recordarme, con-recordatorio, editar-recordatorio) stores a date and an optional repeat on the loan; the phone notification itself belongs to Notificaciones. The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3). Loading (decision 0016, state cargando): the screen frame paints at once; the person, amount and direction come from the row that opened it; the field values load, and Registrar abono / Ya no me lo va a pagar / Eliminar préstamo stay disabled until the loan is read. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead.",
+      "summary": "One loan (decision 0001): who, amount, account, repayments (abonos), what is still owed, the name the person has in bank alerts, an optional reminder date. Incoming money whose sender matches that name (or contains a word of the person's name) is suggested as an abono, asked once per movement and only for Presté loans, never matched without asking. \"Ya no me lo va a pagar\" turns what is left into an expense. A closed loan stays readable: pagado (abonos reached the amount: no Registrar abono or reminder; editing or deleting an abono reopens it) and pasado-a-gasto (can be reopened); both are listed in Préstamos under Cerrados. Me prestaron loans (state me-prestaron) read \"Le debes a {who}\", Te prestó, Llegó a (the account the money arrived in) and \"No cuenta como ingreso\"; Registrar abono asks ¿De qué cuenta salió?, closed they read \"Ya le pagaste todo a {who}\". Ya no me lo va a pagar isn't shown for them; instead \"Ya no tengo que pagarlo\" (audit L-6, owner 2026-12-16; also for a fiado) confirms in perdonar-deuda and turns what is left into an Ingreso · Otros ingresos dated today (no account balance moves: the money arrived with the loan, or never moved for a fiado), closing the loan as deuda-perdonada (Pasaste a ingreso row, Volver a abrir el préstamo, Deshacer toast). Example: Mi mamá, $200.000 to Nequi, as typed in 03-movimientos/agregar-movimiento#prestamo-me-prestaron; fiado keeps its own rules (decision 0010): state fiado reads \"Le debes a Tienda Don José\", Te fiaron, Qué fue (the category the purchase counts in; no account, because no money moved) and \"Ya cuenta como gasto en Mercado\"; its abonos leave an account and aren't counted again. Recordarme (recordarme, con-recordatorio, editar-recordatorio) stores a date and an optional repeat on the loan; the phone notification itself belongs to Notificaciones. The user can edit the loan (person, direction, amount, date, account) and delete it (confirm): its own movement and its repayments go back to plain expense/income (decision 0010 item 3). Loading (decision 0016, state cargando): the screen frame paints at once; the person, amount and direction come from the row that opened it; the field values load, and Registrar abono / Ya no me lo va a pagar / Eliminar préstamo stay disabled until the loan is read. The skeleton shows only if the data takes more than 300 ms, then stays at least 500 ms; returning to the screen shows the last data instead. Closing Editar préstamo (Cancelar, Android back or a tap outside) with something changed asks first (state descartar-cambios, Descartar / Seguir editando; quality audit UX-10). Registrar and Editar abono ask the same way once an amount is typed or changed.",
       "states": [
         {
           "id": "abierto",
@@ -2218,6 +2229,11 @@
           "id": "editar",
           "label": "Editar préstamo",
           "png": "02-inicio/prestamos/detalle-prestamo/states/editar.png"
+        },
+        {
+          "id": "descartar-cambios",
+          "label": "Descartar los cambios",
+          "png": "02-inicio/prestamos/detalle-prestamo/states/descartar-cambios.png"
         },
         {
           "id": "editar-con-abonos",
@@ -3939,12 +3955,17 @@
       "id": "06-perfil/administracion",
       "parent": "06-perfil",
       "title": "Usuarios (Administración)",
-      "summary": "Decision 0020 §7. Owner only (GET /v1/admin/users checks the role; developers and users never see the row). Search by email (contains, case-insensitive), role chips (Todos · Personas · Desarrollo · Responsable) and status (Activas · Suspendidas), 25 per page with Cargar más. Each row: email (or 'Sin correo todavía' for accounts created before 0020, until their next sign-in), role, created, last sign-in, devices, samples sent, Suspendida tag. The footer line says the panel shows account data only: movements are end-to-end encrypted on each phone. No passwords anywhere (Google/Microsoft sign-in only).",
+      "summary": "Decision 0020 §7. Owner only (GET /v1/admin/users checks the role; developers and users never see the row). Search by email (contains, case-insensitive), role chips (Todos · Personas · Desarrollo · Responsable) and status (Activas · Suspendidas), 25 per page with Cargar más. Each row: email (or 'Sin correo todavía' for accounts created before 0020, until their next sign-in), role, created, last sign-in, devices, samples sent, Suspendida tag. The footer line says the panel shows account data only: movements are end-to-end encrypted on each phone. No passwords anywhere (Google/Microsoft sign-in only). After Eliminar in the detail, the list says \"Eliminaste la cuenta\" in a toast (state eliminada, 5 s, no Deshacer: it can't be undone); the message belongs to this list and never shows on another screen (quality audit UX-07). An answer for a filter that is no longer selected is ignored (UX-05), and coming back from a detail keeps the rows and the scroll position (UX-14).",
       "states": [
         {
           "id": "default",
           "label": "Usuarios",
           "png": "06-perfil/administracion/states/default.png"
+        },
+        {
+          "id": "eliminada",
+          "label": "Después de eliminar",
+          "png": "06-perfil/administracion/states/eliminada.png"
         },
         {
           "id": "buscar",
@@ -4010,7 +4031,7 @@
       "id": "06-perfil/administracion/usuario",
       "parent": "06-perfil/administracion",
       "title": "Cuenta (Administración)",
-      "summary": "Decision 0020 §7. Account metadata only (GET /v1/admin/users/:id): status, role, provider, created, last sign-in, devices (name, last seen), active sessions, samples sent; never movements, balances or backup contents; no 'ver como', no passwords. Actions (each writes an admin_audit row): Cambiar rol (sheet with what each role may do; granting Responsable asks hacer-responsable; toast with Deshacer), Suspender cuenta (confirm; sign-in, refresh, sync and uploads refused with account_suspended; toast with Deshacer = Reactivar), Reactivar, Cerrar sesión en todos sus dispositivos (confirm; devices + refresh tokens revoked, backup kept; no Deshacer), Eliminar cuenta (confirm sheet where the email must be typed; account + E2E backup + linked samples; says it can't be undone). Your own account (tu-cuenta): actions limited, the last owner can't remove his role; suspending/deleting yourself is done from Tu cuenta, never here. Ver su registro de cambios opens Registro filtered to this account.",
+      "summary": "Decision 0020 §7. Account metadata only (GET /v1/admin/users/:id): status, role, provider, created, last sign-in, devices (name, last seen), active sessions, samples sent; never movements, balances or backup contents; no 'ver como', no passwords. Actions (each writes an admin_audit row): Cambiar rol (sheet with what each role may do; granting Responsable asks hacer-responsable; toast with Deshacer), Suspender cuenta (confirm; sign-in, refresh, sync and uploads refused with account_suspended; toast with Deshacer = Reactivar), Reactivar, Cerrar sesión en todos sus dispositivos (confirm; devices + refresh tokens revoked, backup kept; no Deshacer), Eliminar cuenta (confirm sheet where the email must be typed; account + E2E backup + linked samples; says it can't be undone). Your own account (tu-cuenta): actions limited, the last owner can't remove his role; suspending/deleting yourself is done from Tu cuenta, never here. Ver su registro de cambios opens Registro filtered to this account. A saved change shows at once from the server's answer; if refreshing the rest fails, the screen keeps the data, says \"No pudimos actualizar estos datos. Puede que lo que ves no esté al día.\" under the status and offers Intentar otra vez (state error-recarga). Quality audit UX-06 (P5, P7).",
       "states": [
         {
           "id": "default",
@@ -4041,6 +4062,11 @@
           "id": "suspendida",
           "label": "Suspendida + Deshacer",
           "png": "06-perfil/administracion/usuario/states/suspendida.png"
+        },
+        {
+          "id": "error-recarga",
+          "label": "No se pudo actualizar",
+          "png": "06-perfil/administracion/usuario/states/error-recarga.png"
         },
         {
           "id": "cerrar-sesiones",
@@ -4097,6 +4123,12 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Intentar otra vez",
+          "to": "self",
+          "note": "Loads the details again; the notice goes away when it works.",
+          "type": "self"
         }
       ],
       "children": []
@@ -4183,6 +4215,11 @@
           "png": "06-perfil/aportar/states/enviando.png"
         },
         {
+          "id": "salir-enviando",
+          "label": "Salir mientras se envía",
+          "png": "06-perfil/aportar/states/salir-enviando.png"
+        },
+        {
           "id": "error",
           "label": "Error: imagen muy pesada",
           "png": "06-perfil/aportar/states/error.png"
@@ -4252,7 +4289,7 @@
         {
           "label": "Cerrar",
           "to": "back",
-          "note": "With anything filled opens Salir sin enviar first (useLeaveGuard).",
+          "note": "With anything filled opens Salir sin enviar first (useLeaveGuard). While it is being sent (Cerrar or Android back) asks too: state salir-enviando, \"Tu muestra se está enviando\" (Salir de todos modos / Seguir esperando). The sending goes on behind the sheet: when it ends, the sheet closes by itself and the screen shows enviado, or the error with everything still filled in. Quality audit UX-04 (P5, P6).",
           "type": "back"
         }
       ],
@@ -5180,7 +5217,7 @@
       "id": "06-perfil/cuentas-y-fuentes/detalle-fuente",
       "parent": "06-perfil/cuentas-y-fuentes",
       "title": "Detalle de fuente",
-      "summary": "One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15). Buscar movimientos nuevos (was Sincronizar ahora) opens the scan range, like Cuentas y fuentes: the scan screen shows progress and the result (audit D-B-44). desconectada: the mailbox lost its permission or was disconnected; Reconectar opens the provider's consent again. sms / notificaciones (audit D-B-41): Android sources; what Luca reads (SMS recognised by the bank's name, never people, promotions or verification codes; notifications only from the listed bank apps), this month's counts, and Dejar de leer behind the same confirmation sheet as Cuentas y fuentes (Dejar de leer / Abrir ajustes / Cancelar). sin-leer (audit AU1-8): a mailbox connected but never read (older versions; connecting now starts reading from that moment): info alert and Buscar movimientos nuevos as the main button. demasiados (audit AU1-4): the background check found more new mail since its last read than it takes in one run (200 bank emails; Outlook: 5.000 messages listed); it keeps its place and asks for a scan instead of failing silently forever. Cleared by the next good read. sin-permiso (audit AU1-11): the SMS permission (or, for Notificaciones, notification access: \"Luca no tiene acceso a tus notificaciones.\") was removed in the phone's settings; checked every time the screen is shown and when Luca comes back to the foreground. Conectar fuentes then shows Conectar instead of Conectado. After a restore (owner report 2026-12-21, 0006 addendum) the switch comes back on from the backup; when this phone hasn't given the permission yet the warning reads \"Lo tenías activo en tu respaldo, pero este celular todavía no le da el permiso a Luca. Sin él no registramos tus {SMS|notificaciones} nuevos.\" (same Activar permiso), and Inicio's card asks once (02-inicio#volver-a-activar). Several mailboxes (decision 0006 addendum, notify-v3): each connected mailbox has its own Detalle de fuente (two Outlook accounts = two screens); the status line under the name adds the address (\"Conectado · solo lectura · titular.trabajo@example.com\"), its counts, sender switches, last read and background mark are its own, and Desconectar only disconnects that mailbox (the others keep reading). \"También borrar los N movimientos\" counts only what came from this mailbox; alerts read before Luca tagged their mailbox count here only when this is the only mailbox. notificaciones-vistas (owner report 2026-12-20, a RappiCard push that left no trace): below the counts, *Lo último que Luca vio* — whether Android notification access is on (\"Acceso a tus notificaciones: Activo / Sin acceso\") and when the last notification from a listed bank app arrived (\"Última de una app de banco\"), then the last 20 notifications from the listed bank apps, newest first: app name as the phone shows it (Rappi, not RappiCard/RappiCuenta) with its Play icon, day and time, and what Luca did: Guardado / Por revisar / Repetido: ya estaba guardado / Repetido: la app la volvió a mostrar / Ignorado: promoción / Ignorado: código o aviso de seguridad / Ignorado: la lectura estaba apagada / Ignorado: transacción rechazada / Ignorado: nos dijiste que no es un movimiento / Lo quitaste en Por revisar / Ignorado: no habla de un movimiento / Sin leer: llegó sin texto / Por leer / No se pudo leer, plus \" · recuperada\" when the catch-up sweep found it still in the notification shade after the listener missed it live (Android reconnecting the listener, or Luca coming to the foreground). The amount shows only on Guardado and Por revisar rows and follows Ocultar montos. Local only: built from the alert inbox, a small drop log for notifications filtered before it (promotions, codes, reading off) and the Android listener's own diary (no text, no amounts); Borrar todos mis datos clears it. When Android disconnected the listener after its last connection, a warning reads \"Android dejó de enviarle notificaciones a Luca el {fecha}.\" with \"Si no vuelve sola, apaga y enciende el acceso de Luca en los ajustes.\" and Abrir ajustes. Empty list: \"Todavía no ha llegado ninguna notificación de estas apps.\" notificaciones-sin-llegar (owner report 2026-12-21, 0019 addendum 2026-12-21): Android's notification-access permission is on but the listener is not bound (Android isn't delivering notifications to Luca; seen on Xiaomi/HyperOS after an update or when the system kills Luca). *Acceso a tus notificaciones* reads \"Activo\" only when the permission is on AND Android has Luca's listener connected; otherwise \"Sin llegar\" (warning colour), the header line under Notificaciones reads \"Permiso dado · sin llegar\", and a warning says \"Permiso dado, pero Android no está entregando avisos a Luca.\" Every time Luca opens or comes back, it first tries to reconnect by itself (once per return to the foreground: ask Android to bind the listener again; after ~2 s still unbound, briefly turn Luca's listener off and on, which makes Android bind it); this state shows only when that failed. Reconectar runs the same repair (busy label Reconectando…); connected → toast \"Listo: Android volvió a entregarle avisos a Luca.\" and the catch-up sweep queues what is still in the shade (rows marked recuperada); still unbound → toast \"Android todavía no reconecta a Luca. Prueba los pasos de abajo.\" On Xiaomi/Redmi/POCO only, a help line (Inicio automático + Ahorro de batería «Sin restricciones») and Abrir ajustes de Luca (the phone's autostart screen when it exists, else Luca's app settings). Apagar y encender el acceso opens Android's notification-access list. Rows of the list always show the bank app's icon and name: alerts restored from the backup carry no app (only a marker syncs), so the name comes from the reader that read it or the movement's account; when neither says, a neutral bank icon and \"App de banco\". A restored alert left in review on the other phone reads \"Por revisar en tu otro celular\" (was mislabelled \"Ignorado: no habla de un movimiento\"). sms-vistos (owner ask 2026-12-21, 0019 addendum 2026-12-21): SMS gets the same *Lo último que Luca vio*: *Acceso a tus SMS* (Activo / Sin acceso), *Último SMS de un banco*, and the last 20 bank SMS with what Luca did (Guardado, Por revisar, Repetido, Ignorado: promoción / código o aviso de seguridad / la lectura estaba apagada, Por leer = received but not read by Luca yet; · recuperado = found by the SMS catch-up). The receiver notes every short-code SMS it gets (code + time, never the text); short codes that turn out not to be a bank are never listed. Each row shows the bank's icon and name (from its reader, its movement's account, or what the same short code was read as before), else a neutral bank icon and \"SMS del {código}\". SMS catch-up: Android wakes the SMS receiver even with Luca closed (nothing to rebind), but a Xiaomi with Inicio automático off may withhold the broadcast from a killed app; so each time Luca opens (READ_SMS granted, reading on) it reads the phone's SMS inbox since the last captured bank SMS (minus 10 min, at most 7 days back, never before reading was switched on), keeps only bank SMS and adds those Luca never got, deduplicated like a scan (same SMS, never twice). On Xiaomi/Redmi/POCO the Inicio automático / Ahorro de batería line and Abrir ajustes de Luca show here too. detalles-tecnicos (owner report 2026-12-21 12:08, 0019 addendum point 7): under the list, a collapsed *Detalles técnicos* link opens one card so a single screenshot tells where a bank notification stops: permission, Android connected now, last connection / disconnection, apps in the list, reading switch in Luca vs in the reader (notifications and SMS), Luca set up, diary sizes, alerts in the queue, last queue read, last notification from any app and from a bank app, last reconnection attempts, phone and version (no text, no senders; values on this phone only). The access row reads *Permiso dado · lectura apagada* (warning colour) when the permission is on but Luca's own reading switch is off (a restore under 0.7.6 left it unset); Inicio's *Vuelve a activar la lectura de tus alertas* card asks for it on every open until answered. detalles-tecnicos also lists (0019 addendum 2026-12-21, 0.7.9) *Última reparación* (which step worked — reconexión / apagar y encender / no funcionó — and whether at opening or in the background), *Reparaciones en segundo plano: N · última {hora}* (the ~15-min background check now also rebinds, toggles and sweeps when Android unbound the listener) and *Lectura constante: sí/no · activo*. lectura-constante (0019 addendum 2026-12-21, owner approved): with notifications being read, a switch *Mantener la lectura siempre activa* (off by default, only on this phone) with the line \"Luca deja una notificación fija y silenciosa para que Android no la cierre. Ayuda en Xiaomi, Redmi, POCO, Huawei, Oppo, Vivo y Samsung con ahorro de batería.\" On: an Android foreground service keeps Luca's process alive with a silent, minimised notification *Luca está leyendo tus alertas* (channel *Lectura de alertas*, action *Ajustes* → this screen; no amounts, no bank names); every ~15 min it checks the listener and repairs it like the app (reconnect → off/on → sweep). Started on switch on, after a reboot/update (only when on and permitted) and on every open; stopped by the switch, *Dejar de leer notificaciones*, Cerrar sesión and Borrar todos mis datos. If Android refuses to start it, Luca falls back to the background check without saying anything. sugerencia-lectura-constante: on Xiaomi/Redmi/POCO only, one suggestion \"¿Android sigue desconectando a Luca?\" with *Activar* / *Ahora no* in the *Sin llegar* state or after two background repairs within 24 h; never shown again after *Ahora no*.",
+      "summary": "One source (example: Gmail): status, every sender Luca reads grouped by bank (alerts and statements, from EMAIL_SENDER_DOMAINS and STATEMENT_SENDER_DOMAINS in @luca/parsers), each with a switch (decision 0010 item 12: off = the next scans skip it, nothing saved is removed), activity, manual sync, and disconnect behind a confirmation with an unticked option to also delete the movements that came from it (item 11). The forwarding address source (states reenvio*) has the Dirección activa switch (item 15). Buscar movimientos nuevos (was Sincronizar ahora) opens the scan range, like Cuentas y fuentes: the scan screen shows progress and the result (audit D-B-44). desconectada: the mailbox lost its permission or was disconnected; Reconectar opens the provider's consent again. sms / notificaciones (audit D-B-41): Android sources; what Luca reads (SMS recognised by the bank's name, never people, promotions or verification codes; notifications only from the listed bank apps), this month's counts, and Dejar de leer behind the same confirmation sheet as Cuentas y fuentes (Dejar de leer / Abrir ajustes / Cancelar). sin-leer (audit AU1-8): a mailbox connected but never read (older versions; connecting now starts reading from that moment): info alert and Buscar movimientos nuevos as the main button. demasiados (audit AU1-4): the background check found more new mail since its last read than it takes in one run (200 bank emails; Outlook: 5.000 messages listed); it keeps its place and asks for a scan instead of failing silently forever. Cleared by the next good read. sin-permiso (audit AU1-11): the SMS permission (or, for Notificaciones, notification access: \"Luca no tiene acceso a tus notificaciones.\") was removed in the phone's settings; checked every time the screen is shown and when Luca comes back to the foreground. Conectar fuentes then shows Conectar instead of Conectado. After a restore (owner report 2026-12-21, 0006 addendum) the switch comes back on from the backup; when this phone hasn't given the permission yet the warning reads \"Lo tenías activo en tu respaldo, pero este celular todavía no le da el permiso a Luca. Sin él no registramos tus {SMS|notificaciones} nuevos.\" (same Activar permiso), and Inicio's card asks once (02-inicio#volver-a-activar). Several mailboxes (decision 0006 addendum, notify-v3): each connected mailbox has its own Detalle de fuente (two Outlook accounts = two screens); the status line under the name adds the address (\"Conectado · solo lectura · titular.trabajo@example.com\"), its counts, sender switches, last read and background mark are its own, and Desconectar only disconnects that mailbox (the others keep reading). \"También borrar los N movimientos\" counts only what came from this mailbox; alerts read before Luca tagged their mailbox count here only when this is the only mailbox. notificaciones-vistas (owner report 2026-12-20, a RappiCard push that left no trace): below the counts, *Lo último que Luca vio* — whether Android notification access is on (\"Acceso a tus notificaciones: Activo / Sin acceso\") and when the last notification from a listed bank app arrived (\"Última de una app de banco\"), then the last 20 notifications from the listed bank apps, newest first: app name as the phone shows it (Rappi, not RappiCard/RappiCuenta) with its Play icon, day and time, and what Luca did: Guardado / Por revisar / Repetido: ya estaba guardado / Repetido: la app la volvió a mostrar / Ignorado: promoción / Ignorado: código o aviso de seguridad / Ignorado: la lectura estaba apagada / Ignorado: transacción rechazada / Ignorado: nos dijiste que no es un movimiento / Lo quitaste en Por revisar / Ignorado: no habla de un movimiento / Sin leer: llegó sin texto / Por leer / No se pudo leer, plus \" · recuperada\" when the catch-up sweep found it still in the notification shade after the listener missed it live (Android reconnecting the listener, or Luca coming to the foreground). The amount shows only on Guardado and Por revisar rows and follows Ocultar montos. Local only: built from the alert inbox, a small drop log for notifications filtered before it (promotions, codes, reading off) and the Android listener's own diary (no text, no amounts); Borrar todos mis datos clears it. When Android disconnected the listener after its last connection, a warning reads \"Android dejó de enviarle notificaciones a Luca el {fecha}.\" with \"Si no vuelve sola, apaga y enciende el acceso de Luca en los ajustes.\" and Abrir ajustes. Empty list: \"Todavía no ha llegado ninguna notificación de estas apps.\" notificaciones-sin-llegar (owner report 2026-12-21, 0019 addendum 2026-12-21): Android's notification-access permission is on but the listener is not bound (Android isn't delivering notifications to Luca; seen on Xiaomi/HyperOS after an update or when the system kills Luca). *Acceso a tus notificaciones* reads \"Activo\" only when the permission is on AND Android has Luca's listener connected; otherwise \"Sin llegar\" (warning colour), the header line under Notificaciones reads \"Permiso dado · sin llegar\", and a warning says \"Permiso dado, pero Android no está entregando avisos a Luca.\" Every time Luca opens or comes back, it first tries to reconnect by itself (once per return to the foreground: ask Android to bind the listener again; after ~2 s still unbound, briefly turn Luca's listener off and on, which makes Android bind it); this state shows only when that failed. Reconectar runs the same repair (busy label Reconectando…); connected → toast \"Listo: Android volvió a entregarle avisos a Luca.\" and the catch-up sweep queues what is still in the shade (rows marked recuperada); still unbound → toast \"Android todavía no reconecta a Luca. Prueba los pasos de abajo.\" On Xiaomi/Redmi/POCO only, a help line (Inicio automático + Ahorro de batería «Sin restricciones») and Abrir ajustes de Luca (the phone's autostart screen when it exists, else Luca's app settings). Apagar y encender el acceso opens Android's notification-access list. Rows of the list always show the bank app's icon and name: alerts restored from the backup carry no app (only a marker syncs), so the name comes from the reader that read it or the movement's account; when neither says, a neutral bank icon and \"App de banco\". A restored alert left in review on the other phone reads \"Por revisar en tu otro celular\" (was mislabelled \"Ignorado: no habla de un movimiento\"). sms-vistos (owner ask 2026-12-21, 0019 addendum 2026-12-21): SMS gets the same *Lo último que Luca vio*: *Acceso a tus SMS* (Activo / Sin acceso), *Último SMS de un banco*, and the last 20 bank SMS with what Luca did (Guardado, Por revisar, Repetido, Ignorado: promoción / código o aviso de seguridad / la lectura estaba apagada, Por leer = received but not read by Luca yet; · recuperado = found by the SMS catch-up). The receiver notes every short-code SMS it gets (code + time, never the text); short codes that turn out not to be a bank are never listed. Each row shows the bank's icon and name (from its reader, its movement's account, or what the same short code was read as before), else a neutral bank icon and \"SMS del {código}\". SMS catch-up: Android wakes the SMS receiver even with Luca closed (nothing to rebind), but a Xiaomi with Inicio automático off may withhold the broadcast from a killed app; so each time Luca opens (READ_SMS granted, reading on) it reads the phone's SMS inbox since the last captured bank SMS (minus 10 min, at most 7 days back, never before reading was switched on), keeps only bank SMS and adds those Luca never got, deduplicated like a scan (same SMS, never twice). On Xiaomi/Redmi/POCO the Inicio automático / Ahorro de batería line and Abrir ajustes de Luca show here too. detalles-tecnicos (owner report 2026-12-21 12:08, 0019 addendum point 7): under the list, a collapsed *Detalles técnicos* link opens one card so a single screenshot tells where a bank notification stops: permission, Android connected now, last connection / disconnection, apps in the list, reading switch in Luca vs in the reader (notifications and SMS), Luca set up, diary sizes, alerts in the queue, last queue read, last notification from any app and from a bank app, last reconnection attempts, phone and version (no text, no senders; values on this phone only). The access row reads *Permiso dado · lectura apagada* (warning colour) when the permission is on but Luca's own reading switch is off (a restore under 0.7.6 left it unset); Inicio's *Vuelve a activar la lectura de tus alertas* card asks for it on every open until answered. detalles-tecnicos also lists (0019 addendum 2026-12-21, 0.7.9) *Última reparación* (which step worked — reconexión / apagar y encender / no funcionó — and whether at opening or in the background), *Reparaciones en segundo plano: N · última {hora}* (the ~15-min background check now also rebinds, toggles and sweeps when Android unbound the listener) and *Lectura constante: sí/no · activo*. lectura-constante (0019 addendum 2026-12-21, owner approved): with notifications being read, a switch *Mantener la lectura siempre activa* (off by default, only on this phone) with the line \"Luca deja una notificación fija y silenciosa para que Android no la cierre. Ayuda en Xiaomi, Redmi, POCO, Huawei, Oppo, Vivo y Samsung con ahorro de batería.\" On: an Android foreground service keeps Luca's process alive with a silent, minimised notification *Luca está leyendo tus alertas* (channel *Lectura de alertas*, action *Ajustes* → this screen; no amounts, no bank names); every ~15 min it checks the listener and repairs it like the app (reconnect → off/on → sweep). Started on switch on, after a reboot/update (only when on and permitted) and on every open; stopped by the switch, *Dejar de leer notificaciones*, Cerrar sesión and Borrar todos mis datos. If Android refuses to start it, Luca falls back to the background check without saying anything. sugerencia-lectura-constante: on Xiaomi/Redmi/POCO only, one suggestion \"¿Android sigue desconectando a Luca?\" with *Activar* / *Ahora no* in the *Sin llegar* state or after two background repairs within 24 h; never shown again after *Ahora no*. Quality audit 2026-12-21: in notificaciones-sin-llegar and sin-permiso the warning and its action sit right under the title, before Qué lee Luca (UX-12); SMS with the permission given and Luca's switch off says \"Permiso dado · lectura apagada\", the same words as notifications (state sms-apagado, UX-11); when Android refuses to start Lectura constante, a line under the switch says so (state lectura-constante-sin-iniciar, UX-13).",
       "states": [
         {
           "id": "default",
@@ -5218,6 +5255,11 @@
           "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/sms.png"
         },
         {
+          "id": "sms-apagado",
+          "label": "SMS: permiso dado, lectura apagada",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/sms-apagado.png"
+        },
+        {
           "id": "sms-vistos",
           "label": "SMS: lo último que Luca vio",
           "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/sms-vistos.png"
@@ -5246,6 +5288,11 @@
           "id": "lectura-constante",
           "label": "Lectura constante activa",
           "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/lectura-constante.png"
+        },
+        {
+          "id": "lectura-constante-sin-iniciar",
+          "label": "Lectura constante sin iniciar",
+          "png": "06-perfil/cuentas-y-fuentes/detalle-fuente/states/lectura-constante-sin-iniciar.png"
         },
         {
           "id": "sugerencia-lectura-constante",
@@ -5477,6 +5524,11 @@
           "png": "06-perfil/idea/states/enviando.png"
         },
         {
+          "id": "salir-enviando",
+          "label": "Salir mientras se envía",
+          "png": "06-perfil/idea/states/salir-enviando.png"
+        },
+        {
           "id": "error",
           "label": "Faltan datos",
           "png": "06-perfil/idea/states/error.png"
@@ -5529,7 +5581,7 @@
         {
           "label": "Cerrar",
           "to": "back",
-          "note": "With anything filled asks Salir sin enviar first.",
+          "note": "With anything filled asks Salir sin enviar first. While it is being sent (Cerrar or Android back) asks too: state salir-enviando, \"Tu idea se está enviando\" (Salir de todos modos / Seguir esperando). The sending goes on behind the sheet: when it ends, the sheet closes by itself and the screen shows enviado, or the error with everything still filled in. Quality audit UX-04 (P5, P6).",
           "type": "back"
         }
       ],
@@ -5539,12 +5591,17 @@
       "id": "06-perfil/ideas-recibidas",
       "parent": "06-perfil",
       "title": "Ideas recibidas",
-      "summary": "Decision 0020 §9. Roles developer and owner (GET /v1/admin/suggestions checks again; users get 403). Status chips (Nuevas with count · En revisión · Planeadas · Hechas · Descartadas · Todas), Tipo (category) and Origen (Sitio/App) sheets. Rows newest first: category icon, title, category · captures · source · time; tags 'N parecidas' (duplicates folded into this one) and En cuarentena. 20 per page, Cargar más.",
+      "summary": "Decision 0020 §9. Roles developer and owner (GET /v1/admin/suggestions checks again; users get 403). Status chips (Nuevas with count · En revisión · Planeadas · Hechas · Descartadas · Todas), Tipo (category) and Origen (Sitio/App) sheets. Rows newest first: category icon, title, category · captures · source · time; tags 'N parecidas' (duplicates folded into this one) and En cuarentena. 20 per page, Cargar más. After Eliminar in the detail, the list says \"Eliminaste la idea\" in a toast (state eliminada, 5 s, no Deshacer: it can't be undone); the message belongs to this list and never shows on another screen (quality audit UX-07). An answer for a filter that is no longer selected is ignored (UX-05), and coming back from a detail keeps the rows and the scroll position (UX-14).",
       "states": [
         {
           "id": "default",
           "label": "Nuevas",
           "png": "06-perfil/ideas-recibidas/states/default.png"
+        },
+        {
+          "id": "eliminada",
+          "label": "Después de eliminar",
+          "png": "06-perfil/ideas-recibidas/states/eliminada.png"
         },
         {
           "id": "vacio",
@@ -5577,7 +5634,7 @@
       "id": "06-perfil/ideas-recibidas/detalle",
       "parent": "06-perfil/ideas-recibidas",
       "title": "Idea (detalle)",
-      "summary": "Decision 0020 §9. Title, status pill, category · time · source; the text as sent; screenshots via GET /v1/admin/suggestions/:id/images/:imageId (quarantined ones blurred until tapped, as in Muestra); data (contact or 'Asociada a una cuenta', duplicates count, filter, terms). Revisión (developer and owner): Estado sheet (Nueva · En revisión · Planeada · Hecha · Descartada) saves at once with a toast and Deshacer; Nota interna saves on blur (never shown to the sender); 'Marcar como parecida a otra' opens a search over recent ideas and folds this one into it (PATCH duplicateOf; only into an original, not into a copy; Deshacer). Eliminar only for the owner (state desarrollo has no Eliminar; the API answers 403): confirm sheet, text/screenshots/contact deleted for good. Every change goes to the Registro de cambios.",
+      "summary": "Decision 0020 §9. Title, status pill, category · time · source; the text as sent; screenshots via GET /v1/admin/suggestions/:id/images/:imageId (quarantined ones blurred until tapped, as in Muestra); data (contact or 'Asociada a una cuenta', duplicates count, filter, terms). Revisión (developer and owner): Estado sheet (Nueva · En revisión · Planeada · Hecha · Descartada) saves at once with a toast and Deshacer; Nota interna saves on blur (never shown to the sender); 'Marcar como parecida a otra' opens a search over recent ideas and folds this one into it (PATCH duplicateOf; only into an original, not into a copy; Deshacer). Eliminar only for the owner (state desarrollo has no Eliminar; the API answers 403): confirm sheet, text/screenshots/contact deleted for good. Every change goes to the Registro de cambios. A saved change shows at once from the server's answer; if refreshing the rest fails, the screen keeps the data, says \"No pudimos actualizar estos datos. Puede que lo que ves no esté al día.\" under the status and offers Intentar otra vez (state error-recarga). Quality audit UX-06 (P5, P7).",
       "states": [
         {
           "id": "default",
@@ -5593,6 +5650,11 @@
           "id": "planeada",
           "label": "Planeada + Deshacer",
           "png": "06-perfil/ideas-recibidas/detalle/states/planeada.png"
+        },
+        {
+          "id": "error-recarga",
+          "label": "No se pudo actualizar",
+          "png": "06-perfil/ideas-recibidas/detalle/states/error-recarga.png"
         },
         {
           "id": "parecida",
@@ -5633,6 +5695,12 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Intentar otra vez",
+          "to": "self",
+          "note": "Loads the details again; the notice goes away when it works.",
+          "type": "self"
         }
       ],
       "children": []
@@ -6087,12 +6155,17 @@
       "id": "06-perfil/muestras-recibidas",
       "parent": "06-perfil",
       "title": "Muestras recibidas",
-      "summary": "Decision 0020 §6. Owner (review) and developer (read-only, state solo-lectura) only; GET /v1/admin/contributions checks the role again. Filters: status chips (Por revisar with its count · Aprobadas · Usadas · Rechazadas · Todas) and Origen (Sitio/App), Tipo (Notificación/SMS/Correo), Banco sheets. Rows newest first: bank logo (official file when it exists), bank · kind, movement · captures · source · time; tags En cuarentena (filter unsure or unavailable) and No parece de banco. 20 per page, Cargar más (cursor). Rejected-by-filter submissions show under Rechazadas with no images.",
+      "summary": "Decision 0020 §6. Owner (review) and developer (read-only, state solo-lectura) only; GET /v1/admin/contributions checks the role again. Filters: status chips (Por revisar with its count · Aprobadas · Usadas · Rechazadas · Todas) and Origen (Sitio/App), Tipo (Notificación/SMS/Correo), Banco sheets. Rows newest first: bank logo (official file when it exists), bank · kind, movement · captures · source · time; tags En cuarentena (filter unsure or unavailable) and No parece de banco. 20 per page, Cargar más (cursor). Rejected-by-filter submissions show under Rechazadas with no images. After Eliminar in the detail, the list says \"Eliminaste la muestra\" in a toast (state eliminada, 5 s, no Deshacer: it can't be undone); the message belongs to this list and never shows on another screen (quality audit UX-07). An answer for a filter that is no longer selected is ignored (UX-05), and coming back from a detail keeps the rows and the scroll position (UX-14).",
       "states": [
         {
           "id": "default",
           "label": "Por revisar",
           "png": "06-perfil/muestras-recibidas/states/default.png"
+        },
+        {
+          "id": "eliminada",
+          "label": "Después de eliminar",
+          "png": "06-perfil/muestras-recibidas/states/eliminada.png"
         },
         {
           "id": "vacio",
@@ -6137,7 +6210,7 @@
       "id": "06-perfil/muestras-recibidas/detalle",
       "parent": "06-perfil/muestras-recibidas",
       "title": "Muestra (detalle)",
-      "summary": "Decision 0020 §6. Images fetched with the session (GET /v1/admin/contributions/:id/images/:imageId, no-store); a quarantined image stays blurred behind 'Puede tener contenido inadecuado · Toca para ver' until tapped (state cuarentena); the filter's reason is spelled out. Pasted text in monospace with Copiar texto; data (movement, country, note, contact or 'Asociada a una cuenta', filter result, terms version). Owner actions: Aprobar, Marcar como usada (a parser was written from it), Rechazar — each saves at once and shows an 8 s toast with Deshacer (back to the previous status); Nota de revisión saves on blur; Eliminar opens a confirm sheet (images deleted for good, text/note/contact cleared, can't be undone). Developers see the same screen without the Revisión block.",
+      "summary": "Decision 0020 §6. Images fetched with the session (GET /v1/admin/contributions/:id/images/:imageId, no-store); a quarantined image stays blurred behind 'Puede tener contenido inadecuado · Toca para ver' until tapped (state cuarentena); the filter's reason is spelled out. Pasted text in monospace with Copiar texto; data (movement, country, note, contact or 'Asociada a una cuenta', filter result, terms version). Owner actions: Aprobar, Marcar como usada (a parser was written from it), Rechazar — each saves at once and shows an 8 s toast with Deshacer (back to the previous status); Nota de revisión saves on blur; Eliminar opens a confirm sheet (images deleted for good, text/note/contact cleared, can't be undone). Developers see the same screen without the Revisión block. A saved change shows at once from the server's answer; if refreshing the rest fails, the screen keeps the data, says \"No pudimos actualizar estos datos. Puede que lo que ves no esté al día.\" under the status and offers Intentar otra vez (as in Idea, state error-recarga). Quality audit UX-06 (P5, P7).",
       "states": [
         {
           "id": "default",
@@ -6200,6 +6273,12 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Intentar otra vez",
+          "to": "self",
+          "note": "Loads the details again; the notice goes away when it works.",
+          "type": "self"
         }
       ],
       "children": []
@@ -6345,6 +6424,11 @@
           "png": "06-perfil/preferencias-notificaciones/recordatorios/states/nuevo.png"
         },
         {
+          "id": "descartar",
+          "label": "Descartar lo escrito",
+          "png": "06-perfil/preferencias-notificaciones/recordatorios/states/descartar.png"
+        },
+        {
           "id": "editar",
           "label": "Cambiar o eliminar",
           "png": "06-perfil/preferencias-notificaciones/recordatorios/states/editar.png"
@@ -6396,6 +6480,12 @@
           "label": "Volver",
           "to": "back",
           "type": "back"
+        },
+        {
+          "label": "Cancelar",
+          "to": "self",
+          "note": "In nuevo and editar, with something changed (also Android back or a tap outside the sheet) asks first: state descartar, \"¿Descartar este recordatorio?\" or, editing, \"¿Descartar los cambios?\" (Descartar / Seguir editando). Quality audit UX-10 (P6).",
+          "type": "self"
         }
       ],
       "children": []

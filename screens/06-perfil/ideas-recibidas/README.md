@@ -3,7 +3,7 @@
 
 [Pantallas](../../) › [Perfil](../) › **Ideas recibidas**
 
-> Decision 0020 §9. Roles developer and owner (GET /v1/admin/suggestions checks again; users get 403). Status chips (Nuevas with count · En revisión · Planeadas · Hechas · Descartadas · Todas), Tipo (category) and Origen (Sitio/App) sheets. Rows newest first: category icon, title, category · captures · source · time; tags 'N parecidas' (duplicates folded into this one) and En cuarentena. 20 per page, Cargar más.
+> Decision 0020 §9. Roles developer and owner (GET /v1/admin/suggestions checks again; users get 403). Status chips (Nuevas with count · En revisión · Planeadas · Hechas · Descartadas · Todas), Tipo (category) and Origen (Sitio/App) sheets. Rows newest first: category icon, title, category · captures · source · time; tags 'N parecidas' (duplicates folded into this one) and En cuarentena. 20 per page, Cargar más. After Eliminar in the detail, the list says "Eliminaste la idea" in a toast (state eliminada, 5 s, no Deshacer: it can't be undone); the message belongs to this list and never shows on another screen (quality audit UX-07). An answer for a filter that is no longer selected is ignored (UX-05), and coming back from a detail keeps the rows and the scroll position (UX-14).
 
 - **Screen id:** `06-perfil/ideas-recibidas`
 - **Mockup:** [`screen.html`](screen.html) (open without a hash to see every state; `#<state>` for one)
@@ -14,6 +14,7 @@
 | State | What it shows | Render |
 | --- | --- | --- |
 | `default` | Nuevas | <img src="states/default.png" width="160" alt="Ideas recibidas: Nuevas"> |
+| `eliminada` | Después de eliminar | <img src="states/eliminada.png" width="160" alt="Ideas recibidas: Después de eliminar"> |
 | `vacio` | Sin ideas | <img src="states/vacio.png" width="160" alt="Ideas recibidas: Sin ideas"> |
 
 **Dark mode** (first state): <img src="states/default@dark.png" width="160" alt="Ideas recibidas, modo oscuro">
@@ -28,4 +29,4 @@
 
 ## Child screens
 
-- [Idea (detalle)](detalle/): Decision 0020 §9. Title, status pill, category · time · source; the text as sent; screenshots via GET /v1/admin/suggestions/:id/images/:imageId (quarantined ones blurred until tapped, as in Muestra); data (contact or 'Asociada a una cuenta', duplicates count, filter, terms). Revisión (developer and owner): Estado sheet (Nueva · En revisión · Planeada · Hecha · Descartada) saves at once with a toast and Deshacer; Nota interna saves on blur (never shown to the sender); 'Marcar como parecida a otra' opens a search over recent ideas and folds this one into it (PATCH duplicateOf; only into an original, not into a copy; Deshacer). Eliminar only for the owner (state desarrollo has no Eliminar; the API answers 403): confirm sheet, text/screenshots/contact deleted for good. Every change goes to the Registro de cambios.
+- [Idea (detalle)](detalle/): Decision 0020 §9. Title, status pill, category · time · source; the text as sent; screenshots via GET /v1/admin/suggestions/:id/images/:imageId (quarantined ones blurred until tapped, as in Muestra); data (contact or 'Asociada a una cuenta', duplicates count, filter, terms). Revisión (developer and owner): Estado sheet (Nueva · En revisión · Planeada · Hecha · Descartada) saves at once with a toast and Deshacer; Nota interna saves on blur (never shown to the sender); 'Marcar como parecida a otra' opens a search over recent ideas and folds this one into it (PATCH duplicateOf; only into an original, not into a copy; Deshacer). Eliminar only for the owner (state desarrollo has no Eliminar; the API answers 403): confirm sheet, text/screenshots/contact deleted for good. Every change goes to the Registro de cambios. A saved change shows at once from the server's answer; if refreshing the rest fails, the screen keeps the data, says "No pudimos actualizar estos datos. Puede que lo que ves no esté al día." under the status and offers Intentar otra vez (state error-recarga). Quality audit UX-06 (P5, P7).

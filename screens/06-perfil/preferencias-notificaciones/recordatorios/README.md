@@ -16,6 +16,7 @@
 | `default` | Tus recordatorios | <img src="states/default.png" width="160" alt="Recordatorios: Tus recordatorios"> |
 | `vacio` | Sin recordatorios | <img src="states/vacio.png" width="160" alt="Recordatorios: Sin recordatorios"> |
 | `nuevo` | Nuevo recordatorio | <img src="states/nuevo.png" width="160" alt="Recordatorios: Nuevo recordatorio"> |
+| `descartar` | Descartar lo escrito | <img src="states/descartar.png" width="160" alt="Recordatorios: Descartar lo escrito"> |
 | `editar` | Cambiar o eliminar | <img src="states/editar.png" width="160" alt="Recordatorios: Cambiar o eliminar"> |
 | `eliminado` | Eliminado, con Deshacer | <img src="states/eliminado.png" width="160" alt="Recordatorios: Eliminado, con Deshacer"> |
 
@@ -32,3 +33,4 @@
 | Tarjetas | [Notificaciones](../) | ↪ link | Opens the Tarjetas sheet (state estilo-tarjetas) to change days before and hour. |
 | Préstamos y deudas | [Préstamos](../../../02-inicio/prestamos/) | ↪ link | Each loan's own Recordarme lives in its detail. |
 | Volver | Back to the previous screen | ← back |  |
+| Cancelar | Changes state on this same screen | ↻ state | In nuevo and editar, with something changed (also Android back or a tap outside the sheet) asks first: state descartar, "¿Descartar este recordatorio?" or, editing, "¿Descartar los cambios?" (Descartar / Seguir editando). Quality audit UX-10 (P6). |
