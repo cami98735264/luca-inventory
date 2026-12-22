@@ -105,6 +105,12 @@ Status: Accepted 2026-12-21 (owner reported 2026-12-21, approved). Built in luca
 
 **Other phone-only settings checked (2026-12-21).** Notificaciones switches, styles and timings (`notify.*`) already sync, so the 15-minute background check (unregistered by the wipe) is registered again by the first notification pass after the restore (it is wanted while any notice type or source is on). Not changed, by design or visible to the user: Apariencia (`ui.scheme`, `ui.mode`) returns to Bosque · Automático; the AI engine choice, key and downloaded model (`ai.*`, per phone by 0011) are gone, so Cuéntale uses Luca's reader until an engine is chosen again in Perfil; the crash-report answer and the Google-dictation notice are asked again once; `scan.reading_since` falls back to the oldest alert; the statement password is asked again. Noted for later: the movement-notice cursor starts empty after the wipe, so restored alerts received in the last 24 h could be notified again on this phone.
 
+## Addendum (2026-12-21, quality audit): the SMS and notification switches belong to each phone
+Status: Recorded 2026-12-21; owner review pending. Replaces only the last part of rule 1 of the previous addendum (*"Dejar de leer on one phone is the account's choice too"*): with two phones in use, turning reading off on one stopped it on the other without saying so, and its alerts were lost.
+
+1. **Each phone has its own switch.** *Dejar de leer* stops only the phone where it was tapped.
+2. **The backup remembers, only for a restore,** whether some phone of the account was reading each source. A phone that signs in without a switch of its own takes it, so reading still comes back after *Cerrar sesión* exactly as in rules 2 to 6 above. The note says "off" only when the last phone that was reading turned it off.
+3. **Versions 0.7.7 to 0.7.9** sent the switch itself. A newer phone accepts it only while restoring, and never sends it.
 
 ## Addendum (2026-12-21, quality audit round 1): what a scan and a sign-out may skip
 Status: Recorded 2026-12-21; owner review pending. Findings in the [quality audit](../audits/2026-12-21-quality-audit.md).
