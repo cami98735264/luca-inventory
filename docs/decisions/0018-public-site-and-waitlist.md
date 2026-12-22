@@ -62,10 +62,10 @@
   1. **Generated, never copied.** The site's build reads `design/screens` and emits one self-hosted page state per mockup state; the tour, what is left out and the player are the only hand-made parts ([landing-page.md](../site/landing-page.md#demo-interactiva-the-heros-visual-in-place-of-the-video)).
   2. **Kept current by the build.** It fails when `design/` isn't the pinned commit, when a tour step names a screen, state or hotspot that no longer exists, when a `publicar.json` entry matches nothing, or when a published state shows something the site may not claim. A test also fails when what a tour state says changes, until someone re-reads its instruction (`pnpm demo:revisado`). **Not caught:** a change made in luca-app without its design; the demo shows the design, not the app.
   3. **No cost before the tap.** The page requests nothing of the demo until it is opened. The CSP doesn't change.
-  4. **Sound only by choice**; voice optional, with its text always on screen. The voice used for review is a placeholder that `check-publish` refuses.
+  4. **Sound only by choice**; a narrator is optional, with its text always on screen, and follows what the visitor does (opening, reaction, hint), never the clock. The owner approved a designed voice made with Qwen3-TTS (Apache 2.0; no real person), labelled *Voz generada con IA*; until its recordings are imported, the review voice is a placeholder that `check-publish` refuses.
   5. **The mockups' demo persona uses only banks Luca reads:** Bancolombia and Daviplata became Davivienda, Nu and AV Villas in the screens the demo shows.
   6. **The video stays** as the fallback.
-- **Owner decisions (open):** the voice; Davivienda in the repeated-email step; what free exploration leaves out; publishing.
+- **Owner decisions (open):** Davivienda in the repeated-email step; what free exploration leaves out; publishing.
 
 ## Implementation status
 
