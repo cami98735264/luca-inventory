@@ -111,3 +111,10 @@ Status: Recorded 2026-12-21; owner review pending. Replaces only the last part o
 1. **Each phone has its own switch.** *Dejar de leer* stops only the phone where it was tapped.
 2. **The backup remembers, only for a restore,** whether some phone of the account was reading each source. A phone that signs in without a switch of its own takes it, so reading still comes back after *Cerrar sesión* exactly as in rules 2 to 6 above. The note says "off" only when the last phone that was reading turned it off.
 3. **Versions 0.7.7 to 0.7.9** sent the switch itself. A newer phone accepts it only while restoring, and never sends it.
+
+## Addendum (2026-12-21, quality audit round 1): what a scan and a sign-out may skip
+Status: Recorded 2026-12-21; owner review pending. Findings in the [quality audit](../audits/2026-12-21-quality-audit.md).
+
+1. **A scan never jumps over unread mail (REL-19).** The mailbox's last-read mark moves only when the scan's range starts at or before it. If the range starts later, the mark stays, the background check reads the days in between, and the *demasiados correos* notice stays until they are read.
+2. **Signing out says what would be lost (REL-18).** The text of an alert never leaves the phone, so alerts still waiting for an answer in Por revisar are lost with *Cerrar sesión*. The sheet says how many and offers *Responder ahora* first (`06-perfil/cuenta#cerrar-con-pendientes`).
+3. **An alert left unanswered on another phone can be asked again here.** The marker of an alert *Por revisar en tu otro celular* blocked reading it forever. If this phone reads the real alert again (mail, SMS, scan) and it has no movement yet, it takes the marker's place and is asked here. Answering on either phone settles it on both. Refines [0014](0014-account-sign-in-and-sync.md)'s "read once" rule for this case only.

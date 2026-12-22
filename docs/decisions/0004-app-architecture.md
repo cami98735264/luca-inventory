@@ -59,3 +59,8 @@ Processing happens on each phone. The Worker is stateless, D1 holds only the acc
 ## Addendum (2026-12-16, milestone 6, [0014](0014-account-sign-in-and-sync.md))
 - The movement an alert creates gets the id `am-<first 32 hex of the alert id>` and an account the pipeline detects gets `ad-<sha256(institution, product, last digits)[:32]>`. Two phones reading the same mailbox before they've synced therefore write the same records, and account sync collapses them instead of duplicating. Rows created earlier keep their random ids. Sync runs through the use cases' ports untouched: change capture is SQLite triggers (luca-app `docs/architecture/sync-protocol.md` §5).
 
+
+## Addendum (2026-12-21, quality audit round 1): a repair never stops Luca from opening
+Status: Recorded 2026-12-21; owner review pending. Finding CODE-05 in the [quality audit](../audits/2026-12-21-quality-audit.md).
+
+- Only opening the database, its migrations and its default data can stop the app from opening. Every start-up repair and clean-up is in one shared list (`@luca/db` `runOpenRepairs`), used by the app and by the background check, and each one runs on its own: if one fails, its partial changes are undone, the others still run and it is tried again on the next open.
