@@ -61,3 +61,13 @@
 ## Addendum (2026-12-22, quality audit round 2): one question answered on two phones
 - **Status:** Recorded 2026-12-22; owner review pending. Finding R2-02 in the [quality audit](../audits/2026-12-21-quality-audit.md).
 - **An answered alert is one payment, whoever answers.** The movement saved by *¿Desde qué cuenta pagaste?* or *¿Entró o salió plata?* gets its id from the alert, like every movement an alert creates. Answering the same question on two phones, or again after it came back, leaves one payment, and the latest answer is the one that counts. Money already placed elsewhere (a loan, a transfer between own accounts) is not changed by answering *Entró* or *Salió* again. Two alerts are still two payments.
+
+## Addendum (2026-12-22, quality audit round 2): what Luca does by itself on two phones
+- **Status:** Recorded 2026-12-22; owner review pending. Built in luca-app (branch `audit-r2-sync`), not on a device yet. Findings R2-01 to R2-06, R2-08 and R2-17 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the 2026-12-21 addendum above.
+- **What Luca reads by itself never beats what a person did.** The same email read later on a second phone doesn't undo a title, a note, a removal or an account's name. The order is: a person's edit; then a movement the user left as it was in a scan's review; then a reading nobody saw. Between two readings, the one that says more stays (a transfer over one of its halves).
+- **A settled question stays settled** when another phone reads the alert late. It comes back only on purpose: *Deshacer*, *Recuperar* or answering *No* to a pair.
+- **A transfer between the user's accounts whose two halves were read by different phones** becomes one movement, with the rule one phone uses ([0019](0019-unknown-alert-formats-and-own-transfers.md)): same amount, two banks, the same time windows, and only one possible other half. It asks in Por revisar unless the route is already learned; *No* brings the arrival back. Halves the user edited or answered stay as they are.
+- **Payments already counted twice** by two phones on 0.7.9 are looked for once after updating, in the last 30 days, with the same rule. The copy goes to *Movimientos que quitaste*; what the user edited or recovers stays.
+- **The checks after a sync survive an interruption**, and one that fails never stops the backup: it is tried again on the next sync.
+- **What was deleted stays deleted** when the server's copy is emptied and the phones upload their data again. An edit made on another phone after the delete still wins.
+- **Both phones need this version.** One still on 0.7.9 sends what it reads late as a new edit.
