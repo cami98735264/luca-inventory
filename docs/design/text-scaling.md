@@ -26,6 +26,7 @@ Every text style scales: no fixed pixel font sizes. Use `sp` on Android, Dynamic
 **Reflow from 130 %**
 - **A row with an amount field** (Tus saldos): the field goes on its own full-width line under the name, so the figure is never cut (mockup: saldos `texto-grande`).
 - **A row with a status badge** (Cuentas y fuentes): the badge goes under the text instead of squeezing it.
+- **More than three segments** (Agregar's Gasto, Ingreso, Transferencia, Préstamo) wrap two by two.
 - Side-by-side blocks stack: the balance card's "Entró / Salió" columns, `stat-tile` pairs, and the two-column fields on movement details.
 - Transaction rows put the amount on its own line under the merchant, right-aligned. The category icon stays at the top.
 
