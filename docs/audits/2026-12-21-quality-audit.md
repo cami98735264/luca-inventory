@@ -1,6 +1,6 @@
 # Quality audit — 2026-12-21
 
-> Whole-product quality audit of luca-app, its API and the public site, run as PHVA rounds (Planear, Hacer, Verificar, Actuar). Round 1: 87 findings from four lenses, 81 after merging duplicates. Round 2: 21 findings in what round 1 changed. Every row has an ID, a severity, an evidence tag, a fix and a status.
+> Whole-product quality audit of luca-app, its API and the public site, run as PHVA rounds (Planear, Hacer, Verificar, Actuar). Round 1: 87 findings from four lenses, 81 after merging duplicates. Round 2: 21 findings in what round 1 changed. Performance against 0.7.9: 6 findings. Every row has an ID, a severity, an evidence tag, a fix and a status.
 
 ## Why
 The owner asked for a Luca that is measurably safer, faster and easier to use, with every finding proven, fixed or turned into an owner decision. The [2026-12-15](2026-12-15-ux-audit.md) and [2026-12-17](2026-12-17-full-audit.md) audits are not repeated here.
@@ -72,6 +72,8 @@ Three tracks work in parallel: **A** alert reading, **B** sync and backup, **P**
 | Line coverage of apps/mobile | 7.38 % | Not measured again | Pending |
 
 The second review found that some fixes were incomplete or had side effects: 1 high, 15 medium and 5 low findings, in [Round 2](#round-2).
+
+**Performance measured against 0.7.9 (2026-12-22):** one regression, from a fix of the second pass, found and fixed (PERF-01); four slow reads that 0.7.9 already had fixed too; one row open. Numbers in [Performance](#performance).
 
 Checks that need a phone are listed in luca-app `docs/OWNER-TODO.md`.
 
@@ -179,7 +181,7 @@ Checks that need a phone are listed in luca-app `docs/OWNER-TODO.md`.
 | UX-06 | medium | verified | **After a successful admin action, a failed reload leaves the old status with no error.** load() stores the error, but it renders only when there is no data. Probe: suspend OK, reload aborted → badge 'Activa' and action 'Suspender cuenta' next to the toast 'Suspendiste la cuenta'. Ideas follows the same reload pattern by code reading. `apps/mobile/src/app/administracion/[id].tsx:48-59,62-66; ideas/[id].tsx:41-55` | Apply the status returned by the action to local state (muestras/[id].tsx already does), and show an inline error with Intentar otra vez when a reload fails. | Fixed 2026-12-22 in luca-app `cfda946` (test: admin-apply) |
 | UX-07 | medium | verified | **Confirmation of an admin deletion doesn't show, then appears on another screen.** The three details call setFlash and go back, but none of the three lists reads the flash (takeFlash/FlashToast exist only in cuentas, inteligencia-artificial, prestamos, presupuestos-y-metas, saldos and three tabs). Probe on Ideas: no toast for 3 s after deleting; opening Presupuestos y metas then showed 'Eliminaste la idea'. `apps/mobile/src/app/ideas/[id].tsx:69; muestras/[id].tsx:77; administracion/[id].tsx:208; lib/flash.ts` | Render &lt;FlashToast /> in the three admin lists; tag each flash with its target, or drop it when another screen takes it. | Fixed 2026-12-22 in luca-app `f262a7e` (test: flash) |
 | UX-08 | medium | verified | **At 200 % text, buttons, balances and Saldo total are cut.** Verified in code: fixed heights break text-scaling.md 'No fixed heights around text', and the amount-display cap (140 %, then shrink) isn't built: maxFontSizeMultiplier appears only in TabBar.tsx. Web simulation at 2.0: 'Aceptar e ir a Ajustes', 'Continuar con Google' and 'Agregar cuenta a mano' overflow their button; '$2.845.300' runs 95 px off screen; the saldos input shows '$412.3'; SMS row text breaks mid-word. `apps/mobile/src/components/Button.tsx:25 (height 54); components/SignInButton.tsx:19; components/Chip.tsx:13 (height 36); components/BalanceCard.tsx:53; app/saldos.tsx:193 (140×48 input); app/cuentas.tsx:162-172` | minHeight + vertical padding in Button, SignInButton and Chip; cap and shrink amount-display; let the saldos input and the source rows stack at large scale. | Fixed 2026-12-22 in luca-app `2ffb085`, `1ddeb43` (test: large-text). Reproduced in the web build with the text scaled to 200 %: cut text on at least 10 of 21 screens before; after, only the balance, whose 140 % cap and shrinking work only on a phone. Phone check pending |
-| UX-09 | medium | verified | **TalkBack isolation behind sheets is still missing in 31 files, including new screens.** grep: 31 files render &lt;Sheet without useBehindSheet (23 routes, 8 components; some components may be covered by their host screen). DOM probe with the sheet open: 'Detalles técnicos' and 'Dejar de leer notificaciones' stay exposed in Detalle de fuente; 21 on-screen controls in Editar movimiento, category chips among them. How TalkBack behaves needs a phone. `apps/mobile/src/components/Sheet.tsx (useBehindSheet); new since that audit: app/fuente/[key].tsx, app/ideas/index.tsx, app/muestras/index.tsx; also (tabs)/movimientos.tsx, movimiento/[id].tsx, saldos.tsx, prestamo/[id].tsx…` | Finish the AU5-13 rollout, preferably in a shared screen wrapper so new screens get it by default, plus a check that fails when a file uses &lt;Sheet without it. | Fixed 2026-12-22 in luca-app `e483673` (test: sheet-isolation, fails when a screen forgets it); TalkBack check pending |
+| UX-09 | medium | verified | **TalkBack isolation behind sheets is still missing in 31 files, including new screens.** grep: 31 files render &lt;Sheet without useBehindSheet (23 routes, 8 components; some components may be covered by their host screen). DOM probe with the sheet open: 'Detalles técnicos' and 'Dejar de leer notificaciones' stay exposed in Detalle de fuente; 21 on-screen controls in Editar movimiento, category chips among them. How TalkBack behaves needs a phone. `apps/mobile/src/components/Sheet.tsx (useBehindSheet); new since that audit: app/fuente/[key].tsx, app/ideas/index.tsx, app/muestras/index.tsx; also (tabs)/movimientos.tsx, movimiento/[id].tsx, saldos.tsx, prestamo/[id].tsx…` | Finish the AU5-13 rollout, preferably in a shared screen wrapper so new screens get it by default, plus a check that fails when a file uses &lt;Sheet without it. | Fixed 2026-12-22 in luca-app `e483673` (test: sheet-isolation, fails when a screen forgets it); it slowed every sheet, fixed in PERF-01; TalkBack check pending |
 | UX-10 | low | verified | **Edit sheets drop typed text when the scrim is tapped.** Probe: typed a reminder title, and separately changed a loan's person; tapping outside closed each sheet with no question. cuentas.tsx:257 (Agregar cuenta a mano) already asks through tryCloseAdd. Other edit sheets not run. `apps/mobile/src/app/recordatorios.tsx:149; apps/mobile/src/app/prestamo/[id].tsx:85,530` | Reuse the cuentas.tsx discard question when the sheet has changes. | Fixed 2026-12-22 in luca-app `adb68ad` (test: leave-guards) |
 | UX-11 | low | verified | **SMS detail says 'Acceso: Activo' while Luca isn't reading SMS.** Permission given, Luca's switch off: the header says 'Luca no los está leyendo' and the card says 'Acceso a tus SMS · Activo'. The notifications detail in the same case says 'Permiso dado · lectura apagada'. `apps/mobile/src/app/fuente/[key].tsx:360` | Use the notifications wording for SMS too; add the state to the detalle-fuente mockup. | Fixed 2026-12-22 in luca-app `00884ae` (test: source-detail) |
 | UX-12 | low | verified | **'Reconectar' sits about one and a half screens down when notifications stop arriving.** In 'Sin llegar' the button is at y = 1254 on a 390×844 viewport, below the list of nine banks. A failed reconnect from Inicio opens this screen at the top (ReconnectBanner.tsx:41). `apps/mobile/src/app/fuente/[key].tsx:122-139` | In Sin llegar and Sin permiso, put the warning and its action right under the header, before Qué lee Luca. | Fixed 2026-12-22 in luca-app `00884ae` (test: source-detail) |
@@ -219,6 +221,56 @@ Findings of the second review (2026-12-22), over the code of round 1 and its sec
 | R2-19 | low | verified | **Two equal notifications with the same post time are stored as one even with different keys.** Two Nequi pushes, same text and same millisecond, keys k1 and k2: 1 movement. Whether Android ever gives two pushes the same millisecond was not checked. `packages/app/src/pipeline.ts alertId (no key in the hash)` | When the id exists with another notification_ref, add the ref to the hash. | REL-21 (gap); existed before round 1 | Fixed 2026-12-22 in luca-app `0d86eac` (test: notification-keys); [0019](../decisions/0019-unknown-alert-formats-and-own-transfers.md) addendum 2026-12-22 |
 | R2-20 | low | verified | **Reading the queue again repeats rows in Lo último que Luca vio.** One dropped SMS handed in 3 times leaves 3 rows in the log. `packages/app/src/sources/android.ts noteDropped / noteDroppedSms` | Skip an entry with the same sender, time and reason. | CODE-02 (side effect of the fix); introduced by round 1 | Fixed 2026-12-22 in luca-app `cc30a3e` (test: queue-two-steps) |
 | R2-21 | low | verified | **The RappiCard push reader gets very slow on long runs of spaces.** 500 blanks 585 ms, 1,000 blanks 1.0 s, 2,000 blanks 8.4 s on the server. `packages/parsers/src/banks/others.ts rappicardNotification (split regex starting with \s*)` | Collapse whitespace before matching and cap the text length. | none; existed before round 1 | Fixed 2026-12-22 in luca-app `e574b44` (test: slow-text) |
+
+### Performance
+
+Main before these fixes (luca-app `2c0297e`) against 0.7.9 (`652dfb6`), 2026-12-22. Both web builds ran on the same server with the same large dataset and the processor slowed 4 times, in turns, changing the order. **These are web times on a shared server: use them to compare versions, not as phone times.** The same build moves by a factor of 2 between runs, so ranges count, not one median. The number of database calls doesn't move.
+
+| ID | Sev. | Tag | Evidence | Fix | Origin | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| PERF-01 | medium | verified | **Opening or closing a sheet draws the whole screen again, and in Por revisar *Más opciones* never settles.** Every screen with a sheet listened to the sheets itself. Por revisar keeps its options sheet in a component declared inside the screen, so each draw mounted it again and started another. *Más opciones* took 13.4 s against 0.9 s, and *No es un movimiento · Quitar* didn't answer. The other sheets measured took 1.7 to 4.4 times as long. `apps/mobile/src/components/Sheet.tsx (useBehindSheet)` | Only the container that is hidden listens (`Behind`), not the screen. What TalkBack can reach is the same. | UX-09 (side effect of the fix); not in 0.7.9 | Fixed 2026-12-22 in luca-app `cf6d9d9` (test: sheet-isolation); TalkBack check pending, with UX-09's |
+| PERF-02 | low | verified | **Each budget reads all the spending of its period again.** 13 budgets: 26 reads on Presupuestos y metas, on Detalle de categoría and in the notice check after every save. `packages/db/src/budgets.ts listBudgets` | Read each period once. | none; existed in 0.7.9 | Fixed 2026-12-22 in luca-app `cf0c3f3` (test: budgets-goals) |
+| PERF-03 | low | verified | **Tus saldos reads the cuotas of every card twice on each draw, also on each typed digit.** 3.5 s of a 5.5 s profile of opening the screen. `apps/mobile/src/app/saldos.tsx apartOf` | Read them once per change of the data. | none; existed in 0.7.9 | Fixed 2026-12-22 in luca-app `e9b4616`; the database bench now measures that read |
+| PERF-04 | low | verified | **Lo que Luca aprendió reads the movements once per rule.** 42 reads. `packages/db/src/category-rules.ts ruleMovementIds` | Count all the rules in one read. | none; existed in 0.7.9 | Fixed 2026-12-22 in luca-app `baf69ee` (test: category-learning) |
+| PERF-05 | low | verified | **Inicio's *Unir* suggestion reads the accounts and balances again for each account, after every save.** 48 statements. `packages/db/src/suggestions.ts detectMergePast` | Read them once. | none; existed in 0.7.9 | Fixed 2026-12-22 in luca-app `5d69a4e` (test: opening-balance) |
+| PERF-06 | low | suspected | **Answering a question in Por revisar takes about 3 s on the large dataset.** The profile shows 1.1 s waiting for the database (web only), 1.3 s of style calculation and 0.8 s measuring positions on a page of 1,340 elements. That the measuring comes from the row animation was not proven. `apps/mobile/src/app/por-revisar.tsx (every question is drawn)` | Measure on a phone first. If it is slow there, draw only the questions near the screen. | none; the same in 0.7.9 | Open: needs a phone |
+
+**Before and after** (median and range, milliseconds)
+
+| Action | 0.7.9 | Before the fix | After |
+| --- | --- | --- | --- |
+| Por revisar › Más opciones | 943 (588–1,113) | 13,436 (9,793–16,974) | 774 (682–1,396) |
+| Agregar › Fecha | 233 (136–422) | 610 (298–987) | 210 (127–345) |
+| Categorías › Nueva categoría | 494 (307–793) | 833 (646–1,131) | 525 (334–799) |
+| Presupuestos › Opciones | 344 (309–696) | 624 (390–1,000) | 356 (222–747) |
+| Movimientos › Filtros | 507 (189–1,334) | 879 (290–1,563) | 507 (296–1,426) |
+| Tu propia clave › Cómo consigo una clave | 95 (44–560) | 420 (199–1,091) | 251 (150–404) |
+| Open Tus saldos | 3,025 (2,019–4,141) | 3,053 (2,339–3,733) | 1,307 (642–2,145) |
+| Open Lo que Luca aprendió | 1,846 (1,350–2,445) | 2,255 (1,487–5,295) | 1,319 (926–3,011) |
+| Open Detalle de categoría | 1,548 (933–2,633) | 2,205 (1,315–2,910) | 1,294 (896–1,730) |
+| Open Presupuestos y metas | 1,567 (978–1,766) | 1,488 (1,173–2,400) | 894 (426–1,689) |
+| Save a new movement | 4,356 (3,837–8,096) | 3,675 (2,652–4,717) | 2,392 (1,650–3,425) |
+| Save an edit | 4,269 (2,751–5,105) | 3,566 (2,070–5,656) | 2,667 (2,264–4,706) |
+| Answer a question in Por revisar | 3,345 (2,430–5,279) | 3,206 (1,941–4,239) | 3,259 (2,272–4,090) |
+| Cuéntale, save | 1,840 (342–2,177) | 1,682 (187–2,775) | 1,570 (1,128–3,878) |
+| Cuéntale, read the text | 831 (558–1,169) | 508 (297–696) | 407 (358–1,718) |
+| Search, one more letter | 416 (244–829) | 334 (253–1,061) | 392 (256–946) |
+| Apply a filter | 736 (430–955) | 761 (584–1,437) | 808 (533–1,363) |
+| Cold start, usable | 6,469 (3,616–15,756) | 6,159 (4,486–16,671) | 6,155 (3,470–9,926) |
+
+6 to 27 runs per cell. For the sheets and the cold start, *Before the fix* is main at `2c0297e`. For the other rows it is main with PERF-01 already fixed, and PERF-02 to PERF-05 were timed together. The rows from *Answer a question* down show no difference outside the noise.
+
+| Size and database | 0.7.9 | Main before | After |
+| --- | --- | --- | --- |
+| JavaScript loaded at start, compressed | 850 KB | 870 KB | 871 KB |
+| All JavaScript | 5,965 KB | 6,030 KB | 6,031 KB |
+| Database calls: open Tus saldos | 320 | 320 | 98 |
+| Database calls: save a new movement | 560 | 560 | 322 |
+| Statements of the notice check after a save | 57 | 57 | 35 |
+
+The start file grew 2.4 %, from the code of rounds 1 and 2. Repairs when the app opens didn't change (about 40 ms). Database bench: 92 of 92 budgets met, six of them lowered. The Tus saldos budget went up from 4 to 26 statements because the bench now counts a read it missed.
+
+**Still over target:** most of the saves, screen openings and the cold start. Their remaining time is mostly the web build's database worker, which a phone doesn't use, as the performance audit of 2026-12-17 already lists. Whether they are slow on a phone needs a release build on a phone.
 
 ## Owner decisions
 
