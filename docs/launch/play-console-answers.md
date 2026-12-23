@@ -1,6 +1,6 @@
 # Google Play Console answers (first release, without SMS)
 
-**Status:** DRAFT 2026-12-22, owner review pending. Nothing submitted; build 0.7.12 (12), made after the quality audit, is a draft in *Prueba interna* since 2026-12-23 (it replaced 0.7.11). Answers describe the Play build of [decision 0023](../decisions/0023-first-google-play-build.md), checked against luca-app code the same day. Option names come from Google's es-419 help pages; the Console may word one slightly differently. Store texts and images: [play-listing.md](play-listing.md).
+**Status:** DECIDED 2026-12-23. The owner left the decisions to the agent (chat), so every recommendation below applies. The forms are not filled in yet and nothing is submitted; build 0.7.12 (12), made after the quality audit, is a draft in *Prueba interna* since 2026-12-23 (it replaced 0.7.11). Answers describe the Play build of [decision 0023](../decisions/0023-first-google-play-build.md), checked against luca-app code the same day. Option names come from Google's es-419 help pages; the Console may word one slightly differently. Store texts and images: [play-listing.md](play-listing.md).
 
 Do the screens in this order. Privacy policy, ads and app access come before target audience because Google asks for them first ([source](https://support.google.com/googleplay/android-developer/answer/9867159)).
 
@@ -141,6 +141,8 @@ The listener checks the app that posted the notification first. Only a fixed lis
 5. After **12 testers** have stayed in for **14 days in a row**, apply for production ([source](https://support.google.com/googleplay/android-developer/answer/14151465)). Invite 15 to 20, because someone who leaves and returns starts again at day one.
 
 ## Owner decisions
+
+**2026-12-23:** all recommendations apply. Still needing the owner's own accounts: 3 (create the reviewer's Google account) and 4 (add the testers and that account as test users). 11 is done: screenshots 2 and 5 were not uploaded.
 
 Mismatches with privacy policy 1.3 are marked **policy**; version 1.4 (published 2026-12-22) closes the ones marked *Done*.
 
