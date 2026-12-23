@@ -11,7 +11,7 @@ Google Play allows `READ_SMS`/`RECEIVE_SMS` for a budgeting app only as a review
 ## Decision
 
 ### 1. One flag, two kinds of build
-`LUCA_PLAY=1` on `build-apk.sh` makes the Play bundle. Without it the build is the test APK it always was. The app knows which one it is from the build itself (`extra.lucaPlay`), never from the server.
+`LUCA_PLAY=1` on `build-apk.sh` makes the Play bundle, for ARM phones (64 and 32 bits) and, since 0.7.13, x86_64 (some Chromebooks and the emulators): 0.7.12, without it, closed on opening on the emulator when installed from Play (2026-12-23). Each device still downloads only its own part. Without it the build is the test APK it always was. The app knows which one it is from the build itself (`extra.lucaPlay`), never from the server.
 
 ### 2. What the Play build leaves out
 | Left out | Why |
