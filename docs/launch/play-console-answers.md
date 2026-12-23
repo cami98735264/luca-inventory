@@ -1,6 +1,6 @@
 # Google Play Console answers (first release, without SMS)
 
-**Status:** DECIDED 2026-12-23. The owner left the decisions to the agent (chat), so every recommendation below applies. **In the Console since 2026-12-23:** saved: privacy policy, ads, content rating (all ages), government, financial features, health, advertising ID, category *Finanzas* with the tag *Finanzas personales*. Complete but only a draft: data safety. **Pending: access details (§3) → target audience (§5) → final save of data safety (§6)**, in that order, because each one unlocks the next. Access details can't be saved without ticking that they give *full access to every feature*, which is only true once the reviewer's account exists (decision 3). Closed test (Alpha): Colombia, the list *Probadores de Luca* (12), feedback to soporte@, build 12 as a draft. Nothing is submitted; build 0.7.12 (12), made after the quality audit, is a draft in *Prueba interna* since 2026-12-23 (it replaced 0.7.11). Answers describe the Play build of [decision 0023](../decisions/0023-first-google-play-build.md), checked against luca-app code the same day. Option names come from Google's es-419 help pages; the Console may word one slightly differently. Store texts and images: [play-listing.md](play-listing.md).
+**Status:** IN REVIEW since 2026-12-23, 1:39 p. m. (owner's OK in chat): all nine declarations, the store page, category, privacy policy and the closed test (Alpha: Colombia, the list *Probadores de Luca* with 12 people, feedback to soporte@) with **0.7.13 (13)**. Tested first from Play's internal test on an x86_64 emulator with the reviewer's account: opens, Google sign-in, backup opened with the recovery code, Gmail connected. Not tested: a real phone, and a real bank alert. 0.7.12 was replaced because it closed on opening on x86. The access details hold the reviewer's account and the steps to use it; its password and recovery code are only in the Console and with the owner.
 
 Do the screens in this order. Privacy policy, ads and app access come before target audience because Google asks for them first ([source](https://support.google.com/googleplay/android-developer/answer/9867159)).
 
@@ -142,7 +142,7 @@ The listener checks the app that posted the notification first. Only a fixed lis
 
 ## Owner decisions
 
-**2026-12-23:** all recommendations apply. Still needing the owner: 3 (create the reviewer's Google account and type its password in the Console). 4: the 12 testers are test users in Google Cloud (checked 2026-12-23); the reviewer's account must be added when it exists. 11 is done: screenshots 2 and 5 were not uploaded.
+**2026-12-23:** all recommendations apply. 3 is done: the account exists, with sample data and a backup. 4 is done: the 12 testers and the reviewer are test users in Google Cloud. 11 is done: screenshots 2 and 5 were not uploaded.
 
 Mismatches with privacy policy 1.3 are marked **policy**; version 1.4 (published 2026-12-22) closes the ones marked *Done*.
 
