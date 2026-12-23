@@ -25,7 +25,7 @@
 
 | CTA | Goes to | Type | Notes |
 | --- | --- | --- | --- |
-| Recuperar | Changes state on this same screen | ↻ state | Acts at once: the row leaves the list and toast "{nombre} volvió a tus movimientos · Deshacer" (or "volvió a Por revisar" for a removed draft). State recuperado. Rows have no other tap target (a dismissed movement has no detail). |
+| Recuperar | Changes state on this same screen | ↻ state | Acts at once: the row leaves the list and toast "{nombre} volvió a tus movimientos · Deshacer" (or "volvió a Por revisar" for a removed draft). State recuperado. Rows have no other tap target (a dismissed movement has no detail). One deleted with Eliminar comes back as it was: with its cuotas, and to Por revisar with its question if it still had one (final review R5-05). |
 | Recuperar (Luca los quitó) | Changes state on this same screen | ↻ state | Opens a confirm sheet first (state quitados-por-luca): "¿Volver a contar {nombre}?" with the reason — declined: "El banco rechazó esta compra, así que no se cobró. Si la recuperas, cuenta como un gasto en tus totales."; repeated: "Ya está guardado desde otra alerta. Si lo recuperas, contará dos veces en tus totales." Recuperar igual saves it as confirmed (it counts) with the usual toast and Deshacer (8 s); Cancelar closes the sheet. |
 | Deshacer (toast) | Changes state on this same screen | ↻ state | Puts the movement back in this list as dismissed for 8 s (principle P2). |
 | Volver | Back to the previous screen | ← back |  |

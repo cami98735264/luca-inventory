@@ -255,3 +255,15 @@ Status: Recorded 2026-12-22; owner review pending. Findings R4-01, R4-03 to R4-0
 5. **Two receipts that differ only in the hidden number are two payments (R4-10).** Luca keeps on the phone a mark of one byte, too short to get the number back.
 
 **Not changed:** payments with promotion words from a format no exact reader knows are still dropped (R4-15); options in the audit.
+
+## Addendum (2026-12-22, final review): loans, each side of a transfer, and what the user corrected
+Status: Recorded 2026-12-22; owner review pending. Findings R5-01, R5-03 and R5-04 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the matching rules of the addenda of 2026-12-21. The time windows don't change.
+
+1. **A loan or an abono is the same money as its other alert (R5-01).** Lending and paying back are money out; borrowing and being paid back are money in. The other alert must say the same direction and bank. An alert that names a shop is never a loan's other alert, not even within 2 minutes: money is lent to a person. The same between two phones; the loan always stays.
+2. **What older versions left is cleaned once, when Luca opens:** the copy of a loan or an abono from the last 30 days goes to *Movimientos que quitaste* as *Repetido*. Not when the user edited either one (a note, another title, or an answer to the repeated question), nor when both were told through the same channel, which are two payments.
+3. **Each side of a transfer is compared with what its own bank said (R5-03):** its time and its person. While the pair still asks, its two sides can name two people: money sent to one and the same amount received from another. Once the user confirms it as their own, an arrival from another person is another payment.
+4. **A corrected movement still knows its other alert (R5-04).** The second alert is also compared with what the first one said, so correcting the amount, the day, the account, the type or a loan's person doesn't make a second movement. The correction is never changed.
+5. **Two alerts of one bank are never the two halves of a transfer (R5-04),** also when the user moved one of them to another account.
+6. **The start-up repair for late email leaves alone a movement the user moved to another day.** It could take a real payment of the same amount.
+
+**Limit:** points 3 and 4 need the first alert's text, which stays on the phone for 30 days and is deleted by *Cerrar sesión*. Without it only the movement as it is now is compared, so one corrected before signing out can appear twice if its alert is read again. Options in the audit, *Owner decisions*.

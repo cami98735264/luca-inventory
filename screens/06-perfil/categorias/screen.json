@@ -89,7 +89,7 @@
     {
       "label": "Borrar categoría",
       "to": "self",
-      "note": "Only for a custom category with no movements (a Devolución linked to it counts); its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya): the sheet says what else goes with it — its budget (\"También se borra su presupuesto de $500.000 al mes\") and the rules Luca learned into it — then removes them together. Toast \"Borraste {nombre} · Deshacer\" (8 s) restores all of it. Shows gastos."
+      "note": "Only for a custom category with no movements (a Devolución linked to it counts); its sheet shows Borrar categoría under Ocultar. Asks first (borrar-tuya): the sheet says what else goes with it — its budget (\"También se borra su presupuesto de $500.000 al mes\") and the rules Luca learned into it — then removes them together. Toast \"Borraste {nombre} · Deshacer\" (8 s) restores all of it. Shows gastos. Movements in Movimientos que quitaste don't count as movements of the category (final review R5-06)."
     },
     {
       "label": "Cancelar",

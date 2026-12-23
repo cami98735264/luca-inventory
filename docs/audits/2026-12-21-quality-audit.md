@@ -1,6 +1,6 @@
 # Quality audit — 2026-12-21
 
-> Whole-product quality audit of luca-app, its API and the public site, run as PHVA rounds (Planear, Hacer, Verificar, Actuar). Round 1: 87 findings from four lenses, 81 after merging duplicates. Round 2: 21 findings in what round 1 changed. Performance against 0.7.9: 6 findings. Round 3: 13 findings, 9 from the review of what round 2 changed and 4 found while fixing them. Round 4: 16 findings. Walk on the Android emulator: 9 findings. Every row has an ID, a severity, an evidence tag, a fix and a status.
+> Whole-product quality audit of luca-app, its API and the public site, run as PHVA rounds (Planear, Hacer, Verificar, Actuar). Round 1: 87 findings from four lenses, 81 after merging duplicates. Round 2: 21 findings in what round 1 changed. Performance against 0.7.9: 6 findings. Round 3: 13 findings, 9 from the review of what round 2 changed and 4 found while fixing them. Round 4: 16 findings. Final review before the testers' build (round 5): 6 findings. Walk on the Android emulator: 9 findings. Every row has an ID, a severity, an evidence tag, a fix and a status.
 
 ## Why
 The owner asked for a Luca that is measurably safer, faster and easier to use, with every finding proven, fixed or turned into an owner decision. The [2026-12-15](2026-12-15-ux-audit.md) and [2026-12-17](2026-12-17-full-audit.md) audits are not repeated here.
@@ -290,6 +290,38 @@ Findings of the fourth review (2026-12-22), over the code of round 3 and what ea
 
 The 8 wrong results were traced, and each gives the same result before these fixes. On the same 100 stories with a removal, main before the fixes was wrong in 25 and this version in none. Causes: two purchases of the same amount in the same shop 8 minutes apart, read in parts by phones of which one signed out (2); a removed half that another phone had folded into its transfer, so the transfer stays (4); and an arrival whose only phone with the alert signed out before the removal arrived, so nobody can read it again (2, money in is missing). They are recorded as limits.
 
+### Round 5: final review before the testers' build
+
+Findings of the fifth review (2026-12-22), over luca-app `1caca69`: 1 high, 3 medium and 2 low. All six are fixed in code, none checked on a phone. All six already happened in 0.7.9 or come from older rules, except where *Origin* says otherwise.
+
+| ID | Sev. | Tag | Evidence | Fix | Origin | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| R5-01 | high | verified | **A payment filed as a loan or an abono is counted again when its other alert is read.** Nequi or Lulo, push or email first, any delay from 0 to 20 min: 1 movement becomes 2, with the same question again or the money as spending or income. `packages/app/src/pipeline.ts sameKind`, `packages/db/src/sync-same-money.ts` | A loan or an abono matches by the way the money moved, lent and borrowed, on one phone and between two. Copies from the last 30 days that nobody edited go to *Movimientos que quitaste* on opening. Rules: 0001 and 0019, addenda *final review*. | none; existed in 0.7.9 | Fixed in luca-app `3998423` and `02328bf` 2026-12-22, with tests |
+| R5-02 | medium | verified | **A person who gives only notification access is told there is no internet.** Conectar fuentes opened the date range, and a scan with nothing to read ended in *Revisa tu internet*. Most exposed in the Google Play build, which has no SMS. `(onboarding)/fuentes.tsx`, `src/scan/runner.ts` | No scan without a mailbox or SMS: setup ends in Inicio, which says what it waits for. A failed scan names its real cause. Rule: 0006 addendum *final review*. | none; existed in 0.7.9 | Fixed in luca-app `8823f60` 2026-12-22, with tests; screens checked on the web build with a stand-in for Android's permission |
+| R5-03 | medium | verified | **Money sent to one person and the same amount received from another within 15 minutes counts the income twice.** The pair keeps the first person, so the arrival's email, naming the second, looked like other money. `packages/app/src/pipeline.ts findTwin` | Each side of a transfer is compared with what its own bank's alert said. Rule: 0019 addendum *final review*. | 0019 addendum 2026-12-21 (person guard) | Fixed in luca-app `46a29aa` 2026-12-22, with tests |
+| R5-04 | medium | verified | **Correcting the amount, day or account before the other alert is read creates a second movement.** Moving an arrival to another account could also pair it with a payment of the same bank (found by the random test while fixing this). `packages/app/src/pipeline.ts` | The second alert is also compared with what the first one said; the correction is never changed. Two alerts of one bank are never the halves of a transfer. Rule: 0019 addendum *final review*. | none; existed in 0.7.9 | Fixed in luca-app `04db2df` and `bd7cbb0` 2026-12-22, with tests. One limit, in *Owner decisions* |
+| R5-05 | low | verified | **Recuperar on a deleted movement loses its cuotas, and one that still asked something comes back as confirmed.** `packages/db/src/repo.ts deleteMovement`, `removed.ts` | The cuotas and the question stay with it. Rule: 0010 addendum *final review*. | R4-03 (side effect of the fix); introduced by round 4 | Fixed in luca-app `6ac9eff` 2026-12-22, with tests |
+| R5-06 | low | verified | **A category of the user's own that only deleted movements had can't be deleted, and nothing says why.** `packages/db/src/repo.ts removeCategory` | Removed movements don't count as a use; *Deshacer* gives them the category back. Rule: 0010 addendum *final review*. | R4-03 (side effect of the fix); introduced by round 4 | Fixed in luca-app `0c2de08` 2026-12-22, with tests |
+
+**Random test of one phone (luca-app `0a5d13b`).** Stories of 18 days with real wordings, now with loans, abonos in both directions and corrections of amount, day and account between one alert and the other. A fast version runs with the suite.
+
+| Stories | With SMS | Google Play build |
+| --- | --- | --- |
+| Everyday use: wrong / stories (payments) | 0 / 60 (3,352) | 0 / 60 (3,315) |
+| Plus equal payments minutes apart and *Cerrar sesión*: wrong / stories (payments) | 5 / 50 (3,737) | 0 / 50 (3,680) |
+
+- The 5 wrong stories (6 extra movements) have one cause: a movement corrected by the user, then *Cerrar sesión*, which deletes the alerts' text, then the same alert read again. Without that deletion the same five stories are right.
+- The equal-payment stories the review found wrong and left untraced were R5-03. All 20 runs (13 with SMS, 7 as Google Play) are wrong just before that fix and right just after it.
+
+**Update from 0.7.9 (8 databases).** Migration changes no total, a second opening changes nothing, and reading everything again changes nothing. The repairs remove 40 copies, all rightly. 0.7.9 left 72 movements too many and 33 remain, as before these fixes:
+
+- 23 are payments the user deleted in 0.7.9 that came back with their other alert (R4-03). 0.7.9 kept no trace of the deletion, so Luca can't tell them apart; the user can delete them again.
+- 4 are a loan with a second movement: three older than 30 days, with the second one answered by the user too, and one the user answered as lent to themselves.
+- 5 are other mistakes of 0.7.9 with equal amounts close together or an email dated four hours late. One more shows only in the count by amount.
+- One purchase looks lost by the update and isn't: 0.7.9 had already missed it, and a copy of another purchase of the same amount hid it in the count.
+
+A separate 0.7.9 database with R5-01's copies: the three nobody had edited go to *Movimientos que quitaste*, and the five real movements stay.
+
 ### Performance
 
 Main before these fixes (luca-app `2c0297e`) against 0.7.9 (`652dfb6`), 2026-12-22. Both web builds ran on the same server with the same large dataset and the processor slowed 4 times, in turns, changing the order. **These are web times on a shared server: use them to compare versions, not as phone times.** The same build moves by a factor of 2 between runs, so ranges count, not one median. The number of database calls doesn't move.
@@ -342,7 +374,7 @@ The start file grew 2.4 %, from the code of rounds 1 and 2. Repairs when the app
 
 ### Walk on the Android emulator
 
-Luca 0.7.11-dev (luca-app `4d00d70`) installed over an older build, Android 16, 2026-12-22. Nine findings, all seen on the emulator: seven fixed and two low ones open. What was walked and what only a phone can prove: luca-app `docs/logs/2026-12-22.md`.
+Luca 0.7.11-dev (luca-app `4d00d70`) installed over an older build, Android 16, 2026-12-22. Nine findings, all seen on the emulator: eight fixed and one low one open. What was walked and what only a phone can prove: luca-app `docs/logs/2026-12-22.md`.
 
 | ID | Sev. | Tag | Evidence | Fix | Origin | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -354,7 +386,7 @@ Luca 0.7.11-dev (luca-app `4d00d70`) installed over an older build, Android 16, 
 | EMU-06 | low | verified | **Five edit sheets still drop what was typed.** Registrar pago, Fechas de tu tarjeta, Cambiar nombre / Editar cuenta, Categorías and *Lo que has guardado* close without asking. | The question of UX-10, in one shared hook. | UX-10 (sheets it did not list) | Fixed 2026-12-22, checked on the emulator (*Editar cuenta*, for accounts added by hand, only by test) |
 | EMU-07 | low | verified | **Two texts name the wrong thing.** *tus notificaciones nuevos*, and a movement read from an SMS says *de una notificación que aún no conoce*. | *notificaciones nuevas*; *de un SMS que aún no conoce*. | none; existed in 0.7.9 | Fixed 2026-12-22. The SMS text checked on the emulator, *notificaciones nuevas* only by test |
 | EMU-08 | low | verified | **Luca can say the notification permission is on when Android already took Luca off its list.** Android 16 removes a listener whose component stays off for a couple of seconds, but the setting Luca reads still names it. Luca then shows *Sin llegar* and *Reconectar* can't work; only turning the access off and on in Android's settings does. Forced by hand on a separate emulator: Luca's own off and on, done at once, kept the access both times it was tried. Not known to happen on a real phone. `LucaNotificationListener.kt toggle`, `notificationAccessGranted` | Ask Android with `isNotificationListenerAccessGranted` and show *Sin permiso*. | none | Open |
-| EMU-09 | low | verified | **In Cuéntale's *Listo* screen the buttons move when the notice with *Deshacer* goes away.** They drop 76 points, so a tap meant for *Ver mis movimientos* can open *Contarle otro*. `apps/mobile/src/app/cuentale.tsx` | Keep the space whether or not the notice is there. | none | Open |
+| EMU-09 | low | verified | **In Cuéntale's *Listo* screen the buttons move when the notice with *Deshacer* goes away.** They drop 76 points, so a tap meant for *Ver mis movimientos* can open *Contarle otro*. `apps/mobile/src/app/cuentale.tsx` | Keep the space whether or not the notice is there. | none | Fixed in luca-app `46485d0` 2026-12-22: the space stays. Checked only by test |
 
 ## Owner decisions
 
@@ -383,3 +415,10 @@ Luca 0.7.11-dev (luca-app `4d00d70`) installed over an older build, Android 16, 
 3. **Ask only when the promotion word is in the sender's name and that name ends like a company** (*SAS*, *LTDA*, *S.A.*). Fixes the first example only; hardly any promotion gets through.
 
 *Recommendation:* 1 until a real alert appears, then 3.
+
+**R5-04, a corrected movement after signing out.** *Cerrar sesión* deletes the text of the alerts, by design. If the user corrected a movement's amount, day or account, signs out, comes back and Luca reads the same alert again, it appears twice: 5 of 50 stories that sign out often, none in the others.
+
+1. **Keep it as a limit.** It takes a correction, a sign-out and reading those days again; the user removes the copy.
+2. **Keep the original amount, day and bank with each corrected movement,** also in the encrypted backup. Closes the case, and adds data to the backup and a change to the sync format.
+
+*Recommendation:* 1 for the testers' build, then 2.

@@ -27,7 +27,7 @@
     {
       "label": "Recuperar",
       "to": "self",
-      "note": "Acts at once: the row leaves the list and toast \"{nombre} volvió a tus movimientos · Deshacer\" (or \"volvió a Por revisar\" for a removed draft). State recuperado. Rows have no other tap target (a dismissed movement has no detail)."
+      "note": "Acts at once: the row leaves the list and toast \"{nombre} volvió a tus movimientos · Deshacer\" (or \"volvió a Por revisar\" for a removed draft). State recuperado. Rows have no other tap target (a dismissed movement has no detail). One deleted with Eliminar comes back as it was: with its cuotas, and to Por revisar with its question if it still had one (final review R5-05)."
     },
     {
       "label": "Recuperar (Luca los quitó)",
