@@ -138,7 +138,7 @@ Status: Recorded 2026-12-22; owner review pending. Finding R4-11 in the [quality
 The days a scan was asked for and didn't reach are named in Detalle de fuente (`detalle-fuente#dias-sin-leer`) until a scan covers them, also on the first scan of all and without *demasiados correos*. Only days the background check still reads by itself are left out. If the user had already read those days in an earlier scan, they are named again: Luca can't tell. Days more than 12 months old are not named, because the range can't be chosen.
 
 ## Addendum (2026-12-22, final review): no scan without something to read, and the internet only when it was the internet
-Status: Recorded 2026-12-22; owner review pending. Finding R5-02 in the [quality audit](../audits/2026-12-21-quality-audit.md).
+Status: Accepted 2026-12-23 (owner, chat). Finding R5-02 in the [quality audit](../audits/2026-12-21-quality-audit.md).
 
 1. **With only notification access there is no scan.** Notifications bring nothing from before, so *Continuar* in Conectar fuentes ends the setup and opens Inicio. A scan needs a mailbox or, in test APKs, SMS. If one is asked for with nothing to read, Conectar fuentes opens.
 2. **Inicio with no movements says what it waits for.** Only notifications: `02-inicio#esperando-notificaciones`, with *Conectar correo* for what came before. A mailbox or SMS: `#esperando-correo`, with *Elegir fechas*. Nothing connected, or every permission denied: `#vacio`, as before.

@@ -1,6 +1,6 @@
 # Google Play store listing (first release, without SMS)
 
-**Status:** DRAFT 2026-12-22, owner review pending. Texts and images not uploaded. The build 0.7.11 (11) is a draft in *Prueba interna* since 2026-12-22: nobody can install it, and nothing was sent for review. It describes the Play build of [decision 0023](../decisions/0023-first-google-play-build.md): no SMS. Rules checked 2026-12-22: [metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842), [preview assets](https://support.google.com/googleplay/android-developer/answer/9866151), [category and tags](https://support.google.com/googleplay/android-developer/answer/9859673).
+**Status:** DRAFT 2026-12-22, owner review pending. Texts and images not uploaded. The build 0.7.12 (12) is a draft in *Prueba interna* since 2026-12-23: nobody can install it, and nothing was sent for review. It describes the Play build of [decision 0023](../decisions/0023-first-google-play-build.md): no SMS. Rules checked 2026-12-22: [metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842), [preview assets](https://support.google.com/googleplay/android-developer/answer/9866151), [category and tags](https://support.google.com/googleplay/android-developer/answer/9859673).
 
 ## Texts (es-419)
 

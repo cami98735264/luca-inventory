@@ -421,4 +421,4 @@ Luca 0.7.11-dev (luca-app `4d00d70`) installed over an older build, Android 16, 
 1. **Keep it as a limit.** It takes a correction, a sign-out and reading those days again; the user removes the copy.
 2. **Keep the original amount, day and bank with each corrected movement,** also in the encrypted backup. Closes the case, and adds data to the backup and a change to the sync format.
 
-*Recommendation:* 1 for the testers' build, then 2.
+*Recommendation:* 1 for the testers' build, then 2. **Accepted by the owner 2026-12-23:** a limit in 0.7.12, option 2 in a later version.

@@ -85,5 +85,5 @@ Keep *Préstamos* as an expense category. It's simpler, but it distorts every to
 - **Copy follows the direction (AU4-9, AU4-10, AU4-18):** *Eliminar préstamo* on a forgiven debt says its Ingreso · Otros ingresos goes; Cerrados tags a forgiven debt *A ingreso*; the amount error says "Ya le abonaste" for *Me prestaron*.
 
 ## Addendum (2026-12-22, final review): one loan, however many alerts tell it
-- **Status:** Recorded 2026-12-22; owner review pending.
+- **Status:** Accepted 2026-12-23 (owner, chat).
 - A payment answered *Se la presté*, or an arrival linked as an abono, is recognised when the bank's other alert for it is read, in both directions (*Presté* and *Me prestaron*). Before, it came back as spending or income, or asked the same question again. Rules in [0019](0019-unknown-alert-formats-and-own-transfers.md), addendum *final review* (R5-01).

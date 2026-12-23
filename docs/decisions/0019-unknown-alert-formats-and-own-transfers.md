@@ -257,7 +257,7 @@ Status: Recorded 2026-12-22; owner review pending. Findings R4-01, R4-03 to R4-0
 **Not changed:** payments with promotion words from a format no exact reader knows are still dropped (R4-15); options in the audit.
 
 ## Addendum (2026-12-22, final review): loans, each side of a transfer, and what the user corrected
-Status: Recorded 2026-12-22; owner review pending. Findings R5-01, R5-03 and R5-04 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the matching rules of the addenda of 2026-12-21. The time windows don't change.
+Status: Accepted 2026-12-23 (owner, chat). Findings R5-01, R5-03 and R5-04 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the matching rules of the addenda of 2026-12-21. The time windows don't change.
 
 1. **A loan or an abono is the same money as its other alert (R5-01).** Lending and paying back are money out; borrowing and being paid back are money in. The other alert must say the same direction and bank. An alert that names a shop is never a loan's other alert, not even within 2 minutes: money is lent to a person. The same between two phones; the loan always stays.
 2. **What older versions left is cleaned once, when Luca opens:** the copy of a loan or an abono from the last 30 days goes to *Movimientos que quitaste* as *Repetido*. Not when the user edited either one (a note, another title, or an answer to the repeated question), nor when both were told through the same channel, which are two payments.

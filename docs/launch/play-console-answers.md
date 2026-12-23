@@ -1,6 +1,6 @@
 # Google Play Console answers (first release, without SMS)
 
-**Status:** DRAFT 2026-12-22, owner review pending. Nothing submitted; build 0.7.11 (11) is a draft in *Prueba interna*, to be replaced by the build made when the quality audit ends. Answers describe the Play build of [decision 0023](../decisions/0023-first-google-play-build.md), checked against luca-app code the same day. Option names come from Google's es-419 help pages; the Console may word one slightly differently. Store texts and images: [play-listing.md](play-listing.md).
+**Status:** DRAFT 2026-12-22, owner review pending. Nothing submitted; build 0.7.12 (12), made after the quality audit, is a draft in *Prueba interna* since 2026-12-23 (it replaced 0.7.11). Answers describe the Play build of [decision 0023](../decisions/0023-first-google-play-build.md), checked against luca-app code the same day. Option names come from Google's es-419 help pages; the Console may word one slightly differently. Store texts and images: [play-listing.md](play-listing.md).
 
 Do the screens in this order. Privacy policy, ads and app access come before target audience because Google asks for them first ([source](https://support.google.com/googleplay/android-developer/answer/9867159)).
 

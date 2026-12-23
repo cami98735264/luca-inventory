@@ -56,7 +56,7 @@
 
 ## Addendum 2026-12-22: interactive demo in place of the video
 
-- **Status:** Recorded 2026-12-22; owner review pending. Nothing is published.
+- **Status:** Accepted 2026-12-23 (owner, chat: *"Publish it"*, after watching the full recording; he approved the voice's delivery the same day).
 - **Why:** the owner finds the video dead: no animation, no sound, nothing that engages. He asked for an interactive HTML version of Luca as a guide, using this repo's clickable prototype and always kept up to date, with the app's real animations and a voice that explains.
 - **Decision:**
   1. **Generated, never copied.** The site's build reads `design/screens` and emits one self-hosted page state per mockup state; the tour, what is left out and the player are the only hand-made parts ([landing-page.md](../site/landing-page.md#demo-interactiva-the-heros-visual-in-place-of-the-video)).
