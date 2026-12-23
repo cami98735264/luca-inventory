@@ -87,3 +87,8 @@ Copy is es-CO, "tú". Every removal offers *Deshacer* or asks first (P2).
 
 - **Status:** Accepted 2026-12-18 (owner, chat); details accepted 2026-12-18 (see [0021](0021-self-learning-v2.md)).
 - [Decision 0021](0021-self-learning-v2.md) (self-learning v2): §1 *Lo que Luca aprendió* gains Destinos, *Siempre te pregunta* rows, *Alertas que Luca ignoró* and *Importar*; routes are learned per account (per-bank routes kept as a fallback); §9 subscriptions use the category rules' merchant key, accept one price increase (*Subió de precio*), detect weekly/biweekly/yearly charges and *Ingresos fijos*, and list *Descartadas* with *Restaurar*.
+
+## Addendum (2026-12-22, final review): Recuperar brings everything back, and a category only removed movements had
+**Status:** Recorded 2026-12-22; owner review pending. Findings R5-05 and R5-06 in the [quality audit](../audits/2026-12-21-quality-audit.md).
+- **§4 Recuperar:** a movement deleted with *Eliminar* comes back as it was. Its cuotas are kept while it is out and count nowhere, and one that still asked something goes back to Por revisar with its question instead of counting as spending.
+- **§2 Borrar categoría:** movements in *Movimientos que quitaste* don't count as a use, in the list or for *Borrar categoría*. They are left without that category; *Deshacer* gives it back to them, and one recovered later is *Sin categoría*.

@@ -99,7 +99,7 @@ Status: Accepted 2026-12-21 (owner reported 2026-12-21, approved). Built in luca
    - **absent** (a backup made by a version before this rule) **but the restored alert markers show that channel was read** → a mark too: Luca never turns a source on without the user, one tap does it;
    - **off on purpose** (*Dejar de leer*) or never used → nothing.
 3. **One card on Inicio, never several banners.** Mailboxes to reconnect (2026-12-20 addendum) and the sources to turn back on share Inicio's warning card, each with its own action: mail only → `02-inicio#volver-a-conectar` (unchanged copy); phone readers only → `02-inicio#volver-a-activar` *"Vuelve a activar la lectura de tus alertas."* + *"Luca dejó de leer las notificaciones de tus bancos y tus SMS en este celular."*; both → `02-inicio#reconecta-todo` *"Reconecta lo que Luca leía."* + *"Luca dejó de leer Gmail, las notificaciones de tus bancos y tus SMS en este celular."* Actions: *Reconectar {buzón}* (Conecta tu correo), *Activar notificaciones* / *Activar SMS* (the existing permission screens, which finish at once when Android still has the permission), *Ahora no* (hides the card until something gets a new mark). Turning a source on, *Dejar de leer*, or granting the permission straight in Android's settings clears its part of the card. No phone notification for these marks: they are only set while Luca is open, right after the restore.
-4. **Detalle de fuente** (`detalle-fuente#sin-permiso`) for a restored source without the permission says *"Lo tenías activo en tu respaldo, pero este celular todavía no le da el permiso a Luca. Sin él no registramos tus {SMS|notificaciones} nuevos."* with *Activar permiso*.
+4. **Detalle de fuente** (`detalle-fuente#sin-permiso`) for a restored source without the permission says *"Lo tenías activo en tu respaldo, pero este celular todavía no le da el permiso a Luca. Sin él no registramos tus {SMS nuevos|notificaciones nuevas}."* with *Activar permiso*.
 5. **Cerrar sesión's sheet** (`06-perfil/cuenta#cerrar-sesion`) now ends: *"También desconectamos tu correo y pausamos la lectura de tus SMS y notificaciones; al volver, Luca la retoma y te pide lo que haga falta."*
 6. **Wiping resets the app's own record of what the readers were sent**, so a later sign-in reaches them at once.
 
@@ -131,3 +131,16 @@ Status: Recorded 2026-12-22; owner review pending. Finding R2-11 in the [quality
 Status: Recorded 2026-12-22; owner review pending. Finding R3-08 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the previous addendum.
 
 A scan that reaches its limit of emails counts from the oldest one it really read, not from the first day that was asked. After *demasiados correos*, the days it didn't reach stay named in Detalle de fuente until a scan covers them. Without that mark, the last-read mark stays where it was and the background check reads them.
+
+## Addendum (2026-12-22, quality audit round 4): every scan that reaches its limit names the rest
+Status: Recorded 2026-12-22; owner review pending. Finding R4-11 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the previous addendum.
+
+The days a scan was asked for and didn't reach are named in Detalle de fuente (`detalle-fuente#dias-sin-leer`) until a scan covers them, also on the first scan of all and without *demasiados correos*. Only days the background check still reads by itself are left out. If the user had already read those days in an earlier scan, they are named again: Luca can't tell. Days more than 12 months old are not named, because the range can't be chosen.
+
+## Addendum (2026-12-22, final review): no scan without something to read, and the internet only when it was the internet
+Status: Recorded 2026-12-22; owner review pending. Finding R5-02 in the [quality audit](../audits/2026-12-21-quality-audit.md).
+
+1. **With only notification access there is no scan.** Notifications bring nothing from before, so *Continuar* in Conectar fuentes ends the setup and opens Inicio. A scan needs a mailbox or, in test APKs, SMS. If one is asked for with nothing to read, Conectar fuentes opens.
+2. **Inicio with no movements says what it waits for.** Only notifications: `02-inicio#esperando-notificaciones`, with *Conectar correo* for what came before. A mailbox or SMS: `#esperando-correo`, with *Elegir fechas*. Nothing connected, or every permission denied: `#vacio`, as before.
+3. **No bank app on the phone.** Android doesn't let Luca see which apps are installed, and asking for it is one more permission to explain to Google Play. The card names the case without claiming it.
+4. **Why a scan failed.** No connection: *Revisa tu internet* (`primer-escaneo#sin-internet`), also when Gmail could not be restored because of that, which used to read *Gmail se desconectó*. Lost permission: *Reconectar*. Anything else: *No pudimos leer tus alertas. Espera un momento e inténtalo de nuevo.* (`#fallo`).

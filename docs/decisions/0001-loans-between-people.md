@@ -83,3 +83,7 @@ Keep *Préstamos* as an expense category. It's simpler, but it distorts every to
 - **Dates keep their order (AU4-17).** No abono can be dated before its loan, from any entry point (`validateRepayment`, so Registrar abono, Cuéntale and accepted suggestions too; loans from before Luca are exempt as before), and *Editar préstamo* can't move the loan's date after its first abono (picker limit + data rule "Hay un abono del {día}: la fecha no puede ser después").
 - **Pasar a gasto gets Deshacer (AU4-11).** Like *Pasar a ingreso*, it stays on the loan (`#pasado-a-gasto`) with "Pasaste {resto} a gasto en Otros · Deshacer" (8 s) instead of jumping to Préstamos with no way back but *Volver a abrir*.
 - **Copy follows the direction (AU4-9, AU4-10, AU4-18):** *Eliminar préstamo* on a forgiven debt says its Ingreso · Otros ingresos goes; Cerrados tags a forgiven debt *A ingreso*; the amount error says "Ya le abonaste" for *Me prestaron*.
+
+## Addendum (2026-12-22, final review): one loan, however many alerts tell it
+- **Status:** Recorded 2026-12-22; owner review pending.
+- A payment answered *Se la presté*, or an arrival linked as an abono, is recognised when the bank's other alert for it is read, in both directions (*Presté* and *Me prestaron*). Before, it came back as spending or income, or asked the same question again. Rules in [0019](0019-unknown-alert-formats-and-own-transfers.md), addendum *final review* (R5-01).

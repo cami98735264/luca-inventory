@@ -32,7 +32,7 @@
     {
       "label": "¿Dónde la guardas?",
       "to": "self",
-      "note": "Shows donde-la-guardas."
+      "note": "Shows donde-la-guardas. An account below $0 keeps its minus (\"Tienes −$8.335\"), never read as savings (quality audit EMU-01)."
     },
     {
       "label": "Lo anoto yo en Luca",

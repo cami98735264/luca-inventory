@@ -239,3 +239,31 @@ Status: Recorded 2026-12-22; owner review pending. Findings R3-04 and R3-06 in t
 2. **A receipt with a confirmation or approval number is a payment (R3-06)**, on every channel: a text that says the money already moved, with its amount, and asks for nothing. If the number could be taken for a code, Luca stores the text with the number hidden (*aprobación ••••*). An email from a bank no reader knows still waits in Por revisar.
 
 **Not changed:** an SMS or notification no exact reader understands is still dropped when it warns about the *clave* (*nunca te pediremos tu clave*), even if it tells a payment.
+
+## Addendum (2026-12-22, emulator walk): the same SMS twice says Repetido
+Status: Recorded 2026-12-22; owner review pending. Finding EMU-02 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines point 5 of the first 2026-12-20 addendum.
+
+An SMS or notification delivered twice was saved once, as it should, but its second copy stayed as *Por leer* in *Lo último que Luca vio* for good, as if Luca still had to read it. The second copy now reads *Repetido: ya estaba guardado*. Only its sender and time are noted, on this phone.
+
+## Addendum (2026-12-22, quality audit round 4): the time the bank states, Eliminar, and receipts
+Status: Recorded 2026-12-22; owner review pending. Findings R4-01, R4-03 to R4-05, R4-10 and R4-13 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the addenda of rounds 1 and 3.
+
+1. **Davivienda's SMS and email are read at the time they state (R4-01)**, so one payment counts once however late its email arrives. The time windows don't change. The SMS gives an hour and no date: it is the last time it was that hour, at most half a day back. A time that can't be right (over 5 minutes after the alert, or over 3 days before) is ignored. Lulo's PSE emails (*26 nov. 2026*) are read too. The hour in RappiCard's receipt is not used: it isn't Colombia's.
+2. **Eliminar movimiento keeps its promise (R4-03).** A movement read from an alert goes to *Movimientos que quitaste*, under *Los que eliminaste*, instead of disappearing, so the bank's second alert for it doesn't bring it back. *Recuperar* saves it again. One added by hand is deleted for good.
+3. **A start-up repair never removes the copy with the user's note (R4-13).** The other copy goes; with a note on both, both stay.
+4. **The bank's phone line is not a code (R4-04)**, and a receipt keeps its place in more wordings (R4-05): *fue aprobada*, *se realizó*, *fue exitoso*, *abono por*, with an authorisation, agreement, payment or CUS number. That number is still stored hidden.
+5. **Two receipts that differ only in the hidden number are two payments (R4-10).** Luca keeps on the phone a mark of one byte, too short to get the number back.
+
+**Not changed:** payments with promotion words from a format no exact reader knows are still dropped (R4-15); options in the audit.
+
+## Addendum (2026-12-22, final review): loans, each side of a transfer, and what the user corrected
+Status: Recorded 2026-12-22; owner review pending. Findings R5-01, R5-03 and R5-04 in the [quality audit](../audits/2026-12-21-quality-audit.md). Refines the matching rules of the addenda of 2026-12-21. The time windows don't change.
+
+1. **A loan or an abono is the same money as its other alert (R5-01).** Lending and paying back are money out; borrowing and being paid back are money in. The other alert must say the same direction and bank. An alert that names a shop is never a loan's other alert, not even within 2 minutes: money is lent to a person. The same between two phones; the loan always stays.
+2. **What older versions left is cleaned once, when Luca opens:** the copy of a loan or an abono from the last 30 days goes to *Movimientos que quitaste* as *Repetido*. Not when the user edited either one (a note, another title, or an answer to the repeated question), nor when both were told through the same channel, which are two payments.
+3. **Each side of a transfer is compared with what its own bank said (R5-03):** its time and its person. While the pair still asks, its two sides can name two people: money sent to one and the same amount received from another. Once the user confirms it as their own, an arrival from another person is another payment.
+4. **A corrected movement still knows its other alert (R5-04).** The second alert is also compared with what the first one said, so correcting the amount, the day, the account, the type or a loan's person doesn't make a second movement. The correction is never changed.
+5. **Two alerts of one bank are never the two halves of a transfer (R5-04),** also when the user moved one of them to another account.
+6. **The start-up repair for late email leaves alone a movement the user moved to another day.** It could take a real payment of the same amount.
+
+**Limit:** points 3 and 4 need the first alert's text, which stays on the phone for 30 days and is deleted by *Cerrar sesión*. Without it only the movement as it is now is compared, so one corrected before signing out can appear twice if its alert is read again. Options in the audit, *Owner decisions*.
